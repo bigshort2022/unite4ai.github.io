@@ -1,0 +1,176 @@
+[
+  {
+    "inputId": "x402--product-1",
+    "project": "x402",
+    "field": "product",
+    "directoryText": "Open HTTP payment protocol for paid resources and APIs.",
+    "claim": "x402 is an open HTTP payment protocol for paid resources and APIs.",
+    "urls": [
+      {"url": "https://docs.x402.org/introduction", "status": "fetched", "note": "reader served markdown alternate https://docs.x402.org/introduction.md"}
+    ],
+    "notes": "Docs call x402 an 'open payment standard' rather than 'protocol'. Verbatim from reader markdown."
+  },
+  {
+    "inputId": "x402--payment-1",
+    "project": "x402",
+    "field": "payment",
+    "directoryText": "On-chain settlement, directly or through a facilitator; hosted terms and fees vary.",
+    "claim": "x402 payments settle on-chain.",
+    "urls": [
+      {"url": "https://docs.x402.org/introduction", "status": "fetched", "note": "markdown alternate"},
+      {"url": "https://docs.x402.org/core-concepts/facilitator.md", "status": "fetched", "note": "additional same-domain page linked from source"}
+    ],
+    "notes": "Intro says 'crypto-native payments'; on-chain/blockchain settlement wording comes from the facilitator page."
+  },
+  {
+    "inputId": "x402--payment-2",
+    "project": "x402",
+    "field": "payment",
+    "directoryText": "On-chain settlement, directly or through a facilitator; hosted terms and fees vary.",
+    "claim": "x402 payments are settled directly or through a facilitator.",
+    "urls": [
+      {"url": "https://docs.x402.org/introduction", "status": "fetched", "note": "markdown alternate"},
+      {"url": "https://docs.x402.org/core-concepts/facilitator.md", "status": "fetched", "note": "additional same-domain page linked from source"}
+    ],
+    "notes": "Includes restricting text: merchants settling directly must implement duplicate detection themselves (Solana section)."
+  },
+  {
+    "inputId": "x402--payment-3",
+    "project": "x402",
+    "field": "payment",
+    "directoryText": "On-chain settlement, directly or through a facilitator; hosted terms and fees vary.",
+    "claim": "For x402, hosted terms and fees vary.",
+    "urls": [
+      {"url": "https://docs.x402.org/introduction", "status": "fetched", "note": "markdown alternate"},
+      {"url": "https://docs.x402.org/core-concepts/facilitator.md", "status": "fetched", "note": "additional same-domain page linked from source"}
+    ],
+    "notes": "Evidence gap: no fetched text states that hosted facilitator terms or fees vary. Intro says the standard has 0 fees built in (potentially contrasting). The linked dev-tools/facilitators.md list was not fetched (second-hop link, outside the fetch rule)."
+  },
+  {
+    "inputId": "ap2--product-1",
+    "project": "ap2",
+    "field": "product",
+    "directoryText": "Authorization and evidence protocol for agent commerce.",
+    "claim": "Google AP2 is an authorization and evidence protocol for agent commerce.",
+    "urls": [
+      {"url": "https://ap2-protocol.org/ap2/specification/", "status": "fetched", "note": "HTML rendered to markdown by the reader; source hard line wraps kept"}
+    ],
+    "notes": "The body text never names Google; Google appears only as the page meta-author. Dispute-evidence passage includes the out-of-scope qualifier. Reader artifacts ('The The', reference-style link) kept verbatim."
+  },
+  {
+    "inputId": "ap2--payment-1",
+    "project": "ap2",
+    "field": "payment",
+    "directoryText": "External credentials and processors move money; AP2 is not itself a payment processor.",
+    "claim": "In Google AP2, external credentials and processors move money.",
+    "urls": [
+      {"url": "https://ap2-protocol.org/ap2/specification/", "status": "fetched", "note": "HTML rendered to markdown by the reader"}
+    ],
+    "notes": "The spec defines Credential Provider and Merchant Payment Processor as roles, not as parties explicitly 'external' to AP2. Includes push-payment variant text."
+  },
+  {
+    "inputId": "ap2--payment-2",
+    "project": "ap2",
+    "field": "payment",
+    "directoryText": "External credentials and processors move money; AP2 is not itself a payment processor.",
+    "claim": "Google AP2 is not itself a payment processor.",
+    "urls": [
+      {"url": "https://ap2-protocol.org/ap2/specification/", "status": "fetched", "note": "HTML rendered to markdown by the reader"}
+    ],
+    "notes": "Evidence gap: there is no explicit 'not a payment processor' sentence. Includes the qualifying note that one entity may play several roles (or all of them). The '> ' blockquote markers were removed from the note passage."
+  },
+  {
+    "inputId": "nevermined--product-1",
+    "project": "nevermined",
+    "field": "product",
+    "directoryText": "API monetization, payment plans and external paid-service discovery.",
+    "claim": "Nevermined provides API monetization, payment plans and external paid-service discovery.",
+    "urls": [
+      {"url": "https://nevermined.ai/docs/products/catalog/overview.md", "status": "fetched"},
+      {"url": "https://nevermined.ai/docs/products/payments-facilitator/overview.md", "status": "fetched", "note": "additional same-domain page linked from source"}
+    ],
+    "notes": "Includes the restricting text that subscription/API-key services are not listed. Blockquote and NOTE markers removed from the seller-side passage."
+  },
+  {
+    "inputId": "nevermined--payment-1",
+    "project": "nevermined",
+    "field": "payment",
+    "directoryText": "Cards, stablecoins or credits depend on the product and merchant route.",
+    "claim": "On Nevermined, whether cards, stablecoins or credits are used depends on the product and merchant route.",
+    "urls": [
+      {"url": "https://nevermined.ai/docs/products/catalog/overview.md", "status": "fetched"},
+      {"url": "https://nevermined.ai/docs/products/catalog/router/how-it-works.md", "status": "fetched", "note": "additional same-domain page linked from source; reader returned lines 1-300 of 330"},
+      {"url": "https://nevermined.ai/docs/products/payments-facilitator/overview.md", "status": "fetched", "note": "additional same-domain page linked from source"}
+    ],
+    "notes": "Kept as one claim because the qualifier covers all three methods. Prose never says 'stablecoin'; USDC appears only in an example JSON response (not quoted). Passage 1 joins agent-instruction item 4 with the following adjacent line, with the '> ' markers removed."
+  },
+  {
+    "inputId": "skyfire--product-1",
+    "project": "skyfire",
+    "field": "product",
+    "directoryText": "Managed identity and payment infrastructure for buyer/seller agents.",
+    "claim": "Skyfire provides managed identity and payment infrastructure for buyer/seller agents.",
+    "urls": [
+      {"url": "https://docs.skyfire.xyz/docs/platform-structure", "status": "fetched", "note": "markdown via content negotiation"},
+      {"url": "https://docs.skyfire.xyz/docs/seller-services", "status": "fetched", "note": "additional same-domain page linked from source"}
+    ],
+    "notes": "Includes the qualifying text that sellers implement verification and charging themselves. Blockquote marker removed."
+  },
+  {
+    "inputId": "skyfire--payment-1",
+    "project": "skyfire",
+    "field": "payment",
+    "directoryText": "Skyfire-managed wallets and documented charge/settlement windows.",
+    "claim": "Skyfire payments use Skyfire-managed wallets.",
+    "urls": [
+      {"url": "https://docs.skyfire.xyz/docs/platform-structure", "status": "fetched", "note": "markdown via content negotiation"},
+      {"url": "https://docs.skyfire.xyz/docs/payments-settlement", "status": "fetched", "note": "additional page; linked from seller-services, which is linked from source"}
+    ],
+    "notes": "Card-component indentation removed from passage 2."
+  },
+  {
+    "inputId": "skyfire--payment-2",
+    "project": "skyfire",
+    "field": "payment",
+    "directoryText": "Skyfire-managed wallets and documented charge/settlement windows.",
+    "claim": "Skyfire has documented charge/settlement windows.",
+    "urls": [
+      {"url": "https://docs.skyfire.xyz/docs/payments-settlement", "status": "fetched", "note": "additional page; linked from seller-services, which is linked from source"},
+      {"url": "https://docs.skyfire.xyz/docs/seller-services", "status": "fetched", "note": "additional same-domain page linked from source"}
+    ],
+    "notes": "The markdown escape '\\~51 hours' is kept verbatim from the reader. payments-settlement is a second-hop link from the listed source."
+  },
+  {
+    "inputId": "payman--product-1",
+    "project": "payman",
+    "field": "product",
+    "directoryText": "Governed banking and payment agents for financial institutions.",
+    "claim": "Payman AI provides governed banking and payment agents for financial institutions.",
+    "urls": [
+      {"url": "https://paymanai.com/", "status": "fetched", "note": "HTML rendered to text by the reader"}
+    ],
+    "notes": "The 'governed agent layer' passage is a visual diagram label, not prose."
+  },
+  {
+    "inputId": "payman--payment-1",
+    "project": "payman",
+    "field": "payment",
+    "directoryText": "Current product describes institution-held funds and existing banking rails.",
+    "claim": "Payman AI's current product describes institution-held funds.",
+    "urls": [
+      {"url": "https://paymanai.com/", "status": "fetched", "note": "HTML rendered to text by the reader"}
+    ],
+    "notes": "Reader joined the 'Custody' label to its text ('CustodyNever ours'). Only one direct passage was found; the second gives context."
+  },
+  {
+    "inputId": "payman--payment-2",
+    "project": "payman",
+    "field": "payment",
+    "directoryText": "Current product describes institution-held funds and existing banking rails.",
+    "claim": "Payman AI's current product describes existing banking rails.",
+    "urls": [
+      {"url": "https://paymanai.com/", "status": "fetched", "note": "HTML rendered to text by the reader"}
+    ],
+    "notes": "Passage 1 is the page meta-description, not body text. The third passage is a diagram label."
+  }
+]

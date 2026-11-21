@@ -1,0 +1,21 @@
+{
+  "claim": "Superfluid uses solvency buffers.",
+  "passages": [
+    {
+      "source": "https://docs.superfluid.org/docs/concepts/overview/money-streaming (retrieved 2026-11-20)",
+      "text": "Accounts with negative net flow rates reaching zero balance are considered **critical**. Superfluid handles this with buffer deposits and Sentinels."
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/concepts/overview/money-streaming (retrieved 2026-11-20)",
+      "text": "Buffer deposits are taken when opening a stream, serving as a reserve in case of a critical balance. If a stream is closed before hitting critical, the buffer is refunded. In cases where the account becomes critical, the buffer is used to continue outbound streams until Sentinels intervene."
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/protocol/advanced-topics/solvency/liquidations-and-toga (retrieved 2026-11-20)",
+      "text": "When opening a stream, the protocol will take a small `buffer` or `deposit`. By leaving their streams open for too long, stream creators stand to lose this `buffer`. This mechanism creates the main incentive for users to close their Superfluid streams before running out of tokens. It is a user's own responsibility to close their stream.\n\n`superApps` can also draw an `owedDeposit`, allowing them to open a stream of the same size, without needing an initial balance."
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/protocol/advanced-topics/solvency/liquidations-and-toga (retrieved 2026-11-20)",
+      "text": "If the stream isn't closed, and the sender's deposit is completely consumed, then the insolvent period begins. The stream will continue to the receiver, however since these tokens don't actually exist in the sender's wallet, we must keep track of this `deficit` so that the Super Token itself can remain solvent within the Superfluid Protocol."
+    }
+  ]
+}

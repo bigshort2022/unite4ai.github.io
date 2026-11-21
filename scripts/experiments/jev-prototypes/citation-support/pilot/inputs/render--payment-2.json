@@ -1,0 +1,13 @@
+{
+  "claim": "Render Network uses burn/mint economics.",
+  "passages": [
+    {
+      "source": "https://rendernetwork.com/pricing (retrieved 2026-11-20)",
+      "text": "The Render Network offers consistent, easy to use pricing for GPU rendering services through the Burn Mint Equilibrium."
+    },
+    {
+      "source": "https://know.rendernetwork.com/docs/web-app/render-credits.md (retrieved 2026-11-20)",
+      "text": "Check **You will pay**. One Render Credit costs €1."
+    }
+  ]
+}

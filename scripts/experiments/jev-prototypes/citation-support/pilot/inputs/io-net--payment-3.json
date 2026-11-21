@@ -1,0 +1,21 @@
+{
+  "claim": "io.net buyer IO Credits and IO Coin supplier earnings are different mechanisms.",
+  "passages": [
+    {
+      "source": "https://io.net/docs/guides/payment/io-credits (retrieved 2026-11-20)",
+      "text": "**IO Credits** are prepaid credits you can use to pay for compute deployments on io.net Cloud, including Ray Clusters, VMs, Kubernetes, and Baremetal. **Each IO Credit is equivalent to 1 USD**, this allows pricing to be simple and consistent."
+    },
+    {
+      "source": "https://io.net/docs/guides/clouds/start-using-io-cloud (retrieved 2026-11-20)",
+      "text": "**Solana:** This cryptocurrency option enables fast, secure transactions. You can configure a Solana wallet either during account creation or through your Account Settings. Once configured, you can fund your wallet and top up your credits with \\$IO Coin or USDC."
+    },
+    {
+      "source": "https://io.net/docs/guides/staking/io-staking.md (retrieved 2026-11-20)",
+      "text": "To participate in our network and receive block rewards, GPU and CPU suppliers must stake a specific amount of \\$IO. The exact staking amount required is determined on the supplier's capacity and their contribution to the network."
+    },
+    {
+      "source": "https://io.net/docs/guides/staking/io-staking.md (retrieved 2026-11-20)",
+      "text": "Each supplier’s device will have a dedicated smart contract where the `$IO` stake is secured. Block Reward Eligibility is determined on a per-device basis. In Phase I, Block Rewards are accrued to the [Solana wallet address ](https://io.net/docs/guides/workers/solana.md)associated with your account and are distributed through periodic reward claims. This ensures a fair and transparent distribution of rewards to all qualifying participants."
+    }
+  ]
+}

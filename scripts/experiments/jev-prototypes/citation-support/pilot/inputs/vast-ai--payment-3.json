@@ -1,0 +1,21 @@
+{
+  "claim": "Vast.ai pays hosts through centralized payout processors.",
+  "passages": [
+    {
+      "source": "https://docs.vast.ai/host/payment.md (retrieved 2026-11-20)",
+      "text": "Vast.ai currently supports payouts through:\n\n* Wise\n* PayPal\n* Stripe\n\nHosts are responsible for ensuring they can receive business-to-business (B2B) payments through their selected payout provider in their country or region."
+    },
+    {
+      "source": "https://docs.vast.ai/host/payment.md (retrieved 2026-11-20)",
+      "text": "**Note:** Vast.ai is not responsible for delays, restrictions, compliance reviews, account limitations, or rejected payments imposed by Wise, PayPal, Stripe, or any other financial institution."
+    },
+    {
+      "source": "https://docs.vast.ai/host/payment.md (retrieved 2026-11-20)",
+      "text": "It typically takes up to **two weeks to receive your first payout**.\n\nExample:\n\n* Week 1: Earnings accrue.\n* Friday: Invoice is generated and marked as **Pending**.\n* Week 2 Friday: Payment is submitted to your selected payout provider.\n* Funds are then processed by Wise, PayPal, or Stripe and may take additional time to appear in your account depending on the provider and your region."
+    },
+    {
+      "source": "https://docs.vast.ai/host/payment.md (retrieved 2026-11-20)",
+      "text": "Vast.ai only supports payouts through:\n\n* Wise\n* PayPal\n* Stripe\n\nDirect bank transfers, ACH payments, wire transfers, and SWIFT payments are not available."
+    }
+  ]
+}

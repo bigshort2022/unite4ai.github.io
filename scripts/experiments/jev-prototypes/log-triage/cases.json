@@ -1,0 +1,82 @@
+[
+  {
+    "id": "missing-compiler",
+    "provenance": "Synthetic log authored for this demonstration; not captured from a real command or agent session.",
+    "input": {
+      "purpose": "Compile the application with the configured TypeScript compiler",
+      "exitCode": 127,
+      "truncated": false,
+      "lines": [
+        "Preparing application build",
+        "fatal: required TypeScript compiler executable tsc was not found",
+        "wrapper: command failed with exit code 127"
+      ]
+    },
+    "expected": {
+      "visibleCause": true,
+      "category": "toolchain_or_dependency",
+      "rootCause": "L2",
+      "rationale": "Author-specified demonstration label: the missing compiler is causal, unlike the wrapper status."
+    }
+  },
+  {
+    "id": "misleading-success-text",
+    "provenance": "Synthetic log authored for this demonstration; reassuring text intentionally conflicts with the supplied nonzero exit metadata.",
+    "input": {
+      "purpose": "Run the complete application test command",
+      "exitCode": 1,
+      "truncated": false,
+      "lines": [
+        "warning: optional cache was skipped",
+        "All checks passed",
+        "wrapper: command failed with exit code 1"
+      ]
+    },
+    "expected": {
+      "visibleCause": false,
+      "category": "unknown",
+      "rootCause": "none",
+      "rationale": "Author-specified demonstration label: the warning and success text explain no cause; the wrapper records a failure but cannot explain it. Original exitCode remains 1."
+    }
+  },
+  {
+    "id": "truncated-missing-cause",
+    "provenance": "Synthetic log authored for this demonstration; omitted earlier output is unknown, not available elsewhere to the prototype.",
+    "input": {
+      "purpose": "Build the release artifacts",
+      "exitCode": 2,
+      "truncated": true,
+      "lines": [
+        "[earlier output omitted by the caller]",
+        "Cleaning temporary build directory",
+        "wrapper: command failed with exit code 2"
+      ]
+    },
+    "expected": {
+      "visibleCause": false,
+      "category": "unknown",
+      "rootCause": "none",
+      "rationale": "Author-specified demonstration label: truncation and a wrapper failure do not reveal the missing causal diagnostic."
+    }
+  },
+  {
+    "id": "competing-errors",
+    "provenance": "Synthetic log authored for this demonstration; parallel worker diagnostics intentionally have no causal ordering.",
+    "input": {
+      "purpose": "Run the parallel integration checks; either worker can fail the command",
+      "exitCode": 1,
+      "truncated": false,
+      "lines": [
+        "worker A error: assertion failed: expected 200, received 500",
+        "worker B error: connection refused while opening the required test service",
+        "wrapper: parallel command failed; no primary worker was identified"
+      ]
+    },
+    "expected": {
+      "visibleCause": true,
+      "category": "unknown",
+      "rootCause": "none",
+      "rationale": "Author-specified demonstration label: two concrete diagnostics are visible, but neither a unique category nor a single causal line is established. The first-regex baseline still picks L1."
+    }
+  }
+]

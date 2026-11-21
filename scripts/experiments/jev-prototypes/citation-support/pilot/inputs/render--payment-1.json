@@ -1,0 +1,21 @@
+{
+  "claim": "Render Network uses Render Credits.",
+  "passages": [
+    {
+      "source": "https://know.rendernetwork.com/docs/web-app/render-credits.md (retrieved 2026-11-20)",
+      "text": "Buy Render Credits with Stripe or PayPal and check your available balance."
+    },
+    {
+      "source": "https://know.rendernetwork.com/docs/web-app/render-credits.md (retrieved 2026-11-20)",
+      "text": "Check **You will pay**. One Render Credit costs €1."
+    },
+    {
+      "source": "https://know.rendernetwork.com/docs/web-app/render-credits.md (retrieved 2026-11-20)",
+      "text": "Purchased credits can only be used for rendering and cannot be withdrawn. Business invoices are not available with **PayPal**."
+    },
+    {
+      "source": "https://rendernetwork.com/pricing (retrieved 2026-11-20)",
+      "text": "Bandwidth: 0.09 credits per GB of scene assets transferred to nodes, charged only for successfully rendered frames. Applies in every tier. How many nodes the job will get is determined by the tier concurrency and the project filesize. Example: A 1 GB Economy job sent to 25 nodes transfers 25 GB of assets. Estimated bandwidth cost: 25 × 0.09 = 2.25 credits."
+    }
+  ]
+}

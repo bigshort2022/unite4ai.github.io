@@ -1,0 +1,21 @@
+{
+  "claim": "SingularityNET is a registry and marketplace for callable AI services.",
+  "passages": [
+    {
+      "source": "https://dev.singularitynet.io/docs/products/AIMarketplace/ (retrieved 2026-11-20)",
+      "text": "[SingularityNET (SNET) Marketplace](https://marketplace.singularitynet.io/) is a decentralized application (DApp), which lists the available AI services and helps you to interact with those services through web interface abstracting all the complexity in invoking a service. It also processes payment for services (through MetaMask/General Wallet) and conduct service ratings. Whenever transaction happens on Blockchain, an event is created. The marketplace monitors all those events. For example, if you publish a new organization, a new service, the marketplace receives an alert notification about published information in the Blockchain. The marketplace reads the organization metadata, the service metadata and stores this into its database. This application efficiently displays all the details quickly without relying on the slow performance of the Blockchain."
+    },
+    {
+      "source": "https://dev.singularitynet.io/docs/products/AIMarketplace/ (retrieved 2026-11-20)",
+      "text": "Finally, to make our marketplace compliant with regulations without compromising on openness, we implemented it separately from our fully decentralized registry of AI services currently available on the Blockchain."
+    },
+    {
+      "source": "https://dev.singularitynet.io/docs/products/AIMarketplace/ (retrieved 2026-11-20)",
+      "text": "4. Last is some paperwork that we are still finalising, and we'll update this list when we have that. If you are itching to get your service listed, reach out to us via one of our community groups. Note: your service can be published to SingularityNET without being listed on the marketplace, but your service may be less discoverable to potential customers if it is not listed."
+    },
+    {
+      "source": "https://dev.singularitynet.io/docs/products/AIMarketplace/ (retrieved 2026-11-20)",
+      "text": "Services can span the entire gamut of offerings in artificial intelligence and machine learning. Services can provide inference or model training across myriad domains such as image/video, speech, text, time-series, bio-AI, network analysis, etc. The services can be as simple as wrapping a well-known algorithm such as A* path planning, a complete end-to-end solution for an industry problem, or a standalone AI application. Developers can also deploy autonomous AI agents that interoperate with other services on the network."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "Olas Mech Marketplace provides Mech-delivered tools, LLM access and other agent tasks.",
+  "passages": [
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "This guide contains practical guidelines for interacting with Mechs.\nA requester - whether it is an agent or an application - can choose between two methods for sending service requests:\n\n- On-chain: The request is sent to the Mech contract. For Mechs registered on the [Mech Marketplace](https://stack.olas.network/mech-tools-dev/#the-mech-marketplace), it is relayed via the Mech Marketplace.\n\n- Off-chain: The request is sent directly to the Mech AI agent. The Mech then sends the result (or delivery) to the Mech contract, which is subsequently relayed by the Mech Marketplace if the Mech is registered there."
+    },
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "### List tools available for a mech\n\nTo list the tools available for a specific marketplace mech, use the `tool list` command with an AI Agent ID:\n\n```\nmechx tool list 1722 --chain-config gnosis\n```\n\n```\n+---------------------------------------------+-----------------------------------------------+\n| Tool Name                                   | Unique Identifier                             |\n+=============================================+===============================================+\n| claude-prediction-offline                   | 1722-claude-prediction-offline                |\n+---------------------------------------------+-----------------------------------------------+\n| claude-prediction-online                    | 1722-claude-prediction-online                 |\n+---------------------------------------------+-----------------------------------------------+\n| deepmind-optimization                       | 1722-deepmind-optimization                    |\n+---------------------------------------------+-----------------------------------------------+\n```"
+    },
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "### Get tool description\n\nTo get the description of a specific tool, use the `tool describe` command with the tool's unique identifier:\n\n```\nmechx tool describe 1722-openai-gpt-4 --chain-config gnosis\n```\n\n```\nDescription for tool 1722-openai-gpt-4: Performs a request to OpenAI's GPT-4 model.\n```"
+    },
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "> **Note:** Olas does not review Mechs or their claims. The report gives you what the operator published and what the chain records, and tells you which is which. Karma, the on-chain reputation score, is not part of this report; it is shown on the marketplace website."
+    }
+  ]
+}

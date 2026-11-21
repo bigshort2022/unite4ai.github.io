@@ -1,0 +1,21 @@
+{
+  "claim": "Google AP2 is not itself a payment processor.",
+  "passages": [
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "AP2 operates as a security feature within a Commerce Protocol. The exact details\nof the Commerce Protocol (e.g., catalog APIs, checkout updates, and specific\nAPIs for communication between the different roles) are outside the scope of\nAP2. AP2 is designed explicitly to be compatible with the Universal Commerce\nProtocol (UCP) and integrates seamlessly."
+    },
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "- **Merchant Payment Processor (MPP):** The Merchant Payment Processor role is\n  responsible for processing payments for purchases. They are responsible for\n  verifying that the Payment Credential shared by the Credential Provider has\n  been authorized to pay for this Checkout instance."
+    },
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "Note: While AP2 defines five roles, it is possible for a single entity to play\nmultiple (or even all) of the roles. In that case, they would take on all of\nthe responsibilities of each role they are playing."
+    },
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "The Merchant Payment Processor MUST receive an appropriate Payment Credential\nfrom the Merchant before processing the transaction."
+    }
+  ]
+}

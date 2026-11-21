@@ -1,0 +1,21 @@
+{
+  "claim": "Request Network provides indexed reconciliation.",
+  "passages": [
+    {
+      "source": "https://docs.request.network/api-features/payment-detection.md (retrieved 2026-11-20)",
+      "text": "The Request Network API uses a **reference-based payment detection system** that automatically monitors blockchain transactions to detect when payments are made to your requests.\n\nThis works across supported blockchains and handles payment matching automatically."
+    },
+    {
+      "source": "https://docs.request.network/api-features/payment-detection.md (retrieved 2026-11-20)",
+      "text": "The API continuously monitors supported blockchains using subgraphs that scan for transactions containing payment references. This happens automatically in the background."
+    },
+    {
+      "source": "https://docs.request.network/api-features/payment-detection.md (retrieved 2026-11-20)",
+      "text": "> [card] Reliable Infrastructure\n>\n> Built on blockchain indexing infrastructure"
+    },
+    {
+      "source": "https://docs.request.network/llms.txt (retrieved 2026-11-20)",
+      "text": "It handles payment link creation, cross-chain routing, payment detection/reconciliation, payouts, and compliance screening so you don't have to build blockchain payment infrastructure yourself."
+    }
+  ]
+}

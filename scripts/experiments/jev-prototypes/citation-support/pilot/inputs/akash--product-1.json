@@ -1,0 +1,21 @@
+{
+  "claim": "Akash Network provides containerized CPU/GPU infrastructure from independent providers.",
+  "passages": [
+    {
+      "source": "https://akash.network/docs/getting-started/core-concepts/ (retrieved 2026-11-20)",
+      "text": "Akash is a decentralized marketplace connecting people who need compute resources with data centers that provide them."
+    },
+    {
+      "source": "https://akash.network/docs/getting-started/core-concepts/ (retrieved 2026-11-20)",
+      "text": "A data center offering compute resources on Akash. Providers bid competitively to host your deployment."
+    },
+    {
+      "source": "https://akash.network/docs/getting-started/core-concepts/ (retrieved 2026-11-20)",
+      "text": "Stack Definition Language - a YAML file that describes your deployment:\n\n- What container image to run\n- How much CPU, memory, and storage you need\n- What ports to expose\n- How much you’re willing to pay"
+    },
+    {
+      "source": "https://akash.network/docs/getting-started/core-concepts/ (retrieved 2026-11-20)",
+      "text": "- **CPU:** Measured in units (1 unit = 1 thread)\n- **Memory:** Measured in Mi (Mebibytes) or Gi (Gibibytes)\n- **Storage:** Measured in Mi or Gi\n- **GPU:** Measured in units with specific model requirements"
+    }
+  ]
+}

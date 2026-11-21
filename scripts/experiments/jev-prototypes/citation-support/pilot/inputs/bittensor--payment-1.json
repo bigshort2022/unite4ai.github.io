@@ -1,0 +1,17 @@
+{
+  "claim": "Bittensor TAO/alpha emissions are not a universal customer-task checkout.",
+  "passages": [
+    {
+      "source": "https://www.bittensor.com/docs/concepts/network (retrieved 2026-11-20)",
+      "text": "The chain continuously emits TAO to subnets, and within each subnet to its\nparticipants, in proportion to measured value. Each subnet runs on a cycle (its\n**tempo**): validators submit weights over miners during the epoch, and at the\nepoch boundary Yuma Consensus combines those weights — weighted by validator\nstake — into ranks, trust, and incentive, which set each participant's share of\nthe emission. Delegated stake earns a share of its validator's dividends, minus\nthe validator's [take](/docs/tx/set-take)."
+    },
+    {
+      "source": "https://www.bittensor.com/docs/concepts/network (retrieved 2026-11-20)",
+      "text": "Bittensor is a blockchain (the **subtensor** chain) that coordinates and pays\nfor useful work. The work itself happens off-chain, inside **subnets**; the\nchain records who participates, measures agreement about who is doing good\nwork, and emits the network's token, **TAO**, accordingly. The chain produces\none block every 12 seconds."
+    },
+    {
+      "source": "https://www.bittensor.com/docs/concepts/network (retrieved 2026-11-20)",
+      "text": "TAO is the chain's native token (1 TAO = 10⁹ rao). Each subnet also has its own\ntoken, alpha, traded against TAO in the subnet's pool. Staking TAO into a\nsubnet swaps it to that subnet's alpha at the pool price; unstaking swaps back.\nAlpha on one subnet is not worth alpha on another — the SDK's\n[`Balance` type](/docs/concepts/money) enforces this at the type level."
+    }
+  ]
+}

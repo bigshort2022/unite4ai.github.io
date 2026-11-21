@@ -1,0 +1,21 @@
+{
+  "claim": "For x402, hosted terms and fees vary.",
+  "passages": [
+    {
+      "source": "https://docs.x402.org/introduction (retrieved 2026-11-20)",
+      "text": "* **No fees and minimal friction** x402 as a standard has 0 fees built in."
+    },
+    {
+      "source": "https://docs.x402.org/core-concepts/facilitator.md (retrieved 2026-11-20)",
+      "text": "There is no single facilitator deployment model for every x402 integration. In practice, most teams should choose one of three paths:\n\n| Goal | Recommended path |\n| - | - |\n| Fastest testnet or local quickstart | Use the public `x402.org` facilitator |\n| Managed production deployment | Use a production facilitator provider that supports your target network |\n| Full operational control | Run your own facilitator or [self-facilitate](https://github.com/x402-foundation/x402/tree/main/examples/typescript/servers/self-facilitation) inside your resource server |"
+    },
+    {
+      "source": "https://docs.x402.org/core-concepts/facilitator.md (retrieved 2026-11-20)",
+      "text": "**Important:** the public `x402.org` facilitator is intended for development and testnet workflows. Do not assume it is the default path for production mainnet routes. For mainnet deployments, use a production facilitator that supports your network, run your own facilitator, or self-facilitate."
+    },
+    {
+      "source": "https://docs.x402.org/core-concepts/facilitator.md (retrieved 2026-11-20)",
+      "text": "Multiple facilitators are live in production, supporting various networks including Base, Solana, Polygon, Avalanche, and more. See [Facilitators](https://docs.x402.org/dev-tools/facilitators.md) for selected production options."
+    }
+  ]
+}

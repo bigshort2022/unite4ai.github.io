@@ -1,0 +1,21 @@
+{
+  "claim": "Request Network uses on-chain payment references.",
+  "passages": [
+    {
+      "source": "https://docs.request.network/api-features/payment-detection.md (retrieved 2026-11-20)",
+      "text": "When you create a request, the API automatically generates a unique **payment reference** (16-character identifier). This reference is what links on-chain payment transactions to your request."
+    },
+    {
+      "source": "https://docs.request.network/api-features/payment-detection.md (retrieved 2026-11-20)",
+      "text": "When someone makes a payment and includes the payment reference in their transaction, the system:\n\n* **Detects** the transaction\n* **Validates** payment details (amount, currency, recipient)\n* **Updates** request status (for example partially paid or fully paid)\n* **Triggers** your configured webhooks"
+    },
+    {
+      "source": "https://docs.request.network/api-features/payment-detection.md (retrieved 2026-11-20)",
+      "text": "All crosschain payments using Request Network API use the **ERC-20 Fee Proxy contract** as the last payment leg, so payment detection works out of the box."
+    },
+    {
+      "source": "https://docs.request.network/api-features/payment-detection.md (retrieved 2026-11-20)",
+      "text": "In rare cases, a crosschain bridge may deliver funds to the destination chain but fail to execute the final payment contract call. When this happens, the system detects the LiFi fallback settlement and confirms the payment automatically."
+    }
+  ]
+}

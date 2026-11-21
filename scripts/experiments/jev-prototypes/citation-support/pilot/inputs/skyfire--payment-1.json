@@ -1,0 +1,21 @@
+{
+  "claim": "Skyfire payments use Skyfire-managed wallets.",
+  "passages": [
+    {
+      "source": "https://docs.skyfire.xyz/docs/platform-structure (retrieved 2026-11-20)",
+      "text": "Every agent account comes with a wallet managed by Skyfire.\n\n* **Buyers** fund their wallet to pay for services and tools.\n* **Sellers** receive funds after charging a buyer's token and delivering the service.\n\nSkyfire handles settlement and the transfer of funds between wallets once a transaction succeeds."
+    },
+    {
+      "source": "https://docs.skyfire.xyz/docs/platform-structure (retrieved 2026-11-20)",
+      "text": "Each buyer agent has a **wallet** funded by the user. When calling a seller, the buyer attaches the token the seller requires (in an HTTP header or the request body)."
+    },
+    {
+      "source": "https://docs.skyfire.xyz/docs/payments-settlement (retrieved 2026-11-20)",
+      "text": "Creating a `pay` or `kya-pay` token creates a binding **obligation on the buyer to pay the seller**. At creation, the token's amount is committed against the buyer's wallet (which is why token creation requires the amount to be within the buyer's available balance)."
+    },
+    {
+      "source": "https://docs.skyfire.xyz/docs/payments-settlement (retrieved 2026-11-20)",
+      "text": "5. **Skyfire settles** the funds from the buyer's wallet to the seller's wallet."
+    }
+  ]
+}

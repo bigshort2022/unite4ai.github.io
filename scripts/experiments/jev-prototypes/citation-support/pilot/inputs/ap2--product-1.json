@@ -1,0 +1,21 @@
+{
+  "claim": "Google AP2 is an authorization and evidence protocol for agent commerce.",
+  "passages": [
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "The Agentic Payment Protocol (AP2) provides a protocol to secure Agent-performed\npayment transactions. It makes use of the [Agent Authorization model](../agent_authorization/)."
+    },
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "This specification describes the following:\n\n- The different roles of entities within AP2.\n- The verification responsibilities of these roles.\n- A [Checkout Mandate](../checkout_mandate/) and [Receipt](../checkout_mandate/#checkout-receipt) for securing *what* is being\n  purchased.\n- A linked [Payment Mandate](../payment_mandate/) and [Receipt](../payment_mandate/#payment-receipt) for the *payment* of the\n  Checkout.\n- How the Checkout and Payment Mandates can be used as evidence at the time of\n  dispute."
+    },
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "Mandates are the core means that AP2 uses to authorize agents. See\n[Agent Authorization Framework][agent_authorization.md] for a description of\nhow this works in the general case."
+    },
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "In the case of a dispute, the Checkout Mandate and Receipt, and Payment Mandate\nand Receipt can be brought together to provide a non-repudiable picture of the\ntransaction. Specific details of how this is used for dispute resolution,\nretention, and retrieval requirements are outside the scope of this\nspecification."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "Bittensor staking is not a universal customer-task checkout.",
+  "passages": [
+    {
+      "source": "https://www.bittensor.com/docs/concepts/network (retrieved 2026-11-20)",
+      "text": "TAO is the chain's native token (1 TAO = 10⁹ rao). Each subnet also has its own\ntoken, alpha, traded against TAO in the subnet's pool. Staking TAO into a\nsubnet swaps it to that subnet's alpha at the pool price; unstaking swaps back.\nAlpha on one subnet is not worth alpha on another — the SDK's\n[`Balance` type](/docs/concepts/money) enforces this at the type level."
+    },
+    {
+      "source": "https://www.bittensor.com/docs/concepts/network (retrieved 2026-11-20)",
+      "text": "The chain continuously emits TAO to subnets, and within each subnet to its\nparticipants, in proportion to measured value. Each subnet runs on a cycle (its\n**tempo**): validators submit weights over miners during the epoch, and at the\nepoch boundary Yuma Consensus combines those weights — weighted by validator\nstake — into ranks, trust, and incentive, which set each participant's share of\nthe emission. Delegated stake earns a share of its validator's dividends, minus\nthe validator's [take](/docs/tx/set-take)."
+    },
+    {
+      "source": "https://www.bittensor.com/docs/concepts/network (retrieved 2026-11-20)",
+      "text": "Netuid 0 is the **root network**: it has no miners, no alpha token, and no\nvalidation work — it is the pool where TAO is staked directly. Root TAO\nstake counts toward validator stake weight on every subnet (see below) and\nearns a share of each subnet's dividends. Registration there is burn-based\nlike subnet registration (a full root network prunes its lowest-staked\nmember). By convention, root (TAO) is priced at 1.0 wherever subnet prices\nare summed."
+    },
+    {
+      "source": "https://www.bittensor.com/docs/concepts/network (retrieved 2026-11-20)",
+      "text": "A neuron's **stake weight** on a subnet is\n`alpha_stake + tao_stake × tao_weight` — its alpha staked there, plus its\nroot TAO stake scaled by the global TAO weight (currently 0.18 on mainnet,\ngovernance-set). Validator\npermits go to the top neurons by stake weight, up to the subnet's\n`max_allowed_validators` (default 128), recalculated every epoch."
+    }
+  ]
+}

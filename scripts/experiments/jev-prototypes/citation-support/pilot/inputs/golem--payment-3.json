@@ -1,0 +1,21 @@
+{
+  "claim": "Golem Network payments incur blockchain transaction fees.",
+  "passages": [
+    {
+      "source": "https://docs.golem.network/docs/golem/payments (retrieved 2026-11-20)",
+      "text": "One important factor influencing any decisions regarding the payment solutions in Golem is the fact that because all the payments are made using the GLM token, apart from just paying the providers, the requestor also has to bear the cost of the blockchain's transaction fees.\n\nWhile we were able to cut the transaction fees by orders of magnitude using Layer 2 solutions (initially zkSync and more recently - Polygon), they still constitute a substantial portion of the value of the payment itself."
+    },
+    {
+      "source": "https://docs.golem.network/docs/golem/payments (retrieved 2026-11-20)",
+      "text": "The payment driver built into Yagna supports batching payments to lower the number of blockchain transactions, thus saving on gas fees. To do so, modify your `.env` file or explicitly set the ENV variable `ERC20_SENDOUT_INTERVAL_SECS` to a desired duration, e.g. `ERC20_SENDOUT_INTERVAL_SECS=3600` to send payments every hour. Please note that this interval is the maximum duration; if an earlier payment is required due to a deadline negotiated with a provider, it will be prioritized and sent accordingly."
+    },
+    {
+      "source": "https://docs.golem.network/docs/creators/javascript/tutorials/AI-on-golem-network (retrieved 2026-11-20)",
+      "text": "If you don't have GLM or POL tokens to cover transaction fees, the recommended way is to use our GLM onboarding portal from within Yagna. Simply run the following command, open the provided link, and follow the instructions:"
+    },
+    {
+      "source": "https://docs.golem.network/docs/providers/provider-faq (retrieved 2026-11-20)",
+      "text": "Simply put, Layer 1 refers to the primary blockchain structure where all transaction details are recorded. Layer 2 solutions are built on top of Layer 1 and handle transactions with less on-chain data, usually resulting in lower transaction fees."
+    }
+  ]
+}

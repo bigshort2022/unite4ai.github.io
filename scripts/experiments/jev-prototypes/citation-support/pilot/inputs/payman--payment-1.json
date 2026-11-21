@@ -1,0 +1,13 @@
+{
+  "claim": "Payman AI's current product describes institution-held funds.",
+  "passages": [
+    {
+      "source": "https://paymanai.com/ (retrieved 2026-11-20)",
+      "text": "CustodyNever ours — the regulated entity holds funds, license, and KYC"
+    },
+    {
+      "source": "https://paymanai.com/ (retrieved 2026-11-20)",
+      "text": "### What is Payman AI?\n\nPayman AI builds [agentic banking](/agentic-banking) for banks and credit unions: AI agents that carry out real banking transactions, such as payments, transfers and account analysis, in text chat inside the institution's own systems, under policies, approvals and audit trails the institution controls."
+    }
+  ]
+}

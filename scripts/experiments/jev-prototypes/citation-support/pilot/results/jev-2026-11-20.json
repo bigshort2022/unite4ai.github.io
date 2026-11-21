@@ -1,0 +1,3108 @@
+{
+  "model": "jev-1.14.0",
+  "runAt": "2026-11-20T10:17:10.085Z",
+  "results": [
+    {
+      "inputId": "akash--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.41,
+            "probabilities": {
+              "supports": 0.53,
+              "contradicts": 0.02,
+              "mixed": 0.25,
+              "not-addressed": 0.12,
+              "insufficient-context": 0.08
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.16
+          }
+        },
+        "usage": {
+          "input_tokens": 1279,
+          "output_tokens": 77
+        },
+        "providerMs": 235,
+        "cached": false
+      },
+      "wallMs": 349,
+      "requestSha256": "488f63eec11237440967326e5601af4197c99a7d641a414e15007ef5aa716606",
+      "code": null
+    },
+    {
+      "inputId": "akash--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.89,
+            "probabilities": {
+              "supports": 0.91,
+              "contradicts": 0,
+              "mixed": 0.09,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.66
+          }
+        },
+        "usage": {
+          "input_tokens": 1353,
+          "output_tokens": 77
+        },
+        "providerMs": 206,
+        "cached": false
+      },
+      "wallMs": 294,
+      "requestSha256": "54a592b9b40ed9551c1f114c4ee080c6f84fea30b9fefdb2b7c0034ef89fbaab",
+      "code": null
+    },
+    {
+      "inputId": "akash--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.54,
+            "probabilities": {
+              "supports": 0.63,
+              "contradicts": 0,
+              "mixed": 0.35,
+              "not-addressed": 0,
+              "insufficient-context": 0.02
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.09
+          }
+        },
+        "usage": {
+          "input_tokens": 1229,
+          "output_tokens": 77
+        },
+        "providerMs": 179,
+        "cached": false
+      },
+      "wallMs": 262,
+      "requestSha256": "7f59849922c832e41522966f01d7f6770a47a260185b63b2bd698e2e73a63fa6",
+      "code": null
+    },
+    {
+      "inputId": "ap2--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.6,
+            "probabilities": {
+              "supports": 0.16,
+              "contradicts": 0.01,
+              "mixed": 0.68,
+              "not-addressed": 0.08,
+              "insufficient-context": 0.07
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.33
+          }
+        },
+        "usage": {
+          "input_tokens": 1310,
+          "output_tokens": 77
+        },
+        "providerMs": 195,
+        "cached": false
+      },
+      "wallMs": 278,
+      "requestSha256": "d9cfd936ecaf792afbda5035975c815d095fc642c711a9eb3a87a475f8b68f66",
+      "code": null
+    },
+    {
+      "inputId": "ap2--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.39,
+            "probabilities": {
+              "supports": 0.51,
+              "contradicts": 0.02,
+              "mixed": 0.2,
+              "not-addressed": 0.13,
+              "insufficient-context": 0.14
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.27
+          }
+        },
+        "usage": {
+          "input_tokens": 1271,
+          "output_tokens": 77
+        },
+        "providerMs": 140,
+        "cached": false
+      },
+      "wallMs": 230,
+      "requestSha256": "aa3ab563992460b49f6739877dc958f447a7f2ec2de416373c8d6219a6fb1c16",
+      "code": null
+    },
+    {
+      "inputId": "ap2--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.41,
+            "probabilities": {
+              "supports": 0.53,
+              "contradicts": 0.02,
+              "mixed": 0.41,
+              "not-addressed": 0.02,
+              "insufficient-context": 0.02
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.64
+          }
+        },
+        "usage": {
+          "input_tokens": 1355,
+          "output_tokens": 77
+        },
+        "providerMs": 233,
+        "cached": false
+      },
+      "wallMs": 325,
+      "requestSha256": "ceb102e8787eb6142301682170d8749ce812b398dafb4fcd861a818089189da2",
+      "code": null
+    },
+    {
+      "inputId": "bittensor--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 3,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "not-addressed",
+            "confidence": 0.31,
+            "probabilities": {
+              "supports": 0.18,
+              "contradicts": 0.04,
+              "mixed": 0.12,
+              "not-addressed": 0.45,
+              "insufficient-context": 0.21
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.15
+          }
+        },
+        "usage": {
+          "input_tokens": 1332,
+          "output_tokens": 79
+        },
+        "providerMs": 128,
+        "cached": false
+      },
+      "wallMs": 221,
+      "requestSha256": "753ee76bd681a5080d1150821c5ece2dde48517aa84dd1a5bca4fd8927ba3b1c",
+      "code": null
+    },
+    {
+      "inputId": "bittensor--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "not-addressed",
+            "confidence": 0.52,
+            "probabilities": {
+              "supports": 0.09,
+              "contradicts": 0.02,
+              "mixed": 0.06,
+              "not-addressed": 0.62,
+              "insufficient-context": 0.21
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.19
+          }
+        },
+        "usage": {
+          "input_tokens": 1507,
+          "output_tokens": 79
+        },
+        "providerMs": 138,
+        "cached": false
+      },
+      "wallMs": 231,
+      "requestSha256": "98c3c729fdfcafe87a3e689e05af70ae554f2d37d1af5b75244f8e9485d53b01",
+      "code": null
+    },
+    {
+      "inputId": "bittensor--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 3,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.95,
+            "probabilities": {
+              "supports": 0.96,
+              "contradicts": 0,
+              "mixed": 0.04,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.18
+          }
+        },
+        "usage": {
+          "input_tokens": 1370,
+          "output_tokens": 77
+        },
+        "providerMs": 131,
+        "cached": false
+      },
+      "wallMs": 219,
+      "requestSha256": "1c193d8ea36d0ff560dd20bee51b8c314ba9c92d9d68bfb4fddda4ca778e1ef2",
+      "code": null
+    },
+    {
+      "inputId": "cow--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.69,
+            "probabilities": {
+              "supports": 0.24,
+              "contradicts": 0.01,
+              "mixed": 0.75,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.77
+          }
+        },
+        "usage": {
+          "input_tokens": 1294,
+          "output_tokens": 77
+        },
+        "providerMs": 118,
+        "cached": false
+      },
+      "wallMs": 205,
+      "requestSha256": "ea1f58a013e9e272c3305d190cc96f159b26963a4c82db019e5ebb5c286d0c4a",
+      "code": null
+    },
+    {
+      "inputId": "cow--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.69,
+            "probabilities": {
+              "supports": 0.75,
+              "contradicts": 0.01,
+              "mixed": 0.23,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.41
+          }
+        },
+        "usage": {
+          "input_tokens": 1322,
+          "output_tokens": 77
+        },
+        "providerMs": 135,
+        "cached": false
+      },
+      "wallMs": 220,
+      "requestSha256": "448f97069fb860e460c861e9f08eb54dd6853edc512661b83768181d05bc18e1",
+      "code": null
+    },
+    {
+      "inputId": "cow--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.54,
+            "probabilities": {
+              "supports": 0.28,
+              "contradicts": 0,
+              "mixed": 0.63,
+              "not-addressed": 0.02,
+              "insufficient-context": 0.07
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.63
+          }
+        },
+        "usage": {
+          "input_tokens": 1286,
+          "output_tokens": 77
+        },
+        "providerMs": 149,
+        "cached": false
+      },
+      "wallMs": 241,
+      "requestSha256": "e78cbaab328497328132f21731d2c7a5961096e626d34d6ff57f98bf51b4388b",
+      "code": null
+    },
+    {
+      "inputId": "fetch-ai--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 0,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "insufficient-context",
+            "confidence": 1,
+            "probabilities": {
+              "supports": 0,
+              "contradicts": 0,
+              "mixed": 0,
+              "not-addressed": 0,
+              "insufficient-context": 1
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.01
+          }
+        },
+        "usage": {
+          "input_tokens": 897,
+          "output_tokens": 81
+        },
+        "providerMs": 125,
+        "cached": false
+      },
+      "wallMs": 212,
+      "requestSha256": "cd56b7c4c7c2d508fbf2ce9c37b7928620bc8e867e95445bbd570bf79e323a65",
+      "code": null
+    },
+    {
+      "inputId": "fetch-ai--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 0,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "insufficient-context",
+            "confidence": 1,
+            "probabilities": {
+              "supports": 0,
+              "contradicts": 0,
+              "mixed": 0,
+              "not-addressed": 0,
+              "insufficient-context": 1
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.01
+          }
+        },
+        "usage": {
+          "input_tokens": 898,
+          "output_tokens": 81
+        },
+        "providerMs": 172,
+        "cached": false
+      },
+      "wallMs": 268,
+      "requestSha256": "03c589e5c6e3d109148fc2394c40ba695c39bcf91c4a9e5455625d52ed2a51ee",
+      "code": null
+    },
+    {
+      "inputId": "fetch-ai--payment-3",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 0,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "insufficient-context",
+            "confidence": 1,
+            "probabilities": {
+              "supports": 0,
+              "contradicts": 0,
+              "mixed": 0,
+              "not-addressed": 0,
+              "insufficient-context": 1
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.01
+          }
+        },
+        "usage": {
+          "input_tokens": 898,
+          "output_tokens": 81
+        },
+        "providerMs": 135,
+        "cached": false
+      },
+      "wallMs": 228,
+      "requestSha256": "93430df766d3160408fa80d339aeaf6909c6323177c0a600d2aac7db8fed91b1",
+      "code": null
+    },
+    {
+      "inputId": "fetch-ai--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.36,
+            "probabilities": {
+              "supports": 0.45,
+              "contradicts": 0,
+              "mixed": 0.49,
+              "not-addressed": 0.03,
+              "insufficient-context": 0.03
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.75
+          }
+        },
+        "usage": {
+          "input_tokens": 1406,
+          "output_tokens": 77
+        },
+        "providerMs": 119,
+        "cached": false
+      },
+      "wallMs": 201,
+      "requestSha256": "1a2757fa8076ecfd01025973e8922e4b2b8c75ab433754c3146b4bdf0e0edd33",
+      "code": null
+    },
+    {
+      "inputId": "golem--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.76,
+            "probabilities": {
+              "supports": 0.81,
+              "contradicts": 0,
+              "mixed": 0.19,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.29
+          }
+        },
+        "usage": {
+          "input_tokens": 1350,
+          "output_tokens": 77
+        },
+        "providerMs": 153,
+        "cached": false
+      },
+      "wallMs": 239,
+      "requestSha256": "2c67bf1be261299887706e0fc25fc43c8402a1db5c7b9934210d60a1f127877a",
+      "code": null
+    },
+    {
+      "inputId": "golem--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.62,
+            "probabilities": {
+              "supports": 0.7,
+              "contradicts": 0.01,
+              "mixed": 0.28,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.44
+          }
+        },
+        "usage": {
+          "input_tokens": 1380,
+          "output_tokens": 77
+        },
+        "providerMs": 162,
+        "cached": false
+      },
+      "wallMs": 244,
+      "requestSha256": "529c4a7a620b631915222f8a59f06c7a7de0a5d4cdc40a0f0b82833e2a97facb",
+      "code": null
+    },
+    {
+      "inputId": "golem--payment-3",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.96,
+            "probabilities": {
+              "supports": 0.97,
+              "contradicts": 0,
+              "mixed": 0.03,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.21
+          }
+        },
+        "usage": {
+          "input_tokens": 1384,
+          "output_tokens": 77
+        },
+        "providerMs": 119,
+        "cached": false
+      },
+      "wallMs": 202,
+      "requestSha256": "b6f05a1c5f3f7145aa9bf27e41ba037e433a03b93004f9de073130c609cf8d22",
+      "code": null
+    },
+    {
+      "inputId": "golem--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.54,
+            "probabilities": {
+              "supports": 0.33,
+              "contradicts": 0,
+              "mixed": 0.63,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.03
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.31
+          }
+        },
+        "usage": {
+          "input_tokens": 1352,
+          "output_tokens": 77
+        },
+        "providerMs": 159,
+        "cached": false
+      },
+      "wallMs": 250,
+      "requestSha256": "2948f6428ccfbbbf9abdff44ad44e79b9c54f5c2e5f926201c3ba405ba03a5e2",
+      "code": null
+    },
+    {
+      "inputId": "io-net--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.62,
+            "probabilities": {
+              "supports": 0.7,
+              "contradicts": 0.03,
+              "mixed": 0.26,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.3
+          }
+        },
+        "usage": {
+          "input_tokens": 1261,
+          "output_tokens": 77
+        },
+        "providerMs": 129,
+        "cached": false
+      },
+      "wallMs": 254,
+      "requestSha256": "6db58f4f2bd015643fc979a00a3c66aad21e895b238ef9e60b0efc7c5bbedddb",
+      "code": null
+    },
+    {
+      "inputId": "io-net--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "not-addressed",
+            "confidence": 0.14,
+            "probabilities": {
+              "supports": 0.19,
+              "contradicts": 0.01,
+              "mixed": 0.28,
+              "not-addressed": 0.31,
+              "insufficient-context": 0.21
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.34
+          }
+        },
+        "usage": {
+          "input_tokens": 1321,
+          "output_tokens": 79
+        },
+        "providerMs": 156,
+        "cached": false
+      },
+      "wallMs": 255,
+      "requestSha256": "182314f762a99d0e59d0844d6d16681fe3d83c13dce5eaea674ca7656b17121d",
+      "code": null
+    },
+    {
+      "inputId": "io-net--payment-3",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.64,
+            "probabilities": {
+              "supports": 0.71,
+              "contradicts": 0.01,
+              "mixed": 0.17,
+              "not-addressed": 0.02,
+              "insufficient-context": 0.09
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.09
+          }
+        },
+        "usage": {
+          "input_tokens": 1321,
+          "output_tokens": 77
+        },
+        "providerMs": 208,
+        "cached": false
+      },
+      "wallMs": 287,
+      "requestSha256": "822fd49c783666eec1ad0410669393b345efa74d2fe1ad809fbe8efd4047a5ee",
+      "code": null
+    },
+    {
+      "inputId": "io-net--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.65,
+            "probabilities": {
+              "supports": 0.16,
+              "contradicts": 0.01,
+              "mixed": 0.72,
+              "not-addressed": 0,
+              "insufficient-context": 0.11
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.17
+          }
+        },
+        "usage": {
+          "input_tokens": 1275,
+          "output_tokens": 77
+        },
+        "providerMs": 135,
+        "cached": false
+      },
+      "wallMs": 215,
+      "requestSha256": "c1dac0635f22eb5e6a0c90245a3ad56194f6dfe9a1ef1bdb88dc9e5e55d2ed14",
+      "code": null
+    },
+    {
+      "inputId": "nevermined--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.35,
+            "probabilities": {
+              "supports": 0.43,
+              "contradicts": 0.01,
+              "mixed": 0.48,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.07
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.72
+          }
+        },
+        "usage": {
+          "input_tokens": 1554,
+          "output_tokens": 77
+        },
+        "providerMs": 164,
+        "cached": false
+      },
+      "wallMs": 243,
+      "requestSha256": "ec819ed8d6a906aac8eb5d36b43e11ee6e0ca33eec618031a2410f2876e957dd",
+      "code": null
+    },
+    {
+      "inputId": "nevermined--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.75,
+            "probabilities": {
+              "supports": 0.8,
+              "contradicts": 0,
+              "mixed": 0.19,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.46
+          }
+        },
+        "usage": {
+          "input_tokens": 1417,
+          "output_tokens": 77
+        },
+        "providerMs": 129,
+        "cached": false
+      },
+      "wallMs": 216,
+      "requestSha256": "7610d3d882fa815557232b83c09367fdffb2f55d8e5e1f6e8a229bc11207a2d6",
+      "code": null
+    },
+    {
+      "inputId": "olas--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.56,
+            "probabilities": {
+              "supports": 0.65,
+              "contradicts": 0.01,
+              "mixed": 0.32,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.69
+          }
+        },
+        "usage": {
+          "input_tokens": 1836,
+          "output_tokens": 77
+        },
+        "providerMs": 222,
+        "cached": false
+      },
+      "wallMs": 306,
+      "requestSha256": "f9712ebcfb6c6299b0586695a205a1c447cff87840e5af161945d7b01e5e8f66",
+      "code": null
+    },
+    {
+      "inputId": "olas--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.37,
+            "probabilities": {
+              "supports": 0.48,
+              "contradicts": 0,
+              "mixed": 0.5,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.89
+          }
+        },
+        "usage": {
+          "input_tokens": 1580,
+          "output_tokens": 77
+        },
+        "providerMs": 119,
+        "cached": false
+      },
+      "wallMs": 195,
+      "requestSha256": "771478e36ca1b66c71b51ee2e74177e6a658f0051481e4bb8a57fcfb9ccf7474",
+      "code": null
+    },
+    {
+      "inputId": "olas--payment-3",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.49,
+            "probabilities": {
+              "supports": 0.37,
+              "contradicts": 0,
+              "mixed": 0.59,
+              "not-addressed": 0.03,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.93
+          }
+        },
+        "usage": {
+          "input_tokens": 1428,
+          "output_tokens": 77
+        },
+        "providerMs": 194,
+        "cached": false
+      },
+      "wallMs": 278,
+      "requestSha256": "5c81297fbd13d1552e9fc06dbde1d5dd0917e7830d0997ca92d8daab6aae1f70",
+      "code": null
+    },
+    {
+      "inputId": "olas--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.35,
+            "probabilities": {
+              "supports": 0.46,
+              "contradicts": 0,
+              "mixed": 0.48,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.05
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.36
+          }
+        },
+        "usage": {
+          "input_tokens": 1539,
+          "output_tokens": 77
+        },
+        "providerMs": 172,
+        "cached": false
+      },
+      "wallMs": 253,
+      "requestSha256": "a759a5b00f8f564404e846c17e10a5a51084cec0fad69a4f5c503a8bced940bf",
+      "code": null
+    },
+    {
+      "inputId": "payman--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 2,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.91,
+            "probabilities": {
+              "supports": 0.93,
+              "contradicts": 0.02,
+              "mixed": 0.04,
+              "not-addressed": 0.01,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.35
+          }
+        },
+        "usage": {
+          "input_tokens": 1058,
+          "output_tokens": 77
+        },
+        "providerMs": 136,
+        "cached": false
+      },
+      "wallMs": 213,
+      "requestSha256": "d490b4b6185c4a8071877b99788b0424aed1ca3445386521ac21627006f94fef",
+      "code": null
+    },
+    {
+      "inputId": "payman--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 3,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.91,
+            "probabilities": {
+              "supports": 0.93,
+              "contradicts": 0.01,
+              "mixed": 0.05,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.21
+          }
+        },
+        "usage": {
+          "input_tokens": 1102,
+          "output_tokens": 77
+        },
+        "providerMs": 132,
+        "cached": false
+      },
+      "wallMs": 210,
+      "requestSha256": "e656e95b03729ef65b3f672678d2d7313c79abd3fbf6c6c75de0cc9f9c75bf8d",
+      "code": null
+    },
+    {
+      "inputId": "payman--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.89,
+            "probabilities": {
+              "supports": 0.91,
+              "contradicts": 0,
+              "mixed": 0.09,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.73
+          }
+        },
+        "usage": {
+          "input_tokens": 1223,
+          "output_tokens": 77
+        },
+        "providerMs": 176,
+        "cached": false
+      },
+      "wallMs": 255,
+      "requestSha256": "f850080a172343575d2b315b4cc702aa8455cfd4c12061341023b355aea52b13",
+      "code": null
+    },
+    {
+      "inputId": "render--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.96,
+            "probabilities": {
+              "supports": 0.97,
+              "contradicts": 0,
+              "mixed": 0.03,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.66
+          }
+        },
+        "usage": {
+          "input_tokens": 1213,
+          "output_tokens": 77
+        },
+        "providerMs": 156,
+        "cached": false
+      },
+      "wallMs": 232,
+      "requestSha256": "94ecc067ea0df80dac35a16482a216618161b05157261c165320add8e30fffee",
+      "code": null
+    },
+    {
+      "inputId": "render--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 2,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.94,
+            "probabilities": {
+              "supports": 0.95,
+              "contradicts": 0,
+              "mixed": 0.04,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.12
+          }
+        },
+        "usage": {
+          "input_tokens": 1013,
+          "output_tokens": 77
+        },
+        "providerMs": 144,
+        "cached": false
+      },
+      "wallMs": 229,
+      "requestSha256": "a4fb8ec61256a58cbd769312360d01daa301d0bafeeba5bfd970b0bce3f8a1a3",
+      "code": null
+    },
+    {
+      "inputId": "render--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.6,
+            "probabilities": {
+              "supports": 0.11,
+              "contradicts": 0,
+              "mixed": 0.68,
+              "not-addressed": 0.04,
+              "insufficient-context": 0.17
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.14
+          }
+        },
+        "usage": {
+          "input_tokens": 1186,
+          "output_tokens": 77
+        },
+        "providerMs": 154,
+        "cached": false
+      },
+      "wallMs": 235,
+      "requestSha256": "c8d1ffddb242217f7b97711a0ec75a25408e2bd4916e3bd85318c1be3ce3fa36",
+      "code": null
+    },
+    {
+      "inputId": "request--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.8,
+            "probabilities": {
+              "supports": 0.84,
+              "contradicts": 0.01,
+              "mixed": 0.12,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.02
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.39
+          }
+        },
+        "usage": {
+          "input_tokens": 1248,
+          "output_tokens": 77
+        },
+        "providerMs": 239,
+        "cached": false
+      },
+      "wallMs": 327,
+      "requestSha256": "895e2dc50f305ab54f90ecc2802dd4a2618bb1745cb0a825a0eb0242dde4fe7c",
+      "code": null
+    },
+    {
+      "inputId": "request--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.74,
+            "probabilities": {
+              "supports": 0.79,
+              "contradicts": 0,
+              "mixed": 0.19,
+              "not-addressed": 0,
+              "insufficient-context": 0.02
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.34
+          }
+        },
+        "usage": {
+          "input_tokens": 1178,
+          "output_tokens": 77
+        },
+        "providerMs": 206,
+        "cached": false
+      },
+      "wallMs": 292,
+      "requestSha256": "65414ab541b1863f018fc7a62c54123a924215cfa3334b33c7f47a86cd6ac00a",
+      "code": null
+    },
+    {
+      "inputId": "request--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.9,
+            "probabilities": {
+              "supports": 0.92,
+              "contradicts": 0,
+              "mixed": 0.08,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.1
+          }
+        },
+        "usage": {
+          "input_tokens": 1339,
+          "output_tokens": 77
+        },
+        "providerMs": 148,
+        "cached": false
+      },
+      "wallMs": 252,
+      "requestSha256": "11105b83a1dc260d778231ad9b40d690b134870b216f818bd54a43557c8cffdb",
+      "code": null
+    },
+    {
+      "inputId": "sablier--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.5,
+            "probabilities": {
+              "supports": 0.33,
+              "contradicts": 0.01,
+              "mixed": 0.6,
+              "not-addressed": 0.02,
+              "insufficient-context": 0.04
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.5
+          }
+        },
+        "usage": {
+          "input_tokens": 1501,
+          "output_tokens": 77
+        },
+        "providerMs": 216,
+        "cached": false
+      },
+      "wallMs": 305,
+      "requestSha256": "2e7722754479b1515c08d797d7b3942d9c41c3f7b53ea3bfa5e2c37cc9a16728",
+      "code": null
+    },
+    {
+      "inputId": "sablier--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.64,
+            "probabilities": {
+              "supports": 0.71,
+              "contradicts": 0.01,
+              "mixed": 0.27,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.7
+          }
+        },
+        "usage": {
+          "input_tokens": 1502,
+          "output_tokens": 77
+        },
+        "providerMs": 152,
+        "cached": false
+      },
+      "wallMs": 260,
+      "requestSha256": "a5efa750ea654f7b9054f93b59ac0afc719f8482760801bff156e4f49e207372",
+      "code": null
+    },
+    {
+      "inputId": "sablier--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.54,
+            "probabilities": {
+              "supports": 0.63,
+              "contradicts": 0.08,
+              "mixed": 0.28,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.44
+          }
+        },
+        "usage": {
+          "input_tokens": 1322,
+          "output_tokens": 77
+        },
+        "providerMs": 128,
+        "cached": false
+      },
+      "wallMs": 217,
+      "requestSha256": "8b04d3736851e8cba638a11d048eacd0d6ef826294d8c42a531621470f45df7e",
+      "code": null
+    },
+    {
+      "inputId": "singularitynet--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.45,
+            "probabilities": {
+              "supports": 0.56,
+              "contradicts": 0,
+              "mixed": 0.39,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.04
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.24
+          }
+        },
+        "usage": {
+          "input_tokens": 1381,
+          "output_tokens": 77
+        },
+        "providerMs": 132,
+        "cached": false
+      },
+      "wallMs": 222,
+      "requestSha256": "b4bac76f70be52dc7a72c2c74c64ba92e57ee1b930ce950cff05feb4df5fa457",
+      "code": null
+    },
+    {
+      "inputId": "singularitynet--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.44,
+            "probabilities": {
+              "supports": 0.55,
+              "contradicts": 0.01,
+              "mixed": 0.43,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.3
+          }
+        },
+        "usage": {
+          "input_tokens": 1471,
+          "output_tokens": 77
+        },
+        "providerMs": 136,
+        "cached": false
+      },
+      "wallMs": 233,
+      "requestSha256": "50f959def0df0e235cee07a18dec13b779ca9bd9196884308047e0e97999e412",
+      "code": null
+    },
+    {
+      "inputId": "skyfire--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.91,
+            "probabilities": {
+              "supports": 0.93,
+              "contradicts": 0,
+              "mixed": 0.06,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.19
+          }
+        },
+        "usage": {
+          "input_tokens": 1246,
+          "output_tokens": 77
+        },
+        "providerMs": 120,
+        "cached": false
+      },
+      "wallMs": 210,
+      "requestSha256": "27208bf1d609754e354726665075f8239f58c84ce79b7de0d59ff0bb7adf33a1",
+      "code": null
+    },
+    {
+      "inputId": "skyfire--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.89,
+            "probabilities": {
+              "supports": 0.91,
+              "contradicts": 0,
+              "mixed": 0.07,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.66
+          }
+        },
+        "usage": {
+          "input_tokens": 1371,
+          "output_tokens": 77
+        },
+        "providerMs": 124,
+        "cached": false
+      },
+      "wallMs": 212,
+      "requestSha256": "2fa0bacddf7f9b7bc08c43d2dc99a73d2cd11b95f025c7de65c27205b96f1f2e",
+      "code": null
+    },
+    {
+      "inputId": "skyfire--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.77,
+            "probabilities": {
+              "supports": 0.11,
+              "contradicts": 0.06,
+              "mixed": 0.82,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.72
+          }
+        },
+        "usage": {
+          "input_tokens": 1267,
+          "output_tokens": 77
+        },
+        "providerMs": 138,
+        "cached": false
+      },
+      "wallMs": 224,
+      "requestSha256": "97901748389a9502cb35164610c63c1682b0121e42b660ef4909c682b3d9d3f4",
+      "code": null
+    },
+    {
+      "inputId": "superfluid--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.85,
+            "probabilities": {
+              "supports": 0.88,
+              "contradicts": 0.02,
+              "mixed": 0.08,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.11
+          }
+        },
+        "usage": {
+          "input_tokens": 1271,
+          "output_tokens": 77
+        },
+        "providerMs": 144,
+        "cached": false
+      },
+      "wallMs": 223,
+      "requestSha256": "c0ed2128e635fe670d9bbf195bb26c615abf110100f986b9b82fc120f473adf7",
+      "code": null
+    },
+    {
+      "inputId": "superfluid--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.84,
+            "probabilities": {
+              "supports": 0.87,
+              "contradicts": 0,
+              "mixed": 0.11,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.51
+          }
+        },
+        "usage": {
+          "input_tokens": 1368,
+          "output_tokens": 77
+        },
+        "providerMs": 181,
+        "cached": false
+      },
+      "wallMs": 260,
+      "requestSha256": "bf3114589e85b4a5d7da170733bac875e349b72b43718c3b4eaa0562c1548ed8",
+      "code": null
+    },
+    {
+      "inputId": "superfluid--payment-3",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.91,
+            "probabilities": {
+              "supports": 0.93,
+              "contradicts": 0,
+              "mixed": 0.07,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.47
+          }
+        },
+        "usage": {
+          "input_tokens": 1380,
+          "output_tokens": 77
+        },
+        "providerMs": 173,
+        "cached": false
+      },
+      "wallMs": 249,
+      "requestSha256": "09fdd7c2365bcfef56f26fdd5292d36d7bb673434b481a2a54379dbdff8e80b2",
+      "code": null
+    },
+    {
+      "inputId": "superfluid--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.55,
+            "probabilities": {
+              "supports": 0.64,
+              "contradicts": 0.01,
+              "mixed": 0.33,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.84
+          }
+        },
+        "usage": {
+          "input_tokens": 1280,
+          "output_tokens": 77
+        },
+        "providerMs": 125,
+        "cached": false
+      },
+      "wallMs": 203,
+      "requestSha256": "2e5e9e5f16352ae0bdd3511ba15f848b6fc9a0227aae52abd5628faf08428887",
+      "code": null
+    },
+    {
+      "inputId": "uniswap--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.84,
+            "probabilities": {
+              "supports": 0.87,
+              "contradicts": 0,
+              "mixed": 0.13,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.32
+          }
+        },
+        "usage": {
+          "input_tokens": 1468,
+          "output_tokens": 77
+        },
+        "providerMs": 134,
+        "cached": false
+      },
+      "wallMs": 222,
+      "requestSha256": "f5dc15cb25db4548c377fa98cb2a806546b85bc232917c4cc3d037ad330dc566",
+      "code": null
+    },
+    {
+      "inputId": "uniswap--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "insufficient-context",
+            "confidence": 0.3,
+            "probabilities": {
+              "supports": 0.04,
+              "contradicts": 0,
+              "mixed": 0.17,
+              "not-addressed": 0.35,
+              "insufficient-context": 0.44
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.05
+          }
+        },
+        "usage": {
+          "input_tokens": 1407,
+          "output_tokens": 81
+        },
+        "providerMs": 118,
+        "cached": false
+      },
+      "wallMs": 195,
+      "requestSha256": "bbe228c15282cb67bfaeb751a101da1e8dfade2d03169349c4d5b905ad96fda2",
+      "code": null
+    },
+    {
+      "inputId": "uniswap--payment-3",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.37,
+            "probabilities": {
+              "supports": 0.5,
+              "contradicts": 0,
+              "mixed": 0.43,
+              "not-addressed": 0.03,
+              "insufficient-context": 0.04
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.54
+          }
+        },
+        "usage": {
+          "input_tokens": 1579,
+          "output_tokens": 77
+        },
+        "providerMs": 206,
+        "cached": false
+      },
+      "wallMs": 288,
+      "requestSha256": "62e0796aab7a6363210280256f1b30d55248b73617db113bdef936619618a49c",
+      "code": null
+    },
+    {
+      "inputId": "uniswap--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.87,
+            "probabilities": {
+              "supports": 0.06,
+              "contradicts": 0,
+              "mixed": 0.9,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.03
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.13
+          }
+        },
+        "usage": {
+          "input_tokens": 1419,
+          "output_tokens": 77
+        },
+        "providerMs": 252,
+        "cached": false
+      },
+      "wallMs": 336,
+      "requestSha256": "09fbf3d4fca7b4309f57f39d3f03f8eff741bf1357335030c4a1a8365b7160bc",
+      "code": null
+    },
+    {
+      "inputId": "vast-ai--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.69,
+            "probabilities": {
+              "supports": 0.75,
+              "contradicts": 0.01,
+              "mixed": 0.24,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.36
+          }
+        },
+        "usage": {
+          "input_tokens": 1253,
+          "output_tokens": 77
+        },
+        "providerMs": 155,
+        "cached": false
+      },
+      "wallMs": 238,
+      "requestSha256": "f6d41206505b1ff2874edb29e7e1467b175341c1431c49bb054b62cf3d34bbfe",
+      "code": null
+    },
+    {
+      "inputId": "vast-ai--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.99,
+            "probabilities": {
+              "supports": 0.99,
+              "contradicts": 0,
+              "mixed": 0.01,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.09
+          }
+        },
+        "usage": {
+          "input_tokens": 1440,
+          "output_tokens": 77
+        },
+        "providerMs": 375,
+        "cached": false
+      },
+      "wallMs": 450,
+      "requestSha256": "bff315f3d1e19309444daa85a1738febfd75ccfd4648a05f0a7622f9d5776ace",
+      "code": null
+    },
+    {
+      "inputId": "vast-ai--payment-3",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.79,
+            "probabilities": {
+              "supports": 0.83,
+              "contradicts": 0.01,
+              "mixed": 0.14,
+              "not-addressed": 0,
+              "insufficient-context": 0.02
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.64
+          }
+        },
+        "usage": {
+          "input_tokens": 1271,
+          "output_tokens": 77
+        },
+        "providerMs": 188,
+        "cached": false
+      },
+      "wallMs": 266,
+      "requestSha256": "28f5560aad6383d29db6a174e52b089244fc18e33e7db1f8514abe64bb595f4a",
+      "code": null
+    },
+    {
+      "inputId": "vast-ai--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.9,
+            "probabilities": {
+              "supports": 0.92,
+              "contradicts": 0,
+              "mixed": 0.07,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.13
+          }
+        },
+        "usage": {
+          "input_tokens": 1459,
+          "output_tokens": 77
+        },
+        "providerMs": 163,
+        "cached": false
+      },
+      "wallMs": 233,
+      "requestSha256": "acf4c58db5a6520082479fb544cc9eca57e1b77a609d47c9588eed3cebcfffd4",
+      "code": null
+    },
+    {
+      "inputId": "virtuals-acp--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.96,
+            "probabilities": {
+              "supports": 0.97,
+              "contradicts": 0,
+              "mixed": 0.03,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.2
+          }
+        },
+        "usage": {
+          "input_tokens": 1525,
+          "output_tokens": 77
+        },
+        "providerMs": 153,
+        "cached": false
+      },
+      "wallMs": 224,
+      "requestSha256": "c78c566f6a29d823bd69c15ea714487a86b432efac97e3ac82c26ed554f52cf4",
+      "code": null
+    },
+    {
+      "inputId": "virtuals-acp--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.98,
+            "probabilities": {
+              "supports": 0.98,
+              "contradicts": 0,
+              "mixed": 0.02,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.08
+          }
+        },
+        "usage": {
+          "input_tokens": 1396,
+          "output_tokens": 77
+        },
+        "providerMs": 159,
+        "cached": false
+      },
+      "wallMs": 230,
+      "requestSha256": "dfe3d56ecf74dc6b0627070b016d32fb647ce931e55f6af66e7f27b45f1f232c",
+      "code": null
+    },
+    {
+      "inputId": "virtuals-acp--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.66,
+            "probabilities": {
+              "supports": 0.73,
+              "contradicts": 0.01,
+              "mixed": 0.24,
+              "not-addressed": 0.01,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.24
+          }
+        },
+        "usage": {
+          "input_tokens": 1512,
+          "output_tokens": 77
+        },
+        "providerMs": 167,
+        "cached": false
+      },
+      "wallMs": 239,
+      "requestSha256": "063121b7657436999c705715b6f48371fc6888fb4e11a0cc4b947bb6bb270c06",
+      "code": null
+    },
+    {
+      "inputId": "x402--payment-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.95,
+            "probabilities": {
+              "supports": 0.02,
+              "contradicts": 0.01,
+              "mixed": 0.96,
+              "not-addressed": 0,
+              "insufficient-context": 0.01
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.76
+          }
+        },
+        "usage": {
+          "input_tokens": 1302,
+          "output_tokens": 77
+        },
+        "providerMs": 118,
+        "cached": false
+      },
+      "wallMs": 191,
+      "requestSha256": "7b8b8690879d643ad7388c4383ae8a18ec684617c0577dd59416bff9df1acb34",
+      "code": null
+    },
+    {
+      "inputId": "x402--payment-2",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.98,
+            "probabilities": {
+              "supports": 0.98,
+              "contradicts": 0,
+              "mixed": 0.02,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.18
+          }
+        },
+        "usage": {
+          "input_tokens": 1263,
+          "output_tokens": 77
+        },
+        "providerMs": 201,
+        "cached": false
+      },
+      "wallMs": 272,
+      "requestSha256": "398744d52b7e7fccda22f53655020b159057d3b06184bbd1dc746d5a00577193",
+      "code": null
+    },
+    {
+      "inputId": "x402--payment-3",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "mixed",
+            "confidence": 0.35,
+            "probabilities": {
+              "supports": 0.11,
+              "contradicts": 0.1,
+              "mixed": 0.48,
+              "not-addressed": 0.06,
+              "insufficient-context": 0.25
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.32
+          }
+        },
+        "usage": {
+          "input_tokens": 1362,
+          "output_tokens": 77
+        },
+        "providerMs": 142,
+        "cached": false
+      },
+      "wallMs": 214,
+      "requestSha256": "d6462d5c198454b898028f3e1597034cfb0ea31e2a30a872bb45a40eff2eff65",
+      "code": null
+    },
+    {
+      "inputId": "x402--product-1",
+      "launcherExit": 0,
+      "status": "advisory_received",
+      "baseline": {
+        "kind": "lexical-only",
+        "passageCount": 4,
+        "quote": {
+          "status": "not-requested",
+          "passageIndexes": []
+        },
+        "claim": {
+          "status": "missing",
+          "passageIndexes": []
+        }
+      },
+      "provider": {
+        "model": "jev-1.14.0",
+        "answers": {
+          "relation": {
+            "type": "choice",
+            "choice": "supports",
+            "confidence": 0.96,
+            "probabilities": {
+              "supports": 0.97,
+              "contradicts": 0,
+              "mixed": 0.03,
+              "not-addressed": 0,
+              "insufficient-context": 0
+            }
+          },
+          "qualification": {
+            "type": "noul",
+            "noul": 0.12
+          }
+        },
+        "usage": {
+          "input_tokens": 1304,
+          "output_tokens": 77
+        },
+        "providerMs": 167,
+        "cached": false
+      },
+      "wallMs": 250,
+      "requestSha256": "fac998148b08244cb12b19df8ad693a5d50f19c4de6c020f2843a93077da2105",
+      "code": null
+    }
+  ]
+}

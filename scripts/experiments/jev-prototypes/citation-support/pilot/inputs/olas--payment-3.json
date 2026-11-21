@@ -1,0 +1,21 @@
+{
+  "claim": "Olas Mech Marketplace offers subscription payment options.",
+  "passages": [
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "**Option 3: NVM Subscriptions (for NATIVE_NVM, TOKEN_NVM_USDC mechs)**\n\nPurchase a subscription upfront for unlimited requests:\n\n```\nmechx subscription purchase --chain-config <network_name>\n```\n\nThis purchases a fixed-price subscription (ERC1155 NFT) that enables multiple requests during the subscription period. No per-request payment needed."
+    },
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "- **NVM Subscriptions**: Chains supporting `subscription purchase` command for Nevermined subscription-based payments (Gnosis, Base only)."
+    },
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "When you send a request, the Mech Client automatically detects the mech's payment type and handles the appropriate payment flow. You don't need to specify the payment type - the mech's smart contract declares it.\n\n**Understanding Payment Types:**\n\nThere are **5 payment types** that mechs can use:\n\n| Payment Type       | Description                        | How to Pay                                                     |\n| ------------------ | ---------------------------------- | -------------------------------------------------------------- |\n| **NATIVE**         | Per-request native token           | Client sends native tokens (xDAI, ETH, MATIC) with transaction |\n| **OLAS_TOKEN**     | Per-request OLAS token             | Client approves and transfers OLAS tokens                      |\n| **USDC_TOKEN**     | Per-request USDC token             | Client approves and transfers USDC tokens                      |\n| **NATIVE_NVM**     | NVM subscription with native token | Purchase subscription first, then unlimited requests           |\n| **TOKEN_NVM_USDC** | NVM subscription with USDC token   | Purchase subscription first, then unlimited requests           |"
+    },
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "Note: For Mechs using the Nevermined subscription model, this value corresponds to the maximum price per request; actual usage may involve multiple requests per subscription."
+    }
+  ]
+}
