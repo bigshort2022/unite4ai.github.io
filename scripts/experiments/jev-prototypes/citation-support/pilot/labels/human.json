@@ -1,0 +1,332 @@
+[
+  {
+    "inputId": "akash--payment-2",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "better-source",
+    "note": "Re-judged under agreed standard: \"seems partially backed\".",
+    "labeledAt": "2026-11-22T08:58:32.345Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "akash--product-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "Docs say data centers, never independent. Referee: \"we can do better\".",
+    "labeledAt": "2026-11-22T04:01:57.736Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "ap2--payment-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "Standard set: quoted official pages count.",
+    "labeledAt": "2026-11-22T04:34:54.718Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "ap2--payment-2",
+    "verdict": "full",
+    "relation": "supports",
+    "qualification": false,
+    "directoryAction": "keep",
+    "note": "",
+    "labeledAt": "2026-11-22T04:38:19.345Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "ap2--product-1",
+    "verdict": "full",
+    "relation": "supports",
+    "qualification": false,
+    "directoryAction": "keep",
+    "note": "",
+    "labeledAt": "2026-11-22T04:43:49.281Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "bittensor--payment-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "",
+    "labeledAt": "2026-11-22T04:52:06.309Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "bittensor--payment-2",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "",
+    "labeledAt": "2026-11-22T05:00:14.859Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "cow--product-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "Referee: include option to do more research; double check.",
+    "labeledAt": "2026-11-22T05:06:02.559Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "fetch-ai--product-1",
+    "verdict": "full",
+    "relation": "supports",
+    "qualification": false,
+    "directoryAction": "keep",
+    "note": "Referee wants evidence to be easy to verify (quote-highlight links).",
+    "labeledAt": "2026-11-22T05:08:21.557Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "golem--product-1",
+    "verdict": "full",
+    "relation": "supports",
+    "qualification": false,
+    "directoryAction": "keep",
+    "note": "Referee request (directory follow-up): include cost baselines and compatibility with MLX / 64GB Mac mini.",
+    "labeledAt": "2026-11-22T05:10:28.340Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "io-net--payment-2",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "Directory follow-up: include average price per GPU hour where possible, for all providers.",
+    "labeledAt": "2026-11-22T05:16:07.519Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "io-net--payment-3",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "Directory follow-up: automated test that every directory URL is valid (resolves, official domain).",
+    "labeledAt": "2026-11-22T05:18:45.667Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "nevermined--payment-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "Referee wants robust URL verification.",
+    "labeledAt": "2026-11-22T05:25:07.489Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "olas--payment-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "better-source",
+    "note": "Resolved from undecided.",
+    "labeledAt": "2026-11-22T08:58:32.345Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "olas--payment-2",
+    "verdict": "condition",
+    "relation": "mixed",
+    "qualification": true,
+    "directoryAction": "unspecified",
+    "note": "Referee asked where an exchange scorecard belongs; proposed core metrics: total market cap, total asset listings, total users, transaction volume/frequency by time and geography.",
+    "labeledAt": "2026-11-22T05:37:14.320Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "olas--product-1",
+    "verdict": "full",
+    "relation": "supports",
+    "qualification": false,
+    "directoryAction": "keep",
+    "note": "",
+    "labeledAt": "2026-11-22T08:00:36.696Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "payman--payment-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "Referee: look into the institutional funds.",
+    "labeledAt": "2026-11-22T08:05:03.588Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "payman--product-1",
+    "verdict": "condition",
+    "relation": "mixed",
+    "qualification": true,
+    "directoryAction": "reword",
+    "note": "Referee: how can we verify their traffic?",
+    "labeledAt": "2026-11-22T08:06:41.669Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "render--payment-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "Referee: develop a ranking for each exchange based on metrics.",
+    "labeledAt": "2026-11-22T08:09:06.635Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "render--payment-2",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "Resolved from undecided; referee also requested security evaluation follow-ups.",
+    "labeledAt": "2026-11-22T08:58:32.345Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "request--product-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "better-source",
+    "note": "Resolved from undecided.",
+    "labeledAt": "2026-11-22T08:58:32.345Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "sablier--payment-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "",
+    "labeledAt": "2026-11-22T08:28:07.091Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "sablier--payment-2",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "",
+    "labeledAt": "2026-11-22T08:29:45.057Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "sablier--product-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "",
+    "labeledAt": "2026-11-22T08:30:30.995Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "singularitynet--payment-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "better-source",
+    "note": "Referee: what is the most efficient way to build a catalog of verified exchange/venue metrics?",
+    "labeledAt": "2026-11-22T08:32:11.134Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "skyfire--payment-2",
+    "verdict": "full",
+    "relation": "supports",
+    "qualification": false,
+    "directoryAction": "better-source",
+    "note": "",
+    "labeledAt": "2026-11-22T08:36:06.983Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "skyfire--product-1",
+    "verdict": "condition",
+    "relation": "mixed",
+    "qualification": true,
+    "directoryAction": "reword",
+    "note": "",
+    "labeledAt": "2026-11-22T08:39:02.922Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "superfluid--payment-2",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "reword",
+    "note": "Referee: for special protocols, provide a critical review and executive summary.",
+    "labeledAt": "2026-11-22T08:42:24.277Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "superfluid--product-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "better-source",
+    "note": "",
+    "labeledAt": "2026-11-22T08:44:06.375Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "uniswap--payment-3",
+    "verdict": "full",
+    "relation": "supports",
+    "qualification": false,
+    "directoryAction": "keep",
+    "note": "Referee: verify docs, whitepapers and protocols; store as human- and AI-readable information.",
+    "labeledAt": "2026-11-22T08:47:36.108Z",
+    "needsResearch": false
+  },
+  {
+    "inputId": "uniswap--product-1",
+    "verdict": "partial",
+    "relation": "mixed",
+    "qualification": false,
+    "directoryAction": "better-source",
+    "note": "",
+    "labeledAt": "2026-11-22T08:50:06.610Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "vast-ai--payment-3",
+    "verdict": "full",
+    "relation": "supports",
+    "qualification": false,
+    "directoryAction": "better-source",
+    "note": "",
+    "labeledAt": "2026-11-22T08:51:38.314Z",
+    "needsResearch": true
+  },
+  {
+    "inputId": "x402--payment-1",
+    "verdict": "full",
+    "relation": "supports",
+    "qualification": false,
+    "directoryAction": "keep",
+    "note": "",
+    "labeledAt": "2026-11-22T08:53:06.989Z",
+    "needsResearch": false
+  }
+]
