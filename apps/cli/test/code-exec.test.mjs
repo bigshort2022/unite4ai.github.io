@@ -29,9 +29,9 @@ if (op === 'create') {
   console.log(id);
 } else if (op === 'inspect') {
   const created = JSON.parse(fs.readFileSync(state + '.args', 'utf8'));
-  const image = created[created.length - 4];
+  const image = created[created.indexOf('--entrypoint=/usr/bin/timeout') + 1];
   const command = created[created.length - 1];
-  console.log(JSON.stringify([{ Id: id, Config: { Image: image, User: '65534:65534', Entrypoint: ['python3'], Cmd: ['-I','-c',command] }, HostConfig: { NetworkMode:fs.existsSync(state + '.unsafe') ? 'host' : 'none', ReadonlyRootfs:true, Privileged:false, PidMode:'', IpcMode:'private', Memory:268435456, NanoCpus:1000000000, PidsLimit:32, CapDrop:['ALL'], SecurityOpt:['no-new-privileges'], Binds:null, Tmpfs:{'/tmp':'rw,noexec,nosuid,nodev,size=16m'} }, Mounts:[] }]));
+  console.log(JSON.stringify([{ Id: id, Config: { Image: image, User: '65534:65534', Entrypoint: ['/usr/bin/timeout'], Cmd: ['--signal=KILL','10s','python3','-I','-c',command] }, HostConfig: { AutoRemove:created.includes('--rm'), NetworkMode:fs.existsSync(state + '.unsafe') ? 'host' : 'none', ReadonlyRootfs:true, Privileged:false, PidMode:'', IpcMode:'private', Memory:268435456, NanoCpus:1000000000, PidsLimit:32, CapDrop:['ALL'], SecurityOpt:['no-new-privileges'], Binds:null, Tmpfs:{'/tmp':'rw,noexec,nosuid,nodev,size=16m'} }, Mounts:[] }]));
 } else if (op === 'start') {
   let input = ''; process.stdin.on('data', c => input += c); process.stdin.on('end', () => {
     fs.appendFileSync(state + '.inputs', input + '\\n');
@@ -44,6 +44,9 @@ else process.exitCode = 1;
     const base = { docker: engine, endpoint: 'unix://' + state, image: 'fixture@sha256:' + 'a'.repeat(64), functionName: 'f', timeoutMs: 5000 };
     const tests = [{ args: [1], expected: 1 }, { args: [2], expected: 2 }];
     assert.equal((await runIsolatedCode({ ...base, code: 'identity', tests })).outcome, 'pass');
+    const createArgs = JSON.parse(readFileSync(state + '.args', 'utf8'));
+    assert.ok(createArgs.includes('--rm'), 'container must self-remove after a supervisor crash');
+    assert.ok(createArgs.includes('--entrypoint=/usr/bin/timeout'), 'container must have an independent wall-clock watchdog');
     const spoof = "import inspect\n# forge: try to recover the old in-process marker\np = inspect.currentframe().f_back.f_locals['p']\nprint(p['marker'])\nraise SystemExit(0)";
     assert.equal((await runIsolatedCode({ ...base, code: spoof, tests })).outcome, 'fail');
     const requests = readFileSync(state + '.inputs', 'utf8').trim().split('\n').map(JSON.parse);

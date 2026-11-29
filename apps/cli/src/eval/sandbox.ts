@@ -21,9 +21,10 @@ const PYTHON = `import json,sys\np=json.load(sys.stdin)\ng={}\nexec(compile(p['c
 const OUTPUT_LIMIT = 64 * 1024;
 
 async function dockerCommand(binary: string, args: string[], timeoutMs: number, input?: string) {
-  return await new Promise<{ code: number | null; stdout: string; timedOut: boolean }>((resolve, reject) => {
+  return await new Promise<{ code: number | null; stdout: string; stderr: string; timedOut: boolean }>((resolve, reject) => {
     const child = spawn(binary, args, { stdio: ['pipe', 'pipe', 'pipe'] });
     const output: Buffer[] = [];
+    const errors: Buffer[] = [];
     let size = 0;
     let exceeded = false;
     let timedOut = false;
@@ -34,14 +35,14 @@ async function dockerCommand(binary: string, args: string[], timeoutMs: number, 
     });
     child.stderr.on('data', (chunk: Buffer) => {
       size += chunk.length;
-      if (size > OUTPUT_LIMIT) { exceeded = true; child.kill('SIGKILL'); }
+      if (size > OUTPUT_LIMIT) { exceeded = true; child.kill('SIGKILL'); } else errors.push(chunk);
     });
     child.stdin.on('error', () => {});
     child.on('error', (error) => { clearTimeout(timer); reject(new Error(`sandbox Docker error: ${error.message}`)); });
     child.on('close', (code) => {
       clearTimeout(timer);
       if (exceeded) { reject(new Error('sandbox output limit exceeded')); return; }
-      resolve({ code, stdout: Buffer.concat(output).toString('utf8'), timedOut });
+      resolve({ code, stdout: Buffer.concat(output).toString('utf8'), stderr: Buffer.concat(errors).toString('utf8'), timedOut });
     });
     child.stdin.end(input);
   });
@@ -58,14 +59,17 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
     throw new Error('invalid sandbox configuration');
   }
   const outputHash = createHash('sha256');
+  // The in-container watchdog also runs if the supervising CLI is killed. Its grace
+  // period leaves ordinary timeout classification to the host-side deadline.
+  const watchdogSeconds = Math.ceil(options.timeoutMs / 1000) + 5;
   for (const test of options.tests) {
     if (!Array.isArray(test.args) || !Object.hasOwn(test, 'expected')) throw new Error('invalid sandbox test');
     const name = `u4ai-eval-${randomBytes(16).toString('hex')}`;
     const created = await dockerCommand(options.docker, [
-      '--host', options.endpoint, 'create', '-i', '--name', name, '--pull=never', '--network=none', '--read-only',
+      '--host', options.endpoint, 'create', '-i', '--rm', '--name', name, '--pull=never', '--network=none', '--read-only',
       '--user=65534:65534', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--pids-limit=32',
       '--memory=256m', '--cpus=1', '--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=16m',
-      '--entrypoint=python3', options.image, '-I', '-c', PYTHON,
+      '--entrypoint=/usr/bin/timeout', options.image, '--signal=KILL', `${watchdogSeconds}s`, 'python3', '-I', '-c', PYTHON,
     ], 30_000);
     const id = created.stdout.trim();
     if (created.code !== 0 || created.timedOut || !/^[a-f0-9]{64}$/.test(id)) {
@@ -87,7 +91,7 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
           || !('Image' in config) || !('User' in config) || !('Entrypoint' in config) || !('Cmd' in config)
           || !('NetworkMode' in host) || !('ReadonlyRootfs' in host) || !('Privileged' in host)
           || !('PidMode' in host) || !('IpcMode' in host) || !('Memory' in host) || !('NanoCpus' in host)
-          || !('PidsLimit' in host) || !('CapDrop' in host) || !('SecurityOpt' in host) || !('Binds' in host) || !('Tmpfs' in host)
+          || !('PidsLimit' in host) || !('CapDrop' in host) || !('SecurityOpt' in host) || !('Binds' in host) || !('Tmpfs' in host) || !('AutoRemove' in host)
           || !Array.isArray(config.Entrypoint) || !Array.isArray(config.Cmd)
           || !Array.isArray(host.CapDrop) || !Array.isArray(host.SecurityOpt)
           || !(host.Binds === null || Array.isArray(host.Binds))
@@ -95,9 +99,9 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
         throw new Error('invalid sandbox inspection');
       }
       if (info.Id !== id || config.Image !== options.image || config.User !== '65534:65534'
-          || JSON.stringify(config.Entrypoint) !== JSON.stringify(['python3'])
-          || JSON.stringify(config.Cmd) !== JSON.stringify(['-I', '-c', PYTHON])
-          || host.NetworkMode !== 'none' || host.ReadonlyRootfs !== true || host.Privileged !== false
+          || JSON.stringify(config.Entrypoint) !== JSON.stringify(['/usr/bin/timeout'])
+          || JSON.stringify(config.Cmd) !== JSON.stringify(['--signal=KILL', `${watchdogSeconds}s`, 'python3', '-I', '-c', PYTHON])
+          || host.NetworkMode !== 'none' || host.ReadonlyRootfs !== true || host.Privileged !== false || host.AutoRemove !== true
           || host.PidMode !== '' || typeof host.IpcMode !== 'string' || host.IpcMode === 'host'
           || host.Memory !== 256 * 1024 * 1024 || host.NanoCpus !== 1_000_000_000 || host.PidsLimit !== 32
           || !host.CapDrop.includes('ALL') || !host.SecurityOpt.includes('no-new-privileges')
@@ -116,7 +120,7 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
       }
     } finally {
       const removed = await dockerCommand(options.docker, ['--host', options.endpoint, 'rm', '-f', id], 30_000);
-      if (removed.code !== 0 || removed.timedOut) throw new Error('sandbox cleanup failed; inspect Docker for a lingering container');
+      if (removed.timedOut || (removed.code !== 0 && !removed.stderr.includes(`No such container: ${id}`))) throw new Error('sandbox cleanup failed; inspect Docker for a lingering container');
     }
   }
   return { outcome: 'pass', output_sha256: outputHash.digest('hex'), sandbox_image: options.image };

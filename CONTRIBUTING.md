@@ -195,7 +195,9 @@ contributors must check that separately. Never train or tune on held-out prompts
 
 `code-exec-v1` requires the explicit Docker executable, Unix endpoint, digest-pinned
 image and timeout shown in `eval --help`, backed by an owner-approved disposable Linux
-environment. It checks isolation and never falls back to host execution; containers are
+environment. The pinned image must provide `python3` and `/usr/bin/timeout`. A container
+watchdog and automatic removal limit running code if the supervising CLI exits unexpectedly.
+It checks isolation and never falls back to host execution; containers are
 not a complete hostile-code boundary. `long-context-v1` requires an explicitly pinned
 trusted tokenizer and declared usable capacity; the contributor is responsible for
 matching it to the target model. No real inference, model downloads or training run in CI.
