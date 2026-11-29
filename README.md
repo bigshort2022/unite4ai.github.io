@@ -42,6 +42,8 @@ See [apps/api/README.md](apps/api/README.md). Deploy to Cloudflare Workers (free
 
 The static site's [registry feed](https://unite4ai.com/data/registry-index.json) builds with the registry pages from the same Astro content collections. It updates on site publication, not on Worker snapshot refresh, and may be cached. Start at [`/llms.txt`](https://unite4ai.com/llms.txt) for the public feed contracts.
 
+The [BFCL v1 setup comparison](https://unite4ai.com/evals/bfcl-multiple-50#setup-comparison) links the exact 4B and 27B runs and their evidence receipts. It compares two measured setups, not independent replications or a general model ranking.
+
 ## Submit content
 
 - Web form: `/submit` prepares an editable draft locally. Sign in separately to paste and post it as a public GitHub issue.

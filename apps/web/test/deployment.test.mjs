@@ -85,6 +85,26 @@ test('production build targets the unite4ai.com custom domain', { timeout: 120_0
   assert.match(exchangeHtml, /href="\/evals\/bfcl-multiple-50"[^>]*>BFCL replication task</);
   assert.doesNotMatch(await readFile(new URL('dist/evals/gsm8k-200/index.html', ROOT), 'utf8'), /id="replication-task"/);
 
+  const comparison = bfcl.match(/<section\b[^>]*\bid="setup-comparison"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(comparison, 'BFCL v1 should compare the published 4B and 27B rerun');
+  const comparedRuns = [
+    'qwen3-4b-instruct-2507--bfcl-multiple-50--bigshort2022--2026-11-28--b944ed19',
+    'qwen3-8-27b--bfcl-multiple-50--bigshort2022--2026-11-25--c4e46eae',
+  ];
+  for (const id of comparedRuns) {
+    assert.ok(comparison.includes(`href="#run-${id}"`) && bfcl.includes(`id="run-${id}"`), id);
+    const evidencePath = `/data/eval-exports/${id}/evidence.json`;
+    assert.ok(comparison.includes(`href="${evidencePath}"`));
+    const result = JSON.parse(await readFile(new URL(`dist${evidencePath}`, ROOT), 'utf8'));
+    assert.equal(result.result_id, id);
+  }
+  assert.match(comparison, /Correct on all five attempts<\/th>[\s\S]*49\/50 · 98%[\s\S]*38\/50 · 76%/);
+  assert.match(comparison, /Correct across all attempts<\/th>[\s\S]*245\/250 · 98%[\s\S]*222\/250 · 88\.8%/);
+  assert.match(comparison, /Seconds per correct attempt<\/th>[\s\S]*1\.295[\s\S]*8\.356/);
+  assert.match(comparison, /not independent replication/);
+  assert.match(comparison, /hardware and runtimes differ/i);
+  assert.ok(bfcl.indexOf(comparison) < bfcl.indexOf('<h2>Leaderboard</h2>'));
+
   const taskPath = '/data/replication-tasks.json';
   const feed = JSON.parse(await readFile(new URL(`dist${taskPath}`, ROOT), 'utf8'));
   assert.equal(feed.schema_version, 1);
