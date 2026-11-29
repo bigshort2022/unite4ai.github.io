@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import workflow from '../../data/release-lookup-v1.json';
+import pilot from '../../data/release-lookup-v1-pilot.json';
 import { agentServices } from '../../lib/agent-services';
 import { REPO } from '../../lib/site';
 
@@ -25,6 +26,7 @@ const money = (cents: number) => dollars.format(cents / 100);
     <nav aria-label="Agent Services">
       <ul>
         <li><a href="#workflow">Run the workflow</a></li>
+        <li><a href="#release-lookup-comparison">See the measured 4B pilot</a></li>
         <li><a href="#estimates">Compare example budgets</a></li>
         <li><a href="#offers">Inspect provider rates and data handling</a></li>
       </ul>
@@ -41,7 +43,34 @@ const money = (cents: number) => dollars.format(cents / 100);
       </ol>
       <pre><code>node scripts/benchmarks/release-lookup.mjs score answers.json</code></pre>
       <p><a href={`${REPO}/blob/main/scripts/benchmarks/release-lookup-v1-reference.json`} rel="nofollow noopener">Pinned reference records (answer spoilers)</a> · <a href={`${REPO}/blob/main/scripts/benchmarks/release-lookup.mjs`} rel="nofollow noopener">Scorer source</a></p>
-      <p>No provider runs are published for this workflow. To compare measured cost, change one service at a time and divide the cost of all attempts by the number of accepted results. Report pass count and elapsed time separately; with no accepted results, cost per accepted result is undefined. <a href={href('/evals/bfcl-multiple-50/#setup-comparison')}>Our BFCL comparison</a> measures tool selection on a different task, not release lookup.</p>
+      <p>To compare measured cost, divide spend across all attempts by the number of accepted results. Report pass count and elapsed time separately; with no accepted results, cost per accepted result is undefined.</p>
+    </section>
+
+    <section class="exchange-section" id="release-lookup-comparison" aria-labelledby="pilot-title">
+      <h2 id="pilot-title">Measured pilot: 4B choice vs. code-enforced cutoff</h2>
+      <p>Same <strong>{pilot.model.name}</strong> 4-bit checkpoint on an {pilot.model.hardware}. One pass per setup on <time datetime={pilot.run_on_utc}>{pilot.run_on_utc}</time>, with the same eight GitHub lookup requests and candidate lists. Both setups were scored offline against the pinned releases.</p>
+      <div class="eval-scroll" tabindex="0" role="region" aria-labelledby="pilot-title">
+        <table class="eval-table">
+          <caption class="sr-only">Measured results for the two release lookup workflows</caption>
+          <thead>
+            <tr><th scope="col">Who selects the release</th><th scope="col">Exact matches</th><th scope="col">After-cutoff answers</th><th scope="col">Total time</th><th scope="col">Model calls</th></tr>
+          </thead>
+          <tbody>
+            {pilot.setups.map((setup) => (
+              <tr>
+                <th scope="row">{setup.label}</th>
+                <td class="num"><strong>{setup.exact_match_cases.length}/{pilot.case_count}</strong></td>
+                <td class="num">{setup.after_cutoff_cases.length}</td>
+                <td class="num">{setup.elapsed_seconds.toFixed(1)} s</td>
+                <td class="num">{setup.model_calls}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>All four misses in the first setup picked a release after the cutoff. In the rerun, the 4B requested the same lookup; code used the task’s UTC cutoff, excluded drafts, prereleases and later releases, and returned the newest eligible record without a second model call.</p>
+      <p class="muted">This is a workflow improvement, not a model improvement or an independent replication. Each lookup fetched at most 12 releases; this pilot does not establish complete release-history coverage. Timing includes model and GitHub requests, not server startup or offline scoring. No paid APIs were called; local compute cost was not measured.</p>
+      <p><a href={href('/data/release-lookup-v1-pilot.json')}>Pilot receipt (JSON)</a> · <a href={href('/evals/bfcl-multiple-50/#setup-comparison')}>BFCL comparison (a different task)</a></p>
     </section>
 
     <section class="exchange-section" id="estimates" aria-labelledby="estimate-title">
