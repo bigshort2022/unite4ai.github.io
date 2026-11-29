@@ -9,6 +9,8 @@
     "./evals": "./src/evals.ts",
     "./exchange": "./src/exchange.ts",
     "./read-exchange": "./src/read-exchange.ts",
+    "./preferences": "./src/preferences.ts",
+    "./validate-preferences": "./src/validate-preferences.ts",
     "./repeat": "./src/repeat.ts",
     "./validate-evals": "./src/validate-evals.ts",
     "./validate": "./src/validate.ts"

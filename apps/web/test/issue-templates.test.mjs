@@ -8,16 +8,16 @@ const source = readFileSync(new URL('submit-eval-result.yml', TEMPLATES), 'utf8'
 const template = Bun.YAML.parse(source);
 const field = (id) => template.body.find((entry) => entry.id === id);
 
-test('the evaluation result form is labelled as a submission and offers exactly the benchmarks the runner can run', () => {
+test('the evaluation result form offers exactly the benchmarks with public results', () => {
   assert.equal(template.name, 'Submit an evaluation result');
   assert.match(template.description, /maintainer turns .* into a pull request/);
   assert.equal(template.title, '[Eval] ');
   assert.deepEqual(template.labels, ['submission', 'evaluation']);
 
-  // A benchmark the runner cannot run has no result to paste, and a runnable one must be offered.
+  // Private multi-metric reports must never be submitted through the public result form.
   const benchmark = field('benchmark');
   assert.equal(benchmark.type, 'dropdown');
-  assert.deepEqual([...benchmark.attributes.options].sort(), Object.keys(SUITES).sort());
+  assert.deepEqual([...benchmark.attributes.options].sort(), Object.entries(SUITES).filter(([, suite]) => suite.publicResult !== false).map(([id]) => id).sort());
 });
 
 test('the form requires the model, the benchmark, the result file and every confirmation', () => {

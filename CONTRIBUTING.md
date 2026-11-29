@@ -93,9 +93,12 @@ and a maintainer turns it into a pull request.
   `decode-speed-gsm8k-200` row, copy its device, accelerator, memory and runtime exactly
   (`--device`, `--accelerator`, `--memory-gb`, `--runtime`); anything else is a new row.
 
-The runner does the bookkeeping for you. Runnable benchmarks today: `gsm8k-200`,
-`tool-selection-v1` and `bfcl-multiple-50` (quality) and `canary-injection-v1` (security).
-Point it at any OpenAI-compatible local server (mlx-lm, Ollama, llama.cpp, vLLM):
+The runner supports `gsm8k-200`, `tool-selection-v1`, `bfcl-multiple-50`,
+`canary-injection-v1`, `reasoning-robustness-v1`, `structured-instructions-v1`,
+`agent-sim-v1`, `code-exec-v1`, `long-context-v1`, and `adversarial-v1`. Read each
+benchmark card for its exact method, licence and limitations. Reasoning robustness and
+adversarial runs write private multi-metric reports rather than public scalar scores.
+Point it at an owner-approved OpenAI-compatible local server (mlx-lm, Ollama, llama.cpp, vLLM):
 
 ```bash
 bun run eval -- --benchmark gsm8k-200 --model <model-card-id> \
@@ -110,9 +113,9 @@ makes mlx-lm and Ollama swap models. The runner refuses an id the server does no
 that is a weak guard on mlx-lm and Ollama, because they also list models that are not loaded.
 It sends one request at a time, at temperature 0 unless the benchmark sets repeat runs, and
 keeps a transcript in `.agent/evals/` so an interrupted run resumes, on the same day or a
-later one. When every item is answered it writes the result file into
-`apps/web/src/content/evals/` with the transcript's hash, dated
-the day the run completed. A local `gsm8k-200` run that measured decode speed also writes a second
+later one. Completed publishable runs write a result file into
+`apps/web/src/content/evals/` with the transcript's hash, dated the day the run completed.
+Private multi-metric reports stay local. A local `gsm8k-200` run that measured decode speed also writes a second
 file for `decode-speed-gsm8k-200`, with the same date and transcript hash. Submit the two
 files together: a speed result is rejected without the result of the run it was measured on.
 Keep the transcript: it is your evidence. Running a finished configuration again rewrites the
@@ -153,6 +156,51 @@ replies, so a run can overrun it by one reply timeout. The runner waits up to 60
 one reply; raise that with `--request-timeout <seconds>` (at least 1). A reply that does not
 finish in time fails its item and the run stops without a result. Whichever limit stopped
 the run, re-running the same command resumes it.
+
+### Private paired review
+
+Use only prompts, model outputs and weights you have rights to evaluate and, separately,
+publish or use for training. Approve the model server and memory impact before running.
+For runs intended for comparison, pass the same explicit `--split test` (or another
+partition identifier) to both `eval` commands. Legacy transcripts without a recorded
+split cannot be paired. A split label is a contributor assertion, not proof of isolation.
+
+Prepare a private JSON manifest with exactly `id`, `version`, `source_sha256`,
+`prompt_version`, `split` and `items`, matching the benchmark and both completed
+transcripts. Pin its exact bytes with `shasum -a 256 <manifest.json>`, then run:
+
+```bash
+bun apps/cli/src/index.ts review-pack --manifest <manifest.json> --manifest-sha256 <sha256> \
+  --source <benchmark-source> --a <first-transcript.jsonl> --b <second-transcript.jsonl> \
+  --out <review.json>
+bun apps/cli/src/index.ts review --pack .agent/evals/<review.json> --reviewer <pseudonym>
+```
+
+Add `--answers <file>` for suites with a separately pinned answer key. The pack builder
+reconstructs prompts and verifies their hashes and both runs' provenance; it does not
+contact a model. The review server binds to loopback, stores private votes locally and
+requires explicit consent to export. Private files are not encrypted. Public summaries
+exclude raw prompts and replies; inspect them before a PR to `apps/web/src/content/preferences/`.
+Public Git history cannot guarantee later erasure. Human preferences are subjective,
+not deterministic benchmark scores or evidence of model improvement.
+If an existing `.agent/evals/` directory is accessible to other users, the pack builder
+refuses to write there; restrict it to the owner before creating a pack.
+
+Training export additionally requires `--split-manifest <path> --split-manifest-sha256
+<sha256>` on `review`. That pinned JSON contains `schema_version: 1` and an `assignments`
+array of `{prompt_sha256, group, split}` objects, including training and `held-out`
+assignments. Every pack prompt must be in the training split and groups cannot cross
+splits. The manifest cannot prove it includes every source or detects every near duplicate;
+contributors must check that separately. Never train or tune on held-out prompts.
+
+`code-exec-v1` requires the explicit Docker executable, Unix endpoint, digest-pinned
+image and timeout shown in `eval --help`, backed by an owner-approved disposable Linux
+environment. It checks isolation and never falls back to host execution; containers are
+not a complete hostile-code boundary. `long-context-v1` requires an explicitly pinned
+trusted tokenizer and declared usable capacity; the contributor is responsible for
+matching it to the target model. No real inference, model downloads or training run in CI.
+Kafka is unnecessary for this local workflow; consider it only when independently operated
+services need durable replayable event streams and their operational costs are justified.
 
 ### Paid API runs
 

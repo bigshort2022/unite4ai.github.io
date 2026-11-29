@@ -26,6 +26,8 @@ bun test             # all tests
 bun run sync:d1      # refresh the bundled Worker registry snapshot
 bun run eval -- --help   # run a benchmark against a local model
 bun run exchange -- --help   # scaffold exchange records (docs/exchange/agent-guide.md)
+bun apps/cli/src/index.ts review-pack --help  # pair complete transcripts locally
+bun apps/cli/src/index.ts review --help       # private blind review
 ```
 
 To check site search locally, build first and then run `bun run preview`. Pagefind's index is generated during the build, not by `bun run dev`.
@@ -43,6 +45,12 @@ See [apps/api/README.md](apps/api/README.md). Deploy to Cloudflare Workers (free
 The static site's [registry feed](https://unite4ai.com/data/registry-index.json) builds with the registry pages from the same Astro content collections. It updates on site publication, not on Worker snapshot refresh, and may be cached. Start at [`/llms.txt`](https://unite4ai.com/llms.txt) for the public feed contracts.
 
 The [BFCL v1 setup comparison](https://unite4ai.com/evals/bfcl-multiple-50#setup-comparison) links the exact 4B and 27B runs and their evidence receipts. It compares two measured setups, not independent replications or a general model ranking.
+
+The [human preference workbench](/evals/preferences/) keeps review sessions local and
+publishes only explicitly submitted aggregate records. Human preferences are subjective
+and separate from automated benchmark scores; no training or model calls are required
+to browse them. See [CONTRIBUTING.md](CONTRIBUTING.md#private-paired-review) for the
+consent, split and sandbox requirements.
 
 ## Submit content
 

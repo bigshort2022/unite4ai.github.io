@@ -38,7 +38,7 @@ export default defineConfig({
   // cache only serves manual builds that override just the evaluation data.
   ...(process.env.U4AI_EXCHANGE_DIR
     ? { cacheDir: `${process.env.U4AI_EXCHANGE_DIR}/.astro-cache` }
-    : process.env.U4AI_EVALS_DIR ? { cacheDir: './node_modules/.astro-fixtures' } : {}),
+    : (process.env.U4AI_EVALS_DIR || process.env.U4AI_PREFERENCES_DIR) ? { cacheDir: './node_modules/.astro-fixtures' } : {}),
   vite: {
     ssr: { noExternal: ['@unite4ai/core', '@unite4ai/schema'] },
     optimizeDeps: { include: ['@unite4ai/core', '@unite4ai/schema'] },

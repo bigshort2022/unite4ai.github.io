@@ -29,6 +29,20 @@ test('required flags map onto options, with defaults for the rest', () => {
   assert.equal('notes' in options, false);
 });
 
+test('sandbox configuration requires all explicit fields and hides the socket path', () => {
+  const sandbox = ['--sandbox-docker', '/usr/bin/docker', '--sandbox-endpoint', 'unix:///tmp/disposable.sock', '--sandbox-image', `python@sha256:${'a'.repeat(64)}`, '--sandbox-timeout', '5'];
+  const options = parseEvalArgs([...REQUIRED, ...sandbox], { root: '/repo', env });
+  assert.equal(options.sandbox.endpoint, 'unix:///tmp/disposable.sock');
+  assert.equal(options.sandbox.timeoutMs, 5000);
+  assert.doesNotMatch(options.command, /disposable\.sock/);
+  assert.throws(() => parseEvalArgs([...REQUIRED, '--sandbox-docker', '/usr/bin/docker'], { root: '/repo', env }), /sandbox/i);
+});
+
+test('long context needs all tokenizer provenance flags and an exact executable pin', () => {
+  assert.throws(() => parseEvalArgs([...REQUIRED, '--context-capacity', '4096'], { root: '/repo', env }), /tokenizer/i);
+  assert.throws(() => parseEvalArgs([...REQUIRED, '--context-capacity', '4096', '--tokenizer', '/missing', '--tokenizer-id', 'model-tokenizer', '--tokenizer-sha256', '0'.repeat(64)], { root: '/repo', env }), /tokenizer/i);
+});
+
 test('optional flags and the environment override defaults', () => {
   const options = parseEvalArgs(
     [...REQUIRED, '--max-seconds', '900', '--device', 'My Box', '--accelerator', 'nvidia', '--memory-gb', '24', '--source-file', '/tmp/x.jsonl'],

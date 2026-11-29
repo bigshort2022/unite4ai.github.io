@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "benchmark": "gsm8k-200",
+  "benchmark_version": "2",
+  "prompt_version": "fixture-1",
+  "split": "test",
+  "cohort_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "setup_a": {"model":"darsy-xray-analysis","run_sha256":"3333333333333333333333333333333333333333333333333333333333333333","runtime":"llama.cpp","format":"gguf","quantization":"FIXTURE_Q"},
+  "setup_b": {"model":"darsy-xray-analysis","run_sha256":"7777777777777777777777777777777777777777777777777777777777777777","runtime":"llama.cpp","format":"gguf","quantization":"FIXTURE_Q"},
+  "reviewer": "fixture-reviewer",
+  "date": "2026-11-20",
+  "protocol": {"version":"1","seed":42},
+  "counts": {"wins":1,"losses":0,"ties":1,"neither":0,"skips":0},
+  "item_counts": [{"wins":0,"losses":0,"ties":1,"neither":0,"skips":0},{"wins":1,"losses":0,"ties":0,"neither":0,"skips":0}],
+  "evidence_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+}

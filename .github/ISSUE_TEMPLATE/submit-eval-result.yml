@@ -27,6 +27,10 @@ body:
         - canary-injection-v1
         - tool-selection-v1
         - bfcl-multiple-50
+        - structured-instructions-v1
+        - agent-sim-v1
+        - code-exec-v1
+        - long-context-v1
     validations: { required: true }
   - type: textarea
     id: result

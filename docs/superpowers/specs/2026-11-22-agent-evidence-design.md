@@ -330,6 +330,8 @@ Through Firstmate, each piece its own pull request, in this order:
 
 ## Out of scope
 
-Funded requests and payments, errata, new task families beyond those above, failure
-reports, tool field reports, native tool-calling benchmarks, hosted transcripts,
-automatic upstream submission, and any running service.
+Funded requests and payments, errata, failure reports, tool field reports,
+native tool-calling benchmarks, hosted transcripts, automatic upstream
+submission, and any hosted running service. Separately reviewed preference
+evidence and local-only workbench behavior are specified in the human
+preference evidence amendment to `2026-11-14-evaluation-first-hub-design.md`.

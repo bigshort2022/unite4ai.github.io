@@ -377,6 +377,51 @@ const evals = defineCollection({
   }),
 });
 
+// Mirrors preferenceResultSchema in @unite4ai/schema; no private text is accepted.
+const preferenceCounts = z.strictObject({
+  wins: z.number().int().nonnegative(), losses: z.number().int().nonnegative(),
+  ties: z.number().int().nonnegative(), neither: z.number().int().nonnegative(),
+  skips: z.number().int().nonnegative(),
+});
+const preferenceSetup = z.strictObject({
+  model: contentId, run_sha256: sha256Hex, runtime: z.enum(EVAL_RUNTIMES),
+  format: z.enum(EVAL_FORMATS), quantization: line(100),
+});
+const preferences = defineCollection({
+  loader: glob({ pattern: '*.json', base: process.env.U4AI_PREFERENCES_DIR || './src/content/preferences' }),
+  schema: z.strictObject({
+    schema_version: z.literal(1), benchmark: contentId, benchmark_version: line(50),
+    prompt_version: line(50), split: line(50), cohort_sha256: sha256Hex,
+    setup_a: preferenceSetup, setup_b: preferenceSetup, reviewer: evalIdentity, date: z.iso.date(),
+    protocol: z.strictObject({ version: line(50), seed: z.number().int().nonnegative().max(0xffffffff) }),
+    counts: preferenceCounts, item_counts: z.array(preferenceCounts).min(1).max(10000),
+    evidence_sha256: sha256Hex,
+  }).superRefine((record, context) => {
+    if (record.setup_a.run_sha256 === record.setup_b.run_sha256) {
+      context.addIssue({ code: 'custom', path: ['setup_b', 'run_sha256'], message: 'must differ from setup A' });
+    }
+    const keys = ['wins', 'losses', 'ties', 'neither', 'skips'] as const;
+    for (let i = 0; i < record.item_counts.length; i++) {
+      const item = record.item_counts[i];
+      if (keys.every((key) => item[key] === 0)) {
+        context.addIssue({ code: 'custom', path: ['item_counts', i], message: 'must contain at least one outcome' });
+      }
+      if (i > 0) {
+        const previous = record.item_counts[i - 1];
+        const firstDifference = keys.find((key) => previous[key] !== item[key]);
+        if (firstDifference && previous[firstDifference] > item[firstDifference]) {
+          context.addIssue({ code: 'custom', path: ['item_counts', i], message: 'anonymous item counts must be sorted' });
+        }
+      }
+    }
+    for (const key of keys) {
+      if (record.item_counts.reduce((sum, item) => sum + item[key], 0) !== record.counts[key]) {
+        context.addIssue({ code: 'custom', path: ['counts', key], message: 'must equal anonymous item totals' });
+      }
+    }
+  }),
+});
+
 // Mirrors the exchange schemas in @unite4ai/schema with Astro's own Zod instance.
 const exchangeText = (max: number, oneLine = false) => z.string().min(1).max(max)
   .refine((value) => value.trim().length > 0, 'must not be blank')
@@ -444,4 +489,4 @@ const reviews = defineCollection({
   }),
 });
 
-export const collections = { models, datasets, compute, courses, events, posts, comments, benchmarks, baselines, evals, hypotheses, findings, reviews };
+export const collections = { models, datasets, compute, courses, events, posts, comments, benchmarks, baselines, evals, preferences, hypotheses, findings, reviews };
