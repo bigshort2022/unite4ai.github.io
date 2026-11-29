@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
 export interface CodeTest {
@@ -48,6 +49,18 @@ async function dockerCommand(binary: string, args: string[], timeoutMs: number, 
   });
 }
 
+/** Keep a separate cleanup process alive if this supervisor is killed mid-create. */
+async function cleanupGuard(docker: string, endpoint: string, name: string) {
+  const child = spawn(process.execPath, [fileURLToPath(new URL('./sandbox-guard.mjs', import.meta.url)), docker, endpoint, name], { stdio: ['pipe', 'pipe', 'ignore'] });
+  child.stdin.on('error', () => {});
+  await new Promise<void>((resolve, reject) => {
+    child.once('error', reject);
+    child.once('exit', () => reject(new Error('sandbox cleanup guard exited before readiness')));
+    child.stdout.once('data', (data: Buffer) => data.toString() === 'ready\n' ? resolve() : reject(new Error('invalid sandbox cleanup guard readiness')));
+  });
+  return (clean: boolean) => { child.stdin.end(clean ? 'done\n' : undefined); };
+}
+
 /** Compare candidate JSON with benchmark-owned expected values outside the candidate container. */
 export async function runIsolatedCode(options: SandboxOptions): Promise<{
   outcome: 'pass' | 'fail' | 'timeout'; output_sha256: string; sandbox_image: string;
@@ -65,6 +78,9 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
   for (const test of options.tests) {
     if (!Array.isArray(test.args) || !Object.hasOwn(test, 'expected')) throw new Error('invalid sandbox test');
     const name = `u4ai-eval-${randomBytes(16).toString('hex')}`;
+    const finishGuard = await cleanupGuard(options.docker, options.endpoint, name);
+    let cleaned = false;
+    try {
     const created = await dockerCommand(options.docker, [
       '--host', options.endpoint, 'create', '-i', '--rm', '--name', name, '--pull=never', '--network=none', '--read-only',
       '--user=65534:65534', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--pids-limit=32',
@@ -73,7 +89,8 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
     ], 30_000);
     const id = created.stdout.trim();
     if (created.code !== 0 || created.timedOut || !/^[a-f0-9]{64}$/.test(id)) {
-      await dockerCommand(options.docker, ['--host', options.endpoint, 'rm', '-f', name], 30_000);
+      const removed = await dockerCommand(options.docker, ['--host', options.endpoint, 'rm', '-f', name], 30_000);
+      cleaned = !removed.timedOut && removed.code === 0;
       throw new Error('sandbox container creation failed; cleanup requested');
     }
     try {
@@ -121,6 +138,10 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
     } finally {
       const removed = await dockerCommand(options.docker, ['--host', options.endpoint, 'rm', '-f', id], 30_000);
       if (removed.timedOut || (removed.code !== 0 && !removed.stderr.includes(`No such container: ${id}`))) throw new Error('sandbox cleanup failed; inspect Docker for a lingering container');
+      cleaned = true;
+    }
+    } finally {
+      finishGuard(cleaned);
     }
   }
   return { outcome: 'pass', output_sha256: outputHash.digest('hex'), sandbox_image: options.image };
