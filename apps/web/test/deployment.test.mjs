@@ -83,7 +83,7 @@ test('production build targets the unite4ai.com custom domain', { timeout: 120_0
   assert.match(card, /250 attempts/);
   assert.match(card, /not a target/i);
   assert.match(exchangeHtml, /href="\/evals\/bfcl-multiple-50"[^>]*>BFCL replication task</);
-  assert.doesNotMatch(await readFile(new URL('dist/evals/gsm8k-200/index.html', ROOT), 'utf8'), /id="replication-task"/);
+  assert.doesNotMatch(await readFile(new URL('dist/evals/gsm8k-200/index.html', ROOT), 'utf8'), /id="replication-task"|href="[^"]+\/issues\/59"/);
 
   const comparison = bfcl.match(/<section\b[^>]*\bid="setup-comparison"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(comparison, 'BFCL v1 should compare the published 4B and 27B rerun');
@@ -112,6 +112,10 @@ test('production build targets the unite4ai.com custom domain', { timeout: 120_0
   const [task] = feed.tasks;
   assert.equal(task.id, 'bfcl-multiple-50-v1-replication');
   assert.equal(task.kind, 'independent_replication');
+  const volunteer = 'https://github.com/bigshort2022/unite4ai.github.io/issues/59';
+  assert.equal(task.volunteer_issue_url, volunteer);
+  assert.ok(card.includes(`href="${volunteer}"`), 'the card and task lead to the same pilot issue');
+  assert.match(card, /does not reserve a slot or authorize a run/);
   assert.deepEqual(task.reference, {
     result_id: run, submitter: evidence.run.submitter,
     result_url: new URL(evidence.source_url).pathname + `#run-${run}`, evidence_url: receipt,

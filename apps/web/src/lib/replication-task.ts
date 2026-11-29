@@ -32,6 +32,7 @@ export function bfclReplicationTask(
     card_url: `${benchmarkPath}#replication-task`,
     method_url: `${benchmarkPath}#method`,
     guide_url: `${REPO}/blob/main/docs/exchange/agent-guide.md#bfcl-replication-task`,
+    volunteer_issue_url: `${REPO}/issues/59`,
     reference: {
       result_id: reference.id,
       submitter: reference.run.submitter,
