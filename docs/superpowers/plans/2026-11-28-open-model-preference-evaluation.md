@@ -10,6 +10,8 @@
 
 **Sources:** `docs/superpowers/specs/2026-11-14-evaluation-first-hub-design.md`; `docs/superpowers/plans/2026-11-14-eval-runner.md`; the newer worktree's `docs/superpowers/specs/2026-11-22-agent-evidence-design.md` and its existing repeat-run/BFCL plans.
 
+**Design reference:** [`AAdesign.MD`](../../../AAdesign.MD) captures the inspected Artificial Analysis comparison and evaluation layouts and specifies their adaptation to Unite4AI. Read it before implementing the local review or public evaluation surfaces; this plan remains authoritative for functional and security contracts.
+
 ---
 
 ## Baseline and decisions
@@ -111,6 +113,8 @@ Optional local judge models may assist triage, but their ratings must be labeled
 ### Task 6 — visual, accessible review and result experience
 
 **Files:** local UI under `apps/cli/src/review/ui/`; `apps/web/src/pages/evals/preferences/index.astro`, `apps/web/src/lib/preferences.ts`, existing eval/model pages and `apps/web/src/styles/global.css`; test `apps/web/test/preferences-pages.test.mjs`.
+
+- [ ] Apply [`AAdesign.MD`](../../../AAdesign.MD) to both the private review workbench and public evaluation pages: reference-derived hierarchy, layout, responsive behavior, evidence presentation and accessibility. Preserve Unite4AI branding and do not copy Artificial Analysis assets or benchmark data.
 
 - [ ] Use the existing dark theme, type scale, spacing, focus ring and base-aware links. Produce a distinctive evidence-workbench layout rather than a generic card grid: benchmark/setup filters and provenance first; a comparison table with aligned counts and uncertainty; drill-down to method, split, model revision and reproducibility. Every visual number must come from submitted records, not sample filler.
 - [ ] The local review screen presents the exact prompt above two anonymous responses, responsive side-by-side columns on wide screens and stacked on narrow screens. Provide keyboard-operable A/B/tie/neither/skip controls, visible focus, progress, accessible labels, undo, save state and explicit export. Make it obvious that feedback remains local until export.
