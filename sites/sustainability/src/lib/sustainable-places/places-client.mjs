@@ -94,8 +94,7 @@ export async function initPlacesWorkspace(root) {
       article.innerHTML = `<span>${label}</span><strong>—</strong><small>Loading…</small>`;
       return article;
     }));
-    const healthLabel = bySelector('[data-feed-health]');
-    if (healthLabel) healthLabel.textContent = 'Connecting';
+    for (const healthLabel of allBySelector('[data-feed-health]')) healthLabel.textContent = 'Connecting';
     const statusBadge = bySelector('[data-workspace-feed-count]');
     if (statusBadge) statusBadge.innerHTML = '<b>0</b> live feeds';
   }
@@ -129,8 +128,7 @@ export async function initPlacesWorkspace(root) {
     }));
 
     const liveCount = Object.values(health).filter((status) => status === 'live').length;
-    const healthLabel = bySelector('[data-feed-health]');
-    if (healthLabel) healthLabel.textContent = `${liveCount} of 3 feeds live`;
+    for (const healthLabel of allBySelector('[data-feed-health]')) healthLabel.textContent = `${liveCount} of 3 feeds live`;
     const statusBadge = bySelector('[data-workspace-feed-count]');
     if (statusBadge) statusBadge.innerHTML = `<b>${liveCount}</b> live feeds`;
     const time = bySelector('[data-evidence-time]');
@@ -155,10 +153,9 @@ export async function initPlacesWorkspace(root) {
         },
       });
     } catch {
-      if (feature === activeFeature) {
-        const healthLabel = bySelector('[data-feed-health]');
-        if (healthLabel) healthLabel.textContent = 'Modeled fallback';
-      }
+      // A superseded request rejects with its abort; the newer request owns the UI.
+      if (signal.aborted || feature !== activeFeature) return;
+      for (const healthLabel of allBySelector('[data-feed-health]')) healthLabel.textContent = 'Modeled fallback';
     }
   }
 
@@ -247,7 +244,9 @@ export async function initPlacesWorkspace(root) {
     const result = calculateTea(currentTeaInput());
     const displays = {
       npv: compactCurrency.format(result.npv),
-      irr: result.irrPercent === null ? 'No return' : `${result.irrPercent.toFixed(1)}%`,
+      irr: result.irrPercent === null
+        ? (result.npv <= 0 ? 'No return' : '> 1,000%')
+        : `${result.irrPercent.toFixed(1)}%`,
       payback: result.paybackYears === null ? 'No payback' : `${result.paybackYears.toFixed(1)} yr`,
       lcoe: result.levelizedCostPerMWh === null ? 'N/A' : `$${Math.round(result.levelizedCostPerMWh)}/MWh`,
     };

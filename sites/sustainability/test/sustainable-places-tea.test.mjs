@@ -34,6 +34,25 @@ test('calculateTea reports no payback when annual cash flow is not positive', ()
   assert.ok(result.npv < 0);
 });
 
+test('calculateTea reports no payback when it falls beyond the horizon', () => {
+  const result = calculateTea({
+    ...viableProject,
+    annualRevenue: 53_200,
+  });
+
+  assert.equal(result.annualNetCashFlow, 3_200);
+  assert.equal(result.paybackYears, null);
+});
+
+test('calculateTea keeps a payback that lands exactly on the horizon', () => {
+  const result = calculateTea({
+    ...viableProject,
+    annualRevenue: 130_000,
+  });
+
+  assert.equal(result.paybackYears, 10);
+});
+
 test('scoreSite applies transparent weights and keeps scores bounded', () => {
   const result = scoreSite({
     resource: 80,

@@ -89,13 +89,14 @@ export async function fetchLocationEvidenceProgressive({
 
   try {
     const apiResult = await fetchFromApi(latitude, longitude, signal);
-    if (apiResult?.evidence) {
+    if (apiResult?.evidence?.length) {
       setCachedEvidence(latitude, longitude, apiResult);
       onUpdate?.(apiResult);
       return apiResult;
     }
-  } catch {
-    // Edge API unavailable — fall back to direct upstream requests.
+  } catch (error) {
+    // Edge API unavailable — fall back to direct upstream requests, unless superseded.
+    if (signal?.aborted) throw error;
   }
 
   const observedAt = new Date().toISOString();
@@ -123,12 +124,14 @@ export async function fetchLocationEvidenceProgressive({
       } catch {
         health[feedKey] = 'unavailable';
       }
-      publish();
+      if (!signal?.aborted) publish();
     }),
   );
 
+  // An aborted load marks its feeds unavailable; never publish or cache that.
+  signal?.throwIfAborted();
   const result = publish();
-  setCachedEvidence(latitude, longitude, result);
+  if (Object.values(health).includes('live')) setCachedEvidence(latitude, longitude, result);
   return result;
 }
 
@@ -139,16 +142,17 @@ export async function fetchLocationEvidence({ latitude, longitude, signal } = {}
 
   try {
     const apiResult = await fetchFromApi(latitude, longitude, signal);
-    if (apiResult?.evidence) {
+    if (apiResult?.evidence?.length) {
       setCachedEvidence(latitude, longitude, apiResult);
       return apiResult;
     }
-  } catch {
-    // Fall through.
+  } catch (error) {
+    if (signal?.aborted) throw error;
   }
 
   const result = await fetchAllEvidence({ latitude, longitude, signal });
-  setCachedEvidence(latitude, longitude, result);
+  signal?.throwIfAborted();
+  if (Object.values(result.health).includes('live')) setCachedEvidence(latitude, longitude, result);
   return result;
 }
 

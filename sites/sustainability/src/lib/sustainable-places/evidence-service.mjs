@@ -123,7 +123,6 @@ export function fallbackEvidence(observedAt) {
     evidence({ ...common, key: 'solar-resource', label: 'Solar resource', value: 5.8, unit: 'kWh/m²/day', source: 'Prototype model' }),
     evidence({ ...common, key: 'forecast-high', label: 'Forecast mean high', value: 24, unit: '°C', source: 'Prototype model' }),
     evidence({ ...common, key: 'pv-production', label: 'PV production', value: 1640, unit: 'kWh/kW/year', source: 'Prototype model' }),
-    evidence({ ...common, key: 'energy-price', label: 'Average energy price', value: 11.2, unit: '¢/kWh', source: 'Cached state example', coverage: 'state', status: 'cached' }),
   ];
 }
 
@@ -131,7 +130,8 @@ export async function fetchJson(url, { signal, timeoutMs = 12_000 } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const onAbort = () => controller.abort();
-  signal?.addEventListener('abort', onAbort);
+  if (signal?.aborted) controller.abort();
+  else signal?.addEventListener('abort', onAbort);
   try {
     const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) throw new Error(`Source request failed with ${response.status}`);
@@ -174,7 +174,7 @@ export async function fetchPvWatts(latitude, longitude, observedAt, options = {}
   const isUs = latitude >= 24 && latitude <= 50 && longitude >= -125 && longitude <= -66;
   const query = new URLSearchParams({
     api_key: nrelApiKey(),
-    azimuth: '180',
+    azimuth: latitude < 0 ? '0' : '180',
     system_capacity: '1',
     losses: '14',
     array_type: '1',

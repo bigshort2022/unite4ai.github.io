@@ -34,6 +34,7 @@ function setCached(key, payload, ttlMs) {
 async function fetchJson(url, env) {
   const response = await fetch(url, {
     headers: { 'User-Agent': 'Unite4AI-EvidenceWorker/2.0' },
+    signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) throw new Error(`Upstream ${response.status}`);
   return response.json();
@@ -47,7 +48,7 @@ async function fetchAllEvidence(lat, lng, env) {
   const [powerRes, forecastRes, pvRes] = await Promise.allSettled([
     fetchJson(`https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN,WS10M,T2M,PRECTOTCORR&community=RE&longitude=${lng}&latitude=${lat}&format=JSON`, env),
     fetchJson(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&forecast_days=7&timezone=auto`, env),
-    fetchJson(`https://developer.nrel.gov/api/pvwatts/v8.json?api_key=${apiKey}&azimuth=180&system_capacity=1&losses=14&array_type=1&module_type=1&tilt=${Math.min(60, Math.max(10, Math.abs(lat)))}&lat=${lat}&lon=${lng}&dataset=${isUs ? 'nsrdb' : 'intl'}&timeframe=monthly`, env),
+    fetchJson(`https://developer.nrel.gov/api/pvwatts/v8.json?api_key=${apiKey}&azimuth=${lat < 0 ? 0 : 180}&system_capacity=1&losses=14&array_type=1&module_type=1&tilt=${Math.min(60, Math.max(10, Math.abs(lat)))}&lat=${lat}&lon=${lng}&dataset=${isUs ? 'nsrdb' : 'intl'}&timeframe=monthly`, env),
   ]);
 
   const health = {};
@@ -56,7 +57,7 @@ async function fetchAllEvidence(lat, lng, env) {
   if (powerRes.status === 'fulfilled') {
     health.power = 'live';
     const p = powerRes.value?.properties?.parameter;
-    if (p?.ALLSKY_SFC_SW_DWN) {
+    if (Number.isFinite(p?.ALLSKY_SFC_SW_DWN?.ANN)) {
       evidence.push({ key: 'solar-resource', label: 'Solar resource', value: Number(p.ALLSKY_SFC_SW_DWN.ANN.toFixed(2)), unit: 'kWh/m²/day', source: 'NASA POWER', status: 'live', observedAt });
     }
   } else health.power = 'unavailable';
@@ -95,9 +96,11 @@ export default {
     }
 
     if (url.pathname === '/api/evidence') {
-      const lat = Number(url.searchParams.get('lat'));
-      const lng = Number(url.searchParams.get('lng'));
-      if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+      const rawLat = url.searchParams.get('lat');
+      const rawLng = url.searchParams.get('lng');
+      const lat = rawLat?.trim() ? Number(rawLat) : NaN;
+      const lng = rawLng?.trim() ? Number(rawLng) : NaN;
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
         return new Response(JSON.stringify({ error: 'lat and lng required' }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
       }
       const key = cacheKey(lat, lng);
@@ -108,6 +111,12 @@ export default {
         });
       }
       const result = await fetchAllEvidence(lat, lng, env);
+      if (!Object.values(result.health).includes('live')) {
+        return new Response(JSON.stringify({ error: 'Upstream sources unavailable', health: result.health }), {
+          status: 502,
+          headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        });
+      }
       setCached(key, result, FEED_TTLS.forecast);
       return new Response(JSON.stringify(result), {
         headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=900' },
@@ -124,11 +133,18 @@ export default {
       if (hit) {
         return new Response(JSON.stringify(hit), { headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=604800' } });
       }
-      const response = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(q)}`, {
-        headers: { 'Accept-Language': 'en', 'User-Agent': 'Unite4AI-EvidenceWorker/2.0 (https://unite4ai.com)' },
-      });
-      const results = await response.json();
-      if (!results[0]) {
+      let results;
+      try {
+        const response = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(q)}`, {
+          headers: { 'Accept-Language': 'en', 'User-Agent': 'Unite4AI-EvidenceWorker/2.0 (https://unite4ai.com)' },
+          signal: AbortSignal.timeout(10_000),
+        });
+        if (!response.ok) throw new Error(`Upstream ${response.status}`);
+        results = await response.json();
+      } catch {
+        return new Response(JSON.stringify({ error: 'Geocoding upstream unavailable' }), { status: 502, headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+      }
+      if (!results?.[0]) {
         return new Response(JSON.stringify({ error: 'No results' }), { status: 404, headers: { ...cors, 'Content-Type': 'application/json' } });
       }
       const payload = {

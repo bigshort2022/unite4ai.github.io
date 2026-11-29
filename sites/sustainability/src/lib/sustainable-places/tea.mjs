@@ -75,8 +75,9 @@ export function calculateTea(input) {
     salvageValue,
   );
   const irr = solveIrr(initialInvestment, annualNetCashFlow, horizonYears, salvageValue);
-  const paybackYears = annualNetCashFlow > 0
-    ? Math.min(horizonYears, initialInvestment / annualNetCashFlow)
+  const rawPaybackYears = annualNetCashFlow > 0 ? initialInvestment / annualNetCashFlow : null;
+  const paybackYears = rawPaybackYears !== null && rawPaybackYears <= horizonYears
+    ? rawPaybackYears
     : null;
   const totalUndiscountedReturn = annualNetCashFlow * horizonYears + salvageValue - initialInvestment;
   const roiPercent = initialInvestment > 0
