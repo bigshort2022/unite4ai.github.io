@@ -26,7 +26,7 @@ Add a static guide at `/policy/data-centers` titled **Local data centers: learn 
 2. Which project claims to check in the record: electricity demand and who pays for upgrades, water use and cooling, noise and backup generators, and local jobs, incentives, and public costs. Separate applicant estimates from agency findings and enforceable permit conditions.
 3. How to find the official comment channel and deadline, write a specific evidence-backed concern or question, ask for a concrete response or condition, and keep a copy. Note that comments may be public and procedures vary by jurisdiction.
 
-The guide includes an example comment prompt without presenting hypothetical impacts as facts. It does not collect personal data, submit comments, or assume a visitor’s location.
+The guide includes a worked example from a real proceeding with a closed comment period. It links to the official docket, notice, proposed decision, and final order; identifies the decision-maker, past deadline, and historical comment channels; and labels the document-based sample question as illustrative, not filed. It does not collect personal data, submit comments, or assume a visitor’s location.
 
 ## Interaction
 
