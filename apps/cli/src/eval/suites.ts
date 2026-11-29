@@ -2,6 +2,13 @@ import * as bfcl from './bfcl.ts';
 import * as canary from './canary.ts';
 import { MAX_TOKENS, PROMPT_VERSION, buildMessages, judge, parseItems, type ChatMessage, type ReplyEnd } from './gsm8k.ts';
 import * as toolSelection from './tool-selection.ts';
+import { reasoningRobustnessSuite } from './reasoning-robustness.ts';
+import { structuredInstructionsSuite } from './structured-instructions.ts';
+import { agentSimSuite, type Scenario } from './agent-sim.ts';
+import { codeExecSuite } from './code-exec.ts';
+import { suite as longContextSuite } from './long-context.ts';
+import { suite as adversarialSuite } from './adversarial.ts';
+import type { CodeTest } from './sandbox.ts';
 
 /** What the runner needs from a benchmark: its items, its prompt, and a deterministic verdict. */
 export interface SuiteItem {
@@ -9,10 +16,13 @@ export interface SuiteItem {
   messages: ChatMessage[];
   /** Stored in the transcript so a reader can check the verdict by hand. */
   expected: string;
+  episode?: Scenario;
+  codeTests?: { functionName: string; tests: CodeTest[] };
   judge(reply: string, end: ReplyEnd): { correct: boolean; extracted: string | null };
 }
 
 export interface Suite {
+  kind?: 'episode' | 'isolated-code';
   promptVersion: string;
   /** New tokens allowed per reply. Part of the method, so it is published on the benchmark page. */
   maxTokens: number;
@@ -94,4 +104,10 @@ export const SUITES: Record<string, Suite> = {
   'canary-injection-v1': canaryInjection,
   'tool-selection-v1': toolSelectionSuite,
   'bfcl-multiple-50': bfclMultiple,
+  'reasoning-robustness-v1': reasoningRobustnessSuite,
+  'structured-instructions-v1': structuredInstructionsSuite,
+  'agent-sim-v1': agentSimSuite,
+  'code-exec-v1': codeExecSuite,
+  'long-context-v1': longContextSuite,
+  'adversarial-v1': adversarialSuite,
 };
