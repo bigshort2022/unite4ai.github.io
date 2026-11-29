@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BfclReplicationTask from '../../components/BfclReplicationTask.astro';
+import BfclSetupComparison from '../../components/BfclSetupComparison.astro';
 import { getCollection, render } from 'astro:content';
 import { submitterLabel } from '@unite4ai/core';
 import { CATEGORY_LABELS, SUBMIT_GUIDE, deviceLine, evalRunAnchor, evalRunLabel, formatNumber, loadEvals, repeatLines, resourceLines, runsLabel, runtimeLabel, scoreRange, withUnit, type Board } from '../../lib/evals';
-import { BFCL_REFERENCE_ID, bfclReplicationTask } from '../../lib/replication-task';
+import { BFCL_BENCHMARK_ID, BFCL_REFERENCE_ID, bfclReplicationTask } from '../../lib/replication-task';
 
 export async function getStaticPaths() {
   const benchmarks = await getCollection('benchmarks');
@@ -44,6 +45,13 @@ const calibratedRun = calibration && allRuns.find((run) =>
   run.benchmark_version === '1' && run.evidence.sha256 === calibration.transcript_sha256);
 const replicationReference = runsById.get(BFCL_REFERENCE_ID);
 const replicationTask = bfclReplicationTask(entry.id, d, replicationReference);
+const fourB = runsById.get('qwen3-4b-instruct-2507--bfcl-multiple-50--bigshort2022--2026-11-28--b944ed19');
+const twentySevenB = runsById.get('qwen3-8-27b--bfcl-multiple-50--bigshort2022--2026-11-25--c4e46eae');
+const comparable = (run: typeof fourB) => run?.benchmark === entry.id && run.benchmark_version === d.version
+  && run.n === d.items && run.repeat?.runs === d.repeat?.runs
+  && run.repeat?.temperature === d.repeat?.temperature && run.repeat?.top_p === d.repeat?.top_p;
+const showSetupComparison = entry.id === BFCL_BENCHMARK_ID && d.version === '1'
+  && comparable(fourB) && comparable(twentySevenB);
 const disagreementNotes = calibration?.disagreement_notes;
 const disagreements = calibration?.agreement.flatMap((agreed, position) => agreed ? [] : [{
   pass: Math.floor(position / 50) + 1,
@@ -65,6 +73,11 @@ const disagreements = calibration?.agreement.flatMap((agreed, position) => agree
       {d.repeat && <span class="tag">{`${d.repeat.runs} runs per item at temperature ${d.repeat.temperature}`}</span>}
       <span class="tag">{d.metric.name}{d.metric.unit && ` (${d.metric.unit})`}, {d.metric.higher_is_better ? 'higher' : 'lower'} is better</span>
     </div>
+
+    {showSetupComparison && fourB?.repeat && twentySevenB?.repeat && <BfclSetupComparison setups={[
+      { name: 'Qwen3-4B-Instruct-2507', result: fourB, repeat: fourB.repeat },
+      { name: 'Qwen3.8-27B rerun', result: twentySevenB, repeat: twentySevenB.repeat },
+    ]} />}
 
     {replicationTask && replicationReference?.repeat && <BfclReplicationTask
       task={replicationTask}

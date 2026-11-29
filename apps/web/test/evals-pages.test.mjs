@@ -99,6 +99,7 @@ test('leaderboard and benchmark page render fixture results', { timeout: 120_000
   assert.deepEqual(exchange.findings, [], 'evaluation fixtures must not load production findings');
   assert.deepEqual(exchange.reviews, [], 'evaluation fixtures must not load production reviews');
   assert.doesNotMatch(page('evals/bfcl-multiple-50/index.html'), /id="replication-task"/);
+  assert.doesNotMatch(page('evals/bfcl-multiple-50/index.html'), /id="setup-comparison"/);
   const taskFeed = JSON.parse(page('data/replication-tasks.json'));
   assert.equal(taskFeed.schema_version, 1);
   assert.deepEqual(taskFeed.tasks, []);
