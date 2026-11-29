@@ -56,7 +56,8 @@ for (let i = 0; i < args.length; i++) {
 }
 const sets = only === 'all' ? ['hub', 'sustain'] : [only];
 const timeoutSeconds = Number(process.env.AGENT_STEP_TIMEOUT || 600);
-if (!Number.isFinite(timeoutSeconds) || timeoutSeconds <= 0) usage();
+// A timer delay above 2^31-1 ms overflows and fires at once.
+if (!Number.isFinite(timeoutSeconds) || timeoutSeconds <= 0 || timeoutSeconds * 1000 > 2 ** 31 - 1) usage();
 
 let steps = sets.flatMap((s) => STEP_SETS[s]);
 if (process.env.AGENT_VERIFY_STEPS) {
