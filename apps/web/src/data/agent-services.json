@@ -1,0 +1,101 @@
+{
+  "reviewed_at": "2026-11-29",
+  "expires_at": "2026-12-29",
+  "workload": {
+    "attempts": 1000,
+    "searches_per_attempt": 2,
+    "pages_per_attempt": 5,
+    "input_tokens_per_attempt": 8000,
+    "output_tokens_per_attempt": 1000
+  },
+  "inference": [
+    {
+      "id": "together-qwen3-5-9b",
+      "name": "Together Qwen3.5 9B",
+      "plan": "Serverless text inference",
+      "rate": { "input_usd_mills": 170, "output_usd_mills": 250, "tokens": 1000000 },
+      "terms": "Posted token rate before any credits. The workload counts all billable output tokens, including reasoning when billed; it does not price function execution or extra model turns.",
+      "data_boundary": "Together documents zero data retention by default for new organizations and a separate training opt-in. Check organization settings. Together-hosted Qwen does not send requests to its model author.",
+      "source": "https://www.together.ai/models/qwen3-5-9b",
+      "policy_source": "https://docs.together.ai/docs/privacy-and-security"
+    },
+    {
+      "id": "openai-gpt-5-4-mini",
+      "name": "OpenAI GPT-5.4 mini",
+      "plan": "Standard API text inference",
+      "rate": { "input_usd_mills": 750, "output_usd_mills": 4500, "tokens": 1000000 },
+      "terms": "Posted uncached rate before any credits. Reasoning tokens are billed as output. Separate provider-hosted tool charges and regional processing uplifts are not included.",
+      "data_boundary": "API data is not used to train models by default. Default abuse logs may include inputs or outputs for up to 30 days, subject to exceptions. Application-state retention varies by endpoint; zero data retention requires approval.",
+      "source": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+      "policy_source": "https://developers.openai.com/api/docs/guides/your-data"
+    }
+  ],
+  "search": {
+    "exa": {
+      "id": "exa-lite",
+      "name": "Exa Lite",
+      "plan": "Lite search, Developer pay-as-you-go rate",
+      "rate": { "usd_mills": 4000, "units": 1000, "unit_label": "requests" },
+      "terms": "Before free credits. Base rate includes up to 10 results per search; extra results cost more. Lite uses cached content, without live page fetch or generated summaries.",
+      "data_boundary": "Queries go to Exa. Exa documents team-level zero data retention for Search on Growth and Enterprise, not the Developer plan shown; Developer retention and training details were not verified.",
+      "source": "https://exa.ai/docs/admin/pricing.md",
+      "policy_source": "https://exa.ai/docs/admin/security/zero-data-retention.md"
+    },
+    "tavily": {
+      "id": "tavily-basic-search",
+      "name": "Tavily Basic Search",
+      "plan": "Basic search, pay-as-you-go rate",
+      "rate": { "usd_mills": 8, "units": 1, "unit_label": "search request" },
+      "terms": "Before free credits. Basic search uses one credit per request; advanced search is a different meter. Cleaned content from search hits is not the standalone known-URL extraction priced here.",
+      "data_boundary": "Queries go to Tavily. Retention and training terms for this API plan were not verified.",
+      "source": "https://docs.tavily.com/documentation/api-credits.md"
+    },
+    "brave": {
+      "id": "brave-search",
+      "name": "Brave Search API",
+      "plan": "Search, prepaid",
+      "rate": { "usd_mills": 5000, "units": 1000, "unit_label": "requests" },
+      "terms": "Before monthly Search credits. Covers query-based web search or LLM Context, not arbitrary known-URL extraction; Answers has separate pricing. A card is required to activate.",
+      "data_boundary": "Brave prohibits retention of ordinary Search API results; ask Brave about custom storage or training terms. Brave does not grant rights to third-party pages.",
+      "source": "https://brave.com/search/api/#plans",
+      "policy_source": "https://api-dashboard.search.brave.com/documentation/resources/help-feedback"
+    }
+  },
+  "extraction": {
+    "exa": {
+      "id": "exa-contents",
+      "name": "Exa Contents",
+      "plan": "Standalone Contents, Developer pay-as-you-go rate",
+      "rate": { "usd_mills": 1000, "units": 1000, "unit_label": "pages per content type" },
+      "terms": "Before free credits. One text view per known public URL in the workload; requesting highlights as well counts as another view. Generated summaries are not modeled.",
+      "data_boundary": "URLs go to Exa. Exa documents team-level zero data retention for Contents on Growth and Enterprise, not the Developer plan shown; Developer retention and training details were not verified.",
+      "source": "https://exa.ai/docs/admin/pricing.md",
+      "policy_source": "https://exa.ai/docs/admin/security/zero-data-retention.md"
+    },
+    "tavily": {
+      "id": "tavily-basic-extract",
+      "name": "Tavily Basic Extract",
+      "plan": "Basic extraction, pay-as-you-go rate",
+      "rate": { "usd_mills": 8, "units": 5, "unit_label": "successful pages" },
+      "terms": "Before free credits. Basic extraction uses one credit per five successful known-URL extractions; failures are unbilled. This is not a per-page or independently rounded per-call quote.",
+      "data_boundary": "URLs go to Tavily. Retention and training terms for this API plan were not verified.",
+      "source": "https://docs.tavily.com/documentation/api-credits.md"
+    },
+    "firecrawl": {
+      "id": "firecrawl-scrape",
+      "name": "Firecrawl Scrape",
+      "plan": "Free or paid Hobby (monthly)",
+      "rate": {
+        "credits_per_basic_page": 1,
+        "free_monthly_credits": 1000,
+        "hobby_monthly_usd_mills": 19000,
+        "hobby_monthly_credits": 5000,
+        "hobby_top_up_usd_mills": 5000,
+        "hobby_top_up_credits": 1000
+      },
+      "terms": "Basic HTML scrape only. Search and scraping share the plan balance; free and paid allowances are alternatives. Extra credits require a paid plan, and advanced scrape modes can cost more.",
+      "data_boundary": "URLs and scraped content are processed by Firecrawl. Its pricing page limits zero retention of scraped content to approved Enterprise use cases; retention on Free or Hobby was not verified.",
+      "source": "https://www.firecrawl.dev/pricing.md"
+    }
+  }
+}

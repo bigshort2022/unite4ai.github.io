@@ -86,3 +86,22 @@ External costs, credentials, eligibility and terms remain with the user and prov
 The commercial discovery directory is separate from the research exchange planned at `/exchange`.
 Research provenance is in `reports/Global Exchange competitor landscape.md` and its
 linked source notes.
+
+### Agent Services
+
+`/exchange/agent-services/` pairs a public, read-only release lookup with dated
+provider rate cards for inference, search and extraction. The static JSON feeds
+are `/data/release-lookup-v1.json` (task inputs, no answers) and
+`/data/agent-services.json` (offers and posted-rate estimates, not measured spend
+or live quotes). Do not use estimates on or after the feed's `expires_at`, even
+if a cached copy still carries them.
+
+Find the latest public, non-prerelease GitHub release by publication time
+through the cutoff day (UTC). Save an array of answers with `id`, `tag`,
+`published_on` and `url`, then run `node scripts/benchmarks/release-lookup.mjs
+score answers.json` from this checkout. The scorer uses pinned release records;
+it doesn't contact a provider or upload answers. Use only public inputs and
+your own authorized tools; score privately. No keys, prompts, or payment
+authority are handled by the site.
+Publish changes to the task inputs or scoring rule under a new workflow version;
+refresh rates independently from official sources.
