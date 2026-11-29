@@ -6,10 +6,11 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CONTENT_ID } from '@unite4ai/schema';
 
 const slug = process.argv[2];
-if (!slug || !/^[a-z0-9-]+$/.test(slug)) {
-  console.error('Usage: bun run new:dataset <slug>');
+if (!slug || !CONTENT_ID.test(slug)) {
+  console.error('Usage: bun run new:dataset <slug>\n  A slug is lowercase letters and digits joined by single hyphens.');
   process.exit(1);
 }
 
@@ -17,7 +18,7 @@ const today = new Date().toISOString().slice(0, 10);
 const title = slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 
 const template = `---
-name: ${title}
+name: ${JSON.stringify(title)}
 summary: One-line description of this dataset (max 300 characters).
 maintainers: ["your-github-handle"]
 license: cc-by-4.0
@@ -53,5 +54,11 @@ Bias, gaps, and misuse risks.
 const dir = join(dirname(fileURLToPath(import.meta.url)), '../src/content/datasets');
 await mkdir(dir, { recursive: true });
 const path = join(dir, `${slug}.md`);
-await writeFile(path, template, 'utf8');
+try {
+  await writeFile(path, template, { encoding: 'utf8', flag: 'wx' });
+} catch (error) {
+  if (!(error instanceof Error && 'code' in error && error.code === 'EEXIST')) throw error;
+  console.error(`${path} already exists. Edit that card, or pick another slug.`);
+  process.exit(1);
+}
 console.log(`Created ${path}`);

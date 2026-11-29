@@ -12,10 +12,12 @@ const errors: string[] = [];
 const warnings: string[] = [];
 const verified: string[] = [];
 
+interface Declared { url?: unknown; sha256?: unknown }
+
 async function verifyFile(dir: string) {
   let files: string[] = [];
   try {
-    files = await readdir(join(ROOT, dir));
+    files = await readdir(join(ROOT, dir), { recursive: true });
   } catch {
     return;
   }
@@ -23,21 +25,31 @@ async function verifyFile(dir: string) {
   for (const f of files.filter((x) => /\.mdx?$/.test(x))) {
     const rel = `${dir}/${f}`;
     const raw = await readFile(join(ROOT, dir, f), 'utf8');
-    const artifacts = [...raw.matchAll(/-\s+kind:\s+\w+\s*\n\s+url:\s+(\S+)\s*\n(?:\s+sha256:\s+([a-f0-9]{64}))?/g)];
+    const head = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
+    if (!head) continue;
+    // Read as data, so every YAML spelling of a checksum (quoted, any key order, flow style) is checked.
+    const data = Bun.YAML.parse(head) as { artifacts?: unknown; eval_bundle?: Declared } | null;
+    const declared: Array<Declared | undefined> = [
+      ...(Array.isArray(data?.artifacts) ? data.artifacts : []),
+      data?.eval_bundle,
+    ];
 
-    for (const [, url, expectedHash] of artifacts) {
-      if (!expectedHash) continue;
+    for (const entry of declared) {
+      if (typeof entry?.url !== 'string' || typeof entry.sha256 !== 'string') continue;
+      const { url, sha256: expectedHash } = entry;
       try {
-        const response = await fetch(url.replace(/['"]/g, ''), {
-          signal: AbortSignal.timeout(30_000),
+        const response = await fetch(url, {
+          signal: AbortSignal.timeout(10 * 60_000),
           redirect: 'follow',
         });
-        if (!response.ok) {
+        if (!response.ok || !response.body) {
           warnings.push(`${rel}: could not fetch ${url} (${response.status}) — skipping verify`);
           continue;
         }
-        const buffer = Buffer.from(await response.arrayBuffer());
-        const hash = createHash('sha256').update(buffer).digest('hex');
+        // Hashed as it streams: weight files do not fit in memory.
+        const digest = createHash('sha256');
+        for await (const chunk of response.body) digest.update(chunk);
+        const hash = digest.digest('hex');
         if (hash !== expectedHash) {
           errors.push(`${rel}: sha256 mismatch for ${url}\n    expected ${expectedHash}\n    got      ${hash}`);
         } else {
@@ -59,14 +71,12 @@ if (warnings.length) {
   warnings.forEach((w) => console.log(`  ! ${w}`));
 }
 
-if (verified.length) {
-  console.log(`\n\x1b[32m✓ Verified ${verified.length} artifact checksum(s)\x1b[0m`);
-}
-
 if (errors.length) {
   console.error('\n\x1b[31mArtifact verification failed\x1b[0m\n');
   errors.forEach((e) => console.error(`  ✗ ${e}`));
   process.exit(1);
 }
 
-console.log('\n\x1b[32m✓ Artifact verification passed\x1b[0m\n');
+console.log(verified.length
+  ? `\n\x1b[32m✓ Verified ${verified.length} artifact checksum(s)\x1b[0m\n`
+  : '\nNo artifact checksum was verified: none is declared, or none could be fetched.\n');

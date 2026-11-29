@@ -22,13 +22,24 @@ type Item = (typeof items)[number];
 const byId = new Map<string, Item>(items.map((i) => [i.entry.id, i]));
 const roots: Item[] = [];
 
-for (const item of items) {
-  const parentId = item.entry.data.parent;
-  if (parentId && byId.has(parentId)) {
-    byId.get(parentId)!.children.push(item);
-  } else {
-    roots.push(item);
+/** Replies render one level deep, so a reply to a reply joins its top-level ancestor's thread. */
+function threadRoot(item: Item): Item | null {
+  const seen = new Set<Item>([item]);
+  let current = item;
+  while (current.entry.data.parent) {
+    const parent = byId.get(current.entry.data.parent);
+    if (!parent) break;
+    if (seen.has(parent)) return null;
+    seen.add(parent);
+    current = parent;
   }
+  return current === item ? null : current;
+}
+
+for (const item of items) {
+  const root = threadRoot(item);
+  if (root) root.children.push(item);
+  else roots.push(item);
 }
 
 roots.sort((a, b) => b.entry.data.recommends - a.entry.data.recommends
@@ -44,6 +55,8 @@ function formatWhen(d: Date) {
     year: 'numeric',
     hour: 'numeric',
     minute: '2-digit',
+    timeZone: 'UTC',
+    timeZoneName: 'short',
   });
 }
 

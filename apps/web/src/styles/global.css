@@ -23,6 +23,9 @@
   --u-ok: #43d18b;
   --u-warn: #f7b955;
   --u-bad: #ff6b6b;
+  /* Aliases component styles use; they follow whichever theme sets the colours above. */
+  --u-line: var(--u-border);
+  --u-accent: var(--u-blue);
 
   --u-radius: 14px;
   --u-radius-sm: 8px;
