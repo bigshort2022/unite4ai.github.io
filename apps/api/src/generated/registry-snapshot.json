@@ -1,44 +1,143 @@
 {
-  "generated_at": "2026-08-31T09:43:24.197Z",
+  "generated_at": "2026-11-29T09:53:33.825Z",
   "models": [
+    {
+      "id": "qwen3-8-27b",
+      "name": "Qwen3.8-27B",
+      "summary": "Open-weight 27B model from the Qwen team. The upstream weights and the MLX Community 4-bit conversion are both published under Apache-2.0.",
+      "license": "apache-2.0",
+      "maintainers": [
+        "Qwen"
+      ],
+      "openness": {
+        "weights": "open",
+        "training_data": "closed",
+        "training_code": "closed",
+        "evaluation": "partial"
+      },
+      "openness_score": 35,
+      "artifacts": [
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/Qwen/Qwen3.8-27B"
+        },
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/mlx-community/Qwen3.8-27B-4bit"
+        }
+      ],
+      "inference": {
+        "protocol": "http",
+        "run_local_guide": "/school/run-open-weights"
+      },
+      "tasks": [
+        "text-generation"
+      ],
+      "domains": [],
+      "sdg_alignment": [],
+      "community_led": false,
+      "featured": false,
+      "updated": "2026-11-23"
+    },
+    {
+      "id": "qwen3-4b-instruct-2507",
+      "name": "Qwen3-4B-Instruct-2507",
+      "summary": "Open-weight 4B-parameter text model from the Qwen team, an update of Qwen3-4B that runs in non-thinking mode only. Apache-2.0 weights; training data and training code are not published.",
+      "license": "apache-2.0",
+      "maintainers": [
+        "Qwen"
+      ],
+      "openness": {
+        "weights": "open",
+        "training_data": "closed",
+        "training_code": "closed",
+        "evaluation": "partial"
+      },
+      "openness_score": 35,
+      "artifacts": [
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+        },
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit"
+        }
+      ],
+      "inference": {
+        "protocol": "vllm",
+        "run_local_guide": "/school/run-open-weights"
+      },
+      "tasks": [
+        "text-generation"
+      ],
+      "domains": [],
+      "sdg_alignment": [],
+      "community_led": false,
+      "featured": false,
+      "updated": "2026-11-15"
+    },
+    {
+      "id": "qwen3-6-35b-a3b",
+      "name": "Qwen3.6-35B-A3B",
+      "summary": "Open-weight multimodal language model from the Qwen team with 35B parameters in total and about 3B active per token (mixture of experts). Apache-2.0 weights; training data and training code are not published.",
+      "license": "apache-2.0",
+      "maintainers": [
+        "Qwen"
+      ],
+      "openness": {
+        "weights": "open",
+        "training_data": "closed",
+        "training_code": "closed",
+        "evaluation": "partial"
+      },
+      "openness_score": 35,
+      "artifacts": [
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+        },
+        {
+          "kind": "weights",
+          "url": "https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit-DWQ"
+        }
+      ],
+      "inference": {
+        "protocol": "vllm",
+        "run_local_guide": "/school/run-open-weights"
+      },
+      "tasks": [
+        "text-generation",
+        "image-text-to-text"
+      ],
+      "domains": [],
+      "sdg_alignment": [],
+      "community_led": false,
+      "featured": false,
+      "updated": "2026-11-14"
+    },
     {
       "id": "darsy-xray-analysis",
       "name": "Darsy X-Ray Analysis",
-      "summary": "Multimodal generative AI for radiological analysis — detection, anatomical segmentation, and GAN-based image enhancement, trained with federated learning.",
+      "summary": "Unreleased concept for federated learning in medical imaging. This placeholder card does not document a model release, runnable demo, or clinical evaluation.",
       "license": "apache-2.0",
       "maintainers": [
         "unite4ai-team"
       ],
       "openness": {
-        "weights": "open",
-        "training_data": "documented",
-        "training_code": "open",
-        "evaluation": "open"
+        "weights": "closed",
+        "training_data": "closed",
+        "training_code": "closed",
+        "evaluation": "closed"
       },
-      "openness_score": 93,
+      "openness_score": 0,
       "artifacts": [
         {
           "kind": "paper",
           "url": "https://www.jacr.org/article/S1546-1440(22)00404-4/fulltext"
-        },
-        {
-          "kind": "demo",
-          "url": "https://github.com/unite4ai/unite4ai.github.io"
-        },
-        {
-          "kind": "code",
-          "url": "https://github.com/unite4ai/unite4ai.github.io"
         }
       ],
-      "inference": {
-        "protocol": "ollama",
-        "run_local_guide": "/school/run-open-weights"
-      },
-      "tasks": [
-        "image-segmentation",
-        "image-classification",
-        "anomaly-detection"
-      ],
+      "tasks": [],
       "domains": [
         "healthcare",
         "medical-imaging"
@@ -47,7 +146,7 @@
         3
       ],
       "community_led": false,
-      "featured": true,
+      "featured": false,
       "updated": "2026-08-01"
     }
   ],
