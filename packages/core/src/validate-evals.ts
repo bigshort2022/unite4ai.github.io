@@ -236,8 +236,8 @@ export async function validateEvals(
     let json: unknown;
     try {
       json = JSON.parse(await readFile(path, 'utf8'));
-    } catch {
-      errors.push(`${rel}: not valid JSON`);
+    } catch (error) {
+      errors.push(`${rel}: not valid JSON (${error instanceof Error ? error.message : String(error)})`);
       continue;
     }
     const parsed = evalResultSchema.safeParse(json);

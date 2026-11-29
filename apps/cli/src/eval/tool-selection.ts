@@ -127,7 +127,7 @@ function matches(answer: Record<string, unknown>, item: ToolItem): boolean {
   const { properties } = (item.tools.find((tool) => tool.name === item.expected.tool) as ToolDefinition).parameters;
   if (Object.keys(given).some((name) => !Object.hasOwn(properties, name))) return false;
   return Object.entries(properties).every(([name, schema]) => {
-    const expected = item.expected.arguments[name];
+    const expected = Object.hasOwn(item.expected.arguments, name) ? item.expected.arguments[name] : undefined;
     if (expected !== undefined) return Object.hasOwn(given, name) && same(schema, given[name], expected);
     return !Object.hasOwn(given, name) || (schema.default !== undefined && same(schema, given[name], schema.default));
   });

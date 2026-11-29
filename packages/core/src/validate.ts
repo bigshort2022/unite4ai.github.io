@@ -1,4 +1,4 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { OPEN_LICENSE_SET, OPEN_WASHED } from '@unite4ai/schema';
 import { validateEvals } from './validate-evals.ts';
@@ -36,6 +36,10 @@ const unquote = (v = '') => v.replace(/^["']|["']$/g, '').trim();
 export async function validateContent(contentRoot: string): Promise<ValidateResult> {
   const errors: string[] = [];
   const warnings: string[] = [];
+  // Every check below treats a missing collection as empty; a missing root must not pass that way.
+  if (!(await stat(contentRoot).catch(() => null))?.isDirectory()) {
+    return { errors: [`${contentRoot}: content directory not found`], warnings };
+  }
 
   async function checkDir(dir: string, checks: (fm: Record<string, string>, rel: string, raw: string) => void) {
     let files: string[] = [];
@@ -54,18 +58,22 @@ export async function validateContent(contentRoot: string): Promise<ValidateResu
   }
 
   const licenseCheck = (fm: Record<string, string>, rel: string) => {
-    const lic = unquote(fm.license || '').toLowerCase();
+    // The schema's license enum is case-sensitive, so the allowlist test is too.
+    const lic = unquote(fm.license || '');
     if (!lic) {
       errors.push(`${rel}: missing "license"`);
       return;
     }
-    if (OPEN_WASHED[lic]) {
-      errors.push(`${rel}: license "${lic}" is not open. ${OPEN_WASHED[lic]}`);
+    const id = lic.toLowerCase();
+    if (Object.hasOwn(OPEN_WASHED, id)) {
+      errors.push(`${rel}: license "${lic}" is not open. ${OPEN_WASHED[id]}`);
     } else if (!OPEN_LICENSE_SET.has(lic)) {
       errors.push(
         `${rel}: license "${lic}" is not on the allowlist.\n` +
         `    Allowed: ${[...OPEN_LICENSE_SET].join(', ')}\n` +
-        `    If this license is genuinely open, propose adding it in a separate PR.`,
+        (OPEN_LICENSE_SET.has(id)
+          ? `    License ids are lowercase: write "${id}".`
+          : `    If this license is genuinely open, propose adding it in a separate PR.`),
       );
     }
   };
@@ -82,12 +90,14 @@ export async function validateContent(contentRoot: string): Promise<ValidateResu
     for (const axis of ['weights:', 'training_data:', 'training_code:', 'evaluation:']) {
       if (!raw.includes(axis)) errors.push(`${rel}: openness axis "${axis.replace(':', '')}" not declared`);
     }
-    for (const [, hash] of raw.matchAll(/sha256:\s*["']?([^"'\s]+)/g)) {
+    // Checksums live in the frontmatter; the body may mention "sha256:" in prose.
+    const head = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+    for (const [, hash] of head.matchAll(/sha256:\s*["']?([^"'\s]+)/g)) {
       if (!/^[a-f0-9]{64}$/.test(hash)) errors.push(`${rel}: sha256 "${hash}" is not a valid 64-char hex digest`);
     }
     if (!/##\s/.test(raw)) warnings.push(`${rel}: card body has no sections — reviewers will ask for more detail`);
     const hasWeightArtifact = /kind:\s+weights/m.test(raw);
-    const hasSha256 = /sha256:\s+[a-f0-9]{64}/m.test(raw);
+    const hasSha256 = /sha256:\s+["']?[a-f0-9]{64}/.test(head);
     if (hasWeightArtifact && !hasSha256) {
       warnings.push(`${rel}: weight artifact listed without sha256 — add a checksum for verifiable outputs`);
     }

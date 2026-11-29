@@ -315,7 +315,7 @@ function lockTranscript(path: string): () => void {
     if (!(error instanceof Error && 'code' in error && error.code === 'EEXIST')) throw error;
     const holder = Number(readFileSync(path, 'utf8'));
     if (Number.isInteger(holder) && holder > 0 && isRunning(holder)) {
-      throw new Error(`another run of this configuration is active (pid ${holder})`);
+      throw new Error(`another run of this configuration is active (pid ${holder}); if that process is not an eval run, delete ${path}`);
     }
     writeFileSync(path, String(process.pid));
   }
