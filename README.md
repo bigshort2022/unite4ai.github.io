@@ -105,3 +105,8 @@ your own authorized tools; score privately. No keys, prompts, or payment
 authority are handled by the site.
 Publish changes to the task inputs or scoring rule under a new workflow version;
 refresh rates independently from official sources.
+
+The measured 4B comparison on `/exchange/agent-services/#release-lookup-comparison`
+uses the redacted receipt at `/data/release-lookup-v1-pilot.json`. It records case
+outcomes, timing, and setup for a paired same-operator pilot, not provider
+performance or paid usage. The raw transcripts are private.
