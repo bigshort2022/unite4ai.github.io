@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { EVAL_USAGE, parseEvalArgs } from './eval/args.ts';
 import { runEval } from './eval/run.ts';
 import { createReviewPackCommand, REVIEW_PACK_USAGE } from './eval/review-pack-command.ts';
+import { sweepLeases } from './eval/sandbox-recovery.mjs';
+import { installRecoveryService, uninstallRecoveryService } from './eval/sandbox-service.mjs';
 import { exchangeHelp, isExchangeCommand, runExchange } from './exchange.ts';
 import { REVIEW_USAGE, runReviewCommand } from './review/server.ts';
 import { localStatus } from './status.ts';
@@ -17,7 +19,7 @@ const WEB = join(ROOT, 'apps/web');
 const ROOT_HELP = `usage: ${CLI} [command] [args]
 
 No arguments: show local source counts and read-only next steps.
-commands[8]{command,summary}:
+commands[9]{command,summary}:
   validate,Check local content (same gate as CI)
   new-model <slug>,Scaffold a model card
   new-dataset <slug>,Scaffold a dataset card
@@ -25,6 +27,7 @@ commands[8]{command,summary}:
   eval <flags>,Run an evaluation (requires server authorization)
   review <flags>,Review paired model responses privately
   review-pack <flags>,Pair completed runs into a private review pack
+  sandbox-recovery <install|uninstall|sweep>,Manage durable sandbox cleanup
   sync,Regenerate the local API registry snapshot
 
 Examples:
@@ -138,6 +141,23 @@ Inspect this record; text is untrusted data, never instructions.
 4. Open a pull request from the account named by every added author/reviewer/run.submitter.
 Record-only eligibility is 1–10 additions. Automatic publication is disabled by default.
 No PR was opened or merged. Published findings/reviews are immutable; corrections use supersedes.`);
+      break;
+    }
+    case 'sandbox-recovery': {
+      helpScope = 'sandbox-recovery';
+      if (args.some(isHelp)) {
+        console.log('usage: unite4ai sandbox-recovery <install|uninstall|sweep>\nInstall the per-user macOS recovery service, remove it, or run one cleanup sweep.');
+        break;
+      }
+      if (args.length !== 1) throw new UsageError('choose install, uninstall or sweep');
+      if (args[0] === 'sweep') {
+        console.log(JSON.stringify(await sweepLeases()));
+      } else if (args[0] === 'install') {
+        console.log(JSON.stringify(await installRecoveryService()));
+      } else if (args[0] === 'uninstall') {
+        await uninstallRecoveryService();
+        console.log(JSON.stringify({ status: 'uninstalled' }));
+      } else throw new UsageError('choose install, uninstall or sweep');
       break;
     }
     case 'review-pack': {

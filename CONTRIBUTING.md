@@ -197,10 +197,15 @@ contributors must check that separately. Never train or tune on held-out prompts
 image and timeout shown in `eval --help`, backed by an owner-approved disposable Linux
 environment. The pinned image must provide `python3` and `/usr/bin/timeout`. A container
 watchdog and automatic removal limit running code if the supervising CLI exits unexpectedly.
-An independent guard also retries removal by the unique container name if the supervisor
-dies before startup. This is bounded, best-effort cleanup: a host reboot, guard failure,
-unavailable daemon or delayed create can still leave a stopped container; inspect the
-disposable backend before disposing of it.
+Every sandbox also has a durable private recovery lease. On macOS, install the per-user
+LaunchAgent with `bun apps/cli/src/index.ts sandbox-recovery install`; it runs at login
+and every 60 seconds. Use `sandbox-recovery sweep` for an immediate pass or
+`sandbox-recovery uninstall` to remove the agent. A pass deletes only a dead owner's
+container whose recorded daemon, name and ownership label match. Unavailable daemons,
+PID reuse and unmatched or not-yet-created containers are deferred; missing-container
+leases are retained because an in-flight create could still arrive. Recovery resumes
+after the user logs in and the same daemon becomes available. It cannot run while the
+host or daemon is down, and removing the service stops automatic retries.
 It checks isolation and never falls back to host execution; containers are
 not a complete hostile-code boundary. `long-context-v1` requires an explicitly pinned
 trusted tokenizer and declared usable capacity; the contributor is responsible for

@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { createLease, retireLease } from './sandbox-recovery.mjs';
 
 export interface CodeTest {
   args: unknown[];
@@ -16,6 +17,8 @@ export interface SandboxOptions {
   code: string;
   tests: CodeTest[];
   timeoutMs: number;
+  /** Override only for isolated fixture workspaces. */
+  recoveryDir?: string;
 }
 
 const PYTHON = `import json,sys\np=json.load(sys.stdin)\ng={}\nexec(compile(p['code'],'<candidate>','exec'),g)\nresult=g[p['functionName']](*p['args'])\nprint(json.dumps(result,allow_nan=False,separators=(',',':')))\n`;
@@ -50,8 +53,8 @@ async function dockerCommand(binary: string, args: string[], timeoutMs: number, 
 }
 
 /** Keep a separate cleanup process alive if this supervisor is killed mid-create. */
-async function cleanupGuard(docker: string, endpoint: string, name: string) {
-  const child = spawn(process.execPath, [fileURLToPath(new URL('./sandbox-guard.mjs', import.meta.url)), docker, endpoint, name], { stdio: ['pipe', 'pipe', 'ignore'] });
+async function cleanupGuard(leasePath: string) {
+  const child = spawn(process.execPath, [fileURLToPath(new URL('./sandbox-guard.mjs', import.meta.url)), leasePath], { stdio: ['pipe', 'pipe', 'ignore'] });
   child.stdin.on('error', () => {});
   await new Promise<void>((resolve, reject) => {
     child.once('error', reject);
@@ -77,12 +80,16 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
   const watchdogSeconds = Math.ceil(options.timeoutMs / 1000) + 5;
   for (const test of options.tests) {
     if (!Array.isArray(test.args) || !Object.hasOwn(test, 'expected')) throw new Error('invalid sandbox test');
-    const name = `u4ai-eval-${randomBytes(16).toString('hex')}`;
-    const finishGuard = await cleanupGuard(options.docker, options.endpoint, name);
+    const token = randomBytes(16).toString('hex');
+    const name = `u4ai-eval-${token}`;
+    const lease = await createLease({ docker: options.docker, endpoint: options.endpoint, name, token, ownerPid: process.pid }, options.recoveryDir);
+    let finishGuard: (clean: boolean) => void;
+    try { finishGuard = await cleanupGuard(lease.path); }
+    catch (error) { await retireLease(lease.path); throw error; }
     let cleaned = false;
     try {
     const created = await dockerCommand(options.docker, [
-      '--host', options.endpoint, 'create', '-i', '--rm', '--name', name, '--pull=never', '--network=none', '--read-only',
+      '--host', options.endpoint, 'create', '-i', '--rm', '--name', name, '--label', `org.unite4ai.sandbox.owner=${token}`, '--pull=never', '--network=none', '--read-only',
       '--user=65534:65534', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--pids-limit=32',
       '--memory=256m', '--cpus=1', '--tmpfs=/tmp:rw,noexec,nosuid,nodev,size=16m',
       '--entrypoint=/usr/bin/timeout', options.image, '--signal=KILL', `${watchdogSeconds}s`, 'python3', '-I', '-c', PYTHON,
@@ -105,7 +112,7 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
       const config = info.Config;
       if (typeof host !== 'object' || host === null || Array.isArray(host)
           || typeof config !== 'object' || config === null || Array.isArray(config) || !Array.isArray(info.Mounts)
-          || !('Image' in config) || !('User' in config) || !('Entrypoint' in config) || !('Cmd' in config)
+          || !('Image' in config) || !('User' in config) || !('Entrypoint' in config) || !('Cmd' in config) || !('Labels' in config)
           || !('NetworkMode' in host) || !('ReadonlyRootfs' in host) || !('Privileged' in host)
           || !('PidMode' in host) || !('IpcMode' in host) || !('Memory' in host) || !('NanoCpus' in host)
           || !('PidsLimit' in host) || !('CapDrop' in host) || !('SecurityOpt' in host) || !('Binds' in host) || !('Tmpfs' in host) || !('AutoRemove' in host)
@@ -114,6 +121,10 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
           || !(host.Binds === null || Array.isArray(host.Binds))
           || typeof host.Tmpfs !== 'object' || host.Tmpfs === null || Array.isArray(host.Tmpfs) || !('/tmp' in host.Tmpfs)) {
         throw new Error('invalid sandbox inspection');
+      }
+      if (typeof config.Labels !== 'object' || config.Labels === null || Array.isArray(config.Labels)
+          || !('org.unite4ai.sandbox.owner' in config.Labels) || config.Labels['org.unite4ai.sandbox.owner'] !== token) {
+        throw new Error('sandbox ownership could not be verified');
       }
       if (info.Id !== id || config.Image !== options.image || config.User !== '65534:65534'
           || JSON.stringify(config.Entrypoint) !== JSON.stringify(['/usr/bin/timeout'])
@@ -141,7 +152,8 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
       cleaned = true;
     }
     } finally {
-      finishGuard(cleaned);
+      try { if (cleaned) await retireLease(lease.path); }
+      finally { finishGuard(cleaned); }
     }
   }
   return { outcome: 'pass', output_sha256: outputHash.digest('hex'), sandbox_image: options.image };
