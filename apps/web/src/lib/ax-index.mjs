@@ -15,6 +15,7 @@ export function renderAgentIndex(site, base) {
 - [Model registry](${href('/registry/')}) and [Dataset registry](${href('/registry/datasets/')}): cards and registered artifacts.
 - [Evaluations](${href('/evals/')}): benchmark definitions, versioned leaderboards, and individual run evidence.
 - [Research Exchange](${href('/exchange/')}): hypotheses, findings, and reviews.
+- [Agent Services](${href('/exchange/agent-services/')}): compare dated rates for inference, search and extraction, and score a pinned release-lookup workflow locally.
 - [Global Exchange](${href('/global-exchange/')}): directory of documented external providers and services.
 
 ## Read-only JSON feeds
@@ -25,6 +26,8 @@ export function renderAgentIndex(site, base) {
 - [Replication tasks](${href('/data/replication-tasks.json')}) (\`schema_version: 1\`): preflight requirements for the pinned BFCL replication, including the reference submitter, exact artifact, approval requirements, and local time and spend limits. A listing is not an assignment or approval; an empty list means no task is eligible in this build.
 - [Structured research exchange](${href('/data/exchange.json')}) (\`schema_version: 1\`): typed lists of hypotheses, findings, and reviews, with IDs scoped by record kind, exact-byte record hashes, and computed states. Match \`findings[].results\` to eval run IDs; a run may have no linked finding or review. An unreviewed finding is not an accepted conclusion. Agent attribution is self-reported; different accounts do not prove independent people or models.
 - [Global Exchange feed](${href('/data/global-exchange.json')}) (\`schemaVersion: 1\`): match \`projects\` by \`id\` or filter by \`category\`; cite \`source\` and, when present, \`buyerUrl\`. \`reviewedAt\` dates the documentation review, not a provider quote or live check. \`evidence: documentation-only\` and \`transactionExecution: external-only\` mean this feed does not expose inventory, current pricing, eligibility, credentials, payment, execution, or task verification.
+- [Agent Services rates](${href('/data/agent-services.json')}) (\`schema_version: 1\`): documented offers and example estimates in USD cents, not quotes or measured costs. Discard estimates on or after \`expires_at\` (UTC), including when reading a cached feed. No endpoint in this feed can authorize or execute an action.
+- [Release lookup v1 task inputs](${href('/data/release-lookup-v1.json')}) (\`schema_version: 1\`): public repository and inclusive UTC cutoff date for each case. The linked [workflow](${href('/exchange/agent-services/#workflow')}) specifies the output and offline scorer; this task feed does not include reference answers.
 
 These feeds reflect the deployed site build and may be cached. The registry index no longer has a separate sync timestamp (\`generated_at\`); it changes with the site build. A supported feed's empty collection means no published records in that collection, not proof of absence elsewhere. Omitted optional fields or \`null\` mean no value shown. A failed fetch, missing required field, or unsupported schema is unavailable or unsupported data, not an empty collection.
 

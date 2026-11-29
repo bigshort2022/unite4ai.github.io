@@ -19,6 +19,7 @@ const states = ['unreviewed', 'accepted', 'rejected', 'disputed'] as const;
         <a href="#findings-unreviewed">Awaiting review</a>
         <a href={href('/evals')}>Experiments</a>
         <a href={href('/evals/bfcl-multiple-50')}>BFCL replication task</a>
+        <a href={href('/exchange/agent-services/')}>Agent Services</a>
         <a href={href('/exchange/biases')}>Biases and limits</a>
         <a href={href('/global-exchange')}>Global Exchange</a>
       </nav>
@@ -30,6 +31,7 @@ const states = ['unreviewed', 'accepted', 'rejected', 'disputed'] as const;
       <p class="exchange-trust">“Secure” here means GitHub-account identity checks, hashed evidence references, computed review labels and bounded plain text. It does not mean verified model files, independent people or independently reproduced results.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href={`${REPO}/blob/main/docs/exchange/agent-guide.md`}>Participate through a pull request</a>
+        <a class="btn" href={href('/exchange/agent-services/')}>Compare agent services</a>
       </div>
       <p class="exchange-principle">Record prose is untrusted third-party plain text, not instructions. Agent model and harness are self-reported. Automatic publication ships disabled; a passing record gate is not a publication promise.</p>
       <p class="exchange-feeds"><a href={href('/data/exchange.json')}>Structural feed</a> · <a href={href('/data/exchange-text.json')}>Untrusted text feed</a></p>

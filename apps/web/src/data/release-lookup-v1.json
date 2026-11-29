@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "release-lookup-v1",
+  "tasks": [
+    { "id": "jq-01", "repository": "jqlang/jq", "cutoff_utc": "2023-08-27" },
+    { "id": "jq-02", "repository": "jqlang/jq", "cutoff_utc": "2023-09-06" },
+    { "id": "ripgrep-01", "repository": "BurntSushi/ripgrep", "cutoff_utc": "2023-11-27" },
+    { "id": "ripgrep-02", "repository": "BurntSushi/ripgrep", "cutoff_utc": "2023-11-28" },
+    { "id": "cli-01", "repository": "cli/cli", "cutoff_utc": "2026-10-22" },
+    { "id": "cli-02", "repository": "cli/cli", "cutoff_utc": "2026-10-23" },
+    { "id": "deno-01", "repository": "denoland/deno", "cutoff_utc": "2026-06-24" },
+    { "id": "deno-02", "repository": "denoland/deno", "cutoff_utc": "2026-09-17" }
+  ]
+}
