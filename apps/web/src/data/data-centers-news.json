@@ -1,7 +1,7 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-11-27",
+      "asOf": "2026-11-30",
       "items": [
         {
           "title": "Google, Blue Origin Plan Orbital AI Compute Test",
@@ -46,52 +46,52 @@
       ]
     },
     "dcd": {
-      "asOf": "2026-11-27",
+      "asOf": "2026-11-30",
       "items": [
         {
-          "title": "Nvidia backs startup developing chiller-free data center cooling system",
-          "url": "https://www.datacenterdynamics.com/en/news/nvidia-backs-startup-developing-chiller-free-data-center-cooling-system/",
-          "date": "2026-11-26T17:07:51.000Z"
+          "title": "CloudPe launches cloud region in Noida, India",
+          "url": "https://www.datacenterdynamics.com/en/news/cloudpe-launches-cloud-region-in-noida-india/",
+          "date": "2026-11-29T18:00:33.000Z"
         },
         {
-          "title": "RBC Signals secures $10m investment from national security-focused private investor",
-          "url": "https://www.datacenterdynamics.com/en/news/rbc-signals-secures-10m-investment-from-national-security-focused-private-investor/",
-          "date": "2026-11-26T15:00:41.000Z"
+          "title": "Telco Play launches standalone 5G network in Poland",
+          "url": "https://www.datacenterdynamics.com/en/news/telco-play-launches-standalone-5g-network-in-poland/",
+          "date": "2026-11-29T12:00:43.000Z"
         },
         {
-          "title": "University of Augsburg breaks ground on data center at Augsburg Innovation Park, Germany",
-          "url": "https://www.datacenterdynamics.com/en/news/university-of-augsburg-breaks-ground-on-new-data-center-at-augsburg-innovation-park-germany/",
-          "date": "2026-11-26T14:50:00.000Z"
+          "title": "AI data center developer Lian plans $500m IPO in London, UK",
+          "url": "https://www.datacenterdynamics.com/en/news/ai-data-center-developer-lian-plans-500m-ipo-in-london-uk/",
+          "date": "2026-11-29T06:00:42.000Z"
         },
         {
-          "title": "Pennsylvania police arrest suspects over threats to Olyphant council after controversial data center vote",
-          "url": "https://www.datacenterdynamics.com/en/news/pennsylvania-police-arrest-suspects-over-threats-to-olyphant-council-after-controversial-data-center-vote/",
-          "date": "2026-11-26T14:49:01.000Z"
+          "title": "Construction begins on AI data center for Leipzig University, Germany",
+          "url": "https://www.datacenterdynamics.com/en/news/construction-begins-on-ai-data-center-for-leipzig-university-germany/",
+          "date": "2026-11-28T18:00:42.000Z"
         },
         {
-          "title": "Prologis sells industrial facility to Fluidstack for data center in Pennsylvania",
-          "url": "https://www.datacenterdynamics.com/en/news/prologis-sells-industrial-facility-to-fluidstack-for-data-center-in-pennsylvania/",
-          "date": "2026-11-26T14:30:36.000Z"
+          "title": "Federal state of Vienna, Austria, publishes new data center strategy",
+          "url": "https://www.datacenterdynamics.com/en/news/sebastian-gemkow/",
+          "date": "2026-11-28T12:00:47.000Z"
         },
         {
-          "title": "Nvidia halts server shipments to Malaysia, Singapore, Thailand, and Indonesia in wake of new Dep’t of Commerce export rule - report",
-          "url": "https://www.datacenterdynamics.com/en/news/nvidia-halts-server-shipments-to-malaysia-singapore-thailand-and-indonesia-in-wake-of-new-dept-of-commerce-export-rule-report/",
-          "date": "2026-11-26T14:17:50.000Z"
+          "title": "Spain's NxN acquires hosting and services firm Occentus Networks",
+          "url": "https://www.datacenterdynamics.com/en/news/spains-nxn-acquires-hosting-and-services-firm-occentus-networks/",
+          "date": "2026-11-28T08:00:29.000Z"
         },
         {
-          "title": "Tecto announces TREC1, its first data center in Recife, Brazil",
-          "url": "https://www.datacenterdynamics.com/en/news/tecto-announces-trec1-its-first-data-center-in-recife-and-connects-pernambuco-to-its-operations-in-fortaleza/",
-          "date": "2026-11-26T12:47:36.000Z"
+          "title": "Datlantis pitches underwater data centers powered by offshore wind",
+          "url": "https://www.datacenterdynamics.com/en/news/datlantis-pitches-underwater-data-centers-powered-by-offshore-wind/",
+          "date": "2026-11-27T16:29:32.000Z"
         },
         {
-          "title": "India's state-owned natural gas company seeks investment partner for data center project",
-          "url": "https://www.datacenterdynamics.com/en/news/indias-state-owned-natural-gas-company-seeks-investment-partner-for-data-center-project/",
-          "date": "2026-11-26T12:45:09.000Z"
+          "title": "Prysmian cable-laying ship supports Med Emre vessel in rescue off coast of Ibiza",
+          "url": "https://www.datacenterdynamics.com/en/news/prysmian-cable-laying-ship-supports-med-emre-vessel-in-rescue-off-coast-of-ibiza/",
+          "date": "2026-11-27T16:18:29.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-11-27",
+      "asOf": "2026-11-30",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
