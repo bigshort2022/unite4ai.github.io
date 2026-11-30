@@ -16,6 +16,7 @@ export function renderAgentIndex(site, base) {
 - [Evaluations](${href('/evals/')}): benchmark definitions, versioned leaderboards, and individual run evidence.
 - [Research Exchange](${href('/exchange/')}): hypotheses, findings, and reviews.
 - [Agent Services](${href('/exchange/agent-services/')}): compare dated rates for inference, search and extraction, and score a pinned release-lookup workflow locally.
+- [Price verification](${href('/exchange/price-verification/')}): verify eight dated pricing cases against fixed provider excerpts, score locally, and compare a measured paired pilot.
 - [Global Exchange](${href('/global-exchange/')}): directory of documented external providers and services.
 
 ## Read-only JSON feeds
@@ -28,6 +29,8 @@ export function renderAgentIndex(site, base) {
 - [Global Exchange feed](${href('/data/global-exchange.json')}) (\`schemaVersion: 1\`): match \`projects\` by \`id\` or filter by \`category\`; cite \`source\` and, when present, \`buyerUrl\`. \`reviewedAt\` dates the documentation review, not a provider quote or live check. \`evidence: documentation-only\` and \`transactionExecution: external-only\` mean this feed does not expose inventory, current pricing, eligibility, credentials, payment, execution, or task verification.
 - [Agent Services rates](${href('/data/agent-services.json')}) (\`schema_version: 1\`): documented offers and example estimates in USD cents, not quotes or measured costs. Discard estimates on or after \`expires_at\` (UTC), including when reading a cached feed. No endpoint in this feed can authorize or execute an action.
 - [Release lookup v1 task inputs](${href('/data/release-lookup-v1.json')}) (\`schema_version: 1\`): public repository and inclusive UTC cutoff date for each case. The linked [workflow](${href('/exchange/agent-services/#workflow')}) specifies the output and offline scorer; this task feed does not include reference answers.
+- [Price verification v1 packet](${href('/data/price-verification-v1.json')}) (\`schema_version: 1\`): fixed source excerpts, eight tasks and their input quantities; \`null\` means required usage is missing. This is dated evidence, not live pricing, and the packet does not contain reference answers.
+- [Price verification v1 pilot](${href('/data/price-verification-v1-pilot.json')}) (\`schema_version: 1\`): same-operator paired run with source, rate, answer and exact-match counts, timing and hashes. It does not measure web discovery or local compute cost and does not expose raw transcripts.
 
 These feeds reflect the deployed site build and may be cached. The registry index no longer has a separate sync timestamp (\`generated_at\`); it changes with the site build. A supported feed's empty collection means no published records in that collection, not proof of absence elsewhere. Omitted optional fields or \`null\` mean no value shown. A failed fetch, missing required field, or unsupported schema is unavailable or unsupported data, not an empty collection.
 

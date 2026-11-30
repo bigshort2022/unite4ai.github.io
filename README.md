@@ -110,3 +110,19 @@ The measured 4B comparison on `/exchange/agent-services/#release-lookup-comparis
 uses the redacted receipt at `/data/release-lookup-v1-pilot.json`. It records case
 outcomes, timing, and setup for a paired same-operator pilot, not provider
 performance or paid usage. The raw transcripts are private.
+
+#### Verify an API price
+
+`/exchange/price-verification/` tests pricing evidence, billing units, arithmetic
+and abstention on eight dated Exa, Tavily and Firecrawl cases. The public packet
+at `/data/price-verification-v1.json` contains task questions and paraphrased
+official source excerpts, not the reference answers. These are benchmark
+inputs, not live quotes.
+
+From this checkout, run `node scripts/benchmarks/price-verification.mjs score
+model answers.json` for answers with a model-computed amount, or use `score code
+answers.json` to apply each submitted rate to the case's billable quantity
+locally. The scorer reports citation, rate and final-answer accuracy separately
+from exact matches across all three. It neither fetches sources nor sends answers
+anywhere. The paired 4B pilot's redacted receipt is
+`/data/price-verification-v1-pilot.json`; raw transcripts remain private.
