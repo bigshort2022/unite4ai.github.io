@@ -44,6 +44,11 @@ test('News & Notes is discoverable and links to published articles newest first 
     assert.match(nav ?? '', /href="\/preview\/blog\/?"[^>]*>News &amp; Notes<\/a>/);
     const community = readFileSync(join(out, 'community', 'index.html'), 'utf8').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     assert.match(community ?? '', /href="\/preview\/blog\/?"[^>]*>/);
+    assert.match(nav ?? '', /href="\/preview\/stack\/?"[^>]*>Local<\/a>/);
+    assert.match(nav ?? '', /href="\/preview\/data-centers\/?"[^>]*>Data Centers<\/a>/);
+    assert.match(community ?? '', /href="\/preview\/community\/playground\/?"[^>]*>Playground<\/a>/);
+    assert.match(readFileSync(join(out, 'playground', 'index.html'), 'utf8'), /http-equiv="refresh"[^>]+\/preview\/community\/playground/);
+    assert.match(readFileSync(join(out, 'data-centers', 'index.html'), 'utf8'), /href="\/preview\/policy\/data-centers\/?"/);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

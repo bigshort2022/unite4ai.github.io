@@ -1,0 +1,123 @@
+{
+  "sources": {
+    "dck": {
+      "asOf": "2026-11-27",
+      "items": [
+        {
+          "title": "Google, Blue Origin Plan Orbital AI Compute Test",
+          "url": "https://www.datacenterknowledge.com/edge-data-centers/google-blue-origin-plan-orbital-ai-compute-test",
+          "date": "2026-11-25T15:54:23.000Z"
+        },
+        {
+          "title": "Emerging Alternatives to UPS in Data Centers",
+          "url": "https://www.datacenterknowledge.com/uptime/emerging-alternatives-to-ups-in-data-centers",
+          "date": "2026-11-24T10:00:00.000Z"
+        },
+        {
+          "title": "Study Ties 403 US Data Centers to 25.7M Metric Tons of CO2",
+          "url": "https://www.datacenterknowledge.com/sustainability/study-ties-403-us-data-centers-to-25-7m-metric-tons-of-co2",
+          "date": "2026-11-23T10:00:00.000Z"
+        },
+        {
+          "title": "Melbourne Overtakes Sydney in Australia’s Data Center Pipeline",
+          "url": "https://www.datacenterknowledge.com/data-center-site-selection/melbourne-overtakes-sydney-in-australia-s-data-center-pipeline",
+          "date": "2026-11-20T18:22:22.000Z"
+        },
+        {
+          "title": "How GPUs Are Changing the Colocation vs. Private Data Center Debate",
+          "url": "https://www.datacenterknowledge.com/colocation/how-gpus-are-changing-the-colocation-vs-private-data-center-debate",
+          "date": "2026-11-20T10:00:00.000Z"
+        },
+        {
+          "title": "AI Workloads Hit by Power-Quality Issues at Data Centers",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/ai-workloads-hit-by-power-quality-issues-at-data-centers",
+          "date": "2026-11-19T10:00:00.000Z"
+        },
+        {
+          "title": "Nvidia AI Surge Comes with $118 Billion in Guarantees",
+          "url": "https://www.datacenterknowledge.com/data-center-chips/nvidia-ai-surge-comes-with-118-billion-in-guarantees",
+          "date": "2026-11-18T19:45:36.000Z"
+        },
+        {
+          "title": "Rethinking High-Voltage Commissioning for AI Data Centers",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/rethinking-high-voltage-commissioning-for-ai-data-centers",
+          "date": "2026-11-18T19:33:26.000Z"
+        }
+      ]
+    },
+    "dcd": {
+      "asOf": "2026-11-27",
+      "items": [
+        {
+          "title": "Nvidia backs startup developing chiller-free data center cooling system",
+          "url": "https://www.datacenterdynamics.com/en/news/nvidia-backs-startup-developing-chiller-free-data-center-cooling-system/",
+          "date": "2026-11-26T17:07:51.000Z"
+        },
+        {
+          "title": "RBC Signals secures $10m investment from national security-focused private investor",
+          "url": "https://www.datacenterdynamics.com/en/news/rbc-signals-secures-10m-investment-from-national-security-focused-private-investor/",
+          "date": "2026-11-26T15:00:41.000Z"
+        },
+        {
+          "title": "University of Augsburg breaks ground on data center at Augsburg Innovation Park, Germany",
+          "url": "https://www.datacenterdynamics.com/en/news/university-of-augsburg-breaks-ground-on-new-data-center-at-augsburg-innovation-park-germany/",
+          "date": "2026-11-26T14:50:00.000Z"
+        },
+        {
+          "title": "Pennsylvania police arrest suspects over threats to Olyphant council after controversial data center vote",
+          "url": "https://www.datacenterdynamics.com/en/news/pennsylvania-police-arrest-suspects-over-threats-to-olyphant-council-after-controversial-data-center-vote/",
+          "date": "2026-11-26T14:49:01.000Z"
+        },
+        {
+          "title": "Prologis sells industrial facility to Fluidstack for data center in Pennsylvania",
+          "url": "https://www.datacenterdynamics.com/en/news/prologis-sells-industrial-facility-to-fluidstack-for-data-center-in-pennsylvania/",
+          "date": "2026-11-26T14:30:36.000Z"
+        },
+        {
+          "title": "Nvidia halts server shipments to Malaysia, Singapore, Thailand, and Indonesia in wake of new Dep’t of Commerce export rule - report",
+          "url": "https://www.datacenterdynamics.com/en/news/nvidia-halts-server-shipments-to-malaysia-singapore-thailand-and-indonesia-in-wake-of-new-dept-of-commerce-export-rule-report/",
+          "date": "2026-11-26T14:17:50.000Z"
+        },
+        {
+          "title": "Tecto announces TREC1, its first data center in Recife, Brazil",
+          "url": "https://www.datacenterdynamics.com/en/news/tecto-announces-trec1-its-first-data-center-in-recife-and-connects-pernambuco-to-its-operations-in-fortaleza/",
+          "date": "2026-11-26T12:47:36.000Z"
+        },
+        {
+          "title": "India's state-owned natural gas company seeks investment partner for data center project",
+          "url": "https://www.datacenterdynamics.com/en/news/indias-state-owned-natural-gas-company-seeks-investment-partner-for-data-center-project/",
+          "date": "2026-11-26T12:45:09.000Z"
+        }
+      ]
+    },
+    "federal-register": {
+      "asOf": "2026-11-27",
+      "items": [
+        {
+          "title": "Accelerating Federal Permitting of Data Center Infrastructure",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-28/pdf/2025-14212.pdf",
+          "date": "2025-07-28",
+          "type": "Executive order"
+        },
+        {
+          "title": "NTIA Listening Session on Bolstering Data Center Growth, Resilience and Security",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-17/pdf/2025-11170.pdf",
+          "date": "2025-06-17",
+          "type": "Notice"
+        },
+        {
+          "title": "Expansion of Validated End User Authorization: Data Center Validated End User Authorization",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-10-02/pdf/2024-22587.pdf",
+          "date": "2024-10-02",
+          "type": "Final rule"
+        },
+        {
+          "title": "Request for Comments on Bolstering Data Center Growth, Resilience, and Security",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-04/pdf/2024-19524.pdf",
+          "date": "2024-09-04",
+          "type": "Notice"
+        }
+      ]
+    }
+  }
+}

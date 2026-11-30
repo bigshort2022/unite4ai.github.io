@@ -32,6 +32,20 @@ To check site search locally, build first and then run `bun run preview`. Pagefi
 
 The chooser below the homepage hero links to the hands-on open model lesson, the data center policy guide (`/policy/data-centers`), and ways to contribute or meet the community. The same links are available with JavaScript disabled.
 
+## Data Centers
+
+The [Data Centers hub](https://unite4ai.com/data-centers/) separates publisher headlines
+from court and agency records. Its worldwide map reflects OpenStreetMap coverage, not
+a census. [Playground](https://unite4ai.com/community/playground/) is under Community;
+**Local** is the navigation label for `/stack`.
+
+Builds and PR tests use the checked-in snapshots. To refresh them, run
+`bun scripts/data-centers/refresh-news.mjs` and `bun scripts/data-centers/refresh-map.mjs`
+from the repo root, then submit the updated snapshots in a PR. A failed source retains
+its last good data. There is no scheduled refresh.
+Add curated legal and planning records in `apps/web/src/data/data-centers-records.json`,
+with the primary record link, publication date, jurisdiction, and document type.
+
 ## Coding agents
 
 `bun run agent:setup` prepares the host (Node 24, Bun, both sites' dependencies). `bun run agent:verify` is the acceptance gate: CI's validate/typecheck/build/test commands for the hub, plus the sustainability site's `npm test`, `astro check` and build, which CI does not run. `AGENTS.md` is the repo card models receive. For agents on a locally hosted LLM see [docs/agents/local-llm.md](docs/agents/local-llm.md).

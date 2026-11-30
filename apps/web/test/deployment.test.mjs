@@ -247,12 +247,16 @@ test('home leads with the wordmark and groups navigation under parent pages', as
   ]);
   const nav = text.match(/<nav class="site-nav"[^>]*>(.*?)<\/nav>/)?.[1] ?? '';
   assert.equal([...nav.matchAll(/href="\/exchange"/g)].length, 1);
-  assert.doesNotMatch(nav, /href="\/(?:global-exchange|registry|evals)"/);
-  for (const [parent, child] of [['exchange', 'global-exchange'], ['stack', 'registry'], ['playground', 'evals']]) {
+  assert.match(nav, /href="\/stack">Local<\/a>/);
+  assert.match(nav, /href="\/data-centers">Data Centers<\/a>/);
+  assert.doesNotMatch(nav, /href="\/(?:global-exchange|registry|evals|playground|community\/playground)"/);
+  for (const [parent, child] of [['exchange', 'global-exchange'], ['stack', 'registry'], ['community', 'community/playground'], ['community/playground', 'evals'], ['data-centers', 'policy/data-centers']]) {
     const page = await readFile(new URL(`dist/${parent}/index.html`, ROOT), 'utf8');
     const main = page.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
     assert.match(main, new RegExp(`href="/${child}"`));
   }
+  const previousPlayground = await readFile(new URL('dist/playground/index.html', ROOT), 'utf8');
+  assert.match(previousPlayground, /http-equiv="refresh"[^>]+\/community\/playground/);
   assert.doesNotMatch(nav, /aria-current/);
   const current = async (route) => {
     const page = (await readFile(new URL(`dist${route}/index.html`, ROOT), 'utf8')).replace(/\s+/g, ' ');
@@ -262,12 +266,14 @@ test('home leads with the wordmark and groups navigation under parent pages', as
   for (const [route, expected] of [
     ['/exchange', '/exchange:page'],
     ['/stack', '/stack:page'],
-    ['/playground', '/playground:page'],
+    ['/data-centers', '/data-centers:page'],
+    ['/policy/data-centers', '/data-centers:location'],
+    ['/community/playground', '/community:location'],
     ['/global-exchange', '/exchange:location'],
     ['/registry', '/stack:location'],
     ['/registry/datasets', '/stack:location'],
-    ['/evals', '/playground:location'],
-    ['/evals/gsm8k-200', '/playground:location'],
+    ['/evals', '/community:location'],
+    ['/evals/gsm8k-200', '/community:location'],
   ]) {
     assert.deepEqual(await current(route), [expected], route);
   }
