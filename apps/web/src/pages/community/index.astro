@@ -23,6 +23,7 @@ const posts = (await getCollection('posts')).sort((a, b) => b.data.published.val
       <a class="btn btn-primary" href={`${REPO}/issues`}>Read public issues</a>
       <a class="btn btn-ghost" href={`${REPO}/issues/new?blank=1`}>Sign in on GitHub to post a public issue</a>
       <a class="btn btn-ghost" href={href('/contribute')}>Ways to contribute</a>
+      <a class="btn btn-ghost" href={href('/community/playground')}>Playground</a>
     </div>
 
     <h2 style="margin-top:3rem">Upcoming events</h2>

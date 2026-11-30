@@ -22,15 +22,20 @@ const agentTask = agentPage ? renderAxTask(agentPage, { base, site: Astro.site, 
 
 const nav = [
   { label: 'Exchange', href: '/exchange' },
-  { label: 'Stack', href: '/stack' },
-  { label: 'Playground', href: '/playground' },
+  { label: 'Local', href: '/stack' },
+  { label: 'Data Centers', href: '/data-centers' },
   { label: 'School', href: '/school' },
   { label: 'Community', href: '/community' },
   { label: 'News & Notes', href: '/blog' },
   { label: 'Search', href: '/search' },
   { label: 'Contribute', href: '/contribute' },
 ];
-const aliases: Record<string, string> = { '/global-exchange': '/exchange', '/registry': '/stack', '/evals': '/playground' };
+const aliases: Record<string, string> = {
+  '/global-exchange': '/exchange',
+  '/registry': '/stack',
+  '/evals': '/community',
+  '/policy/data-centers': '/data-centers',
+};
 const section = Object.entries(aliases).find(([child]) => path === child || path.startsWith(`${child}/`))?.[1]
   ?? nav.find((item) => path.startsWith(`${item.href}/`))?.href;
 // Pagefind compiles WebAssembly in the search document. Other pages do not need that permission.
