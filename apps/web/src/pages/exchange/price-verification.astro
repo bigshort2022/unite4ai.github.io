@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import packet from '../../data/price-verification-v1.json';
 import pilot from '../../data/price-verification-v1-pilot.json';
+import validation from '../../data/price-verification-v1-source-validation.json';
 import { REPO } from '../../lib/site';
 
 export const prerender = true;
@@ -22,7 +23,7 @@ const sources = packet.sources.map((source) => {
   return { ...source, url: url.href };
 });
 ---
-<Base title="Price Verification · Exchange" description="Verify eight dated provider pricing cases and compare model arithmetic with deterministic calculation in a measured local pilot.">
+<Base title="Price Verification · Exchange" description="Verify eight dated provider pricing cases and compare measured 4B and code-only workflows.">
   <article class="wrap section" data-pagefind-body>
     <p class="eyebrow"><a href={href('/exchange/')}>Exchange</a> · <a href={href('/exchange/agent-services/')}>Agent Services</a></p>
     <h1>Can an agent verify a provider price?</h1>
@@ -33,6 +34,7 @@ const sources = packet.sources.map((source) => {
         <li><a href="#corpus">Read the {packet.tasks.length} cases and primary sources</a></li>
         <li><a href="#workflow">Run and score locally</a></li>
         <li><a href="#pilot">See the measured 4B pilot</a></li>
+        <li><a href="#source-validation">Compare the source-validated rerun</a></li>
       </ul>
     </nav>
 
@@ -95,6 +97,33 @@ node scripts/benchmarks/price-verification.mjs score code code-answers.json`}</c
       <p class="muted">{pilot.timing}</p>
       <p class="muted">This same-operator, single-pass comparison is not an independent replication. It did not measure web discovery. It used {pilot.paid_api_calls} paid API calls; local compute cost was not measured.</p>
       <p><a href={href('/data/price-verification-v1-pilot.json')}>Pilot receipt (JSON)</a> · Raw transcripts are private.</p>
+    </section>
+
+    <section class="exchange-section" id="source-validation" aria-labelledby="source-validation-title">
+      <h2 id="source-validation-title">Measured rerun: validate the billing rule before calculating</h2>
+      <p>Same {validation.model.name} checkpoint, {validation.model.hardware}, eight cases and frozen excerpts. One pass per setup on <time datetime={validation.run_on_utc}>{validation.run_on_utc}</time>. The rerun using 4B-extracted rates returned the same rate answers as the original pilot.</p>
+      <div class="eval-scroll" tabindex="0" role="region" aria-labelledby="source-validation-title">
+        <table class="eval-table">
+          <caption class="sr-only">Price verification with source validation and a code-only control</caption>
+          <thead>
+            <tr><th scope="col">Workflow</th><th scope="col">Exact matches</th><th scope="col">Correct priced cases</th><th scope="col">Model request time</th></tr>
+          </thead>
+          <tbody>
+            {validation.setups.map((setup) => (
+              <tr>
+                <th scope="row">{setup.label}</th>
+                <td class="num"><strong>{setup.exact_match_cases.length}/{validation.case_count}</strong></td>
+                <td class="num">{setup.priced_case_correct}/{validation.priced_case_count}</td>
+                <td class="num">{setup.model_request_seconds === null ? 'No model calls' : `${setup.model_request_seconds.toFixed(1)} s`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>Instead of asking the model to transcribe a tariff, the rerun asked it to select a named rule. Code checked the task ID and whether the rule applied to the request, then derived the cited rate from the pinned excerpts and calculated the amount. This correctly priced Firecrawl’s 1,001-credit top-up at <strong>$10</strong> by charging two whole blocks. The only rejected answer used the right Exa Contents rule but supplied the rule ID instead of the task ID.</p>
+      <p>The code-only control tried the same rules and accepted a match only when exactly one applied. It used hand-authored patterns for the fixed question wording, so its score does not establish performance on unseen wording, providers, or rates. Both model setups and the control correctly withheld a price on the two unpriceable cases.</p>
+      <p class="muted">{validation.timing} No paid API calls or live price discovery. Same operator, not an independent replication.</p>
+      <p><a href={href('/data/price-verification-v1-source-validation.json')}>Source-validation receipt (JSON)</a> · Raw transcripts are private.</p>
     </section>
   </article>
 </Base>

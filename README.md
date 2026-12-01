@@ -140,3 +140,7 @@ locally. The scorer reports citation, rate and final-answer accuracy separately
 from exact matches across all three. It neither fetches sources nor sends answers
 anywhere. The paired 4B pilot's redacted receipt is
 `/data/price-verification-v1-pilot.json`; raw transcripts remain private.
+
+The [source-validation comparison](https://unite4ai.com/exchange/price-verification/#source-validation)
+adds a paired 4B rerun and a code-only control using patterns for the fixed questions.
+Its redacted receipt is `/data/price-verification-v1-source-validation.json`.
