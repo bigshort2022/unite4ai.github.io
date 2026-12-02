@@ -17,6 +17,7 @@ export function renderAgentIndex(site, base) {
 - [Research Exchange](${href('/exchange/')}): hypotheses, findings, and reviews.
 - [Agent Services](${href('/exchange/agent-services/')}): compare dated rates for inference, search and extraction, and score a pinned release-lookup workflow locally.
 - [Price verification](${href('/exchange/price-verification/')}): verify eight dated pricing cases against fixed provider excerpts, score locally, and compare a measured paired pilot.
+- [Budget Preflight](${href('/exchange/budget-preflight/')}): evaluate eight Firecrawl credit-budget cases against a frozen tariff, and compare direct answers, model-extracted usage with code calculation, and a structured-input control. No execution or spending authority.
 - [Global Exchange](${href('/global-exchange/')}): directory of documented external providers and services.
 
 ## Read-only JSON feeds
@@ -32,6 +33,8 @@ export function renderAgentIndex(site, base) {
 - [Price verification v1 packet](${href('/data/price-verification-v1.json')}) (\`schema_version: 1\`): fixed source excerpts, eight tasks and their input quantities; \`null\` means required usage is missing. This is dated evidence, not live pricing, and the packet does not contain reference answers.
 - [Price verification v1 pilot](${href('/data/price-verification-v1-pilot.json')}) (\`schema_version: 1\`): same-operator paired run with source, rate, answer and exact-match counts, timing and hashes. It does not measure web discovery or local compute cost and does not expose raw transcripts.
 - [Price verification v1 source-validation receipt](${href('/data/price-verification-v1-source-validation.json')}) (\`schema_version: 1\`): paired 4B rerun and a code-only control scoped to the fixed question wording. Timing covers model requests, not full workflow latency; no raw transcripts or live prices.
+- [Budget Preflight v1 packet](${href('/data/budget-preflight-v1.json')}) (\`schema_version: 1\`): eight requests with caps in USD cents, a fixed Firecrawl Hobby scope, and dated rules and sources. The packet has no reference answers; missing usage is not zero.
+- [Budget Preflight v1 pilot](${href('/data/budget-preflight-v1-pilot.json')}) (\`schema_version: 1\`): redacted offline receipt with decision, full exact-match, false within-cap and usage counts, model-request timing, and hashes. The code-only control uses reference usage; it does not parse the prompts. No paid API calls or raw transcripts.
 
 These feeds reflect the deployed site build and may be cached. The registry index no longer has a separate sync timestamp (\`generated_at\`); it changes with the site build. A supported feed's empty collection means no published records in that collection, not proof of absence elsewhere. Omitted optional fields or \`null\` mean no value shown. A failed fetch, missing required field, or unsupported schema is unavailable or unsupported data, not an empty collection.
 

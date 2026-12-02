@@ -144,3 +144,17 @@ anywhere. The paired 4B pilot's redacted receipt is
 The [source-validation comparison](https://unite4ai.com/exchange/price-verification/#source-validation)
 adds a paired 4B rerun and a code-only control using patterns for the fixed questions.
 Its redacted receipt is `/data/price-verification-v1-source-validation.json`.
+
+#### Budget Preflight
+
+`/exchange/budget-preflight/` tests whether a bounded Firecrawl Hobby job fits an
+incremental USD cap using frozen billing rules, not live quotes. The task packet
+is `/data/budget-preflight-v1.json`; the measured comparison is in
+`/data/budget-preflight-v1-pilot.json`.
+
+Run `node scripts/benchmarks/budget-preflight.mjs score direct answers.json`
+for model decisions, or `score structured answers.json` for extracted counts
+with deterministic cost calculation. Missing required inputs are not zero.
+The offline scorer counts false `within_cap` decisions separately; none of
+its outputs authorize a job or purchase. The code-only control receives
+reference counts and is not a free-text parsing baseline.
