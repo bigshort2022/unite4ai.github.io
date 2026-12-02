@@ -4,6 +4,11 @@
       "asOf": "2026-12-02",
       "items": [
         {
+          "title": "Why Data Centers Create More Jobs Than You Think",
+          "url": "https://www.datacenterknowledge.com/data-center-career-development/why-data-centers-create-more-jobs-than-you-think",
+          "date": "2026-12-02T10:00:00.000Z"
+        },
+        {
           "title": "AWS Fills AI Chip Gap with Trainium3SR",
           "url": "https://www.datacenterknowledge.com/data-center-chips/aws-fills-ai-chip-gap-with-trainium3sr",
           "date": "2026-12-01T22:40:13.000Z"
@@ -37,11 +42,6 @@
           "title": "Study Ties 403 US Data Centers to 25.7M Metric Tons of CO2",
           "url": "https://www.datacenterknowledge.com/sustainability/study-ties-403-us-data-centers-to-25-7m-metric-tons-of-co2",
           "date": "2026-11-23T10:00:00.000Z"
-        },
-        {
-          "title": "Melbourne Overtakes Sydney in Australia’s Data Center Pipeline",
-          "url": "https://www.datacenterknowledge.com/data-center-site-selection/melbourne-overtakes-sydney-in-australia-s-data-center-pipeline",
-          "date": "2026-11-20T18:22:22.000Z"
         }
       ]
     },
@@ -49,44 +49,44 @@
       "asOf": "2026-12-02",
       "items": [
         {
-          "title": "AWS launches seventh generation Nitro card",
-          "url": "https://www.datacenterdynamics.com/en/news/aws-launches-seventh-generation-nitro-card/",
-          "date": "2026-12-01T19:54:48.000Z"
+          "title": "US data center companies struggling to fill technician vacancies - report",
+          "url": "https://www.datacenterdynamics.com/en/news/us-data-center-companies-struggling-to-fill-technician-vacancies-report/",
+          "date": "2026-12-02T13:50:35.000Z"
         },
         {
-          "title": "AWS launches new inference chip and agentic reasoning model",
-          "url": "https://www.datacenterdynamics.com/en/news/aws-launches-new-inference-chip-and-agentic-reasoning-model/",
-          "date": "2026-12-01T19:32:57.000Z"
+          "title": "US House passes bill to overhaul federal permitting and make data centers cover generation and transmission costs",
+          "url": "https://www.datacenterdynamics.com/en/news/us-house-passes-bill-to-overhaul-federal-permitting-and-make-data-centers-cover-generation-and-transmission-costs/",
+          "date": "2026-12-02T13:33:13.000Z"
         },
         {
-          "title": "AWS launches Nvidia Vera Rubin UltraServers and instances powered by Rubin GPUs",
-          "url": "https://www.datacenterdynamics.com/en/news/aws-launches-nvidia-vera-rubin-ultraservers-and-instances-powered-by-rubin-gpus/",
-          "date": "2026-12-01T18:56:08.000Z"
+          "title": "Telefónica deploys a private 5G network for NATO in Slovakia",
+          "url": "https://www.datacenterdynamics.com/en/news/telefonica-deploys-a-private-5g-network-for-nato-in-slovakia/",
+          "date": "2026-12-02T13:30:48.000Z"
         },
         {
-          "title": "AWS to deploy two million additional Nvidia GPUs in next two years",
-          "url": "https://www.datacenterdynamics.com/en/news/aws-to-deploy-two-million-additional-nvidia-gpus-in-next-two-years/",
-          "date": "2026-12-01T18:31:15.000Z"
+          "title": "Sponsored: Beyond the jet engine moment: Yotta and the rise of AI industrial convergence",
+          "url": "https://www.datacenterdynamics.com/en/news/beyond-the-jet-engine-moment-yotta-and-the-rise-of-ai-industrial-convergence/",
+          "date": "2026-12-02T13:16:00.000Z"
         },
         {
-          "title": "AtlasEdge tops out Leverkusen data center, breaks ground in Vienna",
-          "url": "https://www.datacenterdynamics.com/en/news/atlasedge-tops-out-leverkusen-data-center-breaks-ground-in-vienna/",
-          "date": "2026-12-01T18:00:38.000Z"
+          "title": "GlobalConnect lands new Nordic subsea cable in Sweden",
+          "url": "https://www.datacenterdynamics.com/en/news/globalconnect-lands-new-nordic-subsea-cable-in-sweden/",
+          "date": "2026-12-02T13:07:38.000Z"
         },
         {
-          "title": "Edged sees credit ratings downgraded due to challenges at Chicago data center project",
-          "url": "https://www.datacenterdynamics.com/en/news/edged-sees-credit-ratings-downgraded-due-to-challenges-at-chicago-data-center-project/",
-          "date": "2026-12-01T18:00:00.000Z"
+          "title": "GridAI Technologies acquires Wyoming natural gas firm Pronghorn",
+          "url": "https://www.datacenterdynamics.com/en/news/gridai-technologies-acquires-wyoming-natural-gas-firm-pronghorn/",
+          "date": "2026-12-02T12:24:23.000Z"
         },
         {
-          "title": "SpainDC calls for the repeal of Spain's Data Center Decree in wake of general election",
-          "url": "https://www.datacenterdynamics.com/en/news/spaindc-calls-for-the-repeal-of-the-data-center-decree-following-november-29/",
-          "date": "2026-12-01T17:50:26.000Z"
+          "title": "Croatia's Hrvatski Telekom outlines plans to shutdown 2G in 2028",
+          "url": "https://www.datacenterdynamics.com/en/news/croatias-hrvatski-telekom-outlines-plans-to-shutdown-2g-in-2028/",
+          "date": "2026-12-02T12:05:25.000Z"
         },
         {
-          "title": "Moody’s: $1tn in capex for AI buildout in 2027 amid growing debt concerns",
-          "url": "https://www.datacenterdynamics.com/en/news/moodys-1tn-in-capex-for-ai-buildout-in-2027-amid-growing-debt-concerns/",
-          "date": "2026-12-01T17:40:34.000Z"
+          "title": "Liberty Global finalizes €669m VodafoneZiggo tower assets sale to DigitalBridge-led consortium",
+          "url": "https://www.datacenterdynamics.com/en/news/liberty-global-finalizes-669m-vodafoneziggo-tower-assets-sale-to-digitalbridge-led-consortium/",
+          "date": "2026-12-02T12:03:46.000Z"
         }
       ]
     },
