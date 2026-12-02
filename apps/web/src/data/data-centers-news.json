@@ -1,8 +1,28 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-11-30",
+      "asOf": "2026-12-02",
       "items": [
+        {
+          "title": "AWS Fills AI Chip Gap with Trainium3SR",
+          "url": "https://www.datacenterknowledge.com/data-center-chips/aws-fills-ai-chip-gap-with-trainium3sr",
+          "date": "2026-12-01T22:40:13.000Z"
+        },
+        {
+          "title": "Europe’s AI Data Center Boom Has a Water Resilience Gap",
+          "url": "https://www.datacenterknowledge.com/sustainability/europe-s-ai-data-center-boom-has-a-water-resilience-gap",
+          "date": "2026-12-01T16:45:28.000Z"
+        },
+        {
+          "title": "AI Is Squeezing Data Center Power Supply, and Enterprises Are Next",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/ai-is-squeezing-data-center-power-supply-and-enterprises-are-next",
+          "date": "2026-12-01T15:53:32.000Z"
+        },
+        {
+          "title": "Freezer Hacks Should Be a Wake-Up Call for Data Centers",
+          "url": "https://www.datacenterknowledge.com/cybersecurity/freezer-hacks-should-be-a-wake-up-call-for-data-centers",
+          "date": "2026-11-30T21:40:17.000Z"
+        },
         {
           "title": "Google, Blue Origin Plan Orbital AI Compute Test",
           "url": "https://www.datacenterknowledge.com/edge-data-centers/google-blue-origin-plan-orbital-ai-compute-test",
@@ -22,76 +42,56 @@
           "title": "Melbourne Overtakes Sydney in Australia’s Data Center Pipeline",
           "url": "https://www.datacenterknowledge.com/data-center-site-selection/melbourne-overtakes-sydney-in-australia-s-data-center-pipeline",
           "date": "2026-11-20T18:22:22.000Z"
-        },
-        {
-          "title": "How GPUs Are Changing the Colocation vs. Private Data Center Debate",
-          "url": "https://www.datacenterknowledge.com/colocation/how-gpus-are-changing-the-colocation-vs-private-data-center-debate",
-          "date": "2026-11-20T10:00:00.000Z"
-        },
-        {
-          "title": "AI Workloads Hit by Power-Quality Issues at Data Centers",
-          "url": "https://www.datacenterknowledge.com/energy-power-supply/ai-workloads-hit-by-power-quality-issues-at-data-centers",
-          "date": "2026-11-19T10:00:00.000Z"
-        },
-        {
-          "title": "Nvidia AI Surge Comes with $118 Billion in Guarantees",
-          "url": "https://www.datacenterknowledge.com/data-center-chips/nvidia-ai-surge-comes-with-118-billion-in-guarantees",
-          "date": "2026-11-18T19:45:36.000Z"
-        },
-        {
-          "title": "Rethinking High-Voltage Commissioning for AI Data Centers",
-          "url": "https://www.datacenterknowledge.com/energy-power-supply/rethinking-high-voltage-commissioning-for-ai-data-centers",
-          "date": "2026-11-18T19:33:26.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-11-30",
+      "asOf": "2026-12-02",
       "items": [
         {
-          "title": "CloudPe launches cloud region in Noida, India",
-          "url": "https://www.datacenterdynamics.com/en/news/cloudpe-launches-cloud-region-in-noida-india/",
-          "date": "2026-11-29T18:00:33.000Z"
+          "title": "AWS launches seventh generation Nitro card",
+          "url": "https://www.datacenterdynamics.com/en/news/aws-launches-seventh-generation-nitro-card/",
+          "date": "2026-12-01T19:54:48.000Z"
         },
         {
-          "title": "Telco Play launches standalone 5G network in Poland",
-          "url": "https://www.datacenterdynamics.com/en/news/telco-play-launches-standalone-5g-network-in-poland/",
-          "date": "2026-11-29T12:00:43.000Z"
+          "title": "AWS launches new inference chip and agentic reasoning model",
+          "url": "https://www.datacenterdynamics.com/en/news/aws-launches-new-inference-chip-and-agentic-reasoning-model/",
+          "date": "2026-12-01T19:32:57.000Z"
         },
         {
-          "title": "AI data center developer Lian plans $500m IPO in London, UK",
-          "url": "https://www.datacenterdynamics.com/en/news/ai-data-center-developer-lian-plans-500m-ipo-in-london-uk/",
-          "date": "2026-11-29T06:00:42.000Z"
+          "title": "AWS launches Nvidia Vera Rubin UltraServers and instances powered by Rubin GPUs",
+          "url": "https://www.datacenterdynamics.com/en/news/aws-launches-nvidia-vera-rubin-ultraservers-and-instances-powered-by-rubin-gpus/",
+          "date": "2026-12-01T18:56:08.000Z"
         },
         {
-          "title": "Construction begins on AI data center for Leipzig University, Germany",
-          "url": "https://www.datacenterdynamics.com/en/news/construction-begins-on-ai-data-center-for-leipzig-university-germany/",
-          "date": "2026-11-28T18:00:42.000Z"
+          "title": "AWS to deploy two million additional Nvidia GPUs in next two years",
+          "url": "https://www.datacenterdynamics.com/en/news/aws-to-deploy-two-million-additional-nvidia-gpus-in-next-two-years/",
+          "date": "2026-12-01T18:31:15.000Z"
         },
         {
-          "title": "Federal state of Vienna, Austria, publishes new data center strategy",
-          "url": "https://www.datacenterdynamics.com/en/news/sebastian-gemkow/",
-          "date": "2026-11-28T12:00:47.000Z"
+          "title": "AtlasEdge tops out Leverkusen data center, breaks ground in Vienna",
+          "url": "https://www.datacenterdynamics.com/en/news/atlasedge-tops-out-leverkusen-data-center-breaks-ground-in-vienna/",
+          "date": "2026-12-01T18:00:38.000Z"
         },
         {
-          "title": "Spain's NxN acquires hosting and services firm Occentus Networks",
-          "url": "https://www.datacenterdynamics.com/en/news/spains-nxn-acquires-hosting-and-services-firm-occentus-networks/",
-          "date": "2026-11-28T08:00:29.000Z"
+          "title": "Edged sees credit ratings downgraded due to challenges at Chicago data center project",
+          "url": "https://www.datacenterdynamics.com/en/news/edged-sees-credit-ratings-downgraded-due-to-challenges-at-chicago-data-center-project/",
+          "date": "2026-12-01T18:00:00.000Z"
         },
         {
-          "title": "Datlantis pitches underwater data centers powered by offshore wind",
-          "url": "https://www.datacenterdynamics.com/en/news/datlantis-pitches-underwater-data-centers-powered-by-offshore-wind/",
-          "date": "2026-11-27T16:29:32.000Z"
+          "title": "SpainDC calls for the repeal of Spain's Data Center Decree in wake of general election",
+          "url": "https://www.datacenterdynamics.com/en/news/spaindc-calls-for-the-repeal-of-the-data-center-decree-following-november-29/",
+          "date": "2026-12-01T17:50:26.000Z"
         },
         {
-          "title": "Prysmian cable-laying ship supports Med Emre vessel in rescue off coast of Ibiza",
-          "url": "https://www.datacenterdynamics.com/en/news/prysmian-cable-laying-ship-supports-med-emre-vessel-in-rescue-off-coast-of-ibiza/",
-          "date": "2026-11-27T16:18:29.000Z"
+          "title": "Moody’s: $1tn in capex for AI buildout in 2027 amid growing debt concerns",
+          "url": "https://www.datacenterdynamics.com/en/news/moodys-1tn-in-capex-for-ai-buildout-in-2027-amid-growing-debt-concerns/",
+          "date": "2026-12-01T17:40:34.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-11-30",
+      "asOf": "2026-12-02",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
