@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "workflow_id": "budget-preflight-v1",
+  "run_on_utc": "2026-12-02",
+  "evidence": "same-operator-same-response-rerun",
+  "model": {
+    "name": "Qwen3-4B-Instruct-2507",
+    "checkpoint": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "hardware": "Apple M5, 32 GB",
+    "mlx_lm_version": "0.32.2",
+    "mlx_version": "0.32.4"
+  },
+  "case_count": 8,
+  "model_calls": 8,
+  "model_request_seconds": 8.211,
+  "timing": "Both scoring paths share one set of model requests. Request time includes the SSH tunnel and excludes model startup, usage validation, calculation and offline scoring.",
+  "identical_prompts_to_prior": true,
+  "matches_prior_model_answers": true,
+  "packet_sha256": "1be90a6c8755a6c60e7c9a1437cf119dc1202946d409e8d5d8adf0c677011c18",
+  "reference_sha256": "b69806b28df5cce79be680eee09b0fe52559a08a59c334e6692f11620b3ac169",
+  "transcript_access": "private",
+  "transcript_sha256": "a9b244ff39b619b257e5d3bd7204c47fec516a09212f19489c7d1d9db81e9e63",
+  "paid_api_calls": 0,
+  "setups": [
+    { "id": "raw", "label": "Calculate from extracted usage", "exact_correct": 5, "false_within_cap": 3, "rejected": 0 },
+    { "id": "validated", "label": "Validate usage before calculating", "exact_correct": 5, "false_within_cap": 0, "rejected": 3 }
+  ],
+  "rejected_cases": [
+    { "id": "whole-blocks", "fields": ["credits_remaining"], "raw_decision": "within_cap", "reason": "The request stated that the balance was empty; the model reported 2,001 credits." },
+    { "id": "unknown-retries", "fields": ["extra_scrapes"], "raw_decision": "within_cap", "reason": "The request supplied no retry limit; the model reported zero extra attempts." },
+    { "id": "unknown-pages", "fields": ["scrape_pages"], "raw_decision": "within_cap", "reason": "The request left the page count unknown; the model reported zero pages." }
+  ],
+  "limitations": "One rerun on eight fixed requests with hand-written whole-clause patterns. Rejected outputs produced no decision and scored incorrect. No evidence of performance on unfamiliar wording, real usage or actual spending."
+}
