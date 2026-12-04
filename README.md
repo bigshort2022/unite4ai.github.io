@@ -40,6 +40,15 @@ The evaluator may call an independently managed inference server; limiting the C
 alone does not bound that server's CPU or memory. Do not run candidate evaluations
 until the complete workload is isolated and resource limits can be verified.
 
+On Linux, `scripts/agent/unite4aiworkload.slice` defines a shared systemd user
+resource ceiling: 50% of one CPU, 1 GiB memory, no swap and 128 tasks. Install
+the unit in the user's systemd configuration and reload the user manager before
+starting any workloads. Assign both an approved inference server and evaluator
+to this slice and verify their worker cgroups; the ceiling does not apply to an
+existing external model server or Docker daemon. It is not a website capacity
+guarantee or a claim that a model fits. See the
+[Kali investigation](docs/plans/2026-12-04-kali-workload-investigation.md).
+
 The chooser below the homepage hero links to the hands-on open model lesson, the data center policy guide (`/policy/data-centers`), and ways to contribute or meet the community. The same links are available with JavaScript disabled.
 
 ## Coding agents
