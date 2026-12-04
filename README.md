@@ -36,6 +36,10 @@ For a loopback-only candidate serving an existing build, run
 `bun scripts/agent/candidate-server.mjs --port 14321 --static-dir apps/web/dist`.
 `GET /healthz` checks that the built index can be read; it does not test evaluation
 workers or public connectivity. The candidate does not run evaluations or accept jobs.
+For the isolated Kali layout, `scripts/agent/unite4ai-candidate-persistent.service`
+defines a per-user systemd service with restart-on-failure and boot startup. Its
+paths refer to `~/.local/share/unite4ai-candidate`; starting at boot without a login
+also requires user lingering. The service remains loopback-only.
 The evaluator may call an independently managed inference server; limiting the CLI
 alone does not bound that server's CPU or memory. Do not run candidate evaluations
 until the complete workload is isolated and resource limits can be verified.
