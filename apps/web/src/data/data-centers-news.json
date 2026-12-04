@@ -1,8 +1,13 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "items": [
+        {
+          "title": "Aluminum Generators Could Ease Data Center Backlash",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/aluminum-generators-could-ease-data-center-backlash",
+          "date": "2026-12-04T10:00:00.000Z"
+        },
         {
           "title": "HPE Bets on Mixed-GPU AI Infrastructure Management",
           "url": "https://www.datacenterknowledge.com/servers/hpe-bets-on-mixed-gpu-ai-infrastructure-management",
@@ -37,61 +42,56 @@
           "title": "Freezer Hacks Should Be a Wake-Up Call for Data Centers",
           "url": "https://www.datacenterknowledge.com/cybersecurity/freezer-hacks-should-be-a-wake-up-call-for-data-centers",
           "date": "2026-11-30T21:40:17.000Z"
-        },
-        {
-          "title": "Google, Blue Origin Plan Orbital AI Compute Test",
-          "url": "https://www.datacenterknowledge.com/edge-data-centers/google-blue-origin-plan-orbital-ai-compute-test",
-          "date": "2026-11-25T15:54:23.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "items": [
         {
-          "title": "Former Google Cloud networking lead named Groq CEO amid post-Nvidia rebuilding",
-          "url": "https://www.datacenterdynamics.com/en/news/former-google-cloud-networking-lead-named-groq-ceo-amid-post-nvidia-rebuilding/",
-          "date": "2026-12-03T12:54:16.000Z"
+          "title": "Nvidia CEO Jensen Huang denies intentional wrongdoing during three-hour Congressional grilling",
+          "url": "https://www.datacenterdynamics.com/en/news/nvidia-ceo-jensen-huang-denies-intentional-wrongdoing-during-three-hour-congressional-grilling/",
+          "date": "2026-12-04T13:00:00.000Z"
         },
         {
-          "title": "Cloud switching fees to be prohibited in the EU from January 2027",
-          "url": "https://www.datacenterdynamics.com/en/news/cloud-switching-fees-to-be-prohibited-in-the-eu-from-january-2027/",
-          "date": "2026-12-03T12:52:01.000Z"
+          "title": "Vodafone Group reshuffles executive committee ahead of 2027",
+          "url": "https://www.datacenterdynamics.com/en/news/vodafone-group-reshuffles-executive-committee-ahead-of-2027/",
+          "date": "2026-12-04T12:55:26.000Z"
         },
         {
-          "title": "Ecoblox and Rimac install modular data center demonstration unit at Rimac's campus in Croatia",
-          "url": "https://www.datacenterdynamics.com/en/news/ecoblox-and-rimac-install-modular-data-center-demonstration-unit-at-rimacs-campus-in-croatia/",
-          "date": "2026-12-03T12:40:43.000Z"
+          "title": "Vocus-occupied data center in Sydney sold to Australian real estate investor",
+          "url": "https://www.datacenterdynamics.com/en/news/vocus-occupied-data-center-in-sydney-sold-to-australian-real-estate-investor/",
+          "date": "2026-12-04T12:46:25.000Z"
         },
         {
-          "title": "Google Cloud cleared for NATO restricted workloads",
-          "url": "https://www.datacenterdynamics.com/en/news/google-cloud-cleared-for-nato-restricted-workloads/",
-          "date": "2026-12-03T12:34:57.000Z"
+          "title": "Korean game publisher behind PUBG and Subnautica targets AI data center development",
+          "url": "https://www.datacenterdynamics.com/en/news/korean-game-publisher-behind-pubg-and-subnautica-targets-ai-data-center-development/",
+          "date": "2026-12-04T11:42:57.000Z"
         },
         {
-          "title": "Exus secures additional equity investment from Partners Group to support digital infrastructure arm",
-          "url": "https://www.datacenterdynamics.com/en/news/exus-secures-additional-equity-investment-from-partners-group-to-support-digital-infrastructure-arm/",
-          "date": "2026-12-03T12:30:38.000Z"
+          "title": "Berkshire Partners sells its stake in South African operator Teraco to Digital Realty",
+          "url": "https://www.datacenterdynamics.com/en/news/berkshire-partners-sells-its-stake-in-south-african-operator-teraco-to-digital-realty/",
+          "date": "2026-12-04T11:39:53.000Z"
         },
         {
-          "title": "National Grid and SP Energy submit multi-billion dollar grid plans as data centers swamp UK connection queue",
-          "url": "https://www.datacenterdynamics.com/en/news/national-grid-and-sp-energy-submit-multi-billion-dollar-grid-plans-as-data-centers-swamp-uk-connection-queue/",
-          "date": "2026-12-03T12:20:44.000Z"
+          "title": "Panthalassa raises $250m to fund wave-powered floating data centers",
+          "url": "https://www.datacenterdynamics.com/en/news/panthalassa-raises-250m-to-fund-wave-powered-floating-data-centers/",
+          "date": "2026-12-04T11:31:31.000Z"
         },
         {
-          "title": "Verizon pairs with Boldyn to bolster New York's 5G subway coverage",
-          "url": "https://www.datacenterdynamics.com/en/news/verizon-pairs-with-boldyn-to-bolster-new-yorks-5g-subway-coverage/",
-          "date": "2026-12-03T12:15:30.000Z"
+          "title": "Microsoft proposes data center campus in Aurora, Colorado",
+          "url": "https://www.datacenterdynamics.com/en/news/microsoft-proposes-data-center-campus-in-aurora-colorado/",
+          "date": "2026-12-04T11:25:09.000Z"
         },
         {
-          "title": "Brazil's Serpro to invest $536m in two new data centers by 2028",
-          "url": "https://www.datacenterdynamics.com/en/news/serpro-will-invest-3-billion-in-two-new-data-centers-by-2028/",
-          "date": "2026-12-03T12:10:46.000Z"
+          "title": "UK Gov't launches £1bn public-sector cloud spend program",
+          "url": "https://www.datacenterdynamics.com/en/news/uk-govt-launches-1bn-public-sector-cloud-spend-program/",
+          "date": "2026-12-04T11:23:39.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
