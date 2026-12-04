@@ -197,10 +197,13 @@ contributors must check that separately. Never train or tune on held-out prompts
 image and timeout shown in `eval --help`, backed by an owner-approved disposable Linux
 environment. The pinned image must provide `python3` and `/usr/bin/timeout`. A container
 watchdog and automatic removal limit running code if the supervising CLI exits unexpectedly.
-Every sandbox also has a durable private recovery lease. On macOS, install the per-user
-LaunchAgent with `bun apps/cli/src/index.ts sandbox-recovery install`; it runs at login
-and every 60 seconds. Use `sandbox-recovery sweep` for an immediate pass or
-`sandbox-recovery uninstall` to remove the agent. A pass deletes only a dead owner's
+Every sandbox also has a durable private recovery lease. Install the per-user recovery
+service with `bun apps/cli/src/index.ts sandbox-recovery install`. On macOS it runs at
+login and every 60 seconds; on Linux a systemd user timer runs a one-shot sweep at boot
+and every five minutes. The Linux user manager must be available; boot-time operation
+without a login requires user lingering to be configured separately. Use
+`sandbox-recovery sweep` for an immediate pass or `sandbox-recovery uninstall` to remove
+the service. A pass deletes only a dead owner's
 container whose recorded daemon, name and ownership label match. Unavailable daemons,
 PID reuse and unmatched or not-yet-created containers are deferred; missing-container
 leases are retained because an in-flight create could still arrive. Recovery resumes

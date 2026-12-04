@@ -78,9 +78,86 @@ test('uninstall refuses changed files and a job loaded from a different plist', 
 
 test('rejects unsupported platforms and root users', async (t) => {
   const f = await fixture(t);
-  await assert.rejects(installRecoveryService({ ...f.options, platform: 'linux' }));
+  await assert.rejects(installRecoveryService({ ...f.options, platform: 'win32' }));
   await assert.rejects(installRecoveryService({ ...f.options, uid: 0 }));
   assert.equal(f.calls.length, 0);
+});
+
+async function linuxFixture(t) {
+  const home = await mkdtemp(join(await realpath(tmpdir()), 'u4ai-linux-service-'));
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const calls = [];
+  const paths = new Map();
+  const run = (command, args) => {
+    assert.equal(command, 'systemctl');
+    calls.push(args);
+    if (args[1] === 'show') {
+      const path = paths.get(args[2]);
+      return { status: 0, stdout: path ? `LoadState=loaded\nFragmentPath=${path}\n` : 'LoadState=not-found\nFragmentPath=\n', stderr: '' };
+    }
+    return { status: 0, stdout: '', stderr: '' };
+  };
+  return { home, calls, paths, options: { home, uid: 501, platform: 'linux', runtime: '/usr/bin/node', run } };
+}
+
+test('installs and removes a bounded Linux user timer and its private one-shot service', async (t) => {
+  const f = await linuxFixture(t);
+  const result = await installRecoveryService(f.options);
+  const service = await readFile(result.servicePath, 'utf8');
+  const timer = await readFile(result.timerPath, 'utf8');
+  assert.match(service, /Type=oneshot/);
+  assert.match(service, /TimeoutStartSec=5min/);
+  assert.ok(service.includes('"/usr/bin/node"'));
+  assert.ok(service.includes(result.reaperPath));
+  assert.match(timer, /OnBootSec=1s/);
+  assert.match(timer, /OnUnitActiveSec=5min/);
+  assert.deepEqual(f.calls.at(-1), ['--user', 'enable', '--now', 'org.unite4ai.sandbox-recovery.timer']);
+  f.paths.set('org.unite4ai.sandbox-recovery.service', result.servicePath);
+  f.paths.set('org.unite4ai.sandbox-recovery.timer', result.timerPath);
+  await uninstallRecoveryService(f.options);
+  assert.ok(f.calls.some((args) => args.join(' ') === '--user disable --now org.unite4ai.sandbox-recovery.timer'));
+  await assert.rejects(readFile(result.timerPath), { code: 'ENOENT' });
+  await assert.rejects(readFile(result.servicePath), { code: 'ENOENT' });
+  await assert.rejects(readFile(result.reaperPath), { code: 'ENOENT' });
+});
+
+test('Linux install refuses existing units, loaded jobs, and symlinked directories', async (t) => {
+  const f = await linuxFixture(t);
+  const units = join(f.home, '.config', 'systemd', 'user');
+  await mkdir(units, { recursive: true });
+  const timer = join(units, 'org.unite4ai.sandbox-recovery.timer');
+  await writeFile(timer, 'unrelated');
+  await assert.rejects(installRecoveryService(f.options));
+  assert.equal(await readFile(timer, 'utf8'), 'unrelated');
+  await rm(timer);
+  f.paths.set('org.unite4ai.sandbox-recovery.service', '/elsewhere/foreign.service');
+  await assert.rejects(installRecoveryService(f.options));
+  f.paths.clear();
+  await rm(join(f.home, '.config'), { recursive: true });
+  await symlink('/tmp', join(f.home, '.config'));
+  await assert.rejects(installRecoveryService(f.options));
+});
+
+test('Linux uninstall refuses modified files and foreign loaded units without disabling them', async (t) => {
+  const f = await linuxFixture(t);
+  const result = await installRecoveryService(f.options);
+  f.paths.set('org.unite4ai.sandbox-recovery.timer', '/elsewhere/foreign.timer');
+  await assert.rejects(uninstallRecoveryService(f.options));
+  assert.equal(f.calls.some((args) => args[1] === 'disable'), false);
+  f.paths.set('org.unite4ai.sandbox-recovery.timer', result.timerPath);
+  await writeFile(result.servicePath, 'unrelated');
+  await assert.rejects(uninstallRecoveryService(f.options));
+  assert.equal(await readFile(result.servicePath, 'utf8'), 'unrelated');
+  assert.equal(f.calls.some((args) => args[1] === 'disable'), false);
+});
+
+test('Linux units escape systemd expansion and reject relative runtimes', async (t) => {
+  const f = await linuxFixture(t);
+  await assert.rejects(installRecoveryService({ ...f.options, runtime: 'node' }), /absolute/);
+  const result = await installRecoveryService({ ...f.options, runtime: '/opt/$runtime/node%test' });
+  const service = await readFile(result.servicePath, 'utf8');
+  assert.ok(service.includes('"/opt/$$runtime/node%%test"'));
+  await uninstallRecoveryService(f.options);
 });
 
 test('reaper invokes the sweep exactly once and forwards an explicit state directory', async (t) => {

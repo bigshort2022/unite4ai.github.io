@@ -32,6 +32,14 @@ bun apps/cli/src/index.ts review --help       # private blind review
 
 To check site search locally, build first and then run `bun run preview`. Pagefind's index is generated during the build, not by `bun run dev`.
 
+For a loopback-only candidate serving an existing build, run
+`bun scripts/agent/candidate-server.mjs --port 14321 --static-dir apps/web/dist`.
+`GET /healthz` checks that the built index can be read; it does not test evaluation
+workers or public connectivity. The candidate does not run evaluations or accept jobs.
+The evaluator may call an independently managed inference server; limiting the CLI
+alone does not bound that server's CPU or memory. Do not run candidate evaluations
+until the complete workload is isolated and resource limits can be verified.
+
 The chooser below the homepage hero links to the hands-on open model lesson, the data center policy guide (`/policy/data-centers`), and ways to contribute or meet the community. The same links are available with JavaScript disabled.
 
 ## Coding agents

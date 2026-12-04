@@ -146,7 +146,7 @@ No PR was opened or merged. Published findings/reviews are immutable; correction
     case 'sandbox-recovery': {
       helpScope = 'sandbox-recovery';
       if (args.some(isHelp)) {
-        console.log('usage: unite4ai sandbox-recovery <install|uninstall|sweep>\nInstall the per-user macOS recovery service, remove it, or run one cleanup sweep.');
+        console.log('usage: unite4ai sandbox-recovery <install|uninstall|sweep>\nInstall the per-user macOS LaunchAgent or Linux systemd timer, remove it, or run one cleanup sweep. Linux requires a running user systemd manager.');
         break;
       }
       if (args.length !== 1) throw new UsageError('choose install, uninstall or sweep');
