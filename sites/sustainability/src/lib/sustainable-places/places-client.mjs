@@ -30,6 +30,7 @@ export async function initPlacesWorkspace(root) {
   let drawMode = false;
   let drawPoints = [];
   let evidenceAbort;
+  let searchAbort;
   let minCandidateScore = 0;
 
   const map = new maplibregl.Map({
@@ -245,7 +246,7 @@ export async function initPlacesWorkspace(root) {
     const displays = {
       npv: compactCurrency.format(result.npv),
       irr: result.irrPercent === null
-        ? (result.npv <= 0 ? 'No return' : '> 1,000%')
+        ? (result.irrAboveRange ? '> 1,000%' : result.npv <= 0 ? 'No return' : 'N/A')
         : `${result.irrPercent.toFixed(1)}%`,
       payback: result.paybackYears === null ? 'No payback' : `${result.paybackYears.toFixed(1)} yr`,
       lcoe: result.levelizedCostPerMWh === null ? 'N/A' : `$${Math.round(result.levelizedCostPerMWh)}/MWh`,
@@ -268,7 +269,8 @@ export async function initPlacesWorkspace(root) {
     renderTea();
   }
 
-  function selectFeature(feature, { fly = false, loadFeeds = true } = {}) {
+  function selectFeature(feature, { fly = false, loadFeeds = true, cancelSearch = true } = {}) {
+    if (cancelSearch) searchAbort?.abort();
     activeFeature = feature;
     const [longitude, latitude] = feature.geometry.coordinates;
     updateSitePanel(feature);
@@ -325,7 +327,7 @@ export async function initPlacesWorkspace(root) {
     map.addLayer({ id: 'drawn-site-line', type: 'line', source: 'drawn-site', paint: { 'line-color': '#43d8d0', 'line-width': 2, 'line-dasharray': [2, 1] } });
 
     applyLayerVisibility();
-    selectFeature(activeFeature, { fly: true, loadFeeds: true });
+    selectFeature(activeFeature, { fly: true, loadFeeds: true, cancelSearch: false });
   }
 
   function updateDrawnSite() {
@@ -447,13 +449,17 @@ export async function initPlacesWorkspace(root) {
     event.preventDefault();
     const query = new FormData(event.currentTarget).get('location')?.toString().trim();
     if (!query) return;
+    searchAbort?.abort();
+    searchAbort = new AbortController();
+    const signal = searchAbort.signal;
     const submit = event.currentTarget.querySelector('button[type="submit"]');
     const errorEl = bySelector('[data-search-error]');
     if (errorEl) errorEl.hidden = true;
     if (submit) submit.textContent = 'Searching';
 
     try {
-      const result = await geocodeQuery(query);
+      const result = await geocodeQuery(query, signal);
+      if (signal.aborted) return;
       if (!result) {
         if (errorEl) {
           errorEl.textContent = 'No location found. Try coordinates like 39.5296, -119.8138';
@@ -463,12 +469,13 @@ export async function initPlacesWorkspace(root) {
       }
       selectFeature(fallbackSite(result.latitude, result.longitude, result.label), { fly: true, loadFeeds: true });
     } catch {
+      if (signal.aborted) return;
       if (errorEl) {
         errorEl.textContent = 'Search failed. Check your connection and try again.';
         errorEl.hidden = false;
       }
     } finally {
-      if (submit) submit.textContent = 'Evaluate';
+      if (submit && searchAbort?.signal === signal) submit.textContent = 'Evaluate';
     }
   });
 

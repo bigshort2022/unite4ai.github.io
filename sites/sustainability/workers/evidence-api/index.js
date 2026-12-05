@@ -51,33 +51,34 @@ async function fetchAllEvidence(lat, lng, env) {
     fetchJson(`https://developer.nrel.gov/api/pvwatts/v8.json?api_key=${apiKey}&azimuth=${lat < 0 ? 0 : 180}&system_capacity=1&losses=14&array_type=1&module_type=1&tilt=${Math.min(60, Math.max(10, Math.abs(lat)))}&lat=${lat}&lon=${lng}&dataset=${isUs ? 'nsrdb' : 'intl'}&timeframe=monthly`, env),
   ]);
 
-  const health = {};
+  const health = { power: 'unavailable', forecast: 'unavailable', pvwatts: 'unavailable' };
   const evidence = [];
 
   if (powerRes.status === 'fulfilled') {
-    health.power = 'live';
     const p = powerRes.value?.properties?.parameter;
-    if (Number.isFinite(p?.ALLSKY_SFC_SW_DWN?.ANN)) {
+    if (Number.isFinite(p?.ALLSKY_SFC_SW_DWN?.ANN) && p.ALLSKY_SFC_SW_DWN.ANN >= 0) {
+      health.power = 'live';
       evidence.push({ key: 'solar-resource', label: 'Solar resource', value: Number(p.ALLSKY_SFC_SW_DWN.ANN.toFixed(2)), unit: 'kWh/m²/day', source: 'NASA POWER', status: 'live', observedAt });
     }
-  } else health.power = 'unavailable';
+  }
 
   if (forecastRes.status === 'fulfilled') {
-    health.forecast = 'live';
     const daily = forecastRes.value?.daily;
-    if (daily?.temperature_2m_max?.length) {
+    if (Array.isArray(daily?.temperature_2m_max) && daily.temperature_2m_max.length
+      && daily.temperature_2m_max.every(Number.isFinite)) {
+      health.forecast = 'live';
       const avg = daily.temperature_2m_max.reduce((a, b) => a + b, 0) / daily.temperature_2m_max.length;
       evidence.push({ key: 'forecast-high', label: 'Forecast mean high', value: Number(avg.toFixed(1)), unit: '°C', source: 'Open-Meteo', status: 'live', observedAt });
     }
-  } else health.forecast = 'unavailable';
+  }
 
   if (pvRes.status === 'fulfilled') {
-    health.pvwatts = 'live';
     const ac = pvRes.value?.outputs?.ac_annual;
-    if (Number.isFinite(ac)) {
+    if (Number.isFinite(ac) && ac >= 0 && !pvRes.value.errors?.length) {
+      health.pvwatts = 'live';
       evidence.push({ key: 'pv-production', label: 'PV production', value: Math.round(ac), unit: 'kWh/kW/year', source: 'NREL PVWatts', status: 'live', observedAt });
     }
-  } else health.pvwatts = 'unavailable';
+  }
 
   return { evidence, health, observedAt, cache: 'miss' };
 }
@@ -147,9 +148,18 @@ export default {
       if (!results?.[0]) {
         return new Response(JSON.stringify({ error: 'No results' }), { status: 404, headers: { ...cors, 'Content-Type': 'application/json' } });
       }
+      const latitude = typeof results[0].lat === 'string' && results[0].lat.trim() ? Number(results[0].lat) : NaN;
+      const longitude = typeof results[0].lon === 'string' && results[0].lon.trim() ? Number(results[0].lon) : NaN;
+      if (!Number.isFinite(latitude) || Math.abs(latitude) > 90
+        || !Number.isFinite(longitude) || Math.abs(longitude) > 180
+        || typeof results[0].display_name !== 'string') {
+        return new Response(JSON.stringify({ error: 'Geocoding upstream returned invalid coordinates' }), {
+          status: 502, headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        });
+      }
       const payload = {
-        latitude: Number(results[0].lat),
-        longitude: Number(results[0].lon),
+        latitude,
+        longitude,
         label: results[0].display_name.split(',').slice(0, 2).join(','),
       };
       setCached(geoKey, payload, GEOCODE_TTL);

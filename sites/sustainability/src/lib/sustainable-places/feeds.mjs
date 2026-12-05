@@ -28,6 +28,7 @@ async function fetchFromApi(latitude, longitude, signal) {
 }
 
 export async function geocodeQuery(query, signal) {
+  signal?.throwIfAborted();
   const trimmed = query.trim();
   if (!trimmed) return null;
 
@@ -47,11 +48,15 @@ export async function geocodeQuery(query, signal) {
 
   try {
     const response = await fetch(apiUrl, { signal });
+    signal?.throwIfAborted();
     if (response.ok) {
       const result = await response.json();
-      if (result?.latitude && result?.longitude) return result;
+      signal?.throwIfAborted();
+      if (Number.isFinite(result?.latitude) && Math.abs(result.latitude) <= 90
+        && Number.isFinite(result?.longitude) && Math.abs(result.longitude) <= 180) return result;
     }
-  } catch {
+  } catch (error) {
+    if (signal?.aborted) throw error;
     // Fall through to direct Nominatim when edge API is unavailable.
   }
 
@@ -61,10 +66,18 @@ export async function geocodeQuery(query, signal) {
   );
   if (!response.ok) throw new Error('Geocoding request failed');
   const results = await response.json();
+  signal?.throwIfAborted();
   if (!results[0]) return null;
+  const latitude = typeof results[0].lat === 'string' && results[0].lat.trim() ? Number(results[0].lat) : NaN;
+  const longitude = typeof results[0].lon === 'string' && results[0].lon.trim() ? Number(results[0].lon) : NaN;
+  if (!Number.isFinite(latitude) || Math.abs(latitude) > 90
+    || !Number.isFinite(longitude) || Math.abs(longitude) > 180
+    || typeof results[0].display_name !== 'string') {
+    throw new Error('Geocoding response is missing valid coordinates');
+  }
   return {
-    latitude: Number(results[0].lat),
-    longitude: Number(results[0].lon),
+    latitude,
+    longitude,
     label: results[0].display_name.split(',').slice(0, 2).join(','),
   };
 }
@@ -79,6 +92,7 @@ export async function fetchLocationEvidenceProgressive({
   onUpdate,
   useCache = true,
 }) {
+  signal?.throwIfAborted();
   if (useCache) {
     const cached = getCachedEvidence(latitude, longitude);
     if (cached) {
@@ -89,7 +103,8 @@ export async function fetchLocationEvidenceProgressive({
 
   try {
     const apiResult = await fetchFromApi(latitude, longitude, signal);
-    if (apiResult?.evidence?.length) {
+    signal?.throwIfAborted();
+    if (apiResult?.evidence?.length && Object.values(apiResult.health ?? {}).includes('live')) {
       setCachedEvidence(latitude, longitude, apiResult);
       onUpdate?.(apiResult);
       return apiResult;
@@ -137,12 +152,14 @@ export async function fetchLocationEvidenceProgressive({
 
 /** Backward-compatible batch fetch. */
 export async function fetchLocationEvidence({ latitude, longitude, signal } = {}) {
+  signal?.throwIfAborted();
   const cached = getCachedEvidence(latitude, longitude);
   if (cached) return cached;
 
   try {
     const apiResult = await fetchFromApi(latitude, longitude, signal);
-    if (apiResult?.evidence?.length) {
+    signal?.throwIfAborted();
+    if (apiResult?.evidence?.length && Object.values(apiResult.health ?? {}).includes('live')) {
       setCachedEvidence(latitude, longitude, apiResult);
       return apiResult;
     }

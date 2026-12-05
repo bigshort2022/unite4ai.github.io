@@ -76,7 +76,7 @@ test('evidence returns 502 without caching when every upstream fails', async () 
   assert.match(requested.find((url) => url.includes('pvwatts')), /azimuth=0&/);
 });
 
-test('evidence tolerates a NASA POWER payload without an annual value', async () => {
+test('evidence rejects a NASA POWER payload without an annual value', async () => {
   await withFetch(async (url) => {
     if (String(url).includes('power.larc.nasa.gov')) {
       return json({ properties: { parameter: { ALLSKY_SFC_SW_DWN: {} } } });
@@ -84,10 +84,10 @@ test('evidence tolerates a NASA POWER payload without an annual value', async ()
     return new Response('down', { status: 503 });
   }, async () => {
     const response = await call('/api/evidence?lat=40.01&lng=-105.27');
-    assert.equal(response.status, 200);
+    assert.equal(response.status, 502);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
     const body = await response.json();
-    assert.equal(body.health.power, 'live');
-    assert.deepEqual(body.evidence, []);
+    assert.equal(body.health.power, 'unavailable');
   });
 });
 
@@ -100,5 +100,52 @@ test('geocode returns 502 when the upstream answers 429 with HTML', async () => 
     assert.equal(response.status, 502);
     assert.equal(response.headers.get('Access-Control-Allow-Origin'), '*');
     assert.equal(typeof (await response.json()).error, 'string');
+  });
+});
+
+test('invalid successful upstream responses are unavailable and do not poison the cache', async () => {
+  const path = '/api/evidence?lat=12.34&lng=56.78';
+  await withFetch(async (url) => {
+    if (String(url).includes('power.larc')) {
+      return json({ properties: { parameter: { ALLSKY_SFC_SW_DWN: { ANN: -999 } } } });
+    }
+    if (String(url).includes('open-meteo')) return json({ daily: { temperature_2m_max: [null] } });
+    return json({ outputs: { ac_annual: null } });
+  }, async () => {
+    assert.equal((await call(path)).status, 502);
+  });
+
+  await withFetch(async (url) => {
+    if (String(url).includes('open-meteo')) return json({ daily: { temperature_2m_max: [0, 2] } });
+    return json({});
+  }, async () => {
+    const response = await call(path);
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.cache, 'miss');
+    assert.deepEqual(body.health, { power: 'unavailable', forecast: 'live', pvwatts: 'unavailable' });
+    assert.equal(body.evidence[0].value, 1);
+  });
+
+  await withFetch(async () => { throw new Error('Cached partial data must not refetch'); }, async () => {
+    const response = await call(path);
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.cache, 'hit');
+    assert.deepEqual(body.health, { power: 'unavailable', forecast: 'live', pvwatts: 'unavailable' });
+  });
+});
+
+test('geocode rejects missing coordinates without caching a false zero location', async () => {
+  const path = '/api/geocode?q=missing-coordinate';
+  await withFetch(async () => json([{ lat: null, lon: '20', display_name: 'Unknown' }]), async () => {
+    const response = await call(path);
+    assert.equal(response.status, 502);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+  });
+  await withFetch(async () => json([{ lat: '0', lon: '20', display_name: 'Equator, Test' }]), async () => {
+    const response = await call(path);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { latitude: 0, longitude: 20, label: 'Equator, Test' });
   });
 });
