@@ -7,7 +7,8 @@ export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
 if [ -s "$NVM_DIR/nvm.sh" ]; then
   # shellcheck disable=SC1091
   . "$NVM_DIR/nvm.sh"
-  nvm which 24 >/dev/null 2>&1 || nvm install 24 >/dev/null
+  # Let the lookup below report a failed install even when the caller uses `set -e`.
+  nvm which 24 >/dev/null 2>&1 || nvm install 24 >/dev/null || :
   node_bin="$(nvm which 24 2>/dev/null)" || node_bin=""
   if [ -z "$node_bin" ]; then
     echo "Node.js 24 is required and nvm could not provide it (tried \`nvm install 24\`)." >&2

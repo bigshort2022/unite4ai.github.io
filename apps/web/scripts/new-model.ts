@@ -3,6 +3,7 @@
  * Scaffold a new model card with valid frontmatter defaults.
  * Usage: bun run new:model my-model-name
  */
+import { existsSync } from 'node:fs';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -59,6 +60,11 @@ Describe benchmarks, metrics, and limitations.
 const dir = join(dirname(fileURLToPath(import.meta.url)), '../src/content/models');
 await mkdir(dir, { recursive: true });
 const path = join(dir, `${slug}.md`);
+const mdxPath = join(dir, `${slug}.mdx`);
+if (existsSync(mdxPath)) {
+  console.error(`${mdxPath} already exists. Edit that card, or pick another slug.`);
+  process.exit(1);
+}
 try {
   await writeFile(path, template, { encoding: 'utf8', flag: 'wx' });
 } catch (error) {

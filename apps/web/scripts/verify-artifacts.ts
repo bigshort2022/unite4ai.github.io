@@ -35,7 +35,15 @@ async function verifyFile(dir: string) {
     ];
 
     for (const entry of declared) {
-      if (typeof entry?.url !== 'string' || typeof entry.sha256 !== 'string') continue;
+      if (entry?.sha256 === undefined) continue;
+      if (typeof entry.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(entry.sha256)) {
+        errors.push(`${rel}: invalid sha256 — use a quoted 64-character lowercase hex string`);
+        continue;
+      }
+      if (typeof entry.url !== 'string' || !entry.url) {
+        errors.push(`${rel}: missing or invalid artifact URL for declared sha256`);
+        continue;
+      }
       const { url, sha256: expectedHash } = entry;
       try {
         const response = await fetch(url, {
