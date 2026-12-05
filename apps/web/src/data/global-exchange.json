@@ -74,7 +74,7 @@
       "product": "Mech-delivered tools, LLM access and other agent tasks.",
       "human": "Inspect registered Mechs and configure a requester.",
       "agent": "Client/server interfaces support on-chain and off-chain request paths.",
-      "payment": "Per-request or prepaid payment in native tokens, OLAS or USDC, depending on the Mech's payment type and the chain; Nevermined subscriptions only on Gnosis and Base.",
+      "payment": "Per-request or prepaid payment in native tokens, OLAS or USDC (USDG on Robinhood), depending on the Mech's payment type and the chain; Nevermined subscriptions only on Gnosis and Base.",
       "limitation": "Operator identities and benchmarks include self-reported claims; undelivered off-chain requests are not all visible in chain counts.",
       "source": "https://stack.olas.network/mech-client/"
     },
@@ -135,9 +135,9 @@
     },
     {
       "id": "skyfire", "name": "Skyfire", "category": "agent-payments",
-      "product": "A user's verified identity, reused by its buyer and seller agents, and a Skyfire-managed wallet per agent; seller agents verify incoming tokens and charge them.",
+      "product": "A user's verified identity, reused by its buyer and seller agents, and a Skyfire-managed wallet per agent; seller agents verify incoming tokens and charge pay or kya-pay tokens after delivering the service.",
       "human": "Account owners configure agents, services and funding.",
-      "agent": "Identity and payment tokens are validated and charged by seller integrations.",
+      "agent": "Seller integrations validate identity and payment tokens; only pay or kya-pay tokens are charged.",
       "payment": "Skyfire-managed wallets and documented charge/settlement windows.",
       "limitation": "Identity tokens are not payment receipts; settlement depends on managed infrastructure and lifecycle rules.",
       "source": "https://docs.skyfire.xyz/docs/platform-structure",
