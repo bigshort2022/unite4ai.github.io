@@ -1,7 +1,7 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "items": [
         {
           "title": "Aluminum Generators Could Ease Data Center Backlash",
@@ -46,52 +46,52 @@
       ]
     },
     "dcd": {
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "items": [
         {
-          "title": "Nvidia CEO Jensen Huang denies intentional wrongdoing during three-hour Congressional grilling",
-          "url": "https://www.datacenterdynamics.com/en/news/nvidia-ceo-jensen-huang-denies-intentional-wrongdoing-during-three-hour-congressional-grilling/",
-          "date": "2026-12-04T13:00:00.000Z"
+          "title": "AI workload platform Baseten secures $3bn in Series G funding round, following recent $1.5bn raise",
+          "url": "https://www.datacenterdynamics.com/en/news/ai-workload-platform-baseten-secures-3bn-in-series-g-funding-round-following-recent-15bn-raise/",
+          "date": "2026-12-05T06:00:38.000Z"
         },
         {
-          "title": "Vodafone Group reshuffles executive committee ahead of 2027",
-          "url": "https://www.datacenterdynamics.com/en/news/vodafone-group-reshuffles-executive-committee-ahead-of-2027/",
-          "date": "2026-12-04T12:55:26.000Z"
+          "title": "ACS/BlackRock data center firm Coravel files to develop two more buildings at campus in Fort Worth, Texas",
+          "url": "https://www.datacenterdynamics.com/en/news/acsblackrock-data-center-firm-coravel-files-to-develop-two-more-buildings-at-campus-in-fort-worth-texas/",
+          "date": "2026-12-04T19:37:25.000Z"
         },
         {
-          "title": "Vocus-occupied data center in Sydney sold to Australian real estate investor",
-          "url": "https://www.datacenterdynamics.com/en/news/vocus-occupied-data-center-in-sydney-sold-to-australian-real-estate-investor/",
-          "date": "2026-12-04T12:46:25.000Z"
+          "title": "Fluidstack files for two data center buildings in Cameron County, Texas",
+          "url": "https://www.datacenterdynamics.com/en/news/fluidstack-files-for-two-data-center-buildings-in-cameron-county-texas/",
+          "date": "2026-12-04T19:34:42.000Z"
         },
         {
-          "title": "Korean game publisher behind PUBG and Subnautica targets AI data center development",
-          "url": "https://www.datacenterdynamics.com/en/news/korean-game-publisher-behind-pubg-and-subnautica-targets-ai-data-center-development/",
-          "date": "2026-12-04T11:42:57.000Z"
+          "title": "Brazil's BNDES approves R$19.3m loan for Zamix to expand its mobile and fiber networks in Rio de Janeiro",
+          "url": "https://www.datacenterdynamics.com/en/news/bndes-approves-r193-million-from-fust-for-zamix-to-expand-mobile-and-fiber-networks-in-rio-de-janeiro/",
+          "date": "2026-12-04T19:33:48.000Z"
         },
         {
-          "title": "Berkshire Partners sells its stake in South African operator Teraco to Digital Realty",
-          "url": "https://www.datacenterdynamics.com/en/news/berkshire-partners-sells-its-stake-in-south-african-operator-teraco-to-digital-realty/",
-          "date": "2026-12-04T11:39:53.000Z"
+          "title": "Microsoft and Adani Group partner on data center in Dholera, India",
+          "url": "https://www.datacenterdynamics.com/en/news/microsoft-and-adani-group-partner-on-data-center-in-dholera-india/",
+          "date": "2026-12-04T19:27:41.000Z"
         },
         {
-          "title": "Panthalassa raises $250m to fund wave-powered floating data centers",
-          "url": "https://www.datacenterdynamics.com/en/news/panthalassa-raises-250m-to-fund-wave-powered-floating-data-centers/",
-          "date": "2026-12-04T11:31:31.000Z"
+          "title": "Former CU Boulder professor Kyri Baker moves to Google DeepMind to work on grid operations and planning",
+          "url": "https://www.datacenterdynamics.com/en/news/former-cu-boulder-professor-kyri-baker-moves-to-google-deepmind-to-work-on-grid-operations-and-planning/",
+          "date": "2026-12-04T19:12:07.000Z"
         },
         {
-          "title": "Microsoft proposes data center campus in Aurora, Colorado",
-          "url": "https://www.datacenterdynamics.com/en/news/microsoft-proposes-data-center-campus-in-aurora-colorado/",
-          "date": "2026-12-04T11:25:09.000Z"
+          "title": "Google acquires property for data center project in Rincon, Georgia",
+          "url": "https://www.datacenterdynamics.com/en/news/google-acquires-property-for-data-center-project-in-rincon-georgia/",
+          "date": "2026-12-04T18:05:47.000Z"
         },
         {
-          "title": "UK Gov't launches £1bn public-sector cloud spend program",
-          "url": "https://www.datacenterdynamics.com/en/news/uk-govt-launches-1bn-public-sector-cloud-spend-program/",
-          "date": "2026-12-04T11:23:39.000Z"
+          "title": "AT&T, Ukrainian-American groups seek to halt SpaceX's Grain spectrum deal",
+          "url": "https://www.datacenterdynamics.com/en/news/att-ukrainian-american-groups-seek-to-halt-spacexs-grain-spectrum-deal/",
+          "date": "2026-12-04T18:01:58.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
