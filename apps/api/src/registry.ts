@@ -180,7 +180,7 @@ export function verifySha256Metadata(body: unknown) {
   if (!/^[a-f0-9]{64}$/.test(sha256)) {
     return { error: 'sha256 must be 64-char hex', status: 400 as const };
   }
-  const parsed = URL.canParse(url) ? new URL(url) : null;
+  const parsed = !/[\u0000-\u001f\u007f]/.test(url) && URL.canParse(url) ? new URL(url) : null;
   if (!parsed || (parsed.protocol !== 'https:' && parsed.protocol !== 'http:')) {
     return { error: 'url must be an http(s) URL', status: 400 as const };
   }
@@ -189,7 +189,7 @@ export function verifySha256Metadata(body: unknown) {
     payload: {
       url: parsed.href,
       expected_sha256: sha256,
-      verify_command: `curl -L -o artifact.bin '${parsed.href.replace(/'/g, `'\\''`)}' && sha256sum artifact.bin`,
+      verify_command: `curl --globoff -L -o artifact.bin '${parsed.href.replace(/'/g, `'\\''`)}' && sha256sum artifact.bin`,
       note: 'Compare output to expected_sha256. Use the Stack verify panel for browser-side checks.',
       size_bytes: typeof bytes === 'number' && Number.isSafeInteger(bytes) && bytes >= 0 ? bytes : null,
     },

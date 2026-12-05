@@ -5,7 +5,7 @@
  */
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, dirname, basename } from 'node:path';
+import { join, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { opennessScore } from '@unite4ai/core';
@@ -17,27 +17,29 @@ import { registrySql } from './registry-sql';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 const CONTENT = join(ROOT, 'apps/web/src/content');
 const SNAPSHOT = join(ROOT, 'apps/api/src/generated/registry-snapshot.json');
-const target = ['--remote', '--local'].find((option) => process.argv.includes(option));
+const targets = ['--remote', '--local'].filter((option) => process.argv.includes(option));
+if (targets.length > 1) throw new Error('Choose only one D1 target: --remote or --local');
+const target = targets[0];
 
 function slugFromFile(filename: string): string {
-  return basename(filename).replace(/\.mdx?$/, '');
+  return filename.replace(/\.mdx?$/, '').split(sep).join('/');
 }
 
 /** Cards are parsed with the shared schema, so the snapshot carries the same defaults and dates as the site. */
 async function loadCollection<T>(dir: string, schema: { parse(data: unknown): T }): Promise<Array<{ id: string; data: T }>> {
   const entries: Array<{ id: string; data: T }> = [];
-  let files: string[] = [];
-  try {
-    files = await readdir(join(CONTENT, dir));
-  } catch {
-    return entries;
-  }
-  for (const file of files.filter((f) => /\.mdx?$/.test(f))) {
+  // A missing/unreadable collection must not become an empty list: pruning would erase D1.
+  const files = await readdir(join(CONTENT, dir), { recursive: true });
+  const ids = new Set<string>();
+  for (const file of files.filter((f) => /\.mdx?$/.test(f)).sort()) {
     const raw = await readFile(join(CONTENT, dir, file), 'utf8');
     const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-    if (!match) continue;
+    if (!match) throw new Error(`${dir}/${file}: missing YAML frontmatter`);
+    const id = slugFromFile(file);
+    if (ids.has(id)) throw new Error(`${dir}/${file}: duplicate card id "${id}"`);
+    ids.add(id);
     try {
-      entries.push({ id: slugFromFile(file), data: schema.parse(parseYaml(match[1])) });
+      entries.push({ id, data: schema.parse(parseYaml(match[1])) });
     } catch (error) {
       throw new Error(`${dir}/${file}: ${error instanceof Error ? error.message : String(error)}`);
     }

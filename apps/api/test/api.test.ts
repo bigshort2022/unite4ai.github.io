@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { spawnSync } from 'node:child_process';
 import app from '../src/index';
 
 describe('registry API', () => {
@@ -62,6 +63,30 @@ describe('registry API', () => {
 
     for (const body of [null, [], { url: 'javascript:alert(1)', sha256 }, { url: { a: 1 }, sha256 }, { url: 'not a url', sha256 }]) {
       expect((await post(body)).status).toBe(400);
+    }
+  });
+
+  test('verification commands pass one literal URL to curl without URL globbing', async () => {
+    const url = `https://example.com/{one,two}/[1-3]/a'$(id)?download=1&x=2`;
+    const response = await app.request('/api/v1/verify/sha256', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url, sha256: 'a'.repeat(64) }),
+    });
+    const body = await response.json() as { url: string; verify_command: string };
+    const shell = spawnSync('/bin/sh', ['-c', `curl() { printf '%s\\n' "$@"; }; sha256sum() { :; }; ${body.verify_command}`], { encoding: 'utf8' });
+    expect(shell.status).toBe(0);
+    expect(shell.stdout.trimEnd().split('\n')).toEqual(['--globoff', '-L', '-o', 'artifact.bin', body.url]);
+  });
+
+  test('verification URLs reject raw controls and protocol-relative destinations', async () => {
+    for (const url of ['//example.com/file', 'https://exa\nmple.com/file', 'https://example.com/a\tb', 'https://example.com/a\rb', 'https://example.com/a\0b', 'https://example.com/a\u007fb']) {
+      const response = await app.request('/api/v1/verify/sha256', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url, sha256: 'a'.repeat(64) }),
+      });
+      expect(response.status).toBe(400);
     }
   });
 

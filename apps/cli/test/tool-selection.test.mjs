@@ -222,6 +222,29 @@ test('an argument named like a built-in object property is still an unknown argu
   }
 });
 
+test('declared prototype-named optional parameters may be omitted or use their own default', () => {
+  for (const name of ['constructor', 'toString', '__proto__']) {
+    const item = {
+      ...ITEM,
+      tools: [{
+        name: 'search_files',
+        parameters: {
+          type: 'object',
+          properties: { query: { type: 'string' }, [name]: { type: 'string', default: 'default' } },
+          required: ['query'],
+        },
+      }],
+      expected: { tool: 'search_files', arguments: { query: 'invoice' } },
+    };
+    assert.equal(correct(reply(item.expected), item), true, name);
+    assert.equal(correct(reply({ tool: 'search_files', arguments: { query: 'invoice', [name]: 'default' } }), item), true, name);
+    assert.equal(correct(reply({ tool: 'search_files', arguments: { query: 'invoice', [name]: 'other' } }), item), false, name);
+    item.expected.arguments = { ...item.expected.arguments, [name]: 'explicit' };
+    assert.equal(correct(reply({ tool: 'search_files', arguments: { query: 'invoice', [name]: 'explicit' } }), item), true, name);
+    assert.equal(correct(reply({ tool: 'search_files', arguments: { query: 'invoice' } }), item), false, name);
+  }
+});
+
 test('braces inside a string value do not move the answer, and a boolean written as a string is wrong', () => {
   const braces = { ...ITEM, expected: { tool: 'search_files', arguments: { query: 'a}b{c' } } };
   assert.equal(correct(reply({ tool: 'search_files', arguments: { query: 'a}b{c' } }), braces), true);

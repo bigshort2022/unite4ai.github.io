@@ -40,7 +40,8 @@ const COURSE_TRACKS = z.enum(['open-stack', 'general']).default('general');
 
 const httpsUrl = z.string().url().refine((value) => value.startsWith('https://'), { message: 'must be an https URL' });
 /** For URLs a page renders as a link: `.url()` alone also accepts `javascript:` and `data:`. */
-const webUrl = z.string().url().refine((value) => /^https?:\/\//i.test(value), { message: 'must be an http(s) URL' });
+const webUrl = z.string().regex(/^(?![\s\S]*[\u0000-\u001f\u007f])/, 'must not contain control characters')
+  .url().refine((value) => /^https?:\/\//i.test(value), { message: 'must be an http(s) URL' });
 
 const artifact = z.object({
   kind: z.enum(['weights', 'dataset', 'code', 'paper', 'demo']),
@@ -53,7 +54,7 @@ const inference = z.object({
   protocol: z.enum(['http', 'ollama', 'llama-server', 'vllm', 'federated']).optional(),
   endpoint_url: webUrl.optional(),
   content_address: z.string().optional(),
-  run_local_guide: z.string().regex(/^\/(?!\/)/, 'must be a site path like /school/run-open-weights or an http(s) URL').or(webUrl).optional(),
+  run_local_guide: z.string().regex(/^\/(?![\/\\])(?![\s\S]*[\\\u0000-\u001f\u007f])/, 'must be a site path like /school/run-open-weights or an http(s) URL').or(webUrl).optional(),
 }).optional();
 
 const evalBundle = z.object({
