@@ -32,6 +32,8 @@ test('discovery feed and directory distinguish compute markets from adjacent rai
     });
     assert.equal(result.status, 0, `${result.error ?? ''}\n${result.stdout}\n${result.stderr}`);
     const feed = JSON.parse(readFileSync(join(out, 'data', 'global-exchange.json'), 'utf8'));
+    const directory = JSON.parse(readFileSync(join(root, 'src/data/global-exchange.json'), 'utf8'));
+    assert.deepEqual(feed.projects, directory.projects, 'the discovery feed preserves every published record field');
     assert.equal(feed.schemaVersion, 1);
     assert.equal(feed.transactionExecution, 'external-only');
     assert.equal(feed.evidence, 'documentation-only');
@@ -52,6 +54,10 @@ test('discovery feed and directory distinguish compute markets from adjacent rai
         assert.ok(project[field].trim(), `${project.id}: ${field}`);
       }
       httpsUrl(project.source);
+      if (project.paymentSource !== undefined) {
+        httpsUrl(project.paymentSource);
+        assert.notEqual(project.paymentSource, project.source, `${project.id}: payment source adds a distinct page`);
+      }
       if (project.category === 'compute') {
         httpsUrl(project.buyerUrl);
         httpsUrl(project.sellerUrl);
@@ -72,6 +78,11 @@ test('discovery feed and directory distinguish compute markets from adjacent rai
       assert.ok(card, `${project.id}: directory card`);
       assert.ok(card.includes(`href="${project.source}"`), `${project.id}: official documentation`);
       assert.ok(card.includes(`datetime="${feed.reviewedAt}"`), `${project.id}: source review date`);
+      if (project.paymentSource !== undefined) {
+        assert.ok(card.includes(`href="${project.paymentSource}"`), `${project.id}: payment documentation`);
+      } else {
+        assert.doesNotMatch(card, /Payment documentation \(external\)/, `${project.id}: no payment link without a source`);
+      }
       if (project.category === 'compute') {
         assert.ok(card.includes(`href="${project.buyerUrl}"`), `${project.id}: buyer handoff`);
         assert.ok(card.includes(`href="${project.sellerUrl}"`), `${project.id}: provider handoff`);
