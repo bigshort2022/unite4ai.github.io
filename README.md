@@ -158,3 +158,7 @@ with deterministic cost calculation. Missing required inputs are not zero.
 The offline scorer counts false `within_cap` decisions separately; none of
 its outputs authorize a job or purchase. The code-only control receives
 reference counts and is not a free-text parsing baseline.
+
+The [usage-validation rerun](https://unite4ai.com/exchange/budget-preflight/#usage-validation)
+compares the same model responses before and after a fixed-corpus evidence check.
+Its redacted receipt is `/data/budget-preflight-v1-usage-validation.json`.
