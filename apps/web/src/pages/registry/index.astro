@@ -115,6 +115,9 @@ const registryIndex = models.map((m) => ({
       domainFilter?.addEventListener('change', applyFilters);
       sortSelect?.addEventListener('change', applyFilters);
       minOpenness?.addEventListener('input', applyFilters);
+      // A reload or a return through history restores the controls without firing their events.
+      applyFilters();
+      window.addEventListener('pageshow', applyFilters);
     }
   </script>
 </Base>

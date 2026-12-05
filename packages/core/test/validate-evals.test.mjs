@@ -102,6 +102,33 @@ test('content with no evals or benchmarks directories is still valid', async () 
   assert.deepEqual((await validateContent(root)).errors, []);
 });
 
+test('a missing content root is an error rather than a valid empty catalog', async () => {
+  const missing = join(makeRoot(), 'missing-content');
+  assert.deepEqual(await validateContent(missing), {
+    errors: [`${missing}: content directory not found`],
+    warnings: [],
+  });
+});
+
+test('license validation preserves enum case and ignores inherited object properties', async () => {
+  for (const license of ['MIT', 'constructor', 'toString', '__proto__']) {
+    const errors = await errorsFor({ models: { 'model-a.md': MODEL_CARD.replace('license: mit', `license: ${license}`) } });
+    assert.match(errors.join('\n'), /not on the allowlist/, license);
+    assert.doesNotMatch(errors.join('\n'), /is not open/, license);
+    if (license === 'MIT') assert.match(errors.join('\n'), /write "mit"/);
+  }
+});
+
+test('checksum validation ignores body examples and accepts quoted frontmatter hashes', async () => {
+  const card = MODEL_CARD.replace('updated:', `artifacts:\n  - kind: weights\n    url: https://example.org/model.bin\n    sha256: "${'a'.repeat(64)}"\nupdated:`)
+    + '\nAn example command prints sha256: not-a-digest in its output.\n';
+  const checked = await validateContent(makeRoot({ models: { 'model-a.md': card } }));
+  assert.deepEqual(checked.errors, []);
+  assert.deepEqual(checked.warnings, []);
+  const errors = await errorsFor({ models: { 'model-a.md': card.replace('a'.repeat(64), 'not-a-digest') } });
+  assert.match(errors.join('\n'), /sha256 "not-a-digest" is not a valid 64-char hex digest/);
+});
+
 test('a benchmark written by hand as block YAML with a bare date validates cleanly', async () => {
   assert.deepEqual(await errorsFor({ benchmarks: { 'bench-a': BLOCK_YAML_BENCHMARK }, evals: { [FILE]: result() } }), []);
 });

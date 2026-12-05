@@ -34,6 +34,37 @@ test('calculateTea reports no payback when annual cash flow is not positive', ()
   assert.ok(result.npv < 0);
 });
 
+test('calculateTea reports no payback when it falls beyond the horizon', () => {
+  const result = calculateTea({
+    ...viableProject,
+    annualRevenue: 53_200,
+  });
+
+  assert.equal(result.annualNetCashFlow, 3_200);
+  assert.equal(result.paybackYears, null);
+});
+
+test('calculateTea keeps a payback that lands exactly on the horizon', () => {
+  const result = calculateTea({
+    ...viableProject,
+    annualRevenue: 130_000,
+  });
+
+  assert.equal(result.paybackYears, 10);
+});
+
+test('calculateTea distinguishes an undefined return from an IRR above the solver range', () => {
+  const noInvestment = calculateTea({ ...viableProject, incentives: viableProject.capex });
+  assert.equal(noInvestment.irrPercent, null);
+  assert.equal(noInvestment.irrAboveRange, false);
+  const highReturn = calculateTea({
+    ...viableProject, capex: 100, incentives: 0, annualRevenue: 2_000, annualOpex: 0, salvageValue: 0,
+  });
+  assert.equal(highReturn.irrPercent, null);
+  assert.equal(highReturn.irrAboveRange, true);
+  assert.equal(calculateTea(viableProject).irrAboveRange, false);
+});
+
 test('scoreSite applies transparent weights and keeps scores bounded', () => {
   const result = scoreSite({
     resource: 80,

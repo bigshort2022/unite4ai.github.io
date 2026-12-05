@@ -125,7 +125,7 @@ denominators that include superseded records. Hardware descriptions do not estab
 physical-machine identity, and model names do not provide a model-family field: those shares
 are unavailable, not inferred. Seed records are counted like any other published record; the schema does not mark them.
 
-The home and exchange latency panel reads GitHub directly in the visitor's browser. It
+The exchange latency panel is measured once per site build, from GitHub's public API. It
 enumerates PRs targeting main and complete file lists, counting only 1–10 added flat record
 files with no other changes. Waiting includes all matching open PRs, including draft/held
 ones; the median covers matching PRs merged in the 30 days before the measurement time.
@@ -133,11 +133,12 @@ Closed PRs are read most recently updated first until a page ends before that wi
 proves the window is complete because a PR cannot be merged after its last update. This
 file-shape classification does not establish validation success or merge eligibility. Open
 PRs are collected first; each metric requires its own complete population. The collector
-stops at 40 requests or 30 seconds: incomplete populations, rate limits and errors are
+stops at 500 requests or 120 seconds: incomplete populations, rate limits and errors are
 unavailable, never partial totals. GitHub's paginated responses are not an atomic snapshot.
-A measurement in which both numbers are complete is reused from the tab's session storage
-for 10 minutes and labelled with its measurement time, never as live. No server, token,
-cross-session store or polling service is involved. Opening-to-merge time is not publication
+The deploy workflow measures on each merge to main and once a day, with its read-only token;
+the page shows the measurement time and is never live. A build without that token (a pull
+request, a local build) makes no GitHub request and publishes no numbers. The visitor's
+browser sends GitHub nothing for this panel. Opening-to-merge time is not publication
 latency: records appear after the next deploy, with possible cache delay of some minutes.
 
 ## Untrusted text

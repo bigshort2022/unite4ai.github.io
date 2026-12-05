@@ -34,9 +34,14 @@ export const PERSONAS = z.enum([
 
 export const COURSE_TRACKS = z.enum(['open-stack', 'general']).default('general');
 
+const httpsUrl = z.string().url().refine((value) => value.startsWith('https://'), { message: 'must be an https URL' });
+/** For URLs a page renders as a link: `.url()` alone also accepts `javascript:` and `data:`. */
+const webUrl = z.string().regex(/^(?![\s\S]*[\u0000-\u001f\u007f])/, 'must not contain control characters')
+  .url().refine((value) => /^https?:\/\//i.test(value), { message: 'must be an http(s) URL' });
+
 export const artifactSchema = z.object({
   kind: z.enum(['weights', 'dataset', 'code', 'paper', 'demo']),
-  url: z.string().url(),
+  url: webUrl,
   sha256: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   size_bytes: z.number().int().positive().optional(),
 });
@@ -44,14 +49,14 @@ export type Artifact = z.infer<typeof artifactSchema>;
 
 export const inferenceSchema = z.object({
   protocol: z.enum(['http', 'ollama', 'llama-server', 'vllm', 'federated']).optional(),
-  endpoint_url: z.string().url().optional(),
+  endpoint_url: webUrl.optional(),
   content_address: z.string().optional(),
-  run_local_guide: z.string().optional(),
+  run_local_guide: z.string().regex(/^\/(?![\/\\])(?![\s\S]*[\\\u0000-\u001f\u007f])/, 'must be a site path like /school/run-open-weights or an http(s) URL').or(webUrl).optional(),
 }).optional();
 export type Inference = z.infer<typeof inferenceSchema>;
 
 export const evalBundleSchema = z.object({
-  url: z.string().url(),
+  url: webUrl,
   sha256: z.string().regex(/^[a-f0-9]{64}$/),
   reproducible: z.boolean().default(false),
 }).optional();
@@ -60,7 +65,7 @@ export type EvalBundle = z.infer<typeof evalBundleSchema>;
 export const storageSchema = z.object({
   protocol: z.enum(['https', 'ipfs', 'huggingface', 'git']).optional(),
   content_address: z.string().optional(),
-  mirror_urls: z.array(z.string().url()).default([]),
+  mirror_urls: z.array(webUrl).default([]),
 }).optional();
 export type Storage = z.infer<typeof storageSchema>;
 
@@ -111,7 +116,7 @@ export const computeSchema = z.object({
   summary: z.string().max(300),
   maintainers: z.array(z.string()).min(1),
   protocol: z.enum(['self-hosted', 'community-gpu', 'federated', 'inference-server', 'cloud-open']),
-  open_source_url: z.string().url(),
+  open_source_url: webUrl,
   pricing_model: z.enum(['free', 'pay-per-use', 'donation', 'self-funded']),
   coverage: z.string().default('Global'),
   last_verified: z.coerce.date().optional(),
@@ -142,7 +147,7 @@ export const eventSchema = z.object({
   ends: z.coerce.date().optional(),
   kind: z.enum(['workshop', 'webinar', 'hackathon', 'meetup', 'office-hours']),
   location: z.string().default('Online'),
-  register_url: z.string().url().optional(),
+  register_url: webUrl.optional(),
 });
 export type EventData = z.infer<typeof eventSchema>;
 
@@ -157,7 +162,6 @@ export type PostData = z.infer<typeof postSchema>;
 
 // ─── Evaluations ─────────────────────────────────────────────────────────────
 
-const httpsUrl = z.string().url().refine((value) => value.startsWith('https://'), { message: 'must be an https URL' });
 const sha256Hex = z.string().regex(/^[a-f0-9]{64}$/, 'must be a 64-character lowercase hex sha256');
 
 /**

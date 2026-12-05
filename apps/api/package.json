@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
+    "predeploy": "bun scripts/sync-registry.ts",
     "deploy": "wrangler deploy",
     "sync:d1": "bun scripts/sync-registry.ts",
     "sync:d1:remote": "bun scripts/sync-registry.ts --remote",

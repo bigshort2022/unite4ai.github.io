@@ -1,9 +1,9 @@
 import { median } from '@unite4ai/core/evals';
 
-export const REQUEST_BUDGET = 40;
-export const TIMEOUT_MS = 30_000;
+// One measurement per site build. A merged PR costs at least one request, and the workflow token allows 1,000 an hour.
+export const REQUEST_BUDGET = 500;
+export const TIMEOUT_MS = 120_000;
 export const WINDOW_DAYS = 30;
-export const CACHE_TTL_MS = 10 * 60_000;
 const DAY_MS = 86_400_000;
 const PAGE_SIZE = 100;
 const RECORD_PATH = /^apps\/web\/src\/content\/(hypotheses\/[a-z0-9]+(?:-[a-z0-9]+)*\.md|(?:findings|reviews|evals)\/[a-z0-9][a-z0-9-]*\.json)$/;
@@ -12,7 +12,6 @@ interface Pull { number: number; state: string; base: { ref: string }; created_a
 interface FileChange { filename: string; status: string }
 export interface LatencyMetric { value: number | null; inspected: number; matched: number; error: string | null }
 export interface LatencyObservation { measuredAt: number; windowDays: number; waiting: LatencyMetric; median: LatencyMetric; requests: number }
-export type LatencyStorage = Pick<Storage, 'getItem' | 'setItem'>;
 
 const time = (value: unknown) => typeof value === 'string' ? Date.parse(value) : Number.NaN;
 
@@ -101,34 +100,16 @@ export async function collectExchangeLatency(repository: string, fetcher: typeof
   } finally { clearTimeout(timer); }
 }
 
-const count = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
-function cachedMetric(metric: LatencyMetric | undefined, waiting: boolean): boolean {
-  if (!metric || metric.error !== null || !count(metric.inspected) || !count(metric.matched) || metric.matched > metric.inspected) return false;
-  return waiting
-    ? metric.value === metric.matched
-    : metric.matched === 0 ? metric.value === null : typeof metric.value === 'number' && Number.isFinite(metric.value) && metric.value >= 0;
-}
-
 /**
- * A fully successful observation is reused in this tab (home and /exchange share it) for CACHE_TTL_MS
- * from its measurement time. Inaccessible, malformed, expired or partially failed observations are never reused.
+ * The measurement a site build publishes. Only a build given a token measures (the deploy job);
+ * any other build makes no request and gets null. The token goes into the request header and nowhere else.
  */
-export async function loadExchangeLatency(repository: string, storage: LatencyStorage | null, fetcher: typeof fetch = fetch,
-  options: { requestBudget?: number; timeoutMs?: number; now?: number } = {}): Promise<{ observation: LatencyObservation; cached: boolean }> {
-  const now = options.now ?? Date.now();
-  const key = `unite4ai:exchange-latency:v1:${repository}:${WINDOW_DAYS}d`;
-  try {
-    const raw = storage?.getItem(key);
-    const value = raw ? JSON.parse(raw) as LatencyObservation : null;
-    if (value && value.windowDays === WINDOW_DAYS && Number.isFinite(value.measuredAt)
-      && now - value.measuredAt >= 0 && now - value.measuredAt < CACHE_TTL_MS && count(value.requests)
-      && cachedMetric(value.waiting, true) && cachedMetric(value.median, false)) {
-      return { observation: value, cached: true };
-    }
-  } catch { /* Unavailable or malformed tab storage means a fresh measurement. */ }
-  const observation = await collectExchangeLatency(repository, fetcher, { ...options, now });
-  if (observation.waiting.error === null && observation.median.error === null) {
-    try { storage?.setItem(key, JSON.stringify(observation)); } catch { /* Storage is optional. */ }
-  }
-  return { observation, cached: false };
+export async function measureExchangeLatencyAtBuild(repository: string, token: string | undefined, fetcher: typeof fetch = fetch,
+  options: { requestBudget?: number; timeoutMs?: number; now?: number } = {}): Promise<LatencyObservation | null> {
+  if (!token) return null;
+  // Bun's `typeof fetch` also carries `preconnect`, which a wrapper has no use for.
+  const authorized = ((input, init) => fetcher(input, {
+    ...init, headers: { ...(init?.headers as Record<string, string>), Authorization: `Bearer ${token}` },
+  })) as typeof fetch;
+  return collectExchangeLatency(repository, authorized, options);
 }
