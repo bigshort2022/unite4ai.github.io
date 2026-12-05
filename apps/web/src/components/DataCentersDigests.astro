@@ -1,0 +1,78 @@
+---
+import news from '../data/data-centers-news.json';
+import localRecords from '../data/data-centers-records.json';
+
+const publishers = [
+  { label: 'Data Center Knowledge', ...news.sources.dck },
+  { label: 'Data Center Dynamics', ...news.sources.dcd },
+];
+const federal = news.sources['federal-register'];
+const newestFirst = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date);
+const headlines = publishers.flatMap(({ label, items }) => items.map((item) => ({ ...item, source: label }))).sort(newestFirst);
+const records = [
+  ...localRecords.items,
+  ...federal.items.map((item) => ({ ...item, source: 'U.S. Federal Register', jurisdiction: 'United States (federal)' })),
+].sort(newestFirst);
+---
+
+<div class="digests">
+  <section class="digest" id="data-center-news" aria-labelledby="data-center-news-heading">
+    <h2 id="data-center-news-heading">Industry news</h2>
+    <p class="digest-note">Recent headlines from publisher feeds. Follow each link to the original article.</p>
+    <ul class="freshness" aria-label="Last successful news refreshes">
+      {publishers.map(({ label, asOf }) => (
+        <li>{label}: {asOf ? <>saved as of <time datetime={asOf}>{asOf}</time></> : 'no saved feed'}</li>
+      ))}
+    </ul>
+    {headlines.length > 0 ? (
+      <ol class="entries">
+        {headlines.map(({ title, url, date, source }) => (
+          <li>
+            <a href={url}>{title}</a>
+            <div class="entry-meta"><time datetime={date}>{date.slice(0, 10)}</time> · {source}</div>
+          </li>
+        ))}
+      </ol>
+    ) : <p>No saved headlines are available.</p>}
+  </section>
+
+  <section class="digest" id="data-center-records" aria-labelledby="data-center-records-heading">
+    <h2 id="data-center-records-heading">Legal and regulatory records</h2>
+    <p class="digest-note">Selected primary records, not a complete inventory of laws or proceedings. Proposals and notices are not final rules.</p>
+    <ul class="freshness" aria-label="Legal records freshness">
+      <li>U.S. Federal Register: {federal.asOf ? <>saved as of <time datetime={federal.asOf}>{federal.asOf}</time></> : 'no saved feed'}</li>
+      <li>Local records: reviewed <time datetime={localRecords.asOf}>{localRecords.asOf}</time></li>
+    </ul>
+    <ol class="entries">
+      {records.map(({ title, url, date, source, jurisdiction, type }) => (
+        <li>
+          <a href={url}>{title}</a>
+          <div class="entry-meta"><time datetime={date}>{date}</time> · {type}</div>
+          <div class="entry-meta">{jurisdiction} · {source}</div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</div>
+
+<style>
+  .digests {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+  }
+  .digest {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--u-border);
+    border-radius: var(--u-radius);
+    background: var(--u-bg-elev);
+  }
+  .digest-note, .freshness, .entry-meta { color: var(--u-text-dim); }
+  .freshness { margin: 0 0 1rem; padding: 0; list-style: none; }
+  .freshness, .entry-meta { font-size: .9rem; }
+  .entries { margin: 0; padding: 0; list-style: none; }
+  .entries li { padding-block: .65rem; border-top: 1px solid var(--u-border); overflow-wrap: anywhere; }
+  .entries li:last-child { padding-bottom: 0; }
+</style>

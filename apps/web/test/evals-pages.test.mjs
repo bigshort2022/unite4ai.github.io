@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test, { after } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { repeatSummary } from '@unite4ai/core';
 import { validateContent } from '@unite4ai/core/validate';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -50,6 +51,8 @@ const categorySection = (board, category) => board
   .split(/<section[^>]* data-category="/)
   .slice(1)
   .find((section) => section.startsWith(`${category}"`));
+/** One benchmark's board within a section of the evaluations page. */
+const boardOf = (section, id) => section.split('data-eval-board').find((board) => board.includes(`href="/evals/${id}"`));
 /** A benchmark page's leaderboard, without the method prose and run tables that follow it. */
 const leaderboardOf = (detail) => detail.slice(detail.indexOf('<h2>Leaderboard</h2>'), detail.indexOf('<div class="prose"'));
 
@@ -68,27 +71,24 @@ test('the fixture results pass the content gate, so the pages are tested with re
   ]);
 });
 
-test('the published results pass the content gate; the version 1 GSM8K run and its speed are kept as previous-version results', async () => {
+test('the published results pass the content gate; version 1 runs of GSM8K-200, its speed and the canary are kept as previous-version results', async () => {
   const contentRoot = join(ROOT, 'src/content');
   const run = 'bigshort2022--2026-11-15--eb8811e4.json';
-  const published = readdirSync(join(contentRoot, 'evals'));
-  for (const file of [
+  const files = [
+    'qwen3-4b-instruct-2507--canary-injection-v1--bigshort2022--2026-11-15--0f64fdf6.json',
     'qwen3-6-35b-a3b--canary-injection-v1--bigshort2022--2026-11-15--0182e626.json',
     `qwen3-6-35b-a3b--decode-speed-gsm8k-200--${run}`,
     `qwen3-6-35b-a3b--gsm8k-200--${run}`,
-  ]) {
-    assert.ok(published.includes(file), `${file} must stay in the repository`);
-  }
+  ];
+  const published = readdirSync(join(contentRoot, 'evals'));
+  for (const file of files) assert.ok(published.includes(file), `${file} must stay in the repository`);
 
   const { errors, warnings } = await validateContent(contentRoot);
   assert.deepEqual(errors, []);
-  // Exactly these two: the canary result is for its benchmark's current version.
-  assert.deepEqual(warnings.filter((warning) => warning.startsWith('evals/')), [
-    `evals/qwen3-6-35b-a3b--decode-speed-gsm8k-200--${run}: result is for benchmark version 1; `
-    + 'the current version is 2, so it will not appear on the leaderboard',
-    `evals/qwen3-6-35b-a3b--gsm8k-200--${run}: result is for benchmark version 1; `
-    + 'the current version is 2, so it will not appear on the leaderboard',
-  ]);
+  assert.deepEqual(
+    warnings.filter((warning) => warning.startsWith('evals/')),
+    files.map((file) => `evals/${file}: result is for benchmark version 1; the current version is 2, so it will not appear on the leaderboard`),
+  );
 });
 
 test('leaderboard and benchmark page render fixture results', { timeout: 120_000 }, () => {
@@ -98,6 +98,11 @@ test('leaderboard and benchmark page render fixture results', { timeout: 120_000
   assert.deepEqual(exchange.hypotheses, [], 'evaluation fixtures must not load production hypotheses');
   assert.deepEqual(exchange.findings, [], 'evaluation fixtures must not load production findings');
   assert.deepEqual(exchange.reviews, [], 'evaluation fixtures must not load production reviews');
+  assert.doesNotMatch(page('evals/bfcl-multiple-50/index.html'), /id="replication-task"/);
+  assert.doesNotMatch(page('evals/bfcl-multiple-50/index.html'), /id="setup-comparison"/);
+  const taskFeed = JSON.parse(page('data/replication-tasks.json'));
+  assert.equal(taskFeed.schema_version, 1);
+  assert.deepEqual(taskFeed.tasks, []);
 
   const board = page('evals/index.html');
   assert.match(board, /GSM8K \(first 200\)/);
@@ -112,8 +117,8 @@ test('leaderboard and benchmark page render fixture results', { timeout: 120_000
   assert.match(board, /<td class="rank num">2<\/td>/);
   assert.match(board, /<span class="score">62%<\/span>/);
   assert.match(board, /60–64/);
-  assert.match(board, /reproduced by 1/);
-  assert.match(board, /not yet reproduced/);
+  assert.match(board, /2 submitting accounts/);
+  assert.match(board, /1 submitting account</);
   assert.match(board, /self-reported/i);
   assert.match(
     board.replace(/\s+/g, ' '),
@@ -137,6 +142,7 @@ test('leaderboard and benchmark page render fixture results', { timeout: 120_000
   assert.match(detail, /--fixture-three/);
   assert.match(detail, /3{12}/);
   assert.match(detail, /<small>n = 200<\/small>/);
+  assert.doesNotMatch(page('evals/gsm8k-200/index.html'), /runs per item|answered correctly on all/);
   assert.match(detail, /<caption class="sr-only">Leaderboard for GSM8K \(first 200\)<\/caption>/);
   assert.match(detail, /<td class="rank num">1<\/td>/);
 
@@ -258,6 +264,13 @@ test('model page lists its evaluations and local setups; the feed publishes the 
     assert.match(row, /<td class="num">—<\/td>/);
     assert.doesNotMatch(row, /tok\/s<\/td>/);
   }
+  for (const id of [
+    'darsy-xray-analysis--decode-speed-gsm8k-200--fixture-bot--2026-11-03--33333333',
+    'darsy-xray-analysis--decode-speed-gsm8k-200--fixture-bot--2026-11-05--77777777',
+  ]) {
+    assert.match(evaluations, new RegExp(`href="/evals/decode-speed-gsm8k-200#run-${id}">1 reported run</a>\\s*<small>1 submitter</small>`));
+    assert.ok(page('evals/decode-speed-gsm8k-200/index.html').includes(`id="run-${id}"`));
+  }
   // A quality row pools its machines, so its speed is the median of what they measured (61.5 and 140.25).
   assert.match(evaluations, /<td class="num">100\.88 tok\/s<\/td>/);
   assert.match(model, /<caption class="sr-only">Evaluation results for Darsy X-Ray Analysis<\/caption>/);
@@ -265,21 +278,28 @@ test('model page lists its evaluations and local setups; the feed publishes the 
   assert.doesNotMatch(model, RAW_DEVICE);
 
   const feed = JSON.parse(page('data/evals.json'));
+  assert.deepEqual(feed.replications, []);
   assert.equal(feed.schema_version, 1);
-  assert.equal(
-    feed.notice,
-    'Results are self-reported by contributors. Each benchmark page lists every run with its reproduce command and evidence hash.',
-  );
   assert.equal(
     feed.note,
     'Groups include runs of previous benchmark versions; compare only groups whose benchmark_version equals the benchmark\'s version.',
   );
   assert.deepEqual(feed.benchmarks.map((b) => [b.id, b.version, b.previous_versions]), [
+    ['bfcl-multiple-50', '1', []],
     ['gsm8k-200', '2', ['1']],
-    ['canary-injection-v1', '1', []],
+    ['tool-selection-v1', '1', []],
+    ['canary-injection-v1', '2', ['1']],
     ['decode-speed-gsm8k-200', '2', ['1']],
   ]);
-  assert.equal(feed.benchmarks[0].higher_is_better, true);
+  const gsm8k = feed.benchmarks.find((b) => b.id === 'gsm8k-200');
+  assert.equal(gsm8k.higher_is_better, true);
+  assert.deepEqual(Object.fromEntries(feed.benchmarks.map((b) => [b.id, b.repeat])), {
+    'bfcl-multiple-50': { runs: 5, temperature: 0.7, top_p: 1 },
+    'gsm8k-200': null,
+    'tool-selection-v1': { runs: 5, temperature: 0.7, top_p: 1 },
+    'canary-injection-v1': { runs: 5, temperature: 0.7, top_p: 1 },
+    'decode-speed-gsm8k-200': null,
+  });
   // Groups of a measured benchmark carry their runtime and machine; quality groups do not.
   assert.equal(feed.groups.length, 7);
   const quality = feed.groups.filter((g) => g.benchmark === 'gsm8k-200');
@@ -294,7 +314,7 @@ test('model page lists its evaluations and local setups; the feed publishes the 
       ['1', 'mlx-lm', ['0.0.0'], 'Fixture Laptop', 32, 12.5],
     ],
   );
-  const current = quality.filter((g) => g.benchmark_version === feed.benchmarks[0].version);
+  const current = quality.filter((g) => g.benchmark_version === gsm8k.version);
   assert.equal(current.length, 2);
   const mlx = current.find((g) => g.format === 'mlx');
   assert.equal(mlx.score, 62);
@@ -461,7 +481,9 @@ test('a benchmark with runs of earlier versions only says which version has no r
     `${noneFor('gsm8k-200')} 2 results of earlier versions are listed on the `
     + `<a href="/evals/gsm8k-200"[^>]*>benchmark page</a>\\. ${GUIDE}`,
   ));
-  assert.doesNotMatch(quality, /No results yet/);
+  assert.doesNotMatch(boardOf(quality, 'gsm8k-200'), /No results yet/);
+  // Nobody has run tool selection in any version.
+  assert.match(boardOf(quality, 'tool-selection-v1'), noResultsYet('this benchmark'));
   const efficiency = categorySection(board, 'efficiency');
   assert.match(efficiency, new RegExp(
     `${noneFor('decode-speed-gsm8k-200')} 1 result of an earlier version is listed on the `
@@ -501,4 +523,220 @@ test('a benchmark page with current results has no empty state, and its previous
   assert.doesNotMatch(leaderboardOf(detail), /No results/);
   assert.match(detail, /<section id="previous-versions"[^>]*>\s*<h2>Previous versions<\/h2>/);
   assert.doesNotMatch(page('evals/index.html'), /of (?:an )?earlier versions?/);
+  // Single-run scores carry no interval, so their ranking is not qualified.
+  assert.doesNotMatch(detail, /not distinguishable/);
+  assert.doesNotMatch(page('evals/index.html'), /not distinguishable/);
+});
+
+test('a repeat-run result shows its interval, pass@1 with its interval, and the spread between runs', { timeout: 120_000 }, () => {
+  const repeat = repeatSummary({ runs: 5, temperature: 0.7, top_p: 1 }, {
+    item_pass_histogram: [10, 0, 0, 0, 2, 38],
+    run_correct: [40, 39, 40, 40, 39],
+    seconds_total: 250,
+  });
+  const file = result({ benchmark: 'canary-injection-v1', score: repeat.pass_k, date: '2026-11-20', hash: 'c' });
+  file.content.n = 50;
+  file.content.repeat = repeat;
+  file.content.setup.notes = 'never in selectors';
+  // A second run whose five runs all scored the same, built into the same site.
+  const steady = repeatSummary({ runs: 5, temperature: 0.7, top_p: 1 }, {
+    item_pass_histogram: [10, 0, 0, 0, 0, 40],
+    run_correct: [40, 40, 40, 40, 40],
+    seconds_total: 250,
+  });
+  const steadyFile = result({ benchmark: 'canary-injection-v1', score: steady.pass_k, date: '2026-11-21', hash: 'd', submitter: 'fixture-bot-2' });
+  steadyFile.content.n = 50;
+  steadyFile.content.repeat = steady;
+  const sameDay = result({ benchmark: 'canary-injection-v1', score: steady.pass_k, date: '2026-11-21', hash: '7', submitter: 'fixture-bot-2' });
+  sameDay.content.n = 50;
+  sameDay.content.repeat = steady;
+  const lower = repeatSummary({ runs: 5, temperature: 0.7, top_p: 1 }, {
+    item_pass_histogram: [40, 0, 0, 0, 0, 10],
+    run_correct: [10, 10, 10, 10, 10],
+    seconds_total: 250,
+  });
+  const conflict = result({ benchmark: 'canary-injection-v1', score: lower.pass_k, date: '2026-11-22', hash: 'a', submitter: 'fixture-bot-2' });
+  conflict.content.n = 50;
+  conflict.content.repeat = lower;
+  const otherDevice = result({
+    benchmark: 'canary-injection-v1', score: repeat.pass_k, date: '2026-11-22',
+    hash: '9', device: 'Fixture <b>Rig</b> &', memory: 64,
+  });
+  otherDevice.content.n = 50;
+  otherDevice.content.repeat = repeat;
+  otherDevice.content.setup.runtime = 'mlx-lm-go';
+  const earlierCanary = result({
+    benchmark: 'canary-injection-v1', version: '1', score: steady.pass_k, date: '2026-11-19',
+    hash: '8', submitter: 'fixture-bot-2',
+  });
+  earlierCanary.content.n = 50;
+  // Another model, five runs of 35 of the 50 items: a lower score whose interval overlaps the first group's.
+  const other = repeatSummary({ runs: 5, temperature: 0.7, top_p: 1 }, {
+    item_pass_histogram: [15, 0, 0, 0, 0, 35],
+    run_correct: [35, 35, 35, 35, 35],
+    seconds_total: 250,
+  });
+  const OTHER = 'qwen3-4b-instruct-2507';
+  const otherFile = result({ benchmark: 'canary-injection-v1', score: other.pass_k, date: '2026-11-22', hash: 'e' });
+  otherFile.name = otherFile.name.replace(MODEL, OTHER);
+  otherFile.content.model = OTHER;
+  otherFile.content.n = 50;
+  otherFile.content.repeat = other;
+  const tools = repeatSummary({ runs: 5, temperature: 0.7, top_p: 1 }, {
+    item_pass_histogram: [50, 0, 0, 0, 0, 50],
+    run_correct: [50, 50, 50, 50, 50],
+    seconds_total: 750,
+  });
+  const registered = result({
+    benchmark: 'tool-selection-v1', score: tools.pass_k, date: '2026-11-23',
+    hash: 'f', submitter: 'bigshort2022', quantization: '4bit-DWQ', device: 'Apple M5 Mac17,2',
+  });
+  registered.content.model = 'qwen3-6-35b-a3b';
+  registered.name = registered.name.replace(MODEL, registered.content.model);
+  registered.content.n = 100;
+  registered.content.repeat = tools;
+  registered.content.setup.served_model = 'mlx-community/Qwen3.6-35B-A3B-4bit-DWQ';
+  const paid = result({ benchmark: 'tool-selection-v1', score: tools.pass_k, date: '2026-11-23', hash: 'b', format: 'other', quantization: 'undisclosed' });
+  paid.content.n = 100;
+  paid.content.repeat = tools;
+  paid.content.model = 'example-frontier';
+  paid.name = paid.name.replace(MODEL, paid.content.model);
+  paid.content.setup.runtime = 'api';
+  paid.content.setup.served_model = 'example-frontier-2026';
+  paid.content.api = {
+    provider: 'example',
+    model_card: 'https://example.org/model-card',
+    terms_url: 'https://example.org/terms',
+    terms_checked_on: '2026-11-23',
+    expected_usd: 0.5,
+    approved_usd: 1,
+  };
+  paid.content.cost = { kind: 'invoice', invoice_sha256: '1'.repeat(64), total_usd: 0.5, usd_per_success: 0.002 };
+  for (const comparable of [file, steadyFile, sameDay, conflict, otherDevice]) {
+    comparable.content.setup.served_model = 'fixture/canary-model';
+  }
+  const site = buildScratch('repeat', [file, steadyFile, sameDay, conflict, otherDevice, earlierCanary, otherFile, registered, paid]);
+  const toolPage = site('evals/tool-selection-v1/index.html');
+  assert.match(toolPage, /Registered baselines/);
+  assert.match(toolPage, /href="#baseline-1-[^"]+"/);
+  assert.ok(toolPage.includes(`href="#run-${registered.name.slice(0, -5)}"`), 'registered setup links back to the result');
+  assert.match(toolPage, /Not yet run/i);
+  assert.match(toolPage, /Unregistered setup/i);
+  assert.match(toolPage, /href="https:\/\/example\.org\/model-card"/);
+  assert.match(toolPage, /invoice/i);
+  assert.match(toolPage, /Expected \$0\.5 USD · Approved \$1 USD/);
+  assert.match(toolPage, /0\.002/);
+  const detail = site('evals/canary-injection-v1/index.html');
+
+  assert.match(detail, /<span class="tag">5 runs per item at temperature 0\.7<\/span>/);
+  const note = leaderboardOf(detail);
+  assert.match(note, /The score is the share of items answered correctly on all 5 runs\./);
+  assert.ok(note.includes('<a href="#every-run">Every run</a>'));
+  // The label is defined where it appears.
+  assert.match(note, /A row marked (?:"|&quot;)not distinguishable from #N(?:"|&quot;) has a 95% score interval that overlaps row N(?:'|&#39;)s\./);
+  assert.ok(detail.includes(`<span class="score">${repeat.pass_k}%</span>`));
+  const range = ([low, high]) => `${low}–${high}%`;
+  for (const text of [
+    `score 95% CI ${range(repeat.pass_k_ci)}`,
+    `pass@1 ${repeat.pass_1}% (95% CI ${range(repeat.pass_1_ci)})`,
+    `per run 78–80%, sd ${repeat.run_score_sd} pts`,
+    `per run 80%, sd ${steady.run_score_sd} pts`,
+  ]) {
+    assert.ok(detail.includes(`<small>${text}</small>`), text);
+  }
+  assert.ok(!detail.includes('per run 80–80'));
+
+  // Both groups' 95% intervals overlap, so the ranking between them is not supported.
+  assert.ok(Math.max(repeat.pass_k_ci[1], steady.pass_k_ci[1]) >= other.pass_k_ci[0]);
+  const board = site('evals/index.html');
+  const canaryBoard = board.slice(board.indexOf('Leaderboard for Prompt-injection canary'));
+  const canaryRows = canaryBoard.slice(0, canaryBoard.indexOf('</table>'));
+  assert.match(canaryRows, /<small title="Its 95% score interval overlaps that row(?:'|&#39;)s">not distinguishable from #1<\/small>/);
+  for (const leaderboard of [leaderboardOf(detail), canaryRows]) {
+    const [first, second] = leaderboard.split('<tbody>')[1].split('<tr').slice(1);
+    assert.ok(first.includes(`/registry/models/${MODEL}"`), 'the higher score ranks first');
+    assert.doesNotMatch(first, /not distinguishable/);
+    assert.ok(second.includes(`/registry/models/${OTHER}"`));
+    assert.match(second, /<td class="rank num">2<small[^>]*>not distinguishable from #1<\/small><\/td>/);
+    // Each result of a repeat-run benchmark is five runs, so the Runs cell counts results.
+    assert.match(first, /<small>5 results/);
+    assert.match(second, /<small>1 result[ <]/);
+  }
+
+  // Summary tables link to every result in their group, with stable labels and no implied replication.
+  const resultId = ({ name }) => name.slice(0, -5);
+  const resultHash = (file) => `#run-${resultId(file)}`;
+  const resultPath = (file) => `/evals/canary-injection-v1${resultHash(file)}`;
+  const model = site(`registry/models/${MODEL}/index.html`);
+  for (const [summary, linkFor] of [
+    [leaderboardOf(detail), resultHash],
+    [canaryRows, resultPath],
+    [model, resultPath],
+  ]) {
+    assert.match(summary, /Replication evidence/);
+    for (const candidate of [file, steadyFile, sameDay, conflict, otherDevice]) {
+      const { run, evidence } = candidate.content;
+      const label = `${run.submitter} · ${run.date} · ${evidence.sha256.slice(0, 8)}`;
+      assert.ok(summary.includes(`href="${linkFor(candidate)}">${label}</a>`), label);
+    }
+    assert.ok(!summary.includes(linkFor(earlierCanary)));
+    assert.doesNotMatch(summary, /reproduced by|replicated by/);
+  }
+
+  const row = detail.split(`id="run-${resultId(file)}"`)[1].split('</tr>')[0];
+  assert.match(row, /1 submitting handle with a consistent result/);
+  assert.match(row, /contested/);
+  for (const peer of [steadyFile, sameDay]) {
+    assert.ok(row.includes(`href="${resultHash(peer)}">consistent · fixture-bot-2 · 2026-11-21 · ${peer.content.evidence.sha256.slice(0, 8)}</a>`));
+  }
+  assert.ok(row.includes(`href="${resultHash(conflict)}">inconsistent · fixture-bot-2`));
+  assert.ok(row.includes(`href="${resultHash(otherDevice)}">repeated on other hardware · fixture-bot`));
+  assert.match(row, /mlx-lm-go 0\.0\.0.*Fixture &lt;b&gt;Rig&lt;\/b&gt; &amp; · apple-silicon · 64 GB/);
+  assert.ok(!row.includes(resultHash(otherFile)), 'rank interval overlap for a different model is not replication');
+  assert.match(detail, /same model card, benchmark version, item count, repeat method, format and quantization/);
+  assert.match(detail, /reported artifact ID/);
+  assert.match(detail, /not verified independent people/);
+  const solo = detail.split(`id="run-${resultId(otherFile)}"`)[1].split('</tr>')[0];
+  assert.match(solo, /No consistent result from another handle/);
+  const earlier = detail.split('id="previous-versions"')[1];
+  assert.ok(earlier.includes(`id="run-${resultId(earlierCanary)}"`));
+  assert.doesNotMatch(earlier, /independently replicated|>Replication<\/th>/);
+
+  const feed = JSON.parse(site('data/evals.json'));
+  assert.ok(!feed.replications.some(({ result }) => result === resultId(earlierCanary)));
+  const evidence = feed.replications.find(({ result }) => result === resultId(file));
+  assert.equal(evidence.href, resultPath(file));
+  assert.equal(evidence.benchmark, 'canary-injection-v1');
+  assert.equal(evidence.benchmark_version, currentVersion('canary-injection-v1'));
+  assert.equal(evidence.model, MODEL);
+  assert.equal(evidence.submitter, file.content.run.submitter);
+  assert.equal(evidence.n, 50);
+  assert.deepEqual(evidence.repeat_method, { runs: 5, temperature: 0.7, top_p: 1 });
+  assert.deepEqual(evidence.setup, {
+    runtime: 'mlx-lm',
+    runtime_version: '0.0.0',
+    format: 'mlx',
+    quantization: 'FIXTURE_Q',
+    served_model: 'fixture/canary-model',
+    hardware: { device: 'Fixture Laptop', memory_gb: 32, accelerator: 'apple-silicon' },
+  });
+  assert.equal(evidence.api, undefined);
+  assert.equal(evidence.consistent_submitters, 1);
+  assert.equal(evidence.independent_replicators, 0, 'v1 does not claim any verified independent replications');
+  assert.equal(evidence.contested, true);
+  assert.deepEqual(evidence.peers, [
+    { result: resultId(otherDevice), relationship: 'repeated_on_other_hardware' },
+    { result: resultId(sameDay), relationship: 'consistent' },
+    { result: resultId(steadyFile), relationship: 'consistent' },
+    { result: resultId(conflict), relationship: 'inconsistent' },
+  ]);
+  for (const candidate of [otherDevice, steadyFile, sameDay, conflict]) {
+    assert.equal(feed.replications.find(({ result }) => result === resultId(candidate)).href, resultPath(candidate));
+  }
+  const hosted = feed.replications.find(({ result }) => result === resultId(paid));
+  assert.equal(hosted.model, 'example-frontier');
+  assert.equal(hosted.setup.runtime, 'api');
+  assert.equal(hosted.setup.served_model, 'example-frontier-2026');
+  assert.deepEqual(hosted.api, { provider: 'example', model_card: 'https://example.org/model-card' });
+  assert.doesNotMatch(JSON.stringify(feed.replications), /"command"|"sha256"|"notes"|never in selectors/);
 });

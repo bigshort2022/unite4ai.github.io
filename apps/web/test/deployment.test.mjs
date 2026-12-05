@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 const ROOT = new URL('..', import.meta.url);
 // Text that only the page tests' fixtures contain; none of it may reach a normal build. The rig
@@ -36,7 +37,7 @@ test('production build targets the unite4ai.com custom domain', { timeout: 120_0
   const security = sections.find((section) => section.startsWith('security"'));
   assert.ok(security, 'the evaluations page must have a security section');
   assert.match(security, /<h2 id="category-security"[^>]*>Security<\/h2>/);
-  assert.match(security, /<a href="\/evals\/canary-injection-v1"[^>]*>Prompt-injection canary \(v1\)<\/a>/);
+  assert.match(security, /<a href="\/evals\/canary-injection-v1"[^>]*>Prompt-injection canary<\/a>/);
   assert.equal(sections.filter((section) => section.includes('Prompt-injection canary')).length, 1);
   // The speed benchmark has its Efficiency section whether or not anyone has submitted a result.
   const efficiency = sections.find((section) => section.startsWith('efficiency"'));
@@ -66,9 +67,156 @@ test('production build targets the unite4ai.com custom domain', { timeout: 120_0
   if (exchange.hypotheses.length === 0) assert.match(exchangeHtml, /No open hypotheses published/);
   if (exchange.findings.length === 0) assert.match(exchangeHtml, /No unreviewed findings published/);
 
+  const bfcl = await readFile(new URL('dist/evals/bfcl-multiple-50/index.html', ROOT), 'utf8');
+  const card = bfcl.match(/<section\b[^>]*\bid="replication-task"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(card, 'the published BFCL reference should offer a replication task');
+  const run = 'qwen3-8-27b--bfcl-multiple-50--bigshort2022--2026-11-23--5e58a1a8';
+  assert.ok(card.includes(`href="#run-${run}"`));
+  assert.ok(bfcl.includes(`id="run-${run}"`));
+  const receipt = card.match(/href="(\/data\/eval-exports\/[^"]+\/evidence\.json)"/)?.[1];
+  assert.ok(receipt, 'the card links to the actual evidence receipt');
+  const evidence = JSON.parse(await readFile(new URL(`dist${receipt}`, ROOT), 'utf8'));
+  assert.equal(evidence.result_id, run);
+  assert.ok(card.includes(evidence.setup.served_model));
+  assert.match(card, /64 GB/);
+  assert.match(card, /\$0[\s\S]*60 minutes[\s\S]*55 minutes[\s\S]*90 seconds/);
+  assert.match(card, /250 attempts/);
+  assert.match(card, /not a target/i);
+  assert.match(exchangeHtml, /href="\/evals\/bfcl-multiple-50"[^>]*>BFCL replication task</);
+  assert.doesNotMatch(await readFile(new URL('dist/evals/gsm8k-200/index.html', ROOT), 'utf8'), /id="replication-task"/);
+
+  const comparison = bfcl.match(/<section\b[^>]*\bid="setup-comparison"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(comparison, 'BFCL v1 should compare the published 4B and 27B rerun');
+  const comparedRuns = [
+    'qwen3-4b-instruct-2507--bfcl-multiple-50--bigshort2022--2026-11-28--b944ed19',
+    'qwen3-8-27b--bfcl-multiple-50--bigshort2022--2026-11-25--c4e46eae',
+  ];
+  for (const id of comparedRuns) {
+    assert.ok(comparison.includes(`href="#run-${id}"`) && bfcl.includes(`id="run-${id}"`), id);
+    const evidencePath = `/data/eval-exports/${id}/evidence.json`;
+    assert.ok(comparison.includes(`href="${evidencePath}"`));
+    const result = JSON.parse(await readFile(new URL(`dist${evidencePath}`, ROOT), 'utf8'));
+    assert.equal(result.result_id, id);
+  }
+  assert.match(comparison, /Correct on all five attempts<\/th>[\s\S]*49\/50 · 98%[\s\S]*38\/50 · 76%/);
+  assert.match(comparison, /Correct across all attempts<\/th>[\s\S]*245\/250 · 98%[\s\S]*222\/250 · 88\.8%/);
+  assert.match(comparison, /Seconds per correct attempt<\/th>[\s\S]*1\.295[\s\S]*8\.356/);
+  assert.match(comparison, /not independent replication/);
+  assert.match(comparison, /hardware and runtimes differ/i);
+  assert.ok(bfcl.indexOf(comparison) < bfcl.indexOf('<h2>Leaderboard</h2>'));
+
+  const taskPath = '/data/replication-tasks.json';
+  const feed = JSON.parse(await readFile(new URL(`dist${taskPath}`, ROOT), 'utf8'));
+  assert.equal(feed.schema_version, 1);
+  assert.equal(feed.tasks.length, 1);
+  const [task] = feed.tasks;
+  assert.equal(task.id, 'bfcl-multiple-50-v1-replication');
+  assert.equal(task.kind, 'independent_replication');
+  assert.deepEqual(task.reference, {
+    result_id: run, submitter: evidence.run.submitter,
+    result_url: new URL(evidence.source_url).pathname + `#run-${run}`, evidence_url: receipt,
+  });
+  assert.deepEqual(task.benchmark, {
+    id: evidence.benchmark, version: evidence.benchmark_version, source_sha256: evidence.benchmark_source.sha256,
+    items: 50, repeat: { runs: 5, temperature: 0.7, top_p: 1 }, expected_attempts: 250,
+  });
+  assert.deepEqual(task.artifact, {
+    model_card_id: evidence.model, served_model: evidence.setup.served_model,
+    format: evidence.setup.format, quantization: evidence.setup.quantization, already_loaded: true, thinking: false,
+  });
+  assert.deepEqual(task.requirements, {
+    accelerator: 'apple-silicon', min_memory_gb: 64, idle_local_host: true,
+    independent_contributor: true, run_approval: true, separate_submission_approval: true,
+  });
+  assert.deepEqual(task.budget, { max_paid_usd: 0, max_wall_seconds: 3600, runner_max_seconds: 3300, request_timeout_seconds: 90, payout_usd: 0 });
+  assert.equal(task.deliverable.new_results, 1);
+  assert.equal(task.deliverable.submission, 'add_only_draft_pr');
+  assert.equal(task.deliverable.transcript, 'private_to_reviewer');
+  assert.ok(task.deliverable.review_checks.includes('transcript_sha256_and_bytes'));
+  assert.doesNotMatch(JSON.stringify(task), /"(?:command|endpoint|transcript_url|score_target|assignee|status)"/);
+  assert.ok(card.includes(`href="${taskPath}"`));
+  assert.ok((await readFile(new URL('dist/llms.txt', ROOT), 'utf8')).includes(`https://unite4ai.com${taskPath}`));
+
   // Cost guard: GitHub Pages serves at most 1 GB; fail long before that.
   const bytes = await directorySize(new URL('dist/', ROOT));
   assert.ok(bytes < 250 * 1024 * 1024, `dist is ${bytes} bytes; the budget is 250 MB`);
+});
+
+test('the agent index leads to the deployed data and the same registry cards as the UI', async () => {
+  const dist = new URL('dist/', ROOT);
+  const origin = 'https://unite4ai.com';
+  const index = await readFile(new URL('llms.txt', dist), 'utf8');
+  const links = new Set([...index.matchAll(/\[[^\]]+\]\((https:\/\/unite4ai\.com\/[^)]+)\)/g)]
+    .map(([, href]) => new URL(href).pathname));
+  const readRoute = (path) => {
+    assert.ok(links.has(path), `${path} is discoverable in llms.txt`);
+    return readFile(new URL(path.endsWith('/') ? `${path.slice(1)}index.html` : path.slice(1), dist), 'utf8');
+  };
+
+  const pages = ['/school/', '/blog/', '/registry/', '/registry/datasets/', '/evals/', '/exchange/', '/global-exchange/'];
+  const html = new Map(await Promise.all(pages.map(async (path) => [path, await readRoute(path)])));
+  const feeds = new Map(await Promise.all([
+    ['/data/evals.json', 'schema_version'], ['/data/registry-index.json', 'schema_version'],
+    ['/data/exchange.json', 'schema_version'], ['/data/global-exchange.json', 'schemaVersion'],
+    ['/data/exchange-text.json', 'schema_version'],
+    ['/data/eval-exports.json', 'schema_version'],
+  ].map(async ([path, versionKey]) => {
+    const feed = JSON.parse(await readRoute(path));
+    assert.equal(feed[versionKey], 1, path);
+    return [path, feed];
+  })));
+
+  const registry = feeds.get('/data/registry-index.json');
+  for (const [kind, page] of [['models', '/registry/'], ['datasets', '/registry/datasets/']]) {
+    const prefix = `/registry/${kind}/`;
+    const cards = new Set([...html.get(page).matchAll(/\bhref="([^"]+)"/g)]
+      .map(([, href]) => new URL(href, origin))
+      .filter((url) => url.origin === origin && url.pathname.startsWith(prefix) && url.pathname !== prefix)
+      .map((url) => url.pathname.replace(/\/$/, '').slice(prefix.length)));
+    assert.deepEqual(registry[kind].map((record) => record.id).sort(), [...cards].sort(), kind);
+    for (const record of registry[kind]) {
+      const href = new URL(record.href, origin);
+      assert.equal(href.origin, origin);
+      assert.equal(href.pathname, `${prefix}${record.id}/`);
+      await readFile(new URL(`${href.pathname.slice(1)}index.html`, dist), 'utf8');
+    }
+  }
+});
+
+test('static exports preserve all published result files and link back to their exact evidence', async () => {
+  const dist = new URL('dist/', ROOT);
+  const readJson = async (path) => JSON.parse(await readFile(new URL(path.replace(/^\//, ''), dist), 'utf8'));
+  const source = new URL('src/content/evals/', ROOT);
+  const files = (await readdir(source)).filter((name) => name.endsWith('.json')).sort();
+  const { results } = await readJson('/data/eval-exports.json');
+  assert.deepEqual(results.map((row) => `${row.id}.json`), files);
+  assert.ok(results.length > 0);
+  for (const row of results) {
+    const original = JSON.parse(await readFile(new URL(`${row.id}.json`, source), 'utf8'));
+    const evidence = await readJson(row.evidence);
+    const eee = await readJson(row.every_eval_ever);
+    assert.equal(evidence.evidence.sha256, original.evidence.sha256);
+    assert.equal(evidence.score, original.score);
+    assert.equal(evidence.n, original.n);
+    assert.deepEqual(evidence.repeat, original.repeat);
+    assert.equal(Object.hasOwn(evidence.run, 'command'), false);
+    assert.equal(Object.hasOwn(evidence.evidence, 'url'), false);
+    assert.equal(Object.hasOwn(eee, 'detailed_evaluation_results'), false);
+    assert.equal(eee.evaluation_results[0].score_details.score, original.score);
+    const result = new URL(row.result_url);
+    assert.equal(result.origin, 'https://unite4ai.com');
+    assert.equal(result.hash, `#run-${row.id}`);
+    const page = await readFile(new URL(`${result.pathname.replace(/^\/|\/$/g, '')}/index.html`, dist), 'utf8');
+    assert.ok(page.includes(`id="run-${row.id}"`));
+    if (row.hugging_face.status === 'blocked') {
+      assert.ok(row.hugging_face.reasons.length > 0);
+      assert.equal('yaml' in row.hugging_face, false);
+      await assert.rejects(stat(new URL(`data/eval-exports/${row.id}/huggingface.yaml`, dist)), { code: 'ENOENT' });
+    } else {
+      assert.equal(row.hugging_face.status, 'ready');
+      assert.ok((await stat(new URL(row.hugging_face.yaml.slice(1), dist))).isFile());
+    }
+  }
 });
 
 async function directorySize(dir) {
@@ -99,12 +247,16 @@ test('home leads with the wordmark and groups navigation under parent pages', as
   ]);
   const nav = text.match(/<nav class="site-nav"[^>]*>(.*?)<\/nav>/)?.[1] ?? '';
   assert.equal([...nav.matchAll(/href="\/exchange"/g)].length, 1);
-  assert.doesNotMatch(nav, /href="\/(?:global-exchange|registry|evals)"/);
-  for (const [parent, child] of [['exchange', 'global-exchange'], ['stack', 'registry'], ['playground', 'evals']]) {
+  assert.match(nav, /href="\/stack">Local<\/a>/);
+  assert.match(nav, /href="\/data-centers">Data Centers<\/a>/);
+  assert.doesNotMatch(nav, /href="\/(?:global-exchange|registry|evals|playground|community\/playground)"/);
+  for (const [parent, child] of [['exchange', 'global-exchange'], ['stack', 'registry'], ['community', 'community/playground'], ['community/playground', 'evals'], ['data-centers', 'policy/data-centers']]) {
     const page = await readFile(new URL(`dist/${parent}/index.html`, ROOT), 'utf8');
     const main = page.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
     assert.match(main, new RegExp(`href="/${child}"`));
   }
+  const previousPlayground = await readFile(new URL('dist/playground/index.html', ROOT), 'utf8');
+  assert.match(previousPlayground, /http-equiv="refresh"[^>]+\/community\/playground/);
   assert.doesNotMatch(nav, /aria-current/);
   const current = async (route) => {
     const page = (await readFile(new URL(`dist${route}/index.html`, ROOT), 'utf8')).replace(/\s+/g, ' ');
@@ -114,17 +266,19 @@ test('home leads with the wordmark and groups navigation under parent pages', as
   for (const [route, expected] of [
     ['/exchange', '/exchange:page'],
     ['/stack', '/stack:page'],
-    ['/playground', '/playground:page'],
+    ['/data-centers', '/data-centers:page'],
+    ['/policy/data-centers', '/data-centers:location'],
+    ['/community/playground', '/community:location'],
     ['/global-exchange', '/exchange:location'],
     ['/registry', '/stack:location'],
     ['/registry/datasets', '/stack:location'],
-    ['/evals', '/playground:location'],
-    ['/evals/gsm8k-200', '/playground:location'],
+    ['/evals', '/community:location'],
+    ['/evals/gsm8k-200', '/community:location'],
   ]) {
     assert.deepEqual(await current(route), [expected], route);
   }
   assert.doesNotMatch(text, /exchange-preview-title|leading-results-title|data-exchange-metric|<table/);
-  const order = ['class="hero', 'id="stack-preview-title"', 'aria-label="Platform at a glance"', 'What makes us different', 'Featured models', 'Progress is not automatic.'];
+  const order = ['class="hero', 'id="stack-preview-title"', 'aria-label="Platform at a glance"', 'What makes us different', 'Progress is not automatic.'];
   const positions = order.map((marker) => text.indexOf(marker));
   assert.ok(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])));
   const exchange = await readFile(new URL('dist/exchange/index.html', ROOT), 'utf8');
@@ -209,12 +363,93 @@ test('every link to the repository comes from one constant, and none points at t
 
   const home = await readFile(new URL('dist/index.html', ROOT), 'utf8');
   assert.ok(home.includes(`<a href="${REPO}">Source on GitHub</a>`));
+});
 
-  // The registry form opens an issue on the repository, and so does the evaluation result form.
-  const submit = await readFile(new URL('dist/submit/index.html', ROOT), 'utf8');
-  assert.equal(submit.match(/const REPO = "([^"]+)";/)?.[1], REPO);
-  assert.ok(submit.includes('`${REPO}/issues/new?title='));
-  assert.match(submit, new RegExp(`href="${REPO.replaceAll('.', '\\.')}/issues/new\\?template=submit-eval-result\\.yml"`));
+test('public participation links separate reading from signing in to post', async () => {
+  const { REPO } = await import('../src/lib/site.ts');
+  const [community, article, submit] = await Promise.all([
+    'community', 'blog/what-an-ai-emissions-estimate-measures', 'submit',
+  ].map((path) => readFile(new URL(`dist/${path}/index.html`, ROOT), 'utf8')));
+  for (const html of [community, article, submit]) {
+    assert.ok(html.includes(`href="${REPO}/issues"`));
+    assert.match(html, /Sign in on GitHub to post/);
+    assert.doesNotMatch(html, /href="[^"]+\/discussions(?:[/?#"])/);
+  }
+  const handoff = [...submit.matchAll(/<a [^>]*href="([^"]*\/issues\/new\?[^"]+)"[^>]*>/g)];
+  assert.deepEqual(handoff.map((link) => link[1]), [
+    `${REPO}/issues/new?blank=1`,
+    `${REPO}/issues/new?template=submit-eval-result.yml`,
+  ]);
+  assert.match(handoff[0][0], /target="_blank"/);
+  assert.match(handoff[0][0], /rel="noopener noreferrer"/);
+});
+
+test('Darsy preserves the background source without asserting a released model or runnable setup', async () => {
+  const model = await readFile(new URL('dist/registry/models/darsy-xray-analysis/index.html', ROOT), 'utf8');
+  const main = model.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert.ok(main);
+  assert.match(main, /Unreleased concept/);
+  assert.match(main, /href="https:\/\/www\.jacr\.org\/article\/S1546-1440\(22\)00404-4\/fulltext"/);
+  assert.match(main, /No weights listed\./);
+  assert.match(main, /No artifact checksum listed on this card\./);
+  assert.match(main, /No evaluation results yet\./);
+  assert.doesNotMatch(main, /href="[^"]*(?:unite4ai\/unite4ai\.github\.io|\/school\/run-open-weights)"/);
+});
+
+test('the deployed submission script generates and copies only the editable local draft', async () => {
+  const html = await readFile(new URL('dist/submit/index.html', ROOT), 'utf8');
+  const script = html.match(/<script\b[^>]*\bid="submission-draft-script"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+  assert.ok(script);
+  assert.match(html, /<fieldset [^>]*disabled[^>]*>/);
+  const source = new Map([
+    ['type', 'dataset'], ['name', 'Synthetic example'], ['summary', 'Public summary'],
+    ['license', 'cc-by-4.0'], ['maintainers', 'example'],
+    ['notes', 'local-only <probe>\nsecond line'],
+  ]);
+  const elements = new Map();
+  for (const id of [
+    'submit-form', 'submission-fields', 'submission-draft', 'draft-title', 'draft-body',
+    'copy-draft-title', 'copy-draft-body', 'draft-status',
+  ]) {
+    elements.set(id, {
+      hidden: true, disabled: true,
+      addEventListener(type, fn) { this[type] = fn; },
+      focus() {},
+      select() { this.selected = true; },
+    });
+  }
+  const get = (id) => elements.get(id);
+  const copied = [];
+  let clipboardAvailable = true;
+  runInNewContext(script, {
+    document: { getElementById: get },
+    FormData: function (form) {
+      assert.equal(form, get('submit-form'));
+      return new Map(source);
+    },
+    navigator: { clipboard: { async writeText(text) {
+      if (!clipboardAvailable) throw new Error('Permission denied');
+      copied.push(text);
+    } } },
+  });
+  assert.equal(get('submission-fields').disabled, false);
+  let prevented = false;
+  get('submit-form').submit({ preventDefault() { prevented = true; } });
+  assert.ok(prevented);
+  assert.equal(get('submission-draft').hidden, false);
+  assert.equal(get('draft-title').value, '[dataset] Synthetic example');
+  assert.ok(get('draft-body').value.includes('local-only <probe>\nsecond line'));
+  assert.deepEqual(copied, []);
+
+  get('draft-body').value = 'Edited public draft';
+  await get('copy-draft-body').click();
+  await get('copy-draft-title').click();
+  assert.deepEqual(copied, ['Edited public draft', '[dataset] Synthetic example']);
+  assert.equal(source.get('notes'), 'local-only <probe>\nsecond line');
+  clipboardAvailable = false;
+  await get('copy-draft-body').click();
+  assert.equal(get('draft-body').selected, true);
+  assert.equal(get('draft-body').value, 'Edited public draft');
 });
 
 test('the governance metrics page computes its figures and prints no number of its own', async () => {

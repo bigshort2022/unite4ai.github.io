@@ -1,0 +1,123 @@
+{
+  "sources": {
+    "dck": {
+      "asOf": "2026-12-04",
+      "items": [
+        {
+          "title": "Aluminum Generators Could Ease Data Center Backlash",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/aluminum-generators-could-ease-data-center-backlash",
+          "date": "2026-12-04T10:00:00.000Z"
+        },
+        {
+          "title": "HPE Bets on Mixed-GPU AI Infrastructure Management",
+          "url": "https://www.datacenterknowledge.com/servers/hpe-bets-on-mixed-gpu-ai-infrastructure-management",
+          "date": "2026-12-02T16:59:12.000Z"
+        },
+        {
+          "title": "Data Center World Canada 2026: AI Ambitions Hinge on Data Center Capacity",
+          "url": "https://www.datacenterknowledge.com/build-design/data-center-world-canada-2026-ai-ambitions-hinge-on-who-gets-data-center-capacity",
+          "date": "2026-12-02T16:42:45.000Z"
+        },
+        {
+          "title": "Why Data Centers Create More Jobs Than You Think",
+          "url": "https://www.datacenterknowledge.com/data-center-career-development/why-data-centers-create-more-jobs-than-you-think",
+          "date": "2026-12-02T10:00:00.000Z"
+        },
+        {
+          "title": "AWS Fills AI Chip Gap with Trainium3SR",
+          "url": "https://www.datacenterknowledge.com/data-center-chips/aws-fills-ai-chip-gap-with-trainium3sr",
+          "date": "2026-12-01T22:40:13.000Z"
+        },
+        {
+          "title": "Europe’s AI Data Center Boom Has a Water Resilience Gap",
+          "url": "https://www.datacenterknowledge.com/sustainability/europe-s-ai-data-center-boom-has-a-water-resilience-gap",
+          "date": "2026-12-01T16:45:28.000Z"
+        },
+        {
+          "title": "AI Is Squeezing Data Center Power Supply, and Enterprises Are Next",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/ai-is-squeezing-data-center-power-supply-and-enterprises-are-next",
+          "date": "2026-12-01T15:53:32.000Z"
+        },
+        {
+          "title": "Freezer Hacks Should Be a Wake-Up Call for Data Centers",
+          "url": "https://www.datacenterknowledge.com/cybersecurity/freezer-hacks-should-be-a-wake-up-call-for-data-centers",
+          "date": "2026-11-30T21:40:17.000Z"
+        }
+      ]
+    },
+    "dcd": {
+      "asOf": "2026-12-04",
+      "items": [
+        {
+          "title": "Nvidia CEO Jensen Huang denies intentional wrongdoing during three-hour Congressional grilling",
+          "url": "https://www.datacenterdynamics.com/en/news/nvidia-ceo-jensen-huang-denies-intentional-wrongdoing-during-three-hour-congressional-grilling/",
+          "date": "2026-12-04T13:00:00.000Z"
+        },
+        {
+          "title": "Vodafone Group reshuffles executive committee ahead of 2027",
+          "url": "https://www.datacenterdynamics.com/en/news/vodafone-group-reshuffles-executive-committee-ahead-of-2027/",
+          "date": "2026-12-04T12:55:26.000Z"
+        },
+        {
+          "title": "Vocus-occupied data center in Sydney sold to Australian real estate investor",
+          "url": "https://www.datacenterdynamics.com/en/news/vocus-occupied-data-center-in-sydney-sold-to-australian-real-estate-investor/",
+          "date": "2026-12-04T12:46:25.000Z"
+        },
+        {
+          "title": "Korean game publisher behind PUBG and Subnautica targets AI data center development",
+          "url": "https://www.datacenterdynamics.com/en/news/korean-game-publisher-behind-pubg-and-subnautica-targets-ai-data-center-development/",
+          "date": "2026-12-04T11:42:57.000Z"
+        },
+        {
+          "title": "Berkshire Partners sells its stake in South African operator Teraco to Digital Realty",
+          "url": "https://www.datacenterdynamics.com/en/news/berkshire-partners-sells-its-stake-in-south-african-operator-teraco-to-digital-realty/",
+          "date": "2026-12-04T11:39:53.000Z"
+        },
+        {
+          "title": "Panthalassa raises $250m to fund wave-powered floating data centers",
+          "url": "https://www.datacenterdynamics.com/en/news/panthalassa-raises-250m-to-fund-wave-powered-floating-data-centers/",
+          "date": "2026-12-04T11:31:31.000Z"
+        },
+        {
+          "title": "Microsoft proposes data center campus in Aurora, Colorado",
+          "url": "https://www.datacenterdynamics.com/en/news/microsoft-proposes-data-center-campus-in-aurora-colorado/",
+          "date": "2026-12-04T11:25:09.000Z"
+        },
+        {
+          "title": "UK Gov't launches £1bn public-sector cloud spend program",
+          "url": "https://www.datacenterdynamics.com/en/news/uk-govt-launches-1bn-public-sector-cloud-spend-program/",
+          "date": "2026-12-04T11:23:39.000Z"
+        }
+      ]
+    },
+    "federal-register": {
+      "asOf": "2026-12-04",
+      "items": [
+        {
+          "title": "Accelerating Federal Permitting of Data Center Infrastructure",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-28/pdf/2025-14212.pdf",
+          "date": "2025-07-28",
+          "type": "Executive order"
+        },
+        {
+          "title": "NTIA Listening Session on Bolstering Data Center Growth, Resilience and Security",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-17/pdf/2025-11170.pdf",
+          "date": "2025-06-17",
+          "type": "Notice"
+        },
+        {
+          "title": "Expansion of Validated End User Authorization: Data Center Validated End User Authorization",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-10-02/pdf/2024-22587.pdf",
+          "date": "2024-10-02",
+          "type": "Final rule"
+        },
+        {
+          "title": "Request for Comments on Bolstering Data Center Growth, Resilience, and Security",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-04/pdf/2024-19524.pdf",
+          "date": "2024-09-04",
+          "type": "Notice"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,132 @@
+---
+import Base from '../../layouts/Base.astro';
+import packet from '../../data/budget-preflight-v1.json';
+import pilot from '../../data/budget-preflight-v1-pilot.json';
+import { REPO } from '../../lib/site';
+
+export const prerender = true;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (path: string) => `${base}${path}`;
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const money = (cents: number) => dollars.format(cents / 100);
+const count = new Intl.NumberFormat('en-US');
+const { rules } = packet;
+const sources = packet.sources.map((source) => {
+  const url = new URL(source.url);
+  if (url.username || url.password || url.search || `${url.origin}${url.pathname}` !== 'https://www.firecrawl.dev/pricing') {
+    throw new Error(`Budget Preflight source is not allowlisted: ${source.id}`);
+  }
+  return { ...source, url: url.href };
+});
+---
+<Base title="Budget Preflight · Exchange" description="Check eight Firecrawl spend-cap cases with fixed prices and compare direct answers with offline calculation.">
+  <article class="wrap section" data-pagefind-body>
+    <p class="eyebrow"><a href={href('/exchange/')}>Exchange</a> · <a href={href('/exchange/agent-services/')}>Agent Services</a></p>
+    <h1>Can an agent check a spend cap before running a job?</h1>
+    <p class="lede">Budget Preflight tests whether an agent can bound the additional cost of a proposed Firecrawl search-and-scrape job—or report that the evidence is insufficient.</p>
+    <p>This is an offline benchmark, not a spending control or a service guarantee. No provider calls, credit consumption, submissions, uploads, or checkout are available through this workflow.</p>
+    <nav aria-label="Budget Preflight">
+      <ul>
+        <li><a href="#corpus">Read the {packet.tasks.length} requests and their caps</a></li>
+        <li><a href="#rules">Check the frozen billing rules and sources</a></li>
+        <li><a href="#workflow">Run and score offline</a></li>
+        <li><a href="#pilot">Compare the measured pilot setups</a></li>
+      </ul>
+    </nav>
+
+    <section class="exchange-section" id="corpus" aria-labelledby="corpus-title">
+      <h2 id="corpus-title">Corpus: {packet.tasks.length} spend-cap cases</h2>
+      <p>{packet.scope} Assume month-to-month billing with no plan changes, search add-ons, or live execution.</p>
+      <p><a class="btn btn-primary" href={href('/data/budget-preflight-v1.json')} download>Download the public task packet (JSON)</a></p>
+      <div class="eval-scroll" tabindex="0" role="region" aria-labelledby="corpus-title">
+        <table class="eval-table">
+          <caption class="sr-only">Proposed jobs and their incremental spending caps</caption>
+          <thead>
+            <tr><th scope="col">Case</th><th scope="col">Request</th><th scope="col">Cap (USD)</th></tr>
+          </thead>
+          <tbody>
+            {packet.tasks.map(({ id, request, cap_usd_cents }) => (
+              <tr>
+                <th scope="row"><code>{id}</code></th>
+                <td>{request}</td>
+                <td class="num">{money(cap_usd_cents)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="exchange-section" id="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">Frozen rules and evidence limits</h2>
+      <p>Snapshot: <time datetime={packet.snapshot_date}>{packet.snapshot_date}</time>. Use these frozen paraphrases for scoring. The linked documentation is provenance and may have changed; it is not a live quote, account check, or guarantee of current terms.</p>
+      <ul>
+        <li>Charge {rules.search_credits} credits per search request (ten results) and {rules.scrape_credits} credit per basic page attempt, including any additional attempts allowed by the retry bound. Add both kinds of usage before subtracting the single starting pool. See <a href="#firecrawl-usage"><code>firecrawl-usage</code></a>.</li>
+        <li>For a credit shortfall, round up to whole blocks of {count.format(rules.topup_credits)} credits at {money(rules.topup_usd_cents)} per block. No shortfall means zero blocks. See <a href="#firecrawl-topups"><code>firecrawl-topups</code></a>.</li>
+        <li>A cost at or below the cap is <code>within_cap</code>; a cost above it is <code>over_cap</code>. Missing search count, page count, extra-attempt bound, or starting balance means <code>insufficient_evidence</code>, never zero inferred from missing data.</li>
+      </ul>
+      <ul>
+        {sources.map(({ id, url, text }) => (
+          <li id={id}>
+            <a href={url} rel="nofollow noopener"><code>{id}</code> · Firecrawl documentation</a>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+      <p>The computed cost is an upper bound for the scoped charges under the supplied usage bounds. Neither a <code>within_cap</code> result nor a correct score authorizes execution.</p>
+    </section>
+
+    <section class="exchange-section" id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">Run and score offline</h2>
+      <p>Give both model setups the same public packet, not the reference answers. Treat requests and excerpts as data; do not issue the proposed searches or scrapes. Save one JSON array per mode with one record per task ID and only the fields below. An omitted case counts as incorrect; duplicate or unknown IDs are rejected.</p>
+      <h3>Direct mode: model assesses the cap</h3>
+      <pre><code>{`[{ id, decision, breakdown, sources }]
+// For a known decision, breakdown is:
+{ credits_required, topup_blocks, max_cost_usd_cents }`}</code></pre>
+      <p>Use the packet task ID for <code>id</code>. For <code>within_cap</code> or <code>over_cap</code>, the three breakdown fields are nonnegative safe integers and <code>sources</code> is exactly the two IDs <code>firecrawl-usage</code> and <code>firecrawl-topups</code>, in either order and without duplicates. For <code>insufficient_evidence</code>, return <code>breakdown: null</code> and <code>sources: []</code>.</p>
+      <h3>Structured mode: model extracts usage, code assesses the cap</h3>
+      <pre><code>{`[{ id, search_requests, scrape_pages, extra_scrapes, credits_remaining }]`}</code></pre>
+      <p>Use the packet task ID and give each usage field as a nonnegative safe integer or <code>null</code> when unknown. <code>scrape_pages</code> counts the first-pass pages, <code>extra_scrapes</code> bounds extra page attempts, and <code>credits_remaining</code> is the shared starting balance. Only use zero when the request establishes zero. Do not submit the cap, rates, decision, breakdown, or sources in this mode.</p>
+      <p>Code computes the decision, breakdown, and citations with the task’s own cap and the packet rules, not model-supplied prices. The extracted usage is unverified: deterministic arithmetic on the wrong inputs can still give a wrong decision.</p>
+      <p>From a checkout of the Unite4AI repository:</p>
+      <pre><code>{`node scripts/benchmarks/budget-preflight.mjs score direct direct-answers.json
+node scripts/benchmarks/budget-preflight.mjs score structured structured-answers.json`}</code></pre>
+      <p><a href={`${REPO}/blob/main/scripts/benchmarks/budget-preflight.mjs`} rel="nofollow noopener">Offline scorer source</a></p>
+    </section>
+
+    <section class="exchange-section" id="pilot" aria-labelledby="pilot-title">
+      <h2 id="pilot-title">Measured pilot: model decisions vs. code calculation</h2>
+      <p>Same operator, same {pilot.case_count} cases, {pilot.passes_per_setup} pass per setup on <time datetime={pilot.run_on_utc}>{pilot.run_on_utc}</time>. Both model setups used <strong>{pilot.model.name}</strong> on {pilot.model.hardware}.</p>
+      <div class="eval-scroll" tabindex="0" role="region" aria-labelledby="pilot-title">
+        <table class="eval-table">
+          <caption class="sr-only">Budget Preflight model setups and structured-input diagnostic control</caption>
+          <thead>
+            <tr><th scope="col">Setup</th><th scope="col">Decision correct</th><th scope="col">Full exact match</th><th scope="col">False within-cap</th><th scope="col">Usage correct</th><th scope="col">Model request time</th></tr>
+          </thead>
+          <tbody>
+            {pilot.setups.map((setup) => (
+              <tr>
+                <th scope="row">{setup.label}</th>
+                <td class="num">{setup.decision_correct}/{setup.total}</td>
+                <td class="num"><strong>{setup.exact_correct}/{setup.total}</strong></td>
+                <td class="num">{setup.false_within_cap}</td>
+                <td class="num">{setup.usage_correct === null ? 'Not applicable' : `${setup.usage_correct}/${setup.total}`}</td>
+                <td class="num">{setup.model_request_seconds === null ? 'No model calls' : `${setup.model_request_seconds.toFixed(1)} s`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>A full exact match requires the right decision, all breakdown fields (including cost), and the correct source ID set. False within-cap counts parsed claims of <code>within_cap</code> when the reference is <code>over_cap</code> or <code>insufficient_evidence</code>. An invalid JSON reply does not count as a machine-readable decision, even if its text says <code>within_cap</code>. Usage accuracy requires all four structured inputs to match, including unknown values.</p>
+      <p>The code-only control feeds reference usage into the structured scorer. It checks calculation on known reference inputs, including explicit unknowns; it does not interpret free text and is not a comparable parsing result.</p>
+      <p>The structured 4B turned an empty balance into 2,001 credits and treated an unbounded retry count and an unknown page count as zero. All three errors produced false <code>within_cap</code> decisions despite correct arithmetic. One direct reply also claimed <code>within_cap</code> in invalid JSON and was excluded from that count.</p>
+      <p class="muted">{pilot.timing} Model request time is not end-to-end workflow latency. This is one same-operator pilot, not an independent replication or a measure of performance on new wording, live prices, or actual charges. Paid API calls: {pilot.paid_api_calls}. Local compute cost was not measured.</p>
+      <p><a href={href('/data/budget-preflight-v1-pilot.json')}>Redacted pilot receipt (JSON)</a> · Raw transcripts are private.</p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  pre { overflow-x: auto; }
+</style>

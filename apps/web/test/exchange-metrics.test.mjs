@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { exchangeBiases, share } from '../src/lib/exchange-biases.ts';
-import { collectExchangeLatency, loadExchangeLatency } from '../src/lib/exchange-latency.ts';
+import { collectExchangeLatency, measureExchangeLatencyAtBuild } from '../src/lib/exchange-latency.ts';
 
 const HOUR = 3_600_000;
-const MINUTE = 60_000;
 const NOW = Date.UTC(2026, 10, 18);
 const CREATED = Date.UTC(2026, 10, 1);
 const BEFORE_WINDOW = Date.UTC(2026, 8, 1);
@@ -150,53 +149,28 @@ test('duplicated pagination, invalid times and unordered or impossible history f
   }
 });
 
-function memoryStorage(entries = {}) {
-  const map = new Map(Object.entries(entries));
-  return { map, getItem: (key) => map.get(key) ?? null, setItem: (key, value) => { map.set(key, String(value)); } };
-}
-const healthy = () => ({ [open()]: [pull(1)], [fileList(1)]: files, [closed()]: [pull(2, 'closed', 3)], [fileList(2)]: files });
-const offline = async () => { throw new Error('network must not be used'); };
-
-test('a complete observation is reused in the tab for under ten minutes, then measured again', async () => {
-  const storage = memoryStorage();
-  const first = await loadExchangeLatency('fixture/repo', storage, api(healthy()), { now: NOW });
-  assert.equal(first.cached, false);
-  assert.equal(first.observation.waiting.value, 1);
-  const reused = await loadExchangeLatency('fixture/repo', storage, offline, { now: NOW + 9 * MINUTE });
-  assert.equal(reused.cached, true);
-  assert.deepEqual(reused.observation, first.observation);
-  assert.equal(reused.observation.measuredAt, NOW);
-  const seen = [];
-  const expired = await loadExchangeLatency('fixture/repo', storage, api(healthy(), seen), { now: NOW + 10 * MINUTE });
-  assert.equal(expired.cached, false);
-  assert.equal(expired.observation.measuredAt, NOW + 10 * MINUTE);
-  assert.equal(seen.length, 4);
-  const otherRepository = await loadExchangeLatency('other/repo', storage, offline, { now: NOW + 11 * MINUTE });
-  assert.equal(otherRepository.cached, false);
-  assert.equal(otherRepository.observation.waiting.value, null);
+// Oracle: the month that broke the 40-request browser budget had 59 merges, one file list each.
+test('a busy month of merged record PRs fits the default build budget', async () => {
+  const merged = Array.from({ length: 59 }, (_, i) => pull(100 + i, 'closed', 2));
+  const result = await collect({
+    [open()]: [], [closed()]: merged, ...Object.fromEntries(merged.map((p) => [fileList(p.number), files])),
+  });
+  assert.deepEqual(result.median, { value: 2 * HOUR, inspected: 59, matched: 59, error: null });
+  assert.equal(result.requests, 61);
 });
 
-test('incomplete observations are not cached, and broken or tampered storage falls back to a live measurement', async () => {
-  const storage = memoryStorage();
-  const failed = await loadExchangeLatency('fixture/repo', storage,
-    api({ [open()]: [], [closed()]: new Response('', { status: 403 }) }), { now: NOW });
-  assert.equal(failed.observation.waiting.value, 0);
-  assert.equal(storage.map.size, 0);
-  const good = await loadExchangeLatency('fixture/repo', storage, api(healthy()), { now: NOW });
-  const [key, stored] = [...storage.map][0];
-  const tampered = (change) => memoryStorage({ [key]: JSON.stringify(change(JSON.parse(stored))) });
-  for (const broken of [
-    memoryStorage({ [key]: '{not json' }),
-    tampered((value) => ({ ...value, waiting: { ...value.waiting, value: 7 } })),
-    tampered((value) => ({ ...value, median: { ...value.median, error: 'GitHub HTTP 403' } })),
-    tampered((value) => ({ ...value, measuredAt: NOW + 5 * MINUTE })),
-    tampered((value) => ({ ...value, windowDays: 90 })),
-    { getItem: () => { throw new Error('SecurityError'); }, setItem: () => { throw new Error('QuotaExceededError'); } },
-    null,
-  ]) {
-    const result = await loadExchangeLatency('fixture/repo', broken, api(healthy()), { now: NOW + MINUTE });
-    assert.equal(result.cached, false);
-    assert.equal(result.observation.measuredAt, NOW + MINUTE);
-    assert.deepEqual(result.observation.waiting, good.observation.waiting);
-  }
+test('a build measures only when given a token, sends it on every request and never publishes it', async () => {
+  const offline = async () => { throw new Error('network must not be used'); };
+  assert.equal(await measureExchangeLatencyAtBuild('fixture/repo', undefined, offline), null);
+  assert.equal(await measureExchangeLatencyAtBuild('fixture/repo', '', offline), null);
+  const routes = api({ [open()]: [pull(1)], [fileList(1)]: files, [closed()]: [pull(2, 'closed', 3)], [fileList(2)]: files });
+  const authorizations = [];
+  const result = await measureExchangeLatencyAtBuild('fixture/repo', 'build-token', (url, init) => {
+    authorizations.push(init.headers.Authorization);
+    return routes(url);
+  }, { now: NOW });
+  assert.deepEqual(authorizations, Array(4).fill('Bearer build-token'));
+  assert.equal(result.waiting.value, 1);
+  assert.equal(result.median.value, 3 * HOUR);
+  assert.doesNotMatch(JSON.stringify(result), /build-token/);
 });

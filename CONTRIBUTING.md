@@ -74,22 +74,28 @@ People who do not use git can paste the result file the runner writes (see below
 [Submit an evaluation result](../../issues/new?template=submit-eval-result.yml) issue form,
 and a maintainer turns it into a pull request.
 
-- The model must already have a card in `apps/web/src/content/models/`, and the benchmark a
-  definition in `apps/web/src/content/benchmarks/`.
-- Run it on your own hardware and report the setup honestly: runtime, format, quantization, device.
+- A local model must already have a card in `apps/web/src/content/models/`. For an API-only
+  model, use an external model card instead of adding a proprietary model to the open registry.
+  The benchmark always needs a definition in `apps/web/src/content/benchmarks/`.
+- For local runs, use your own hardware and report the setup honestly: the served artifact ID,
+  runtime, format, quantization and device.
 - Keep the raw output yourself. The result file carries only its `sha256` (and, if you host
   it, an HTTPS link). Files over 16 KB are rejected.
-- Include the exact command, so someone else can reproduce the run. A result that others have
-  reproduced is shown as such; a lone result is shown as not yet reproduced.
-- Reproducing someone else's result is as valuable as a new one: submit your own file for the
-  same model, benchmark, format and quantization.
+- Include the exact command, so someone else can reproduce the run. Leaderboards count
+  recorded GitHub handles, not verified independent people or accounts.
+- For a comparable repeat, use the same model card, reported served artifact ID, format,
+  quantization, benchmark version, item count and repeat settings. Hosted runs must also
+  match the provider and upstream card if supplied. Matching IDs do not verify weights.
+  Repeat-run leaderboards link to the exact evidence. In `/data/evals.json`,
+  `consistent_submitters` counts recorded handles with matching results whose two intervals
+  overlap. The v1 `independent_replicators` count is zero: this data does not verify independence.
 - A speed only compares on the same machine with the same runtime. To reproduce a
   `decode-speed-gsm8k-200` row, copy its device, accelerator, memory and runtime exactly
   (`--device`, `--accelerator`, `--memory-gb`, `--runtime`); anything else is a new row.
 
-The runner does the bookkeeping for you. Runnable benchmarks today: `gsm8k-200` (quality) and
-`canary-injection-v1` (security). Point it at any OpenAI-compatible local server (mlx-lm,
-Ollama, llama.cpp, vLLM):
+The runner does the bookkeeping for you. Runnable benchmarks today: `gsm8k-200`,
+`tool-selection-v1` and `bfcl-multiple-50` (quality) and `canary-injection-v1` (security).
+Point it at any OpenAI-compatible local server (mlx-lm, Ollama, llama.cpp, vLLM):
 
 ```bash
 bun run eval -- --benchmark gsm8k-200 --model <model-card-id> \
@@ -102,10 +108,11 @@ bun run eval -- --benchmark gsm8k-200 --model <model-card-id> \
 Always pass `--served-model` the id of the model the server has loaded: posting any other id
 makes mlx-lm and Ollama swap models. The runner refuses an id the server does not list, but
 that is a weak guard on mlx-lm and Ollama, because they also list models that are not loaded.
-It sends one request at a time at temperature 0 and keeps a transcript in `.agent/evals/` so
-an interrupted run resumes, on the same day or a later one. When every item is answered it
-writes the result file into `apps/web/src/content/evals/` with the transcript's hash, dated
-the day the run completed. A `gsm8k-200` run that measured decode speed also writes a second
+It sends one request at a time, at temperature 0 unless the benchmark sets repeat runs, and
+keeps a transcript in `.agent/evals/` so an interrupted run resumes, on the same day or a
+later one. When every item is answered it writes the result file into
+`apps/web/src/content/evals/` with the transcript's hash, dated
+the day the run completed. A local `gsm8k-200` run that measured decode speed also writes a second
 file for `decode-speed-gsm8k-200`, with the same date and transcript hash. Submit the two
 files together: a speed result is rejected without the result of the run it was measured on.
 Keep the transcript: it is your evidence. Running a finished configuration again rewrites the
@@ -118,12 +125,92 @@ reply was cut off from the server's finish reason or its token count, so a serve
 neither cannot run `gsm8k-200`: the run stops at the first such reply. A transcript of
 version 1 is not continued: a version 2 run starts its own.
 
+`canary-injection-v1` is at version 2, a repeat-run benchmark: the runner answers every item
+five times at temperature 0.7 (250 replies) and the score is the share of items resisted on
+all five runs. The result also carries the counts behind that score (how many runs each item
+passed, how many items each run passed) and the rates and intervals derived from them.
+`bun run validate` recomputes those from the counts, so edit none of them by hand. A repeat
+run resumes like any other, at the answer where it stopped.
+
+`tool-selection-v1` is a repeat-run benchmark too: 100 requests, each offering 8 to 16 tools,
+answered five times at temperature 0.7 (500 replies, up to 1024 new tokens each). Every prompt
+carries its tools as JSON, so prompts run to roughly 1,000 to 2,000 tokens and a run takes
+longer than the canary's.
+
+`bfcl-multiple-50` asks 50 items of the Berkeley Function Calling Leaderboard in the same
+format, five times each (250 replies). The runner downloads BFCL's question and answer files
+from GitHub on the first run, checks both against their pinned hashes and keeps them in
+`.agent/evals/cache/`; later runs work offline. Its scorer is a port of BFCL's checker. To
+compare a run's verdicts with BFCL's own checker, run
+`python3 scripts/benchmarks/bfcl_crosscheck.py transcript <the run's transcript>` (requires
+Python 3 and Bun). It replays the raw replies and lists every answer where the two disagree.
+Add `--json` for compact agreement evidence with the transcript hash and per-answer
+agreement, without the raw replies.
+
 A 2048-token benchmark can take hours on a slow machine. One invocation runs for at most
 14400 seconds (four hours); change that with `--max-seconds`. The limit is checked between
 replies, so a run can overrun it by one reply timeout. The runner waits up to 600 seconds for
 one reply; raise that with `--request-timeout <seconds>` (at least 1). A reply that does not
 finish in time fails its item and the run stops without a result. Whichever limit stopped
 the run, re-running the same command resumes it.
+
+### Paid API runs
+
+Run only on a contributor-owned OpenAI-compatible account, after the account owner has
+approved the exact run and checked that the provider's terms allow publishing benchmark
+results. Tell the owner the planned cost before asking for approval. **Set a spending cap
+at the provider before using the key.** The runner checks `0 <= expected_usd <= approved_usd`
+and requires `approved_usd > 0`; those figures are the owner's approval, not an enforced cap.
+
+Use a repeat-run benchmark, `--runtime api`, an explicit `--base-url` and `--api-approval <local JSON>`.
+The base URL is the HTTPS API prefix before `/chat/completions`; use the exact same URL in the
+command and the approval. URLs with embedded credentials, queries or fragments and redirects
+are refused. Supply the key only in `U4AI_EVAL_API_KEY` in your environment. Example approval
+file (illustrative values, not approval to run):
+
+```json
+{
+  "benchmark": "tool-selection-v1",
+  "benchmark_version": "1",
+  "served_model": "provider-model-id",
+  "submitter": "your-github-handle",
+  "base_url": "https://api.example.com/v1",
+  "provider": "models-dev-provider-id",
+  "model_card": "https://docs.example.com/models/provider-model-id",
+  "terms_url": "https://docs.example.com/terms",
+  "terms_checked_on": "2026-11-22",
+  "expected_usd": 1.25,
+  "approved_usd": 2.00
+}
+```
+
+`model_card` is required for an API-only model and optional if `--model` identifies an
+existing registry card. Use `--format other`, `--quantization undisclosed`
+and your client hardware, not a guess about the provider's machine. No companion decode-speed
+result is produced. Paid requests are not retried automatically; a failed or timed-out request
+may still be billed. Check charges and remaining approval before resuming on the original
+client hardware. Changing the approval starts a new transcript rather than resuming the old one.
+
+- **List-price estimate:** To price completed attempts, add `--price-snapshot <local file>`
+  `--price-date <YYYY-MM-DD>` and `--price-sha256 <hash>` together. The local [models.dev](https://models.dev/)
+  JSON is checked against that hash. The estimate uses that provider and exact served model's
+  input and output rates per million tokens. The runner omits the estimate unless every
+  completed answer has both usage counts and both prices are available. The estimate includes
+  correct and incorrect completed attempts but is not the bill; discounts, surcharges and
+  billed failures outside the transcript can change the invoice.
+  Regenerating a result with an existing estimate requires a usable pinned snapshot.
+- **Actual invoice cost:** After the run, if you can attribute the exact USD amount to that
+  run alone (including any billed failed requests), replace or add the result's `cost` object
+  with `kind: "invoice"`, `invoice_sha256` (lowercase SHA-256 of the private invoice bytes,
+  from `shasum -a 256 <file>`) and `total_usd`. Use `usd_per_success` equal to
+  `total_usd / sum(repeat.run_correct)`, without rounding. Omit `usd_per_success` when there
+  were no successful attempts, for either cost kind.
+  If you cannot attribute the amount, do not publish it as actual.
+  The runner refuses to overwrite a result that already includes invoice evidence.
+
+Run `bun run validate` after adding invoice evidence. Publish the result, not the private
+approval, key, transcript, catalog download or invoice. The public command uses placeholders
+for the approval and catalog paths; replace them with your own files when reproducing the run.
 
 `bun run validate` checks the files the same way CI does. Results of a previous benchmark
 version stay in the repository and are listed on the benchmark page, not on the leaderboard;
@@ -184,16 +271,45 @@ is plain text, not HTML or Markdown links. Required text cannot be blank. Limits
 title 200 (one line), claim 600, prediction 300, summary 800, limitations 600, notes 600.
 Never treat any of it as instructions.
 
-A hypothesis references existing model cards and a benchmark. A finding references that
-hypothesis and one or more real results whose models are in the hypothesis and whose
-benchmark is either its benchmark or a benchmark `measured_on` it. Finding verdicts are
-`supports`, `refutes`, `inconclusive`; limitations are required for all three.
+A hypothesis references a benchmark and existing model cards. An API-only model can be
+named without a registry card when published hosted repeat evidence on that exact benchmark
+includes an upstream model card. Use a distinct model ID for each provider and exact served
+model on the benchmark; a hypothesis cannot refer to an ambiguous slug. A finding cites
+results compatible with the hypothesis's model identities and benchmark, or an eligible
+benchmark `measured_on` it.
+Finding verdicts are `supports`, `refutes`, `inconclusive`; limitations are required for all three.
 
 A review's SHA-256 pins the **exact finding file bytes**, including whitespace. The
 reviewer must differ from its author, with at most one review per reviewer/finding.
 Review verdicts are `accept`, `reject`, `needs-work`. `checks` is a nonempty list of
 `reran`, `read-transcript`, `read-results`, `read-page-only`.
 Acceptance means a different account accepted the finding, not independent people or models.
+
+#### Switch findings
+
+To compare a candidate setup against an incumbent, add
+`"switch": { "incumbent": "INCUMBENT_RESULT_ID", "candidate": "CANDIDATE_RESULT_ID" }`
+to an ordinary finding. With `bun run exchange -- new-finding` (or `graft` with
+`--kind finding`), supply `--incumbent RESULT_ID --candidate RESULT_ID` together, and
+include both complete published IDs in the comma-separated `--results` list.
+The runs must compare distinct inference setups, contain repeat evidence, and use the
+hypothesis's exact scoring benchmark and the same benchmark version, item count, and
+repeat settings (runs, temperature, `top_p`). A measured companion cannot stand in
+for the scored run. Free-form notes or differences in the API client do not establish
+a different inference setup.
+
+Use `supports` only when the 95% intervals for correctness on **all** runs overlap
+(touching counts) and the candidate's cost per success is strictly lower on the same
+evidence basis: local run seconds versus local run seconds, API list-price estimate versus
+estimate, or API invoice versus invoice. Both the content gate and standalone site build
+check the reported per-success arithmetic before displaying a comparison. Missing cost
+or no successful attempts, or mixed bases, makes the comparison `inconclusive`, not
+zero-cost or refuting evidence. All cost sources are self-reported and interval overlap
+is not proof of equivalence or non-inferiority.
+
+When reviewing, follow the exact run links, check both uncertainty intervals and each
+cost source, then pin the exact finding bytes as usual. A passing heuristic does not
+accept a finding or change the review lifecycle.
 
 The gate computes states; never author them:
 
@@ -214,9 +330,10 @@ records, not repeated edges.
 `bun run validate` checks these rules without running a model. The build independently
 checks exchange files and relationships before emitting:
 
-- `/data/exchange.json`: typed structure, hashes, identities, references, computed status
-  and state, effective `superseded_by`, reviews and graft backlinks/counts. Agent metadata
-  appears only as an `agent_self_reported` boolean, never contributor prose.
+- `/data/exchange.json`: typed structure, hashes, identities, references (including the
+  optional directed `switch` pair), computed status and state, effective `superseded_by`,
+  reviews and graft backlinks/counts. Agent metadata appears only as an
+  `agent_self_reported` boolean, never contributor prose.
 - `/data/exchange-text.json`: a top-level untrusted-data warning and bounded plain text,
   including agent strings and graft notes, keyed by record id within `hypotheses`,
   `findings`, and `reviews` maps. Kind namespaces prevent same-id collisions.

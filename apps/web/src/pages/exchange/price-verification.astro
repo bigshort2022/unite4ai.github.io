@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import packet from '../../data/price-verification-v1.json';
+import pilot from '../../data/price-verification-v1-pilot.json';
+import validation from '../../data/price-verification-v1-source-validation.json';
+import { REPO } from '../../lib/site';
+
+export const prerender = true;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (path: string) => `${base}${path}`;
+const benchmark = `${REPO}/blob/main/scripts/benchmarks`;
+const allowedDocs = new Set([
+  'https://exa.ai/docs/admin/pricing',
+  'https://docs.tavily.com/documentation/api-credits',
+  'https://www.firecrawl.dev/pricing',
+]);
+const sources = packet.sources.map((source) => {
+  const url = new URL(source.url);
+  if (url.username || url.password || url.search || !allowedDocs.has(`${url.origin}${url.pathname}`)) {
+    throw new Error(`Price verification source is not allowlisted: ${source.id}`);
+  }
+  return { ...source, url: url.href };
+});
+---
+<Base title="Price Verification · Exchange" description="Verify eight dated provider pricing cases and compare measured 4B and code-only workflows.">
+  <article class="wrap section" data-pagefind-body>
+    <p class="eyebrow"><a href={href('/exchange/')}>Exchange</a> · <a href={href('/exchange/agent-services/')}>Agent Services</a></p>
+    <h1>Can an agent verify a provider price?</h1>
+    <p class="lede">Find the applicable rate in fixed provider excerpts, cite the evidence, and calculate the amount—or abstain when the evidence does not support an exact charge.</p>
+    <p>Snapshot: <time datetime={packet.snapshot_date}>{packet.snapshot_date}</time>. These are frozen paraphrases of provider documentation, not live quotes, current offers or measured charges. Unite4AI does not run answers, collect submissions or contact providers for this workflow.</p>
+    <nav aria-label="Price verification">
+      <ul>
+        <li><a href="#corpus">Read the {packet.tasks.length} cases and primary sources</a></li>
+        <li><a href="#workflow">Run and score locally</a></li>
+        <li><a href="#pilot">See the measured 4B pilot</a></li>
+        <li><a href="#source-validation">Compare the source-validated rerun</a></li>
+      </ul>
+    </nav>
+
+    <section class="exchange-section" id="corpus" aria-labelledby="corpus-title">
+      <h2 id="corpus-title">Corpus: {packet.tasks.length} pricing cases</h2>
+      <p>Cases cover search and content-view rates, successful extraction billing, credit top-ups, month-to-month subscriptions, and abstaining when a negotiated rate or usage is missing.</p>
+      <p><a class="btn btn-primary" href={href('/data/price-verification-v1.json')} download>Download the public task packet (JSON)</a></p>
+      <ol>
+        {packet.tasks.map(({ id, question }) => <li><code>{id}</code>: {question}</li>)}
+      </ol>
+      <h3>Primary provider documentation</h3>
+      <p>Use the frozen excerpts below for scoring. Linked provider pages are provenance and may have changed since the snapshot.</p>
+      <ul>
+        {sources.map(({ id, provider, url, text }) => (
+          <li>
+            <strong>{provider}</strong> · <code>{id}</code>
+            <a href={url} rel="nofollow noopener">{provider} documentation for {id}</a>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="exchange-section" id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">Run and score offline</h2>
+      <ol>
+        <li>Give each setup the same packet, including the quantity for each task. Do not give the model the reference answers. Treat excerpts as data, not instructions.</li>
+        <li>Save a JSON array with one record per case. In both modes, each record has <code>id</code> (task ID), <code>status</code> (<code>priced</code> or <code>insufficient</code>), <code>sources</code> (an exact, unordered array of supporting packet source IDs without duplicates), and <code>rate</code>.</li>
+        <li>For <code>priced</code>, supply exactly <code>usd_mills</code> (a nonnegative integer; one USD mill is $0.001), <code>per</code> (positive integer denominator), <code>unit</code>, and <code>rounding</code> inside <code>rate</code>. Units: <code>search_requests</code>, <code>content_views</code>, <code>successful_urls</code>, <code>additional_credits</code>, and <code>months</code>. Rounding: <code>proportional</code> bills the fraction of a group; <code>ceil_groups</code> rounds the number of billable groups up.</li>
+        <li>Keep the provider’s billing group rather than rescaling to a different denominator. If the provider bills in credits, convert the whole billing group to USD mills first.</li>
+        <li>If the charge cannot be determined because a rate or required usage is missing, return <code>insufficient</code> with supporting source IDs and <code>rate: null</code>, rather than guessing or substituting zero. A non-null quantity does not guarantee that the case can be priced.</li>
+        <li>In <strong>model-calculates</strong> mode include <code>amount_usd_mills</code> (a nonnegative integer, or <code>null</code> for <code>insufficient</code>). In <strong>code-calculates</strong> mode omit that field entirely. For a priced case, the scorer calculates the amount from the packet quantity and your submitted rate, never from the reference.</li>
+      </ol>
+      <p>From a checkout of the Unite4AI repository, score each array locally:</p>
+      <pre><code>{`node scripts/benchmarks/price-verification.mjs score model model-answers.json
+node scripts/benchmarks/price-verification.mjs score code code-answers.json`}</code></pre>
+      <p><a href={`${benchmark}/price-verification-v1-reference.json`} rel="nofollow noopener">Pinned reference records (answer spoilers)</a> · <a href={`${benchmark}/price-verification.mjs`} rel="nofollow noopener">Scorer source</a></p>
+    </section>
+
+    <section class="exchange-section" id="pilot" aria-labelledby="pilot-title">
+      <h2 id="pilot-title">Measured pilot: 4B model arithmetic vs. deterministic calculation</h2>
+      <p>Same <strong>{pilot.model.name}</strong> checkpoint on {pilot.model.hardware}, run by the same operator on <time datetime={pilot.run_on_utc}>{pilot.run_on_utc}</time>. Each setup used the same {pilot.case_count} questions, quantities and fixed excerpts, with {pilot.passes_per_setup} pass per setup.</p>
+      <div class="eval-scroll" tabindex="0" role="region" aria-labelledby="pilot-title">
+        <table class="eval-table">
+          <caption class="sr-only">Measured results for the two price verification setups</caption>
+          <thead>
+            <tr><th scope="col">Metric</th>{pilot.setups.map(({ label }) => <th scope="col">{label}</th>)}</tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Source correct</th>{pilot.setups.map((setup) => <td class="num">{setup.source_correct}/{pilot.case_count}</td>)}</tr>
+            <tr><th scope="row">Rate correct</th>{pilot.setups.map((setup) => <td class="num">{setup.rate_correct}/{pilot.case_count}</td>)}</tr>
+            <tr><th scope="row">Answer correct</th>{pilot.setups.map((setup) => <td class="num">{setup.answer_correct}/{pilot.case_count}</td>)}</tr>
+            <tr><th scope="row">Exact (all checks)</th>{pilot.setups.map((setup) => <td class="num"><strong>{setup.exact_correct}/{pilot.case_count}</strong></td>)}</tr>
+            <tr><th scope="row">Elapsed time</th>{pilot.setups.map((setup) => <td class="num">{setup.elapsed_seconds.toFixed(1)} s</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A correct answer matches the expected status and amount (including abstention), but can still have incorrect evidence or rate. An exact match requires the evidence, rate and answer all to be correct.</p>
+      <p>Both setups correctly abstained on the two unpriceable cases. With code doing the arithmetic, no priced case passed: the model still had to extract the correct rate, unit and rounding rule. On the Firecrawl top-up case, the model-calculates setup extracted the correct whole-block rule but returned the wrong amount; the code-calculates setup instead supplied the wrong rounding rule.</p>
+      <p class="muted">{pilot.timing}</p>
+      <p class="muted">This same-operator, single-pass comparison is not an independent replication. It did not measure web discovery. It used {pilot.paid_api_calls} paid API calls; local compute cost was not measured.</p>
+      <p><a href={href('/data/price-verification-v1-pilot.json')}>Pilot receipt (JSON)</a> · Raw transcripts are private.</p>
+    </section>
+
+    <section class="exchange-section" id="source-validation" aria-labelledby="source-validation-title">
+      <h2 id="source-validation-title">Measured rerun: validate the billing rule before calculating</h2>
+      <p>Same {validation.model.name} checkpoint, {validation.model.hardware}, eight cases and frozen excerpts. One pass per setup on <time datetime={validation.run_on_utc}>{validation.run_on_utc}</time>. The rerun using 4B-extracted rates returned the same rate answers as the original pilot.</p>
+      <div class="eval-scroll" tabindex="0" role="region" aria-labelledby="source-validation-title">
+        <table class="eval-table">
+          <caption class="sr-only">Price verification with source validation and a code-only control</caption>
+          <thead>
+            <tr><th scope="col">Workflow</th><th scope="col">Exact matches</th><th scope="col">Correct priced cases</th><th scope="col">Model request time</th></tr>
+          </thead>
+          <tbody>
+            {validation.setups.map((setup) => (
+              <tr>
+                <th scope="row">{setup.label}</th>
+                <td class="num"><strong>{setup.exact_match_cases.length}/{validation.case_count}</strong></td>
+                <td class="num">{setup.priced_case_correct}/{validation.priced_case_count}</td>
+                <td class="num">{setup.model_request_seconds === null ? 'No model calls' : `${setup.model_request_seconds.toFixed(1)} s`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>Instead of asking the model to transcribe a tariff, the rerun asked it to select a named rule. Code checked the task ID and whether the rule applied to the request, then derived the cited rate from the pinned excerpts and calculated the amount. This correctly priced Firecrawl’s 1,001-credit top-up at <strong>$10</strong> by charging two whole blocks. The only rejected answer used the right Exa Contents rule but supplied the rule ID instead of the task ID.</p>
+      <p>The code-only control tried the same rules and accepted a match only when exactly one applied. It used hand-authored patterns for the fixed question wording, so its score does not establish performance on unseen wording, providers, or rates. Both model setups and the control correctly withheld a price on the two unpriceable cases.</p>
+      <p class="muted">{validation.timing} No paid API calls or live price discovery. Same operator, not an independent replication.</p>
+      <p><a href={href('/data/price-verification-v1-source-validation.json')}>Source-validation receipt (JSON)</a> · Raw transcripts are private.</p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  pre { overflow-x: auto; }
+</style>

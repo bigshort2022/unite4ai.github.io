@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "model": "qwen3-4b-instruct-2507",
+  "benchmark": "bfcl-multiple-50",
+  "benchmark_version": "1",
+  "score": 98,
+  "n": 50,
+  "run": {
+    "date": "2026-11-28",
+    "submitter": "bigshort2022",
+    "harness": {
+      "name": "unite4ai-eval",
+      "version": "0.3.0"
+    },
+    "command": "bun run eval -- --benchmark bfcl-multiple-50 --model qwen3-4b-instruct-2507 --served-model mlx-community/Qwen3-4B-Instruct-2507-4bit --submitter bigshort2022 --runtime mlx-lm --runtime-version '0.32.2 (MLX 0.32.4)' --format mlx --quantization 4bit --device 'Apple M5 Mac17,2' --accelerator apple-silicon --memory-gb 32 --base-url http://127.0.0.1:18083/v1 --notes 'Same-owner comparison on a different setup. Cached HF revision 50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b; dedicated loopback listener on a shared host; instruct checkpoint, thinking disabled.' --max-seconds 3300 --request-timeout 90"
+  },
+  "setup": {
+    "runtime": "mlx-lm",
+    "runtime_version": "0.32.2 (MLX 0.32.4)",
+    "served_model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "format": "mlx",
+    "quantization": "4bit",
+    "hardware": {
+      "device": "Apple M5 Mac17,2",
+      "accelerator": "apple-silicon",
+      "memory_gb": 32
+    },
+    "notes": "Same-owner comparison on a different setup. Cached HF revision 50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b; dedicated loopback listener on a shared host; instruct checkpoint, thinking disabled."
+  },
+  "perf": {
+    "tokens_per_second": 39.6,
+    "time_to_first_token_ms": 365.6
+  },
+  "repeat": {
+    "runs": 5,
+    "temperature": 0.7,
+    "top_p": 1,
+    "item_pass_histogram": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      49
+    ],
+    "run_correct": [
+      49,
+      49,
+      49,
+      49,
+      49
+    ],
+    "pass_1": 98,
+    "pass_1_ci": [
+      94,
+      100
+    ],
+    "pass_k": 98,
+    "pass_k_ci": [
+      89.5,
+      99.65
+    ],
+    "run_score_sd": 0,
+    "seconds_total": 317.316,
+    "seconds_per_success": 1.295,
+    "prompt_tokens_total": 143280,
+    "completion_tokens_total": 8851,
+    "prompt_tokens_per_success": 584.8,
+    "completion_tokens_per_success": 36.1
+  },
+  "evidence": {
+    "sha256": "b944ed193ab26493fa67cd3741e315bfabe36ad6b181984925a574f60d591066",
+    "bytes": 165422
+  }
+}
