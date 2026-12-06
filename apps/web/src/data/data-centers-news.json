@@ -1,7 +1,7 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-06",
       "items": [
         {
           "title": "Aluminum Generators Could Ease Data Center Backlash",
@@ -46,8 +46,18 @@
       ]
     },
     "dcd": {
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-06",
       "items": [
+        {
+          "title": "Cellnex deploys Two TETRA Networks to strengthen emergency communications in Andalusia, Spain",
+          "url": "https://www.datacenterdynamics.com/en/news/cellnex-deploys-two-tetra-networks-to-strengthen-emergency-communications-in-andalusia-spain/",
+          "date": "2026-12-05T16:00:34.000Z"
+        },
+        {
+          "title": "Nocera partners with GetWorks & Archi Home to deploy containerized data centers in Japan",
+          "url": "https://www.datacenterdynamics.com/en/news/nocera-partners-with-getworks-archi-home-to-deploy-containerized-data-centers-in-japan/",
+          "date": "2026-12-05T15:00:49.000Z"
+        },
         {
           "title": "AI workload platform Baseten secures $3bn in Series G funding round, following recent $1.5bn raise",
           "url": "https://www.datacenterdynamics.com/en/news/ai-workload-platform-baseten-secures-3bn-in-series-g-funding-round-following-recent-15bn-raise/",
@@ -77,21 +87,11 @@
           "title": "Former CU Boulder professor Kyri Baker moves to Google DeepMind to work on grid operations and planning",
           "url": "https://www.datacenterdynamics.com/en/news/former-cu-boulder-professor-kyri-baker-moves-to-google-deepmind-to-work-on-grid-operations-and-planning/",
           "date": "2026-12-04T19:12:07.000Z"
-        },
-        {
-          "title": "Google acquires property for data center project in Rincon, Georgia",
-          "url": "https://www.datacenterdynamics.com/en/news/google-acquires-property-for-data-center-project-in-rincon-georgia/",
-          "date": "2026-12-04T18:05:47.000Z"
-        },
-        {
-          "title": "AT&T, Ukrainian-American groups seek to halt SpaceX's Grain spectrum deal",
-          "url": "https://www.datacenterdynamics.com/en/news/att-ukrainian-american-groups-seek-to-halt-spacexs-grain-spectrum-deal/",
-          "date": "2026-12-04T18:01:58.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-05",
+      "asOf": "2026-12-06",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
