@@ -1,8 +1,13 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-07",
       "items": [
+        {
+          "title": "Can Spray Cooling Scale for AI Data Center Workloads?",
+          "url": "https://www.datacenterknowledge.com/cooling/can-spray-cooling-scale-for-ai-data-center-workloads-",
+          "date": "2026-12-07T10:00:00.000Z"
+        },
         {
           "title": "Aluminum Generators Could Ease Data Center Backlash",
           "url": "https://www.datacenterknowledge.com/energy-power-supply/aluminum-generators-could-ease-data-center-backlash",
@@ -37,61 +42,56 @@
           "title": "AI Is Squeezing Data Center Power Supply, and Enterprises Are Next",
           "url": "https://www.datacenterknowledge.com/energy-power-supply/ai-is-squeezing-data-center-power-supply-and-enterprises-are-next",
           "date": "2026-12-01T15:53:32.000Z"
-        },
-        {
-          "title": "Freezer Hacks Should Be a Wake-Up Call for Data Centers",
-          "url": "https://www.datacenterknowledge.com/cybersecurity/freezer-hacks-should-be-a-wake-up-call-for-data-centers",
-          "date": "2026-11-30T21:40:17.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-07",
       "items": [
         {
-          "title": "Cellnex deploys Two TETRA Networks to strengthen emergency communications in Andalusia, Spain",
-          "url": "https://www.datacenterdynamics.com/en/news/cellnex-deploys-two-tetra-networks-to-strengthen-emergency-communications-in-andalusia-spain/",
-          "date": "2026-12-05T16:00:34.000Z"
+          "title": "Bloomberg Intelligence revises neocloud spending forecasts down by 40%",
+          "url": "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
+          "date": "2026-12-07T13:44:54.000Z"
         },
         {
-          "title": "Nocera partners with GetWorks & Archi Home to deploy containerized data centers in Japan",
-          "url": "https://www.datacenterdynamics.com/en/news/nocera-partners-with-getworks-archi-home-to-deploy-containerized-data-centers-in-japan/",
-          "date": "2026-12-05T15:00:49.000Z"
+          "title": "Ericsson supports Telefónica Germany's 5G Core upgrades",
+          "url": "https://www.datacenterdynamics.com/en/news/ericsson-supports-telef%C3%B3nica-germanys-5g-core-upgrades/",
+          "date": "2026-12-07T13:34:31.000Z"
         },
         {
-          "title": "AI workload platform Baseten secures $3bn in Series G funding round, following recent $1.5bn raise",
-          "url": "https://www.datacenterdynamics.com/en/news/ai-workload-platform-baseten-secures-3bn-in-series-g-funding-round-following-recent-15bn-raise/",
-          "date": "2026-12-05T06:00:38.000Z"
+          "title": "Kuwait seizes 362 illegal crypto mining rigs from five homes",
+          "url": "https://www.datacenterdynamics.com/en/news/kuwait-seizes-362-illegal-crypto-mining-rigs-from-five-homes/",
+          "date": "2026-12-07T13:26:05.000Z"
         },
         {
-          "title": "ACS/BlackRock data center firm Coravel files to develop two more buildings at campus in Fort Worth, Texas",
-          "url": "https://www.datacenterdynamics.com/en/news/acsblackrock-data-center-firm-coravel-files-to-develop-two-more-buildings-at-campus-in-fort-worth-texas/",
-          "date": "2026-12-04T19:37:25.000Z"
+          "title": "Openreach reports 17% increase in abuse against its network engineers",
+          "url": "https://www.datacenterdynamics.com/en/news/openreach-reports-17-increase-in-abuse-against-its-network-engineers/",
+          "date": "2026-12-07T12:36:46.000Z"
         },
         {
-          "title": "Fluidstack files for two data center buildings in Cameron County, Texas",
-          "url": "https://www.datacenterdynamics.com/en/news/fluidstack-files-for-two-data-center-buildings-in-cameron-county-texas/",
-          "date": "2026-12-04T19:34:42.000Z"
+          "title": "DCD podcast out now: DDN CEO Alex Bouzari on the state of the AI market",
+          "url": "https://www.datacenterdynamics.com/en/news/dcd-podcast-out-now-ddn-ceo-alex-bouzari-on-the-state-of-the-ai-market/",
+          "date": "2026-12-07T12:29:36.000Z"
         },
         {
-          "title": "Brazil's BNDES approves R$19.3m loan for Zamix to expand its mobile and fiber networks in Rio de Janeiro",
-          "url": "https://www.datacenterdynamics.com/en/news/bndes-approves-r193-million-from-fust-for-zamix-to-expand-mobile-and-fiber-networks-in-rio-de-janeiro/",
-          "date": "2026-12-04T19:33:48.000Z"
+          "title": "UK gov’t to purchase £146.8m worth of chips from Fractile, Lumai, and Olix for AI supercomputer",
+          "url": "https://www.datacenterdynamics.com/en/news/uk-govt-to-purchase-1468m-worth-of-chips-from-fractile-lumai-and-olix-for-ai-supercomputer/",
+          "date": "2026-12-07T11:39:12.000Z"
         },
         {
-          "title": "Microsoft and Adani Group partner on data center in Dholera, India",
-          "url": "https://www.datacenterdynamics.com/en/news/microsoft-and-adani-group-partner-on-data-center-in-dholera-india/",
-          "date": "2026-12-04T19:27:41.000Z"
+          "title": "Amazon launches water stewardship projects in Texas and Spain",
+          "url": "https://www.datacenterdynamics.com/en/news/amazon-launches-water-stewardship-projects-in-texas-and-spain/",
+          "date": "2026-12-07T11:18:00.000Z"
         },
         {
-          "title": "Former CU Boulder professor Kyri Baker moves to Google DeepMind to work on grid operations and planning",
-          "url": "https://www.datacenterdynamics.com/en/news/former-cu-boulder-professor-kyri-baker-moves-to-google-deepmind-to-work-on-grid-operations-and-planning/",
-          "date": "2026-12-04T19:12:07.000Z"
+          "title": "UK gov’t awards £140m to support development of next-generation quantum computers",
+          "url": "https://www.datacenterdynamics.com/en/news/uk-govt-awards-140m-to-support-development-of-next-generation-quantum-computers/",
+          "date": "2026-12-07T11:02:51.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-06",
+      "asOf": "2026-12-07",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
