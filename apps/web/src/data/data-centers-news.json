@@ -1,8 +1,13 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-08",
       "items": [
+        {
+          "title": "SpaceX Approval Boosts the Push for Orbital Data Centers",
+          "url": "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",
+          "date": "2026-12-07T14:07:15.000Z"
+        },
         {
           "title": "Can Spray Cooling Scale for AI Data Center Workloads?",
           "url": "https://www.datacenterknowledge.com/cooling/can-spray-cooling-scale-for-ai-data-center-workloads-",
@@ -37,61 +42,56 @@
           "title": "Europe’s AI Data Center Boom Has a Water Resilience Gap",
           "url": "https://www.datacenterknowledge.com/sustainability/europe-s-ai-data-center-boom-has-a-water-resilience-gap",
           "date": "2026-12-01T16:45:28.000Z"
-        },
-        {
-          "title": "AI Is Squeezing Data Center Power Supply, and Enterprises Are Next",
-          "url": "https://www.datacenterknowledge.com/energy-power-supply/ai-is-squeezing-data-center-power-supply-and-enterprises-are-next",
-          "date": "2026-12-01T15:53:32.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-08",
       "items": [
         {
-          "title": "Bloomberg Intelligence revises neocloud spending forecasts down by 40%",
-          "url": "https://www.datacenterdynamics.com/en/news/bloomberg-intelligence-revises-neocloud-spending-forecasts-down-by-40/",
-          "date": "2026-12-07T13:44:54.000Z"
+          "title": "Sonatel Group snaps up 35% stake in Gambian telco Comium",
+          "url": "https://www.datacenterdynamics.com/en/news/sonatel-group-snaps-up-35-stake-in-gambian-telco-comium/",
+          "date": "2026-12-08T12:37:00.000Z"
         },
         {
-          "title": "Ericsson supports Telefónica Germany's 5G Core upgrades",
-          "url": "https://www.datacenterdynamics.com/en/news/ericsson-supports-telef%C3%B3nica-germanys-5g-core-upgrades/",
-          "date": "2026-12-07T13:34:31.000Z"
+          "title": "DayOne plans €5bn data center at former coal power station in Portugal",
+          "url": "https://www.datacenterdynamics.com/en/news/dayone-plans-5bn-data-center-at-former-coal-power-station-in-portugal/",
+          "date": "2026-12-08T12:02:27.000Z"
         },
         {
-          "title": "Kuwait seizes 362 illegal crypto mining rigs from five homes",
-          "url": "https://www.datacenterdynamics.com/en/news/kuwait-seizes-362-illegal-crypto-mining-rigs-from-five-homes/",
-          "date": "2026-12-07T13:26:05.000Z"
+          "title": "Emerald AI secures investment from NTT Docomo",
+          "url": "https://www.datacenterdynamics.com/en/news/emerald-ai-secures-investment-from-ntt-docomo/",
+          "date": "2026-12-08T11:57:03.000Z"
         },
         {
-          "title": "Openreach reports 17% increase in abuse against its network engineers",
-          "url": "https://www.datacenterdynamics.com/en/news/openreach-reports-17-increase-in-abuse-against-its-network-engineers/",
-          "date": "2026-12-07T12:36:46.000Z"
+          "title": "ERCOT asks Texas data centers to voluntarily disclose energy and water use ahead of 2027 legislative session",
+          "url": "https://www.datacenterdynamics.com/en/news/ercot-asks-texas-data-centers-to-voluntarily-disclose-energy-and-water-use-ahead-of-2027-legislative-session/",
+          "date": "2026-12-08T08:39:42.000Z"
         },
         {
-          "title": "DCD podcast out now: DDN CEO Alex Bouzari on the state of the AI market",
-          "url": "https://www.datacenterdynamics.com/en/news/dcd-podcast-out-now-ddn-ceo-alex-bouzari-on-the-state-of-the-ai-market/",
-          "date": "2026-12-07T12:29:36.000Z"
+          "title": "Solidigm cancels planned $45bn memory chip fab in Marcy, New York",
+          "url": "https://www.datacenterdynamics.com/en/news/solidigm-cancels-planned-45bn-memory-chip-fab-in-marcy-new-york/",
+          "date": "2026-12-07T16:58:04.000Z"
         },
         {
-          "title": "UK gov’t to purchase £146.8m worth of chips from Fractile, Lumai, and Olix for AI supercomputer",
-          "url": "https://www.datacenterdynamics.com/en/news/uk-govt-to-purchase-1468m-worth-of-chips-from-fractile-lumai-and-olix-for-ai-supercomputer/",
-          "date": "2026-12-07T11:39:12.000Z"
+          "title": "NTT Data turns to debt and equity markets to fund data center projects",
+          "url": "https://www.datacenterdynamics.com/en/news/ntt-data-data-center-financing-debt-equity/",
+          "date": "2026-12-07T16:52:54.000Z"
         },
         {
-          "title": "Amazon launches water stewardship projects in Texas and Spain",
-          "url": "https://www.datacenterdynamics.com/en/news/amazon-launches-water-stewardship-projects-in-texas-and-spain/",
-          "date": "2026-12-07T11:18:00.000Z"
+          "title": "Anthropic is recruiting data center community engagement managers across Australia, Canada, and the US",
+          "url": "https://www.datacenterdynamics.com/en/news/anthropic-is-recruiting-data-center-community-engagement-managers-across-australia-canada-and-the-us/",
+          "date": "2026-12-07T16:45:12.000Z"
         },
         {
-          "title": "UK gov’t awards £140m to support development of next-generation quantum computers",
-          "url": "https://www.datacenterdynamics.com/en/news/uk-govt-awards-140m-to-support-development-of-next-generation-quantum-computers/",
-          "date": "2026-12-07T11:02:51.000Z"
+          "title": "Koç to acquire majority stake in data center cooling company Güntner",
+          "url": "https://www.datacenterdynamics.com/en/news/ko%C3%A7-to-acquire-majority-stake-in-data-center-cooling-company-g%C3%BCntner/",
+          "date": "2026-12-07T15:50:33.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-07",
+      "asOf": "2026-12-08",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
