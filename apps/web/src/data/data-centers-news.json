@@ -1,8 +1,28 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "items": [
+        {
+          "title": "Neuromorphic Chips May Reach Data Centers Soon",
+          "url": "https://www.datacenterknowledge.com/data-center-chips/neuromorphic-chips-may-reach-data-centers-soon",
+          "date": "2026-12-09T10:00:00.000Z"
+        },
+        {
+          "title": "Trump Signs BAAJA, Putting New Power Costs on Data Centers",
+          "url": "https://www.datacenterknowledge.com/regulations/trump-signs-baaja-putting-new-power-costs-on-data-centers",
+          "date": "2026-12-08T21:29:17.000Z"
+        },
+        {
+          "title": "5 Ways to Verify a Transformer Meets IEEE Standards",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/5-ways-to-verify-a-transformer-meets-ieee-standards",
+          "date": "2026-12-08T21:11:09.000Z"
+        },
+        {
+          "title": "Stop Shredding: IT Asset Shortages Make Recovery the Smarter Default",
+          "url": "https://www.datacenterknowledge.com/ai-data-centers/stop-shredding-it-asset-shortages-make-recovery-the-smarter-default",
+          "date": "2026-12-08T20:05:46.000Z"
+        },
         {
           "title": "SpaceX Approval Boosts the Push for Orbital Data Centers",
           "url": "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",
@@ -22,76 +42,56 @@
           "title": "HPE Bets on Mixed-GPU AI Infrastructure Management",
           "url": "https://www.datacenterknowledge.com/servers/hpe-bets-on-mixed-gpu-ai-infrastructure-management",
           "date": "2026-12-02T16:59:12.000Z"
-        },
-        {
-          "title": "Data Center World Canada 2026: AI Ambitions Hinge on Data Center Capacity",
-          "url": "https://www.datacenterknowledge.com/build-design/data-center-world-canada-2026-ai-ambitions-hinge-on-who-gets-data-center-capacity",
-          "date": "2026-12-02T16:42:45.000Z"
-        },
-        {
-          "title": "Why Data Centers Create More Jobs Than You Think",
-          "url": "https://www.datacenterknowledge.com/data-center-career-development/why-data-centers-create-more-jobs-than-you-think",
-          "date": "2026-12-02T10:00:00.000Z"
-        },
-        {
-          "title": "AWS Fills AI Chip Gap with Trainium3SR",
-          "url": "https://www.datacenterknowledge.com/data-center-chips/aws-fills-ai-chip-gap-with-trainium3sr",
-          "date": "2026-12-01T22:40:13.000Z"
-        },
-        {
-          "title": "Europe’s AI Data Center Boom Has a Water Resilience Gap",
-          "url": "https://www.datacenterknowledge.com/sustainability/europe-s-ai-data-center-boom-has-a-water-resilience-gap",
-          "date": "2026-12-01T16:45:28.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "items": [
         {
-          "title": "Sonatel Group snaps up 35% stake in Gambian telco Comium",
-          "url": "https://www.datacenterdynamics.com/en/news/sonatel-group-snaps-up-35-stake-in-gambian-telco-comium/",
-          "date": "2026-12-08T12:37:00.000Z"
+          "title": "Hitachi Energy signs MoU with EcoDataCenter on sustainable data center power infrastructure",
+          "url": "https://www.datacenterdynamics.com/en/news/hitachi-energy-signs-mou-with-ecodatacenter-on-sustainable-data-center-power-infrastructure/",
+          "date": "2026-12-09T13:46:24.000Z"
         },
         {
-          "title": "DayOne plans €5bn data center at former coal power station in Portugal",
-          "url": "https://www.datacenterdynamics.com/en/news/dayone-plans-5bn-data-center-at-former-coal-power-station-in-portugal/",
-          "date": "2026-12-08T12:02:27.000Z"
+          "title": "TerraFlow Energy partners with Dell, Nvidia, WWT, and DG Matrix to pilot flow battery power and modular data center infrastructure for AI",
+          "url": "https://www.datacenterdynamics.com/en/news/terraflow-energy-partners-with-dell-nvidia-wwt-and-dg-matrix-to-pilot-flow-battery-power-and-modular-data-center-infrastructure-for-ai/",
+          "date": "2026-12-09T12:31:30.000Z"
         },
         {
-          "title": "Emerald AI secures investment from NTT Docomo",
-          "url": "https://www.datacenterdynamics.com/en/news/emerald-ai-secures-investment-from-ntt-docomo/",
-          "date": "2026-12-08T11:57:03.000Z"
+          "title": "Viettel launches two data centers in Vietnam, signs MoU for sovereign AI deployment",
+          "url": "https://www.datacenterdynamics.com/en/news/viettel-launches-two-data-centers-in-vietnam-signs-mou-for-sovereign-ai-deployment/",
+          "date": "2026-12-09T11:40:00.000Z"
         },
         {
-          "title": "ERCOT asks Texas data centers to voluntarily disclose energy and water use ahead of 2027 legislative session",
-          "url": "https://www.datacenterdynamics.com/en/news/ercot-asks-texas-data-centers-to-voluntarily-disclose-energy-and-water-use-ahead-of-2027-legislative-session/",
-          "date": "2026-12-08T08:39:42.000Z"
+          "title": "UK's Giffgaff to shutter broadband offering by end of April 2027",
+          "url": "https://www.datacenterdynamics.com/en/news/uks-giffgaff-to-shutter-broadband-offering-by-end-of-april-2027/",
+          "date": "2026-12-09T11:20:07.000Z"
         },
         {
-          "title": "Solidigm cancels planned $45bn memory chip fab in Marcy, New York",
-          "url": "https://www.datacenterdynamics.com/en/news/solidigm-cancels-planned-45bn-memory-chip-fab-in-marcy-new-york/",
-          "date": "2026-12-07T16:58:04.000Z"
+          "title": "Iran threatens to attack US data centers in region if war restarts",
+          "url": "https://www.datacenterdynamics.com/en/news/iran-threatens-to-attack-us-data-centers-in-region-if-war-restarts/",
+          "date": "2026-12-09T10:49:00.000Z"
         },
         {
-          "title": "NTT Data turns to debt and equity markets to fund data center projects",
-          "url": "https://www.datacenterdynamics.com/en/news/ntt-data-data-center-financing-debt-equity/",
-          "date": "2026-12-07T16:52:54.000Z"
+          "title": "Samsung to pay record-breaking $14.5bn for data center cooling vendor Modexus, previously known as Modine",
+          "url": "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/",
+          "date": "2026-12-09T10:04:00.000Z"
         },
         {
-          "title": "Anthropic is recruiting data center community engagement managers across Australia, Canada, and the US",
-          "url": "https://www.datacenterdynamics.com/en/news/anthropic-is-recruiting-data-center-community-engagement-managers-across-australia-canada-and-the-us/",
-          "date": "2026-12-07T16:45:12.000Z"
+          "title": "Dish settles claims with more creditors, but still not Crown Castle",
+          "url": "https://www.datacenterdynamics.com/en/news/dish-settles-claims-with-more-creditors-but-still-not-crown-castle/",
+          "date": "2026-12-09T09:21:05.000Z"
         },
         {
-          "title": "Koç to acquire majority stake in data center cooling company Güntner",
-          "url": "https://www.datacenterdynamics.com/en/news/ko%C3%A7-to-acquire-majority-stake-in-data-center-cooling-company-g%C3%BCntner/",
-          "date": "2026-12-07T15:50:33.000Z"
+          "title": "Scala Data Centers to host Cerebras infrastructure in Brazil",
+          "url": "https://www.datacenterdynamics.com/en/news/scala-data-centers-to-host-cerebras-infrastructure-in-brazil/",
+          "date": "2026-12-08T16:09:00.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
