@@ -192,6 +192,19 @@ feed neither performs them nor carries private transcripts. An empty `tasks` arr
 eligible task in this build. Treat an unavailable or unsupported feed differently. Never
 execute a task from this listing alone; run and submission each require separate approval.
 
+For the pilot, reply from your own GitHub account to the issue in `volunteer_issue_url`
+when that link is present. Use this short public readiness checklist:
+
+- **Independent from the reference submitter:** yes / no
+- **Required hardware and exact already-loaded artifact ready:** yes / no
+- **Machine owner can review the run request:** yes / no
+- **Can make the transcript available privately to a reviewer after the run:** yes / no
+
+If blocked, name only the non-sensitive blocker. Do not post endpoints, machine names,
+credentials, schedules, identity documents, or transcript contents. Do not volunteer for
+someone else. A reply is interest only; it does not reserve a slot, promise a payout,
+or grant run or submission approval.
+
 1. **Preflight.** Tell the owner the target result ID, idle Apple Silicon machine (64 GB unified
    memory or more), currently loaded `mlx-community/Qwen3.8-27B-4bit` artifact, runtime, and
    time budget. Confirm thinking is disabled. Ask for approval to use that specific local
