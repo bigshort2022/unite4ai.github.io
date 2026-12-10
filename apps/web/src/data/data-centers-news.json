@@ -1,8 +1,18 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "items": [
+        {
+          "title": "Latin America’s Data Center Growth Hits Power Limits",
+          "url": "https://www.datacenterknowledge.com/data-center-site-selection/latin-america-s-data-center-growth-hits-power-limits",
+          "date": "2026-12-10T10:00:00.000Z"
+        },
+        {
+          "title": "Hot Bricks Could Unlock Clean Data Center Power",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/hot-bricks-could-unlock-clean-data-center-power",
+          "date": "2026-12-09T18:36:57.000Z"
+        },
         {
           "title": "Neuromorphic Chips May Reach Data Centers Soon",
           "url": "https://www.datacenterknowledge.com/data-center-chips/neuromorphic-chips-may-reach-data-centers-soon",
@@ -32,66 +42,56 @@
           "title": "Can Spray Cooling Scale for AI Data Center Workloads?",
           "url": "https://www.datacenterknowledge.com/cooling/can-spray-cooling-scale-for-ai-data-center-workloads-",
           "date": "2026-12-07T10:00:00.000Z"
-        },
-        {
-          "title": "Aluminum Generators Could Ease Data Center Backlash",
-          "url": "https://www.datacenterknowledge.com/energy-power-supply/aluminum-generators-could-ease-data-center-backlash",
-          "date": "2026-12-04T10:00:00.000Z"
-        },
-        {
-          "title": "HPE Bets on Mixed-GPU AI Infrastructure Management",
-          "url": "https://www.datacenterknowledge.com/servers/hpe-bets-on-mixed-gpu-ai-infrastructure-management",
-          "date": "2026-12-02T16:59:12.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "items": [
         {
-          "title": "Hitachi Energy signs MoU with EcoDataCenter on sustainable data center power infrastructure",
-          "url": "https://www.datacenterdynamics.com/en/news/hitachi-energy-signs-mou-with-ecodatacenter-on-sustainable-data-center-power-infrastructure/",
-          "date": "2026-12-09T13:46:24.000Z"
+          "title": "Nscale to develop data center project at North Sea Energy Park in Norway",
+          "url": "https://www.datacenterdynamics.com/en/news/nscale-to-develop-data-center-project-at-north-sea-energy-park-in-norway/",
+          "date": "2026-12-10T13:51:28.000Z"
         },
         {
-          "title": "TerraFlow Energy partners with Dell, Nvidia, WWT, and DG Matrix to pilot flow battery power and modular data center infrastructure for AI",
-          "url": "https://www.datacenterdynamics.com/en/news/terraflow-energy-partners-with-dell-nvidia-wwt-and-dg-matrix-to-pilot-flow-battery-power-and-modular-data-center-infrastructure-for-ai/",
-          "date": "2026-12-09T12:31:30.000Z"
+          "title": "SCX.ai to deploy sovereign AI compute node in Melbourne, Australia",
+          "url": "https://www.datacenterdynamics.com/en/news/scxai-to-deploy-sovereign-ai-compute-node-in-melbourne-australia/",
+          "date": "2026-12-10T12:33:32.000Z"
         },
         {
-          "title": "Viettel launches two data centers in Vietnam, signs MoU for sovereign AI deployment",
-          "url": "https://www.datacenterdynamics.com/en/news/viettel-launches-two-data-centers-in-vietnam-signs-mou-for-sovereign-ai-deployment/",
-          "date": "2026-12-09T11:40:00.000Z"
+          "title": "IQM Quantum Computers raises $89.5m from institutional investors",
+          "url": "https://www.datacenterdynamics.com/en/news/iqm-quantum-computers-raises-895m-from-institutional-investors/",
+          "date": "2026-12-10T12:18:24.000Z"
         },
         {
-          "title": "UK's Giffgaff to shutter broadband offering by end of April 2027",
-          "url": "https://www.datacenterdynamics.com/en/news/uks-giffgaff-to-shutter-broadband-offering-by-end-of-april-2027/",
-          "date": "2026-12-09T11:20:07.000Z"
+          "title": "Australian gov't pledges $9.5m to support Telstra upgrades across Tasmania",
+          "url": "https://www.datacenterdynamics.com/en/news/australian-govt-pledges-95m-to-support-telstra-upgrades-across-tasmania/",
+          "date": "2026-12-10T12:12:58.000Z"
         },
         {
-          "title": "Iran threatens to attack US data centers in region if war restarts",
-          "url": "https://www.datacenterdynamics.com/en/news/iran-threatens-to-attack-us-data-centers-in-region-if-war-restarts/",
-          "date": "2026-12-09T10:49:00.000Z"
+          "title": "OpenAI: Average ChatGPT query consumes 2.9 watt-hours of electricity and 0.91 milliliters of water",
+          "url": "https://www.datacenterdynamics.com/en/news/openai-average-chatgpt-query-consumes-29-watt-hours-of-electricity-and-091-milliliters-of-water/",
+          "date": "2026-12-10T11:41:08.000Z"
         },
         {
-          "title": "Samsung to pay record-breaking $14.5bn for data center cooling vendor Modexus, previously known as Modine",
-          "url": "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/",
-          "date": "2026-12-09T10:04:00.000Z"
+          "title": "Giga Energy raises $465m to scale manufacturing of factory built AI data center portfolio",
+          "url": "https://www.datacenterdynamics.com/en/news/giga-energy-raises-465m-to-scale-manufacturing-of-factory-built-ai-data-center-portfolio/",
+          "date": "2026-12-10T11:26:47.000Z"
         },
         {
-          "title": "Dish settles claims with more creditors, but still not Crown Castle",
-          "url": "https://www.datacenterdynamics.com/en/news/dish-settles-claims-with-more-creditors-but-still-not-crown-castle/",
-          "date": "2026-12-09T09:21:05.000Z"
+          "title": "Nscale and Anyscale end acquisition talks, construction paused at Anthropic Monarch campus",
+          "url": "https://www.datacenterdynamics.com/en/news/nscale-and-anyscale-end-acquisition-talks-construction-paused-at-anthropic-monarch-campus/",
+          "date": "2026-12-10T10:27:48.000Z"
         },
         {
-          "title": "Scala Data Centers to host Cerebras infrastructure in Brazil",
-          "url": "https://www.datacenterdynamics.com/en/news/scala-data-centers-to-host-cerebras-infrastructure-in-brazil/",
-          "date": "2026-12-08T16:09:00.000Z"
+          "title": "Ericsson, Orange Spain advance AI RAN over carrier's live 5G network",
+          "url": "https://www.datacenterdynamics.com/en/news/ericsson-orange-spain-advance-ai-ran-over-carriers-live-5g-network/",
+          "date": "2026-12-10T10:25:26.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-10",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
