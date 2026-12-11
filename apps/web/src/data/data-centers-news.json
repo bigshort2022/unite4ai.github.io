@@ -1,8 +1,13 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "items": [
+        {
+          "title": "IDCA Chief Calls for Military-Protected Data Center Hubs",
+          "url": "https://www.datacenterknowledge.com/data-center-construction/idca-chief-calls-for-military-protected-data-center-hubs",
+          "date": "2026-12-10T17:55:17.000Z"
+        },
         {
           "title": "Latin America’s Data Center Growth Hits Power Limits",
           "url": "https://www.datacenterknowledge.com/data-center-site-selection/latin-america-s-data-center-growth-hits-power-limits",
@@ -37,61 +42,56 @@
           "title": "SpaceX Approval Boosts the Push for Orbital Data Centers",
           "url": "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",
           "date": "2026-12-07T14:07:15.000Z"
-        },
-        {
-          "title": "Can Spray Cooling Scale for AI Data Center Workloads?",
-          "url": "https://www.datacenterknowledge.com/cooling/can-spray-cooling-scale-for-ai-data-center-workloads-",
-          "date": "2026-12-07T10:00:00.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "items": [
         {
-          "title": "Nscale to develop data center project at North Sea Energy Park in Norway",
-          "url": "https://www.datacenterdynamics.com/en/news/nscale-to-develop-data-center-project-at-north-sea-energy-park-in-norway/",
-          "date": "2026-12-10T13:51:28.000Z"
+          "title": "New South Wales finalizes rules requiring large data centers to match demand with new renewables and storage",
+          "url": "https://www.datacenterdynamics.com/en/news/new-south-wales-finalizes-rules-requiring-large-data-centers-to-match-demand-with-new-renewables-and-storage/",
+          "date": "2026-12-11T12:37:45.000Z"
         },
         {
-          "title": "SCX.ai to deploy sovereign AI compute node in Melbourne, Australia",
-          "url": "https://www.datacenterdynamics.com/en/news/scxai-to-deploy-sovereign-ai-compute-node-in-melbourne-australia/",
-          "date": "2026-12-10T12:33:32.000Z"
+          "title": "Global colocation revenues surpass $20bn in Q3 2026",
+          "url": "https://www.datacenterdynamics.com/en/news/global-colocation-revenues-surpass-20bn-in-q3-2026/",
+          "date": "2026-12-11T12:07:42.000Z"
         },
         {
-          "title": "IQM Quantum Computers raises $89.5m from institutional investors",
-          "url": "https://www.datacenterdynamics.com/en/news/iqm-quantum-computers-raises-895m-from-institutional-investors/",
-          "date": "2026-12-10T12:18:24.000Z"
+          "title": "AWS buys 150 acres for data center project in Aurora, Colorado",
+          "url": "https://www.datacenterdynamics.com/en/news/aws-buys-150-acres-for-data-center-project-in-aurora-colorado/",
+          "date": "2026-12-11T12:05:26.000Z"
         },
         {
-          "title": "Australian gov't pledges $9.5m to support Telstra upgrades across Tasmania",
-          "url": "https://www.datacenterdynamics.com/en/news/australian-govt-pledges-95m-to-support-telstra-upgrades-across-tasmania/",
-          "date": "2026-12-10T12:12:58.000Z"
+          "title": "Two more buildings topped out at Project Jupiter campus in New Mexico",
+          "url": "https://www.datacenterdynamics.com/en/news/two-more-buildings-topped-out-at-project-jupiter-campus-in-new-mexico/",
+          "date": "2026-12-11T11:19:59.000Z"
         },
         {
-          "title": "OpenAI: Average ChatGPT query consumes 2.9 watt-hours of electricity and 0.91 milliliters of water",
-          "url": "https://www.datacenterdynamics.com/en/news/openai-average-chatgpt-query-consumes-29-watt-hours-of-electricity-and-091-milliliters-of-water/",
-          "date": "2026-12-10T11:41:08.000Z"
+          "title": "Emtel and Mauritius Telecom partner on subsea cable project",
+          "url": "https://www.datacenterdynamics.com/en/news/emtel-and-mauritius-telecom-partner-on-subsea-cable-project/",
+          "date": "2026-12-11T09:44:16.000Z"
         },
         {
-          "title": "Giga Energy raises $465m to scale manufacturing of factory built AI data center portfolio",
-          "url": "https://www.datacenterdynamics.com/en/news/giga-energy-raises-465m-to-scale-manufacturing-of-factory-built-ai-data-center-portfolio/",
-          "date": "2026-12-10T11:26:47.000Z"
+          "title": "Zayo breaks ground on Nevada Middle Mile project",
+          "url": "https://www.datacenterdynamics.com/en/news/zayo-breaks-ground-on-nevada-middle-mile-project/",
+          "date": "2026-12-11T09:00:42.000Z"
         },
         {
-          "title": "Nscale and Anyscale end acquisition talks, construction paused at Anthropic Monarch campus",
-          "url": "https://www.datacenterdynamics.com/en/news/nscale-and-anyscale-end-acquisition-talks-construction-paused-at-anthropic-monarch-campus/",
-          "date": "2026-12-10T10:27:48.000Z"
+          "title": "Telecom Egypt launches new domestic subsea cable and cable landing station",
+          "url": "https://www.datacenterdynamics.com/en/news/telecom-egypt-launches-new-domestic-subsea-cable-and-cable-landing-station/",
+          "date": "2026-12-11T08:57:39.000Z"
         },
         {
-          "title": "Ericsson, Orange Spain advance AI RAN over carrier's live 5G network",
-          "url": "https://www.datacenterdynamics.com/en/news/ericsson-orange-spain-advance-ai-ran-over-carriers-live-5g-network/",
-          "date": "2026-12-10T10:25:26.000Z"
+          "title": "AT&T touts AST SpaceMobile VoLTE calls hand-off success",
+          "url": "https://www.datacenterdynamics.com/en/news/att-touts-ast-spacemobile-volte-calls-hand-off-success/",
+          "date": "2026-12-11T08:56:46.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-10",
+      "asOf": "2026-12-11",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
