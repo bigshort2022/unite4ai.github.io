@@ -1,8 +1,18 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-12",
       "items": [
+        {
+          "title": "The 800 VDC Shift Runs Through Every Connection Point",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/the-800-vdc-shift-runs-through-every-connection-point",
+          "date": "2026-12-11T18:52:15.000Z"
+        },
+        {
+          "title": "Data Center Expansion Outpaces Monitoring, Survey Finds",
+          "url": "https://www.datacenterknowledge.com/cooling/data-center-expansion-outpaces-monitoring-survey-finds",
+          "date": "2026-12-11T17:30:39.000Z"
+        },
         {
           "title": "IDCA Chief Calls for Military-Protected Data Center Hubs",
           "url": "https://www.datacenterknowledge.com/data-center-construction/idca-chief-calls-for-military-protected-data-center-hubs",
@@ -32,66 +42,56 @@
           "title": "5 Ways to Verify a Transformer Meets IEEE Standards",
           "url": "https://www.datacenterknowledge.com/energy-power-supply/5-ways-to-verify-a-transformer-meets-ieee-standards",
           "date": "2026-12-08T21:11:09.000Z"
-        },
-        {
-          "title": "Stop Shredding: IT Asset Shortages Make Recovery the Smarter Default",
-          "url": "https://www.datacenterknowledge.com/ai-data-centers/stop-shredding-it-asset-shortages-make-recovery-the-smarter-default",
-          "date": "2026-12-08T20:05:46.000Z"
-        },
-        {
-          "title": "SpaceX Approval Boosts the Push for Orbital Data Centers",
-          "url": "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",
-          "date": "2026-12-07T14:07:15.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-12",
       "items": [
         {
-          "title": "New South Wales finalizes rules requiring large data centers to match demand with new renewables and storage",
-          "url": "https://www.datacenterdynamics.com/en/news/new-south-wales-finalizes-rules-requiring-large-data-centers-to-match-demand-with-new-renewables-and-storage/",
-          "date": "2026-12-11T12:37:45.000Z"
+          "title": "Data center project in Reșița, Romania, canceled",
+          "url": "https://www.datacenterdynamics.com/en/news/data-center-project-in-re%C8%99i%C8%9Ba-romania-canceled/",
+          "date": "2026-12-11T16:44:38.000Z"
         },
         {
-          "title": "Global colocation revenues surpass $20bn in Q3 2026",
-          "url": "https://www.datacenterdynamics.com/en/news/global-colocation-revenues-surpass-20bn-in-q3-2026/",
-          "date": "2026-12-11T12:07:42.000Z"
+          "title": "ERCOT projects Texas power demand could double by 2032, driven by data centers",
+          "url": "https://www.datacenterdynamics.com/en/news/ercot-projects-texas-power-demand-could-double-by-2032-driven-by-data-centers/",
+          "date": "2026-12-11T16:37:24.000Z"
         },
         {
-          "title": "AWS buys 150 acres for data center project in Aurora, Colorado",
-          "url": "https://www.datacenterdynamics.com/en/news/aws-buys-150-acres-for-data-center-project-in-aurora-colorado/",
-          "date": "2026-12-11T12:05:26.000Z"
+          "title": "Samsung powers Verizon toward 6G with vRAN deployment",
+          "url": "https://www.datacenterdynamics.com/en/news/samsung-powers-verizon-toward-6g-with-vran-deployment/",
+          "date": "2026-12-11T16:33:22.000Z"
         },
         {
-          "title": "Two more buildings topped out at Project Jupiter campus in New Mexico",
-          "url": "https://www.datacenterdynamics.com/en/news/two-more-buildings-topped-out-at-project-jupiter-campus-in-new-mexico/",
-          "date": "2026-12-11T11:19:59.000Z"
+          "title": "ZutaCore extends Series C funding - adds NTT and Mitsubishi as investors",
+          "url": "https://www.datacenterdynamics.com/en/news/zutacore-extends-series-c-funding-adds-ntt-and-mitsubishi-as-investors/",
+          "date": "2026-12-11T16:32:59.000Z"
         },
         {
-          "title": "Emtel and Mauritius Telecom partner on subsea cable project",
-          "url": "https://www.datacenterdynamics.com/en/news/emtel-and-mauritius-telecom-partner-on-subsea-cable-project/",
-          "date": "2026-12-11T09:44:16.000Z"
+          "title": "Nvidia to stop selling GPUs to some \"regional cloud providers,\" will instead supply \"integrated computer systems\"",
+          "url": "https://www.datacenterdynamics.com/en/news/nvidia-to-stop-selling-gpus-to-some-regional-cloud-providers-will-instead-supply-integrated-computer-systems/",
+          "date": "2026-12-11T16:26:49.000Z"
         },
         {
-          "title": "Zayo breaks ground on Nevada Middle Mile project",
-          "url": "https://www.datacenterdynamics.com/en/news/zayo-breaks-ground-on-nevada-middle-mile-project/",
-          "date": "2026-12-11T09:00:42.000Z"
+          "title": "NextDC board unimpressed with Digital Realty and Goodman attempts at stealth takeover",
+          "url": "https://www.datacenterdynamics.com/en/news/nextdc-board-unimpressed-with-digital-realty-and-goodman-attempts-at-stealth-takeover/",
+          "date": "2026-12-11T16:16:16.000Z"
         },
         {
-          "title": "Telecom Egypt launches new domestic subsea cable and cable landing station",
-          "url": "https://www.datacenterdynamics.com/en/news/telecom-egypt-launches-new-domestic-subsea-cable-and-cable-landing-station/",
-          "date": "2026-12-11T08:57:39.000Z"
+          "title": "Eutelsat launches 32 next gen OneWeb broadband satellites",
+          "url": "https://www.datacenterdynamics.com/en/news/eutelsat-launches-32-next-gen-oneweb-broadband-satellites/",
+          "date": "2026-12-11T15:53:41.000Z"
         },
         {
-          "title": "AT&T touts AST SpaceMobile VoLTE calls hand-off success",
-          "url": "https://www.datacenterdynamics.com/en/news/att-touts-ast-spacemobile-volte-calls-hand-off-success/",
-          "date": "2026-12-11T08:56:46.000Z"
+          "title": "Digital Realty breaks ground on Cyberjaya data center",
+          "url": "https://www.datacenterdynamics.com/en/news/digital-realty-breaks-ground-on-cyberjaya-data-center/",
+          "date": "2026-12-11T15:51:40.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-12",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
