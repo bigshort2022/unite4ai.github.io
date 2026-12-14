@@ -1,7 +1,7 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "items": [
         {
           "title": "The 800 VDC Shift Runs Through Every Connection Point",
@@ -46,8 +46,38 @@
       ]
     },
     "dcd": {
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "items": [
+        {
+          "title": "Nscale denies reports of plans to sell Monarch Compute Campus in West Virginia",
+          "url": "https://www.datacenterdynamics.com/en/news/nscale-denies-reports-of-plans-to-sell-monarch-compute-campus-in-west-virginia/",
+          "date": "2026-12-14T13:56:34.000Z"
+        },
+        {
+          "title": "Blackstone to purchase four buildings at Amazon’s JAN campus in Mississippi for $1.42bn",
+          "url": "https://www.datacenterdynamics.com/en/news/blackstone-to-purchase-four-buildings-at-amazons-jan-campus-in-mississippi-for-142bn/",
+          "date": "2026-12-14T12:15:34.000Z"
+        },
+        {
+          "title": "Shanghai Electric to develop solid state transformer solution for AI data center sector",
+          "url": "https://www.datacenterdynamics.com/en/news/shanghai-electric-to-develop-solid-state-transformer-solution-for-ai-data-center-sector/",
+          "date": "2026-12-14T11:46:33.000Z"
+        },
+        {
+          "title": "Bedrock Infrastructure plans two gas-fired power parks to supply data centers in Wyoming",
+          "url": "https://www.datacenterdynamics.com/en/news/bedrock-infrastructure-plans-two-gas-fired-power-parks-to-supply-data-centers-in-wyoming/",
+          "date": "2026-12-14T11:43:48.000Z"
+        },
+        {
+          "title": "Karman Industries raises $320m to fund CO2-based heat proccessing units for data centers",
+          "url": "https://www.datacenterdynamics.com/en/news/karman-industries-raises-320m-to-fund-co2-based-heat-proccessing-units-for-data-centers/",
+          "date": "2026-12-14T11:05:00.000Z"
+        },
+        {
+          "title": "Sapphire Technologies launches oil-free compressor for air-cooled data centers",
+          "url": "https://www.datacenterdynamics.com/en/news/sapphire-technologies-launches-oil-free-compressor-for-air-cooled-data-centers/",
+          "date": "2026-12-14T11:02:32.000Z"
+        },
         {
           "title": "Data center project in Reșița, Romania, canceled",
           "url": "https://www.datacenterdynamics.com/en/news/data-center-project-in-re%C8%99i%C8%9Ba-romania-canceled/",
@@ -57,41 +87,11 @@
           "title": "ERCOT projects Texas power demand could double by 2032, driven by data centers",
           "url": "https://www.datacenterdynamics.com/en/news/ercot-projects-texas-power-demand-could-double-by-2032-driven-by-data-centers/",
           "date": "2026-12-11T16:37:24.000Z"
-        },
-        {
-          "title": "Samsung powers Verizon toward 6G with vRAN deployment",
-          "url": "https://www.datacenterdynamics.com/en/news/samsung-powers-verizon-toward-6g-with-vran-deployment/",
-          "date": "2026-12-11T16:33:22.000Z"
-        },
-        {
-          "title": "ZutaCore extends Series C funding - adds NTT and Mitsubishi as investors",
-          "url": "https://www.datacenterdynamics.com/en/news/zutacore-extends-series-c-funding-adds-ntt-and-mitsubishi-as-investors/",
-          "date": "2026-12-11T16:32:59.000Z"
-        },
-        {
-          "title": "Nvidia to stop selling GPUs to some \"regional cloud providers,\" will instead supply \"integrated computer systems\"",
-          "url": "https://www.datacenterdynamics.com/en/news/nvidia-to-stop-selling-gpus-to-some-regional-cloud-providers-will-instead-supply-integrated-computer-systems/",
-          "date": "2026-12-11T16:26:49.000Z"
-        },
-        {
-          "title": "NextDC board unimpressed with Digital Realty and Goodman attempts at stealth takeover",
-          "url": "https://www.datacenterdynamics.com/en/news/nextdc-board-unimpressed-with-digital-realty-and-goodman-attempts-at-stealth-takeover/",
-          "date": "2026-12-11T16:16:16.000Z"
-        },
-        {
-          "title": "Eutelsat launches 32 next gen OneWeb broadband satellites",
-          "url": "https://www.datacenterdynamics.com/en/news/eutelsat-launches-32-next-gen-oneweb-broadband-satellites/",
-          "date": "2026-12-11T15:53:41.000Z"
-        },
-        {
-          "title": "Digital Realty breaks ground on Cyberjaya data center",
-          "url": "https://www.datacenterdynamics.com/en/news/digital-realty-breaks-ground-on-cyberjaya-data-center/",
-          "date": "2026-12-11T15:51:40.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-13",
+      "asOf": "2026-12-14",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
