@@ -31,6 +31,10 @@ its public feeds.
 7. The consensus chain is **chosen by available grant programs**. The section
    [Chain selection by grants](#chain-selection-by-grants) defines the method and applies
    it to today's evidence.
+8. **Every limit, allotment and credit comes from the fund's own money.** The market
+   runs on capital Unite4AI holds and has earned. It does not borrow or use credit
+   lines. Earnings are retained so the fund compounds, and limits grow only as the fund
+   does. See [The fund](#the-fund).
 
 ## Objective
 
@@ -172,7 +176,8 @@ average spread per grade is published with its order count. Quotes show the pric
 upstream provider, not the upstream cost.
 
 **Capital at risk.** Only the prepaid credit balances held with upstream providers, plus
-any loss the dealer absorbs. Both are capped (see [Risk controls](#risk-controls)).
+any loss the dealer absorbs. Both are paid for from the fund and capped as fractions of
+it (see [The fund](#the-fund)).
 
 ## Architecture
 
@@ -236,10 +241,14 @@ only on its own chain; bridging is out of scope.
 | `approveAgent`, `placeOrder`, `cancel`, `withdraw` | Account or its agent wallet | 2 |
 | `depositFinalized` | Observer | 2 |
 
-**Ledger.** Double-entry, in USDC atomic units. Accounts include buyer balances, order
-escrow, the dealer's revenue, upstream payables, refunds payable and fees. In every block,
-the sum of all entries changes by exactly the external flows recorded in that block. This
-invariant is tested and checked at runtime; a violation halts the engine.
+**Ledger.** Double-entry, in USDC atomic units. Accounts include:
+- buyer balances and order escrow;
+- unearned revenue: payments for time or storage not yet delivered;
+- earned revenue, upstream payables, refunds payable and fees;
+- the fund's two sleeves, trading capital and operating reserve.
+
+In every block, the sum of all entries changes by exactly the external flows recorded in
+that block. This invariant is tested and checked at runtime; a violation halts the engine.
 
 ## Payment and settlement
 
@@ -369,20 +378,98 @@ interested party**. Missing measurements stay missing.
 - **Daily:** upstream invoice lines against ledger payables.
 - **Halt rule:** any unexplained difference above $1 halts quoting until resolved.
 
+## The fund
+
+The market spends only money in its own accounts. Every limit below is a fraction of
+what the fund holds, recomputed in every block. Nothing is borrowed.
+
+**Sources of capital:**
+- the owner's seed, an amount set at the phase 0 gate;
+- retained earnings;
+- grants or investment, only once the money has settled in the treasury. Promised money
+  counts for nothing.
+
+**What is not fund money:**
+- buyer payments for undelivered orders;
+- phase 2 deposits and seller bonds;
+- anything held for someone else.
+
+Customer money is tracked in separate ledger accounts and never sizes a limit.
+
+**No credit in any direction:**
+- **Unite4AI as borrower:** no loans, credit lines or margin.
+- **Upstream providers:** prepaid credits only, bought from the fund. No post-paid terms.
+- **Buyers:** they prepay every order. No buyer credit.
+
+**Two sleeves:**
+- **Operating reserve (R)** pays running costs: hosts, database, facilitator fees and
+  audits. Its target is three months of trailing running costs.
+- **Trading capital (C)** pays for upstream float and absorbs dealer losses. All trading
+  limits are fractions of C.
+
+**Measuring C, every block, in USDC atomic units:**
+1. Start with treasury USDC finalized on Base and Solana.
+2. Add upstream prepaid balances, at 90% of the value last reconciled. If reconciliation
+   is more than 2 hours old, count them as zero.
+3. Subtract refunds payable, upstream payables, unearned revenue and R.
+
+**Revenue is earned only as it is delivered:**
+- GPU revenue is earned per delivered hour;
+- storage revenue is earned per delivered day.
+
+A payment for undelivered time remains a liability, so C grows only by spread that has
+been earned.
+
+**Compounding.** At the end of each UTC day, net earned revenue first tops up R to its
+target, and the rest is added to C. Nothing is distributed. A distribution needs a new
+owner decision recorded in this spec, and may never take C below its high-water mark.
+
+Because the trading limits scale with C, retained earnings raise the next day's
+capacity, and with it the earnings capacity. Growth is bounded by real demand and by the
+daily turnover cap. This spec forecasts no growth rate.
+
+Idle capital stays in USDC in the treasury. Putting it to work for yield adds
+counterparty risk and needs a separate owner decision.
+
+**Shortfalls:**
+- If R cannot cover next month's running costs, the market drops to its minimum footprint
+  and the owner decides whether to add seed capital.
+- R is never refilled from C.
+
+**Public fund statement.** Each week the market publishes:
+- C, R and the high-water mark;
+- the limits in force;
+- the treasury addresses, so the on-chain part can be checked.
+
+Privacy first protects buyers, not the fund.
+
 ## Risk controls
 
-Launch defaults, changeable only through the operator multisig:
+Limits are fractions of trading capital C. They are recomputed in every block and rounded
+down to whole USDC atomic units. A fraction changes only through the operator multisig,
+backed by an owner decision recorded in this spec.
 
-| Control | Default |
+| Limit | Fraction of C |
 |---|---|
-| Maximum order | $250 |
-| Per payer address per day | $1,000 |
-| Open orders, all buyers | $5,000 notional |
-| Upstream prepaid float | $10,000 |
-| Quote validity | 60 s |
+| Maximum single order | 5% |
+| New order notional, rolling 24 hours, all buyers | 50% |
+| Open (undelivered) order notional, all buyers | 100% |
+| New order notional per payer address, rolling 24 hours | 20% |
+| Upstream prepaid float, all upstreams | 50% |
+| Upstream prepaid float plus in-flight orders, per upstream | 25% |
+| Losses the dealer absorbs, rolling 24 hours (each order is also capped at its spread) | 2% |
+| Phase 2: dealer's resting quotes on the venue | 50% |
 
-Per-address caps are easy to evade with new wallets. The global caps and the float cap
-are the real backstop.
+**Drawdown brake:**
+- If C falls below 90% of its high-water mark, every fraction is halved.
+- Below 80%, quoting halts until the owner reviews.
+- The brake lifts automatically once C is back above the threshold.
+
+**Floor.** A grade whose smallest upstream unit costs more than the maximum single order
+is not quoted. So while the fund is small, the catalogue is small too.
+
+Quotes are valid for 60 seconds. Per-address limits are easy to evade with new wallets;
+the global fractions are the real backstop.
 
 The `halt` input stops new quotes. Active orders, refunds and reconciliation continue.
 
@@ -478,8 +565,8 @@ This repository keeps the design documents. At launch it also gets:
 | Read models | Postgres | Rebuildable from the log |
 | Log replicas | Object storage in a second region | Recovery without trusting one host |
 
-The owner sets a monthly running-cost ceiling before phase 1b. Phase 1 needs two hosts in
-separate regions, a managed Postgres instance and object storage.
+Running costs are paid from the operating reserve only (see [The fund](#the-fund)). Phase 1
+needs two hosts in separate regions, a managed Postgres instance and object storage.
 
 ## Delivery
 
@@ -500,7 +587,8 @@ starts only after the owner signs off the previous gate.
 4. Threat model: sequencer and treasury keys, observer forgery, upstream account takeover,
    abuse, privacy leaks.
 
-**Gate:** the owner approves going ahead, the launch defaults and the cost ceiling.
+**Gate:** the owner approves going ahead, the seed amount, the fractions in
+[Risk controls](#risk-controls), and the operating reserve's starting balance.
 
 **Phase 1a: testnet.**
 - The engine, sequencer, block log, ledger, quotes and receipts.
@@ -511,7 +599,7 @@ starts only after the owner signs off the previous gate.
 **Gate:** replay determinism and ledger invariants pass; every failure path refunds; a
 human and an agent each complete a GPU and a storage order end to end.
 
-**Phase 1b: mainnet GPU-hours** under the launch defaults. The market app, MCP server and
+**Phase 1b: mainnet GPU-hours** under fund-based limits. The market app, MCP server and
 public execution statistics ship, and the Global Exchange entry and AX links go live (this
 repository). The static site copy that says Unite4AI holds no funds is updated to describe
 the market accurately in the same release, not before.
@@ -536,6 +624,10 @@ Decide on zkVM proving.
   root. This runs in CI on every engine change.
 - **Ledger properties:** property-based tests cover conservation, no negative balances,
   and refunds never exceeding the payment.
+- **Fund properties:** customer money never counts towards C. No order is accepted
+  beyond a limit computed from C. Unearned revenue never reaches C. The drawdown brake
+  halves the limits at 90% of the high-water mark and halts quoting at 80%. A stale
+  reconciliation zeroes upstream balances in the calculation.
 - **Fuzzing:** of action decoding, signatures, and the nonce window.
 - **Adapter contract tests:** against recorded upstream responses, plus scheduled sandbox
   runs.
@@ -555,6 +647,8 @@ Decide on zkVM proving.
 
 - Unite4AI is the seller and earns the spread. In phase 2 it also trades on the venue it
   runs.
+- The market trades only with its own capital. Limits are set by the fund and published
+  weekly; nothing is borrowed.
 - Unite4AI operates no hardware or storage. Upstream providers run the workloads and hold
   the data under their own policies.
 - Receipts and execution statistics are Unite4AI's own attestations.
@@ -580,11 +674,14 @@ Decide on zkVM proving.
 - **Credibility of the research exchange.** Running a market while evaluating markets
   invites doubt. The conflict rules in [Roles and conflicts of interest](#roles-and-conflicts-of-interest)
   exist for this.
-- **Funding.** The grants found are small. The build cannot depend on them.
+- **Slow start.** Limits start small because the seed is small. If demand or margins
+  are thin, the fund grows slowly or shrinks, and the drawdown brake can halt quoting.
+  The grants found are small, and the build cannot depend on them.
 
 ## Out of scope
 
 Derivatives on compute or storage prices (futures, perpetuals, swaps), leverage and
-margin, a native token, cross-chain bridging, assets other than USDC, fiat on-ramps,
+margin, borrowing and credit lines, buyer credit, post-paid upstream terms, yield on idle
+capital, a native token, cross-chain bridging, assets other than USDC, fiat on-ramps,
 interruptible capacity, multi-node clusters, managed inference, warehoused inventory, and
 identity verification tiers.
