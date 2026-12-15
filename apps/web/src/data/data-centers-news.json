@@ -1,8 +1,23 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "items": [
+        {
+          "title": "The Infrastructure That Got You Here May Be Costing You Too Much",
+          "url": "https://www.datacenterknowledge.com/cloud/the-infrastructure-that-got-you-here-may-be-costing-you-too-much",
+          "date": "2026-12-15T14:00:00.000Z"
+        },
+        {
+          "title": "Texas Firms Eye Data Center Upside Amid Cost Pressures",
+          "url": "https://www.datacenterknowledge.com/data-center-construction/texas-firms-eye-data-center-upside-amid-cost-pressures",
+          "date": "2026-12-15T10:00:00.000Z"
+        },
+        {
+          "title": "Why 2026 Became a Turning Point for Data Center Public Opinion",
+          "url": "https://www.datacenterknowledge.com/data-center-construction/why-2026-became-a-turning-point-for-data-center-public-opinion",
+          "date": "2026-12-14T10:00:00.000Z"
+        },
         {
           "title": "The 800 VDC Shift Runs Through Every Connection Point",
           "url": "https://www.datacenterknowledge.com/energy-power-supply/the-800-vdc-shift-runs-through-every-connection-point",
@@ -27,71 +42,56 @@
           "title": "Hot Bricks Could Unlock Clean Data Center Power",
           "url": "https://www.datacenterknowledge.com/energy-power-supply/hot-bricks-could-unlock-clean-data-center-power",
           "date": "2026-12-09T18:36:57.000Z"
-        },
-        {
-          "title": "Neuromorphic Chips May Reach Data Centers Soon",
-          "url": "https://www.datacenterknowledge.com/data-center-chips/neuromorphic-chips-may-reach-data-centers-soon",
-          "date": "2026-12-09T10:00:00.000Z"
-        },
-        {
-          "title": "Trump Signs BAAJA, Putting New Power Costs on Data Centers",
-          "url": "https://www.datacenterknowledge.com/regulations/trump-signs-baaja-putting-new-power-costs-on-data-centers",
-          "date": "2026-12-08T21:29:17.000Z"
-        },
-        {
-          "title": "5 Ways to Verify a Transformer Meets IEEE Standards",
-          "url": "https://www.datacenterknowledge.com/energy-power-supply/5-ways-to-verify-a-transformer-meets-ieee-standards",
-          "date": "2026-12-08T21:11:09.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "items": [
         {
-          "title": "Nscale denies reports of plans to sell Monarch Compute Campus in West Virginia",
-          "url": "https://www.datacenterdynamics.com/en/news/nscale-denies-reports-of-plans-to-sell-monarch-compute-campus-in-west-virginia/",
-          "date": "2026-12-14T13:56:34.000Z"
+          "title": "EE to pilot 2G switch-off trials next year ahead of phased retirement from 2029",
+          "url": "https://www.datacenterdynamics.com/en/news/ee-to-pilot-2g-switch-off-trials-next-year-ahead-of-phased-retirement-from-2029/",
+          "date": "2026-12-15T13:40:36.000Z"
         },
         {
-          "title": "Blackstone to purchase four buildings at Amazon’s JAN campus in Mississippi for $1.42bn",
-          "url": "https://www.datacenterdynamics.com/en/news/blackstone-to-purchase-four-buildings-at-amazons-jan-campus-in-mississippi-for-142bn/",
-          "date": "2026-12-14T12:15:34.000Z"
+          "title": "Equinix backs Amogy ammonia-to-power pilot project at Jurong Island in Singapore",
+          "url": "https://www.datacenterdynamics.com/en/news/equinix-backs-amogy-ammonia-to-power-pilot-project-at-jurong-island-in-singapore/",
+          "date": "2026-12-15T13:20:34.000Z"
         },
         {
-          "title": "Shanghai Electric to develop solid state transformer solution for AI data center sector",
-          "url": "https://www.datacenterdynamics.com/en/news/shanghai-electric-to-develop-solid-state-transformer-solution-for-ai-data-center-sector/",
-          "date": "2026-12-14T11:46:33.000Z"
+          "title": "Oracle completes OpenAI's Abilene Stargate campus in Texas ahead of schedule",
+          "url": "https://www.datacenterdynamics.com/en/news/oracle-completes-openais-abilene-stargate-campus-in-texas-ahead-of-schedule/",
+          "date": "2026-12-15T13:01:22.000Z"
         },
         {
-          "title": "Bedrock Infrastructure plans two gas-fired power parks to supply data centers in Wyoming",
-          "url": "https://www.datacenterdynamics.com/en/news/bedrock-infrastructure-plans-two-gas-fired-power-parks-to-supply-data-centers-in-wyoming/",
-          "date": "2026-12-14T11:43:48.000Z"
+          "title": "Corevex Digital launches to deploy prefabricated AI data centers at energized sites",
+          "url": "https://www.datacenterdynamics.com/en/news/corevex-digital-launches-to-deploy-prefabricated-ai-data-centers-at-energized-sites/",
+          "date": "2026-12-15T13:00:48.000Z"
         },
         {
-          "title": "Karman Industries raises $320m to fund CO2-based heat proccessing units for data centers",
-          "url": "https://www.datacenterdynamics.com/en/news/karman-industries-raises-320m-to-fund-co2-based-heat-proccessing-units-for-data-centers/",
-          "date": "2026-12-14T11:05:00.000Z"
+          "title": "Nscale and Ionic Digital briefly explored merger",
+          "url": "https://www.datacenterdynamics.com/en/news/nscale-and-ionic-digital-briefly-explored-merger/",
+          "date": "2026-12-15T12:44:46.000Z"
         },
         {
-          "title": "Sapphire Technologies launches oil-free compressor for air-cooled data centers",
-          "url": "https://www.datacenterdynamics.com/en/news/sapphire-technologies-launches-oil-free-compressor-for-air-cooled-data-centers/",
-          "date": "2026-12-14T11:02:32.000Z"
+          "title": "Nokia to cut more than 200 jobs in Finland - report",
+          "url": "https://www.datacenterdynamics.com/en/news/nokia-to-cut-more-than-200-jobs-in-finland-report/",
+          "date": "2026-12-15T12:43:52.000Z"
         },
         {
-          "title": "Data center project in Reșița, Romania, canceled",
-          "url": "https://www.datacenterdynamics.com/en/news/data-center-project-in-re%C8%99i%C8%9Ba-romania-canceled/",
-          "date": "2026-12-11T16:44:38.000Z"
+          "title": "atNorth to explore the use of data center waste heat for direct air capture at DEN02 data center in Denmark",
+          "url": "https://www.datacenterdynamics.com/en/news/atnorth/",
+          "date": "2026-12-15T12:32:01.000Z"
         },
         {
-          "title": "ERCOT projects Texas power demand could double by 2032, driven by data centers",
-          "url": "https://www.datacenterdynamics.com/en/news/ercot-projects-texas-power-demand-could-double-by-2032-driven-by-data-centers/",
-          "date": "2026-12-11T16:37:24.000Z"
+          "title": "Telehouse Europe signs 10-year PPA with RWE for London Docklands data center",
+          "url": "https://www.datacenterdynamics.com/en/news/telehouse-europe-signs-10-year-ppa-with-rwe-for-london-docklands-data-center/",
+          "date": "2026-12-15T12:31:14.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
