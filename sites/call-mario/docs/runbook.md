@@ -1,0 +1,56 @@
+# Call Mario: runbook
+
+## Decisions on record
+
+- **Quinn4** is the local Qwen coding agent that runs on the Mac mini through `omp local` (see `docs/agents/local-llm.md`). One behaviour per request, a 16 KB prompt cap, and `verify --only mario` as the check.
+- **Builder**: crew writes the MVP, in four pieces (capture, booking, Mario's brief, go-live plan). Quinn4 maintains it afterwards. The request queue in `requests.md` is the crew's work breakdown and the shape of later Quinn4 requests.
+- **Payment flow**: hold at booking, charge when Mario accepts, pay him on completion.
+- **Alert channel**: text plus email.
+- Pieces 2-4 get a careful review where they touch uploads, media access, payments or webhooks (R04, R05, R11, R13, R14 and the capture and booking pieces as a whole).
+
+## Run it locally
+
+```bash
+source ../../scripts/agent/activate-node.sh   # Node 24 first on PATH
+cd sites/call-mario
+npm ci
+npm test && npx astro check && npm run build
+npm run dev                                   # http://localhost:4321
+npm run media                                 # synthetic wall image and video into .synthetic/
+```
+
+Or the gate from the repo root: `node scripts/agent/verify.mjs --only mario`. The default `verify` run leaves it out.
+
+## Run Quinn4
+
+From the repo root, in a shell with Node 24 first on `PATH`:
+
+```bash
+bun run agent:request mario-loop "<one request from docs/requests.md, with its acceptance test>"
+omp local --run /abs/path/.agent/requests/mario-loop-<ms>.json
+```
+
+Answer the check authorization and each edit approval. Review the diff against the request. Reject anything that adds a dependency, touches a file outside the request, logs personal data or weakens the guard. Then commit and open a pull request yourself; `omp local` never commits. If the prompt is over the cap, narrow the goal.
+
+## Review
+
+Every request gets a diff review and a gate run. Requests touching uploads, media access, payments or webhooks get a careful, independent review before merge.
+
+## Maintenance routines
+
+- **Monthly**: crew opens a dependency update pull request (`npm update` in this folder; the lockfile changes only by npm); Quinn4 fixes what breaks, one request per break.
+- **Quarterly**: check the pinned Stripe API version against Stripe's changelog; open a request if a webhook or Connect field changed.
+- **Schedules**: Vercel logs for `alerts`, `deadlines` and `retention`. A failing run starts the incident steps below.
+- **Retention**: after any change to storage or the database, rerun the retention test with the fake clock.
+
+## Incident steps
+
+1. Alerts not arriving: check the outbox for rows with attempts at 4 and no `sent_at`; check provider status; the fallback channel should have sent. Fix the provider key if it expired, then let the schedule retry.
+2. Webhook failures: Stripe retries; the daily reconcile catches the rest. Replaying an event must change nothing.
+3. Payout failed or dispute: the job is flagged for Mario; handle it in Stripe's dashboard.
+4. Suspected media exposure: rotate the Blob token, list recent reads, delete the affected job's media, and note the job IDs only.
+5. A live key seen in a test run: revoke it in the provider dashboard first, then find how the guard was bypassed.
+
+## Go-live (a separate later plan, not in the scaffold)
+
+Vercel Pro (Hobby is non-commercial and limits schedules to once a day); a Vercel project with root `sites/call-mario`, a domain, Neon and private Blob stores; Stripe live activation; Mario's own onboarding; US text registration (10DLC or toll-free); real prices and late fee; terms and privacy notice; a local licensing and insurance check; an Anthropic API key and spend consent; a supervised first job. Live adapters are built then, behind the sandbox guard. Until then `createAdapters` refuses live mode.
