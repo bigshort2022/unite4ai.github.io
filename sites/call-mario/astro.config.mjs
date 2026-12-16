@@ -7,4 +7,6 @@ export default defineConfig({
   output: 'server',
   adapter: vercel(),
   trailingSlash: 'ignore',
+  // The CSP has no inline scripts; without this Vite inlines small page scripts into the HTML.
+  vite: { build: { assetsInlineLimit: 0 } },
 });

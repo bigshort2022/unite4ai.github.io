@@ -1,0 +1,45 @@
+---
+import Base from '../../../layouts/Base.astro';
+import JobNav from '../../../layouts/JobNav.astro';
+export const prerender = false;
+const { id } = Astro.params;
+const photos = [
+  ['wall', 'Wall, straight on', 'Stand square to the wall and tape a US letter sheet (8.5 x 11 in) flat on it, all four corners visible.'],
+  ['room', 'Wide room', 'Step back so the whole wall and the floor show.'],
+  ['outlet', 'Outlet', 'The nearest outlet and any switches.'],
+  ['tv-label', 'TV label', 'The sticker on the back of the TV: size, weight and VESA.'],
+  ['mount-box', 'Mount box', 'The mount box, showing its rating.'],
+];
+---
+<Base title="Photos · Call Mario">
+  <main data-job={id}>
+    <JobNav id={id!} current="photos" />
+    <h1>Photos</h1>
+    <p>Photos are resized on your phone and sent to private storage. Location data is removed.</p>
+    <ul class="slots">
+      {photos.map(([kind, title, help]) => (
+        <li data-slot={kind} data-done="false">
+          <h2>{title} <small data-state>Not yet</small></h2>
+          <p>{help}</p>
+          <img alt={`${title} photo`} hidden width="160" />
+          <label class="button">Take or choose
+            <input type="file" accept="image/*" capture="environment" name={`photo-${kind}`} />
+          </label>
+          <p data-message role="status"></p>
+        </li>
+      ))}
+      <li data-slot="video" data-done="false">
+        <h2>Wall video, optional <small data-state>Not yet</small></h2>
+        <p>Up to 30 seconds. Knock on the wall as you pan if you can.</p>
+        <label class="button">Take or choose
+          <input type="file" accept="video/mp4,video/quicktime" capture="environment" name="video" />
+        </label>
+        <p data-message role="status"></p>
+      </li>
+    </ul>
+    <section id="status" aria-live="polite"></section>
+  </main>
+  <script>
+    import '../../../client/capture.ts';
+  </script>
+</Base>

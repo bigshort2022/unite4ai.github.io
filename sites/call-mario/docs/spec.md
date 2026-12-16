@@ -1,6 +1,6 @@
 # Call Mario: product spec
 
-Source: the accepted plan for Call Mario (customer-approved choices recorded in `runbook.md`). This is the target for the MVP; the scaffold implements none of it. Everything here is sandbox-first: every outside service has a fake or a test mode until go-live.
+Source: the accepted plan for Call Mario (customer-approved choices recorded in `runbook.md`). This is the target for the MVP; pieces 1 and 2 (scaffold; capture, preview, checklist) are built, the rest is not. Everything here is sandbox-first: every outside service has a fake or a test mode until go-live.
 
 ## Goal
 

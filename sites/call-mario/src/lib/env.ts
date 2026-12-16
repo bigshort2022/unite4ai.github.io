@@ -12,6 +12,7 @@ export const ENV_NAMES = [
   'ANTHROPIC_API_KEY',
   'CRON_SECRET',
   'MARIO_ALLOWLIST_EMAIL',
+  'SESSION_SECRET',
 ] as const;
 
 export type EnvName = (typeof ENV_NAMES)[number];

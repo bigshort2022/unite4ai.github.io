@@ -1,6 +1,6 @@
 /** Private media storage (Vercel Private Blob in production). Reads are never public. */
 export interface StoredObject {
-  bytes: Uint8Array;
+  bytes: Uint8Array<ArrayBuffer>;
   contentType: string;
 }
 
