@@ -29,7 +29,7 @@ test('storage lists only objects under the prefix', async () => {
 test('migrations apply once and enforce one booking per Mario and start time', async () => {
   const db = await createPgliteDatabase();
   try {
-    assert.deepEqual(await migrate(db), ['0001_init.sql']);
+    assert.deepEqual(await migrate(db), ['0001_init.sql', '0002_capture.sql']);
     assert.deepEqual(await migrate(db), []);
     await db.query("INSERT INTO mario_accounts (id, email) VALUES ('m1', 'mario@example.test')");
     await db.query("INSERT INTO slots (id, mario_id, starts_at, ends_at) VALUES ('s1', 'm1', '2026-01-10T18:00Z', '2026-01-10T20:00Z')");

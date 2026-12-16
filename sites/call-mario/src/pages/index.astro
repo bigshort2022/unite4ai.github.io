@@ -5,6 +5,14 @@ export const prerender = false;
 <Base title="Call Mario">
   <main>
     <h1>Call Mario</h1>
-    <p>Sandbox scaffold. No product features yet.</p>
+    <p>Photograph your wall, see your TV on it, then book Mario to mount it. Sandbox build: nothing is charged and no one is called.</p>
+    <form id="start" novalidate>
+      <label>Your email <input type="email" name="email" autocomplete="email" required /></label>
+      <button type="submit">Start</button>
+      <p id="start-error" role="alert"></p>
+    </form>
   </main>
+  <script>
+    import '../client/start.ts';
+  </script>
 </Base>

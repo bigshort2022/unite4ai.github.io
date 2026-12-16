@@ -1,0 +1,68 @@
+---
+import Base from '../../../layouts/Base.astro';
+import JobNav from '../../../layouts/JobNav.astro';
+import { CABLE_PLANS, MOUNT_TYPES, WALL_MATERIALS } from '../../../lib/capture/checklist.ts';
+export const prerender = false;
+const { id } = Astro.params;
+---
+<Base title="Checklist · Call Mario">
+  <main data-job={id}>
+    <JobNav id={id!} current="checklist" />
+    <h1>Checklist</h1>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>Your TV</legend>
+        <label>Diagonal size (in) <input name="tv.diagonalIn" type="number" inputmode="decimal" min="1" /></label>
+        <label>Weight (lb) <input name="tv.weightLb" type="number" inputmode="decimal" min="1" /></label>
+        <label>VESA width (mm) <input name="tv.vesa.width" type="number" inputmode="numeric" /></label>
+        <label>VESA height (mm) <input name="tv.vesa.height" type="number" inputmode="numeric" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>Mount</legend>
+        <label class="inline"><input name="mount.marioBrings" type="checkbox" /> Mario brings the mount</label>
+        <label>Type
+          <select name="mount.type"><option value="">Choose</option>{MOUNT_TYPES.map((t) => <option value={t}>{t}</option>)}</select>
+        </label>
+        <label>Rating (lb) <input name="mount.ratingLb" type="number" inputmode="decimal" min="1" /></label>
+        <label>Mount weight (lb) <input name="mount.weightLb" type="number" inputmode="decimal" min="0" /></label>
+        <label>Cable plan
+          <select name="cablePlan"><option value="">Choose</option>{CABLE_PLANS.map((t) => <option value={t}>{t}</option>)}</select>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>The wall</legend>
+        <label>Wall material
+          <select name="wallMaterial"><option value="">Choose</option>{WALL_MATERIALS.map((t) => <option value={t}>{t === 'unsure' ? 'not sure' : t}</option>)}</select>
+        </label>
+        <label>Above a fireplace?
+          <select name="aboveFireplace"><option value="">Choose</option><option value="true">Yes</option><option value="false">No</option></select>
+        </label>
+        <label>Outlet or switch in the mounting spot?
+          <select name="outletOrSwitchInBay"><option value="">Not sure</option><option value="true">Yes</option><option value="false">No</option></select>
+        </label>
+        <label>Room
+          <select name="roomKind"><option value="">Choose</option><option value="living">Living space</option><option value="kitchen">Kitchen</option><option value="bath">Bath</option><option value="exterior">Exterior wall</option></select>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Where and how</legend>
+        <label>Street address <input name="address.street" autocomplete="street-address" /></label>
+        <label>ZIP <input name="address.zip" inputmode="numeric" autocomplete="postal-code" /></label>
+        <label>Access notes <textarea name="accessNotes" rows="3"></textarea></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>Consents</legend>
+        <label class="inline"><input name="consents.drill" type="checkbox" /> Mario may drill into my wall</label>
+        <label class="inline"><input name="consents.estimate" type="checkbox" /> I understand the preview is an estimate</label>
+        <label class="inline"><input name="consents.policy" type="checkbox" /> I accept the cancellation policy</label>
+      </fieldset>
+    </form>
+    <section id="status" aria-live="polite"></section>
+    <button type="button" id="book" disabled>Book Mario</button>
+    <p id="book-note"></p>
+  </main>
+  <script>
+    import '../../../client/checklist.ts';
+  </script>
+</Base>

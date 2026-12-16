@@ -13,7 +13,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "media": "node scripts/make-synthetic-media.ts"
+    "media": "node scripts/make-synthetic-media.ts",
+    "journey": "node test/journey/capture.journey.ts"
   },
   "dependencies": {
     "@astrojs/vercel": "^12.0.2",
@@ -23,6 +24,7 @@
     "@astrojs/check": "^0.9.10",
     "@electric-sql/pglite": "^0.6.3",
     "@types/node": "^24.0.0",
+    "playwright-core": "^1.66.0",
     "typescript": "^6.0.3"
   }
 }

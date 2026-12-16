@@ -1,0 +1,65 @@
+/** Upload limits and file checks. Spec: docs/security.md, "Uploads". */
+
+export const PHOTO_TYPES = ['image/jpeg', 'image/png'] as const;
+export const VIDEO_TYPES = ['video/mp4', 'video/quicktime'] as const;
+export const ALLOWED_TYPES: readonly string[] = [...PHOTO_TYPES, ...VIDEO_TYPES];
+export const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+export const MAX_VIDEO_BYTES = 100 * 1024 * 1024;
+export const MAX_FILES_PER_JOB = 12;
+export const TOKEN_TTL_MS = 10 * 60 * 1000;
+export const MAX_PHOTO_EDGE_PX = 2048;
+
+export const isVideoType = (type: string): boolean => (VIDEO_TYPES as readonly string[]).includes(type);
+export const maxBytesFor = (type: string): number => (isVideoType(type) ? MAX_VIDEO_BYTES : MAX_PHOTO_BYTES);
+export const extensionFor = (type: string): string =>
+  ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'video/mp4': 'mp4', 'video/quicktime': 'mov' })[type] ?? 'bin';
+
+/** What the first bytes say the file is; a declared type that differs is refused. */
+export function sniffType(bytes: Uint8Array): string | null {
+  const startsWith = (...b: number[]) => b.every((v, i) => bytes[i] === v);
+  if (startsWith(0xff, 0xd8, 0xff)) return 'image/jpeg';
+  if (startsWith(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)) return 'image/png';
+  if (bytes.length >= 12 && String.fromCharCode(...bytes.subarray(4, 8)) === 'ftyp') {
+    return String.fromCharCode(...bytes.subarray(8, 12)) === 'qt  ' ? 'video/quicktime' : 'video/mp4';
+  }
+  return null;
+}
+
+/**
+ * True when the file still carries location-bearing metadata: an Exif or XMP segment in a JPEG,
+ * an eXIf chunk in a PNG, or an ISO 6709 location atom in a video. The phone drops them by
+ * re-encoding; the server refuses a file that arrives with them anyway.
+ */
+export function carriesLocationMetadata(bytes: Uint8Array, type: string): boolean {
+  if (type === 'image/jpeg') {
+    let i = 2;
+    while (i + 4 <= bytes.length && bytes[i] === 0xff) {
+      const marker = bytes[i + 1]!;
+      if (marker === 0xda) break; // start of scan: no more metadata segments
+      const length = (bytes[i + 2]! << 8) | bytes[i + 3]!;
+      if (marker === 0xe1) {
+        const head = String.fromCharCode(...bytes.subarray(i + 4, i + 4 + 29));
+        if (head.startsWith('Exif\0') || head.startsWith('http://ns.adobe.com/xap/1.0/')) return true;
+      }
+      i += 2 + length;
+    }
+    return false;
+  }
+  if (type === 'image/png') {
+    let i = 8;
+    while (i + 8 <= bytes.length) {
+      const length = ((bytes[i]! << 24) | (bytes[i + 1]! << 16) | (bytes[i + 2]! << 8) | bytes[i + 3]!) >>> 0;
+      const name = String.fromCharCode(...bytes.subarray(i + 4, i + 8));
+      if (name === 'eXIf') return true;
+      if (name === 'IDAT') break;
+      i += length + 12;
+    }
+    return false;
+  }
+  // Videos: QuickTime and MP4 store the capture location in a (c)xyz atom.
+  const needle = [0xa9, 0x78, 0x79, 0x7a];
+  for (let i = 0; i + 4 <= bytes.length; i++) {
+    if (needle.every((v, k) => bytes[i + k] === v)) return true;
+  }
+  return false;
+}

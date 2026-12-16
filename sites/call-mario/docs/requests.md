@@ -4,6 +4,8 @@ Each request is one behaviour with its acceptance test (`test/<name>.unit.ts`, o
 
 ## Piece 2: capture, TV preview, checklist
 
+Built directly by the crew (R01-R07 as one slice), not through the mario-loop template. Sandbox sign-in (`POST /api/session`, signed cookie) stands in for the emailed one-time code until R15; the upload PUT route stands in for the direct-to-Blob upload, which arrives with the live storage adapter. R04's phone re-encode is `src/client/capture.ts`; its acceptance test is the `npm run journey` run plus the server refusing any file that still carries Exif.
+
 | ID | Behaviour | Acceptance test |
 |---|---|---|
 | R01 | Checklist schema and booking gate: booking stays locked while any required item is missing | Each missing required item keeps the gate locked; "not sure" on the wall books with a flag |
