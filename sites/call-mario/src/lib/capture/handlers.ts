@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { Database } from '../adapters/database.ts';
 import type { StorageAdapter } from '../adapters/storage.ts';
 import type { Clock } from '../clock.ts';
-import { bookingGate, PHOTO_KINDS, SANDBOX_SERVICE_ZIPS, type Checklist, type PhotoKind } from './checklist.ts';
+import { bookingGate, PHOTO_KINDS, type Checklist, type PhotoKind } from './checklist.ts';
 import { computeFlags } from './flags.ts';
 import {
   ALLOWED_TYPES,
@@ -25,7 +25,6 @@ export interface CaptureContext {
   secret: string;
   /** Live mode has no sandbox sign-in: the customers' emailed one-time code (R15) replaces it. */
   live: boolean;
-  serviceZips?: readonly string[];
 }
 
 const NO_STORE = { 'Cache-Control': 'private, no-store' } as const;
@@ -107,7 +106,7 @@ export async function getJob(ctx: CaptureContext, request: Request, jobId: strin
   const media = await liveMedia(ctx, jobId);
   const photos = new Set(media.filter((m) => m.kind === 'photo' && m.label).map((m) => m.label as PhotoKind));
   const checklist = owned.job.checklist;
-  const gate = bookingGate(checklist, photos, ctx.serviceZips ?? SANDBOX_SERVICE_ZIPS);
+  const gate = bookingGate(checklist, photos);
   return json({
     id: jobId,
     checklist,
@@ -173,7 +172,9 @@ export async function putUpload(ctx: CaptureContext, request: Request, jobId: st
     return refuse(422, kind === 'video' ? 'This video has location data. Turn off location tagging in your camera settings and record it again.' : 'File still carries location metadata. Re-encode it first.');
   }
 
-  // One statement claims the media id and enforces the cap, so a reused token or a concurrent upload cannot add a second file.
+  // One statement claims the media id and checks the cap. The primary key makes a reused token fail on any Postgres. The cap
+  // count is exact only where statements run one at a time (the sandbox's PGlite): on Neon two concurrent counts can both see
+  // 11, so the live upload path must lock the job row (SELECT ... FOR UPDATE) around this statement.
   const id = claims.mediaId;
   const blobPath = `jobs/${jobId}/${id}.${extensionFor(contentType)}`;
   const claimed = await ctx.db.query(
@@ -195,12 +196,19 @@ export async function putUpload(ctx: CaptureContext, request: Request, jobId: st
     throw error;
   }
 
-  // A retake replaces the earlier file of the same kind and label.
+  // A retake replaces earlier files of the same kind and label. Only rows older than this one by (created_at, id) go, so when
+  // two uploads for a slot overlap, the newest wins instead of each deleting the other.
   const { rows: replaced } = await ctx.db.query<{ blob_path: string }>(
-    'UPDATE media SET deleted_at = $4 WHERE job_id = $1 AND deleted_at IS NULL AND id <> $2 AND kind = $3 AND label IS NOT DISTINCT FROM $5 RETURNING blob_path',
+    `UPDATE media SET deleted_at = $4
+     WHERE job_id = $1 AND deleted_at IS NULL AND id <> $2 AND kind = $3 AND label IS NOT DISTINCT FROM $5
+       AND (created_at, id) < (SELECT created_at, id FROM media WHERE id = $2)
+     RETURNING blob_path`,
     [jobId, id, kind, ctx.clock.now().toISOString(), claims.label],
   );
   for (const old of replaced) await ctx.storage.delete(old.blob_path);
+  // A newer overlapping upload may have replaced this one before its blob landed; drop the orphan.
+  const { rows: self } = await ctx.db.query<{ deleted_at: string | null }>('SELECT deleted_at FROM media WHERE id = $1', [id]);
+  if (self[0]?.deleted_at) await ctx.storage.delete(blobPath);
   if (claims.label === 'wall' && replaced.length > 0) {
     // Placement, scale and floor line were measured on the photo that was just replaced.
     await ctx.db.query("UPDATE jobs SET checklist = checklist - 'placement' - 'wallScale' - 'floorY' WHERE id = $1", [jobId]);

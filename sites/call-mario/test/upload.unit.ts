@@ -13,8 +13,8 @@ const ME = 'me@example.test';
 async function token(ctx: Ctx, jobId: string, body: object, who = ME) {
   return postUploadToken(ctx, new Request('http://x.test/t', { method: 'POST', headers: { cookie: cookieFor(who) }, body: JSON.stringify(body) }), jobId);
 }
-const send = (ctx: Ctx, jobId: string, tok: string, bytes: Uint8Array<ArrayBuffer>, type: string) =>
-  putUpload(ctx, new Request(`http://x.test/u?token=${encodeURIComponent(tok)}`, { method: 'PUT', headers: { 'content-type': type }, body: bytes }), jobId);
+const send = (ctx: Ctx, jobId: string, tok: string, bytes: Uint8Array<ArrayBuffer>, type: string, extraQuery = '') =>
+  putUpload(ctx, new Request(`http://x.test/u?token=${encodeURIComponent(tok)}${extraQuery}`, { method: 'PUT', headers: { 'content-type': type }, body: bytes }), jobId);
 
 async function tokenFor(ctx: Ctx, jobId: string, type: string, bytes: Uint8Array, label?: string): Promise<string> {
   const res = await token(ctx, jobId, { contentType: type, bytes: bytes.length, label });
@@ -103,9 +103,21 @@ test('a wrong type is refused at token time and when bytes do not match the decl
 test('an upload that names a different label than its token cannot choose where it lands', async () => {
   const ctx = await makeContext();
   const job = await newJob(ctx, ME);
-  await photo(ctx, job, 'room');
+  const tok = await tokenFor(ctx, job, 'image/jpeg', jpegBytes(), 'room');
+  assert.equal((await send(ctx, job, tok, jpegBytes(), 'image/jpeg', '&label=wall')).status, 201);
   const { rows } = await ctx.db.query<{ label: string }>('SELECT label FROM media WHERE job_id = $1', [job]);
   assert.deepEqual(rows, [{ label: 'room' }]);
+  await ctx.close();
+});
+
+test('two overlapping uploads for one slot leave the newest, never an empty slot', async () => {
+  const ctx = await makeContext();
+  const job = await newJob(ctx, ME);
+  const tokens = await Promise.all([1, 2, 3].map(() => tokenFor(ctx, job, 'image/jpeg', jpegBytes(), 'wall')));
+  const results = await Promise.all(tokens.map((t) => send(ctx, job, t, jpegBytes(), 'image/jpeg')));
+  assert.deepEqual(results.map((r) => r.status), [201, 201, 201]);
+  assert.equal(await live(ctx, job), 1);
+  assert.equal((await ctx.storage.list(`jobs/${job}/`)).length, 1);
   await ctx.close();
 });
 

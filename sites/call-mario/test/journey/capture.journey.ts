@@ -84,6 +84,22 @@ async function phoneJpeg(page: Page, png: Uint8Array, withGps: boolean): Promise
   return Buffer.concat([jpeg.subarray(0, 2), seg, jpeg.subarray(2)]);
 }
 
+/** The id of the live file in a slot ('video' or a photo label), so a retake is seen when the id changes. */
+async function mediaId(page: Page, jobId: string, slot: string): Promise<string | undefined> {
+  return page.evaluate(async ([id, which]) => {
+    const job = await (await fetch(`/api/jobs/${id}`)).json();
+    return job.media.find((m: { kind: string; label: string | null }) => (which === 'video' ? m.kind === 'video' : m.label === which))?.id;
+  }, [jobId, slot] as const);
+}
+
+async function until(check: () => Promise<boolean>): Promise<void> {
+  for (let i = 0; i < 100; i++) {
+    if (await check()) return;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  throw new Error('timed out waiting for the upload to land');
+}
+
 async function journey(browser: Browser, profile: string): Promise<void> {
   const OUT = join(ROOT_OUT, profile.replace(/\W+/g, '-').toLowerCase());
   await mkdir(OUT, { recursive: true });
@@ -151,8 +167,9 @@ async function journey(browser: Browser, profile: string): Promise<void> {
   // 3b. The optional video goes through the same tokens; a retake replaces it rather than adding a sixth file.
   await page.setInputFiles('input[name=video]', MP4);
   await page.locator('[data-slot=video][data-done=true]').waitFor();
+  const firstVideo = await mediaId(page, jobId, 'video');
   await page.setInputFiles('input[name=video]', MP4);
-  await page.waitForTimeout(500);
+  await until(async () => (await mediaId(page, jobId, 'video')) !== firstVideo);
   const afterVideo = await page.evaluate(async (id) => {
     const job = await (await fetch(`/api/jobs/${id}`)).json();
     const v = job.media.filter((m: { kind: string }) => m.kind === 'video');
@@ -235,8 +252,9 @@ async function journey(browser: Browser, profile: string): Promise<void> {
 
   // 6b. Retaking the wall photo clears the placement measured on the old one, so booking locks again.
   await page.goto(jobUrl);
+  const firstWall = await mediaId(page, jobId, 'wall');
   await page.setInputFiles('input[name=photo-wall]', wallFile);
-  await page.waitForTimeout(500);
+  await until(async () => (await mediaId(page, jobId, 'wall')) !== firstWall);
   await page.goto(`${jobUrl}/checklist`);
   await page.waitForFunction(() => document.querySelector('[data-testid=gate]')?.getAttribute('data-locked') === 'true');
   assert.match((await page.getByTestId('missing').textContent())!, /TV placed in the preview/);
