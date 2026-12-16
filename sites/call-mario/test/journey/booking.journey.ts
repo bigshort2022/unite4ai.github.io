@@ -64,6 +64,8 @@ async function journey(browser: Browser, profile: string): Promise<void> {
   const mario = await marioContext.newPage();
   mario.on('pageerror', (e) => errors.push(e.message));
   await signIn(mario, MARIO);
+  // The dev server keeps its data between profiles, so start each from an empty week.
+  assert.equal((await api(mario, '/api/mario/availability', 'PUT', { windows: [], blockedDates: [], serviceZips: [] })).status, 200);
   await mario.goto(`${BASE}/mario/setup`);
   await mario.waitForFunction(() => document.querySelector('#account-status')?.textContent);
   await mario.screenshot({ path: join(OUT, '01-mario-setup-empty.png'), fullPage: true });
@@ -77,7 +79,7 @@ async function journey(browser: Browser, profile: string): Promise<void> {
   await mario.click('#onboard');
   await mario.waitForURL(/fake_onboarding/);
   await mario.goto(`${BASE}/mario/setup`);
-  await mario.click('#sandbox-complete');
+  if (await mario.locator('#sandbox-complete').isVisible()) await mario.click('#sandbox-complete'); // already finished on the second profile
   await mario.waitForFunction(() => document.querySelector('#account-status')?.textContent?.includes('Customers can book you'));
   await mario.reload();
   await mario.waitForFunction(() => document.querySelector<HTMLInputElement>('[name=zips]')?.value.includes('94103'));
