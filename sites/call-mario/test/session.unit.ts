@@ -31,6 +31,8 @@ test('sandbox sign-in sets an HttpOnly cookie and is refused in live mode', asyn
 test('the checklist keeps known fields and drops anything else a client sends', () => {
   const clean = sanitizeChecklist({ wallMaterial: 'plaster', admin: true, tv: { diagonalIn: 65, weightLb: 'heavy', extra: 1 }, address: { zip: '94110', secret: 'x' } });
   assert.deepEqual(clean, { tv: { diagonalIn: 65 }, mount: {}, wallMaterial: 'plaster', address: { zip: '94110' }, consents: {} });
+  assert.equal(sanitizeChecklist({ floorY: 812, outletOrSwitchInBay: 'unsure' }).floorY, 812);
+  assert.equal(sanitizeChecklist({ outletOrSwitchInBay: 'unsure' }).outletOrSwitchInBay, 'unsure');
 });
 
 test('re-encoding caps the long edge at 2048 px and never upscales', () => {

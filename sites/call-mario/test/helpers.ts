@@ -1,6 +1,5 @@
 import { createPgliteDatabase, migrate } from '../src/lib/adapters/database.ts';
 import { FakeStorage } from '../src/lib/adapters/storage.ts';
-import { RecordedMediaSummary } from '../src/lib/adapters/media-summary.ts';
 import { FakeClock } from '../src/lib/clock.ts';
 import { postJob, postSession, type CaptureContext } from '../src/lib/capture/handlers.ts';
 import { issueSessionCookie } from '../src/lib/capture/tokens.ts';
@@ -10,7 +9,7 @@ export const SECRET = 'test-secret';
 export async function makeContext(): Promise<CaptureContext & { clock: FakeClock; close: () => Promise<void> }> {
   const db = await createPgliteDatabase();
   await migrate(db);
-  return { db, storage: new FakeStorage(), clock: new FakeClock(), mediaSummary: new RecordedMediaSummary(), secret: SECRET, live: false, close: () => db.close() };
+  return { db, storage: new FakeStorage(), clock: new FakeClock(), secret: SECRET, live: false, close: () => db.close() };
 }
 
 export const cookieFor = (email: string) => `cm_session=${issueSessionCookie(SECRET, email)}`;
@@ -37,7 +36,20 @@ export function jpegBytes(app1?: 'exif-gps' | 'xmp', padTo = 0): Uint8Array<Arra
   return Uint8Array.from(out);
 }
 
-export function mp4Bytes(withLocation = false): Uint8Array<ArrayBuffer> {
-  const body = Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from('ftypmp42\0\0\0\0mp42isom'), withLocation ? Buffer.from([0xa9, 0x78, 0x79, 0x7a]) : Buffer.alloc(0)]);
-  return Uint8Array.from(body);
+const box = (type: string, ...parts: Uint8Array[]): Uint8Array<ArrayBuffer> => {
+  const body = Buffer.concat(parts);
+  const head = Buffer.alloc(8);
+  head.writeUInt32BE(body.length + 8, 0);
+  head.write(type, 4, 'ascii');
+  return Uint8Array.from(Buffer.concat([head, body]));
+};
+
+/** Top-level boxes in the order a phone writes them. `marker` places the location bytes in the moov box or, as a false-positive trap, inside compressed media data. */
+export function mp4Bytes(marker: 'none' | 'moov' | 'mdat' | 'keyed' = 'none'): Uint8Array<ArrayBuffer> {
+  const xyz = Buffer.from([0xa9, 0x78, 0x79, 0x7a]);
+  const udta = box('udta', marker === 'moov' ? xyz : Buffer.alloc(4), Buffer.from('+37.7749-122.4194/'));
+  const keys = box('keys', Buffer.from(marker === 'keyed' ? 'com.apple.quicktime.location.ISO6709' : 'com.apple.quicktime.model'));
+  return Uint8Array.from(
+    Buffer.concat([box('ftyp', Buffer.from('mp42\0\0\0\0mp42isom')), box('moov', udta, keys), box('mdat', marker === 'mdat' ? xyz : Buffer.alloc(4), Buffer.alloc(64, 7))]),
+  );
 }

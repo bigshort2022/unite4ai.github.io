@@ -10,6 +10,7 @@ export const FLAG_IDS = [
   'full-motion-large',
   'mount-underrated',
   'outlet-in-bay',
+  'outlet-unsure',
   'wet-or-exterior',
   'fireplace',
   'vesa-mismatch',
@@ -37,12 +38,12 @@ const FLAG_TEXT: Record<FlagId, string> = {
   'full-motion-large': 'Full-motion arm with a TV of 65 in or more.',
   'mount-underrated': 'Mount rating is under 1.5 x the TV weight.',
   'outlet-in-bay': 'Outlet or switch in the mounting bay.',
+  'outlet-unsure': 'Customer is not sure whether an outlet or switch sits in the mounting spot.',
   'wet-or-exterior': 'Kitchen, bath or exterior wall.',
   fireplace: 'Above a fireplace: heat, gas and masonry.',
   'vesa-mismatch': 'The VESA read from the label differs from the one entered.',
 };
 
-/** Customer answers win; a model guess that disagrees only adds a flag. */
 function normalizeMaterial(text: string): WallMaterial | null {
   const t = text.toLowerCase();
   if (/plaster/.test(t)) return 'plaster';
@@ -54,6 +55,7 @@ function normalizeMaterial(text: string): WallMaterial | null {
   return null;
 }
 
+/** Customer answers win; a model guess that disagrees only adds a flag. */
 export function computeFlags(list: Checklist, input: { wallGuess?: ModelWallGuess; labelVesa?: { width: number; height: number } } = {}): Flag[] {
   const ids = new Set<FlagId>();
   const wall = list.wallMaterial;
@@ -71,6 +73,7 @@ export function computeFlags(list: Checklist, input: { wallGuess?: ModelWallGues
   if (mount?.type === 'full-motion' && (list.tv?.diagonalIn ?? 0) >= 65) ids.add('full-motion-large');
   if (mount?.marioBrings !== true && mount?.ratingLb !== undefined && tvWeight > 0 && mount.ratingLb < 1.5 * tvWeight) ids.add('mount-underrated');
   if (list.outletOrSwitchInBay === true) ids.add('outlet-in-bay');
+  if (list.outletOrSwitchInBay === 'unsure') ids.add('outlet-unsure');
   if (list.roomKind === 'kitchen' || list.roomKind === 'bath' || list.roomKind === 'exterior') ids.add('wet-or-exterior');
   if (list.aboveFireplace === true) ids.add('fireplace');
   const entered = list.tv?.vesa;

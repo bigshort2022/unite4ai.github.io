@@ -22,12 +22,11 @@ async function upload(blob: Blob, label: string | null): Promise<void> {
   const tokenRes = await fetch(`/api/jobs/${jobId}/upload-token`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ contentType: blob.type, bytes: blob.size }),
+    body: JSON.stringify({ contentType: blob.type, bytes: blob.size, label }),
   });
   if (!tokenRes.ok) throw new Error((await tokenRes.json()).error);
   const { token, uploadUrl } = await tokenRes.json();
-  const query = `token=${encodeURIComponent(token)}${label ? `&label=${label}` : ''}`;
-  const res = await fetch(`${uploadUrl}?${query}`, { method: 'PUT', headers: { 'content-type': blob.type }, body: blob });
+  const res = await fetch(`${uploadUrl}?token=${encodeURIComponent(token)}`, { method: 'PUT', headers: { 'content-type': blob.type }, body: blob });
   if (!res.ok) throw new Error((await res.json()).error);
 }
 

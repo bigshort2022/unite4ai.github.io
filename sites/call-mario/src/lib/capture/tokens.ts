@@ -1,14 +1,16 @@
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHmac, timingSafeEqual } from 'node:crypto';
 import { TOKEN_TTL_MS } from './media-rules.ts';
 
-/** Signed, short-lived tokens. A token binds one job, one declared type and a size cap. */
+/** Signed, short-lived tokens. A token binds one job, one media id (so it writes one file), one declared type, a label and a size cap. */
 
 export interface UploadClaims {
   jobId: string;
+  mediaId: string;
+  /** Which checklist photo this is; null for the video. */
+  label: string | null;
   contentType: string;
   maxBytes: number;
   exp: number;
-  nonce: string;
 }
 
 export type TokenResult = { ok: true; claims: UploadClaims } | { ok: false; reason: 'malformed' | 'bad-signature' | 'expired' };
@@ -17,8 +19,8 @@ const b64 = (b: Buffer | string) => Buffer.from(b).toString('base64url');
 // A label per use keeps a session cookie from ever verifying as an upload token.
 const sign = (secret: string, label: string, body: string) => createHmac('sha256', `${label}:${secret}`).update(body).digest();
 
-export function issueUploadToken(secret: string, now: Date, claims: Omit<UploadClaims, 'exp' | 'nonce'>): string {
-  const full: UploadClaims = { ...claims, exp: now.getTime() + TOKEN_TTL_MS, nonce: randomBytes(8).toString('hex') };
+export function issueUploadToken(secret: string, now: Date, claims: Omit<UploadClaims, 'exp'>): string {
+  const full: UploadClaims = { ...claims, exp: now.getTime() + TOKEN_TTL_MS };
   const body = b64(JSON.stringify(full));
   return `${body}.${b64(sign(secret, 'upload', body))}`;
 }

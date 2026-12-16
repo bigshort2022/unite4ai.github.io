@@ -151,7 +151,7 @@ $('#floor').addEventListener('click', () => {
 $('#retap').addEventListener('click', startTapping);
 $('#save').addEventListener('click', async () => {
   try {
-    job = await saveChecklist(jobId, { ...job.checklist, tv: { ...job.checklist.tv, diagonalIn: placement.diagonalIn }, placement, wallScale: ppi });
+    job = await saveChecklist(jobId, { ...job.checklist, tv: { ...job.checklist.tv, diagonalIn: placement.diagonalIn }, placement, wallScale: ppi, floorY: floorY ?? undefined });
     renderStatus($('#status'), job);
     setStep('Placement saved.');
   } catch (e) {
@@ -161,6 +161,7 @@ $('#save').addEventListener('click', async () => {
 
 try {
   job = await loadJob(jobId);
+  floorY = job.checklist.floorY ?? null;
   const wall = job.media.find((m) => m.label === 'wall');
   if (!wall) {
     setStep('Take the wall photo first, on the Photos step.');

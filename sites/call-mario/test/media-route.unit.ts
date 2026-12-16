@@ -9,8 +9,8 @@ const ME = 'me@example.test';
 
 async function stored(ctx: Awaited<ReturnType<typeof makeContext>>, jobId: string) {
   const bytes = jpegBytes();
-  const t = (await (await postUploadToken(ctx, new Request('http://x.test/t', { method: 'POST', headers: { cookie: cookieFor(ME) }, body: JSON.stringify({ contentType: 'image/jpeg', bytes: bytes.length }) }), jobId)).json()) as { token: string };
-  const res = await putUpload(ctx, new Request(`http://x.test/u?token=${t.token}&label=wall`, { method: 'PUT', headers: { 'content-type': 'image/jpeg' }, body: bytes }), jobId);
+  const t = (await (await postUploadToken(ctx, new Request('http://x.test/t', { method: 'POST', headers: { cookie: cookieFor(ME) }, body: JSON.stringify({ contentType: 'image/jpeg', bytes: bytes.length, label: 'wall' }) }), jobId)).json()) as { token: string };
+  const res = await putUpload(ctx, new Request(`http://x.test/u?token=${t.token}`, { method: 'PUT', headers: { 'content-type': 'image/jpeg' }, body: bytes }), jobId);
   return ((await res.json()) as { id: string }).id;
 }
 const read = (ctx: Awaited<ReturnType<typeof makeContext>>, job: string, media: string, who?: string) =>

@@ -22,11 +22,13 @@ export interface Checklist {
   aboveFireplace?: boolean;
   placement?: Placement;
   wallScale?: number;
+  /** Pixel row of the floor line in the wall photo; unset means the bottom edge of the photo. */
+  floorY?: number;
   address?: { street?: string; zip?: string };
   accessNotes?: string;
   phone?: string;
   consents?: { drill?: boolean; estimate?: boolean; policy?: boolean };
-  outletOrSwitchInBay?: boolean;
+  outletOrSwitchInBay?: boolean | 'unsure';
   roomKind?: 'living' | 'kitchen' | 'bath' | 'exterior';
 }
 
@@ -71,7 +73,8 @@ export function requiredItems(list: Checklist, photos: ReadonlySet<PhotoKind>, s
     ['cable-plan', 'Cable plan (exposed, raceway or in-wall kit)', list.cablePlan !== undefined && (CABLE_PLANS as readonly string[]).includes(list.cablePlan)],
     ['wall-material', 'Wall material ("not sure" is allowed)', list.wallMaterial !== undefined && (WALL_MATERIALS as readonly string[]).includes(list.wallMaterial)],
     ['fireplace', 'Above a fireplace: yes or no', typeof list.aboveFireplace === 'boolean'],
-    ['placement', 'TV placed in the preview', list.placement !== undefined && positive(list.wallScale)],
+    // A placement drawn for another TV size no longer describes the job.
+    ['placement', 'TV placed in the preview', list.placement !== undefined && positive(list.wallScale) && list.placement.diagonalIn === tv?.diagonalIn],
     ['address', 'Address inside the service area', filled(list.address?.street) && serviceZips.includes(list.address?.zip ?? '')],
     ['access-notes', 'Access notes', filled(list.accessNotes)],
     ['phone', 'Phone number', /^\+?[\d\s().-]{10,}$/.test(list.phone ?? '') && (list.phone ?? '').replace(/\D/g, '').length >= 10],

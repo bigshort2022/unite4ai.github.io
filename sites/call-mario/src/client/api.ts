@@ -4,7 +4,6 @@ export interface JobView {
   media: Array<{ id: string; kind: string; label: string | null; url: string }>;
   gate: { locked: boolean; missing: Array<{ id: string; label: string }> };
   flags: Array<{ id: string; text: string }>;
-  advisory: { wallGuess: { material: string; confidence: number }; note: string } | null;
 }
 
 export async function loadJob(jobId: string): Promise<JobView> {

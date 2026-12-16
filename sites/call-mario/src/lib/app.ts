@@ -19,7 +19,6 @@ export function getApp(): Promise<{ adapters: Adapters; ctx: CaptureContext }> {
         db: adapters.database,
         storage: adapters.storage,
         clock: adapters.clock,
-        mediaSummary: adapters.mediaSummary,
         secret: env.SESSION_SECRET ?? SANDBOX_SECRET,
         live,
       },

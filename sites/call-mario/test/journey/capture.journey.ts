@@ -1,20 +1,21 @@
 // Mobile-viewport journey for the customer capture slice. Synthetic media only; no real photos, keys or addresses.
 // Source: the captain's acceptance list (browser journey with synthetic media) and docs/security.md "Uploads".
-// Run: npm run journey  (starts astro dev on JOURNEY_PORT, default 4399; evidence goes to JOURNEY_OUT).
+// Run: FFMPEG_PATH=<ffmpeg> npm run journey  (starts astro dev on JOURNEY_PORT, default 4399; evidence goes to JOURNEY_OUT).
+// ffmpeg only makes the synthetic MP4 from the test-pattern video; it is not a dependency of the app.
+// Runs the whole flow on an iPhone and a Pixel profile (R06 names both widths).
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, readdir, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { chromium, devices, type Page } from 'playwright-core';
+import { chromium, devices, type Browser, type Page } from 'playwright-core';
 import { carriesLocationMetadata } from '../../src/lib/capture/media-rules.ts';
-import { generateWallImage } from '../../src/lib/media/synthetic.ts';
+import { generateTestPatternVideo, generateWallImage } from '../../src/lib/media/synthetic.ts';
 
 const PORT = Number(process.env.JOURNEY_PORT ?? 4399);
 const BASE = `http://localhost:${PORT}`;
-const OUT = process.env.JOURNEY_OUT ?? (await mkdtemp(join(tmpdir(), 'call-mario-journey-')));
+const ROOT_OUT = process.env.JOURNEY_OUT ?? (await mkdtemp(join(tmpdir(), 'call-mario-journey-')));
 const SCALE = 2048 / 2400; // the 2400 px wall is downscaled to 2048 px on the phone
-await mkdir(OUT, { recursive: true });
 
 /** Playwright pins a browser revision; any installed Chromium of the same family drives the same journey. */
 async function chromiumPath(): Promise<string | undefined> {
@@ -27,8 +28,24 @@ async function chromiumPath(): Promise<string | undefined> {
   return undefined;
 }
 
+/** A 1 s synthetic clip: the repo's test-pattern frames encoded to H.264 MP4 with the moov box first, as a phone writes it. */
+async function makeMp4(): Promise<string> {
+  const ffmpeg = process.env.FFMPEG_PATH;
+  assert.ok(ffmpeg, 'set FFMPEG_PATH to an ffmpeg binary to build the synthetic MP4');
+  const dir = await mkdtemp(join(tmpdir(), 'call-mario-video-'));
+  await writeFile(join(dir, 'pattern.y4m'), generateTestPatternVideo().y4m);
+  const run = spawnSync(ffmpeg, ['-v', 'error', '-y', '-i', join(dir, 'pattern.y4m'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(dir, 'pattern.mp4')]);
+  assert.equal(run.status, 0, String(run.stderr));
+  return join(dir, 'pattern.mp4');
+}
+const MP4 = await makeMp4();
+
+// astro dev daemonizes and keeps running after its launcher dies, so a stale one would answer with old code.
+const stopDaemon = () => spawnSync('npx', ['astro', 'dev', 'stop'], { stdio: 'ignore' });
+stopDaemon();
 const server = spawn('npx', ['astro', 'dev', '--port', String(PORT), '--host', '127.0.0.1'], { stdio: 'ignore', detached: true });
 const stop = () => {
+  stopDaemon();
   try {
     process.kill(-server.pid!, 'SIGTERM');
   } catch {}
@@ -67,10 +84,10 @@ async function phoneJpeg(page: Page, png: Uint8Array, withGps: boolean): Promise
   return Buffer.concat([jpeg.subarray(0, 2), seg, jpeg.subarray(2)]);
 }
 
-try {
-  await waitForServer();
-  const browser = await chromium.launch({ executablePath: await chromiumPath() });
-  const { defaultBrowserType: _engine, ...phone } = devices['iPhone 13'];
+async function journey(browser: Browser, profile: string): Promise<void> {
+  const OUT = join(ROOT_OUT, profile.replace(/\W+/g, '-').toLowerCase());
+  await mkdir(OUT, { recursive: true });
+  const { defaultBrowserType: _engine, ...phone } = devices[profile]!;
   const context = await browser.newContext(phone);
   const page = await context.newPage();
   const errors: string[] = [];
@@ -130,6 +147,21 @@ try {
   const sof = wallStored.indexOf(Buffer.from([0xff, 0xc0])) >= 0 ? wallStored.indexOf(Buffer.from([0xff, 0xc0])) : wallStored.indexOf(Buffer.from([0xff, 0xc2]));
   const stWidth = wallStored.readUInt16BE(sof + 7);
   assert.equal(stWidth, 2048, 'the 2400 px wall photo was resized to 2048 px');
+
+  // 3b. The optional video goes through the same tokens; a retake replaces it rather than adding a sixth file.
+  await page.setInputFiles('input[name=video]', MP4);
+  await page.locator('[data-slot=video][data-done=true]').waitFor();
+  await page.setInputFiles('input[name=video]', MP4);
+  await page.waitForTimeout(500);
+  const afterVideo = await page.evaluate(async (id) => {
+    const job = await (await fetch(`/api/jobs/${id}`)).json();
+    const v = job.media.filter((m: { kind: string }) => m.kind === 'video');
+    const res = await fetch(v[0].url);
+    return { count: job.media.length, videos: v.length, type: res.headers.get('content-type'), cache: res.headers.get('cache-control'), size: (await res.arrayBuffer()).byteLength };
+  }, jobId);
+  assert.deepEqual({ count: afterVideo.count, videos: afterVideo.videos, type: afterVideo.type, cache: afterVideo.cache }, { count: 6, videos: 1, type: 'video/mp4', cache: 'private, no-store' });
+  assert.ok(afterVideo.size > 1000, 'the whole clip is stored');
+  await page.screenshot({ path: join(OUT, '02b-video-done.png'), fullPage: true });
 
   // 4. Booking is still locked: the preview, the rest of the checklist and the consents are missing.
   await page.goto(`${jobUrl}/checklist`);
@@ -201,6 +233,15 @@ try {
   assert.match(flags!, /Wall material unknown/);
   await page.screenshot({ path: join(OUT, '07-checklist-unlocked.png'), fullPage: true });
 
+  // 6b. Retaking the wall photo clears the placement measured on the old one, so booking locks again.
+  await page.goto(jobUrl);
+  await page.setInputFiles('input[name=photo-wall]', wallFile);
+  await page.waitForTimeout(500);
+  await page.goto(`${jobUrl}/checklist`);
+  await page.waitForFunction(() => document.querySelector('[data-testid=gate]')?.getAttribute('data-locked') === 'true');
+  assert.match((await page.getByTestId('missing').textContent())!, /TV placed in the preview/);
+  await page.screenshot({ path: join(OUT, '08-after-wall-retake.png'), fullPage: true });
+
   // 7. A signed-out browser cannot read the photo.
   const anon = await browser.newContext();
   const media = (await (await context.request.get(`${BASE}/api/jobs/${jobId}`)).json()).media[0].url as string;
@@ -208,8 +249,16 @@ try {
   assert.equal(denied.status(), 401);
   assert.equal(errors.length, 0, errors.join('; '));
 
+  await context.close();
+  await anon.close();
+  console.log(`journey passed on ${profile}; evidence in ${OUT}`);
+}
+
+try {
+  await waitForServer();
+  const browser = await chromium.launch({ executablePath: await chromiumPath() });
+  for (const profile of ['iPhone 13', 'Pixel 7']) await journey(browser, profile);
   await browser.close();
-  console.log(`journey passed; evidence in ${OUT}`);
 } finally {
   stop();
 }

@@ -1,10 +1,10 @@
 # Call Mario: request queue (R01-R22)
 
-Each request is one behaviour with its acceptance test (`test/<name>.unit.ts`, or a Playwright journey for R22). Render it with `bun run agent:request mario-loop "<request>"`. Do them in order within a piece. Requests marked careful go through an independent review. Specs: `spec.md`; limits: `security.md`.
+Each request is one behaviour with its acceptance test (`test/<name>.unit.ts`, or a Playwright journey: `npm run journey` for piece 2, R22 for the full flow). Render it with `bun run agent:request mario-loop "<request>"`. Do them in order within a piece. Requests marked careful go through an independent review. Specs: `spec.md`; limits: `security.md`.
 
 ## Piece 2: capture, TV preview, checklist
 
-Built directly by the crew (R01-R07 as one slice), not through the mario-loop template. Sandbox sign-in (`POST /api/session`, signed cookie) stands in for the emailed one-time code until R15; the upload PUT route stands in for the direct-to-Blob upload, which arrives with the live storage adapter. R04's phone re-encode is `src/client/capture.ts`; its acceptance test is the `npm run journey` run plus the server refusing any file that still carries Exif.
+Built directly by the crew (R01-R07 as one slice), not through the mario-loop template. Sandbox sign-in (`POST /api/session`, signed cookie) stands in for the customers' emailed one-time code, which R15 builds; the upload PUT route stands in for the direct-to-Blob upload, which arrives with the live storage adapter. R04's phone re-encode is `src/client/capture.ts`; its acceptance test is the `npm run journey` run plus the server refusing any file that still carries Exif.
 
 | ID | Behaviour | Acceptance test |
 |---|---|---|
@@ -32,7 +32,7 @@ Built directly by the crew (R01-R07 as one slice), not through the mario-loop te
 
 | ID | Behaviour | Acceptance test |
 |---|---|---|
-| R15 | Mario sign-in (allowlisted email, one-time code) and job inbox | Non-allowlisted email refused; inbox lists only Mario's jobs |
+| R15 | Sign-in by emailed one-time code for customers (replacing the sandbox cookie sign-in) and for Mario (allowlisted email), and Mario's job inbox | Wrong or expired code refused; non-allowlisted email refused for Mario; a customer sees only their own jobs; inbox lists only Mario's jobs |
 | R16 | Alert outbox, retries (1, 5, 15, 60 min) and channel fallback | A provider failure retries on schedule, then falls back; fake clock |
 | R17 | Reminders (1 h, 12 h) and 24 h auto-decline | Fake clock: reminders fire; at 24 h the job declines and the hold is released |
 | R18 | Media summary adapter use (recorded fixture) | Every field marked advisory; customer answers win and conflicts become flags |
@@ -43,4 +43,4 @@ Built directly by the crew (R01-R07 as one slice), not through the mario-loop te
 
 ## Rules for every request
 
-Tests use the fakes in `src/lib/adapters/` and the generator in `src/lib/media/synthetic.ts`. No new dependency unless the request says so (Playwright arrives with R22). Edit only the files the request names.
+Tests use the fakes in `src/lib/adapters/` and the generator in `src/lib/media/synthetic.ts`. No new dependency unless the request says so (`playwright-core` arrived with piece 2's journey; R22 reuses it). Edit only the files the request names.

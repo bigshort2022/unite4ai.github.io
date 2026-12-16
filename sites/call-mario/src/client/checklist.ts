@@ -34,9 +34,9 @@ function readForm(): Tree {
     else if (f.type === 'number') value = Number(f.value);
     else if (f.value === 'true' || f.value === 'false') value = f.value === 'true';
     else value = f.value;
-    // A VESA entered as one number is no pattern; both sides or neither.
     set(tree, f.name, value);
   }
+  // A VESA entered as one number is no pattern; both sides or neither.
   const vesa = tree.tv?.vesa;
   if (vesa && (vesa.width === undefined || vesa.height === undefined)) delete tree.tv.vesa;
   if (!tree.mount?.marioBrings) delete tree.mount?.marioBrings;
@@ -63,7 +63,7 @@ form.addEventListener('input', () => {
   clearTimeout(timer);
   timer = setTimeout(async () => {
     // Placement and scale belong to the preview page; keep them when the form saves.
-    const next = { ...readForm(), placement: current.checklist.placement, wallScale: current.checklist.wallScale };
+    const next = { ...readForm(), placement: current.checklist.placement, wallScale: current.checklist.wallScale, floorY: current.checklist.floorY };
     current = await saveChecklist(jobId, next);
     paint(current);
   }, 250);

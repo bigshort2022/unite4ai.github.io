@@ -34,11 +34,12 @@ export function sanitizeChecklist(input: unknown): Checklist {
       ? { centerX: placement.centerX as number, centerY: placement.centerY as number, diagonalIn: placement.diagonalIn as number, aspect: aspect ?? ([16, 9] as const) }
       : undefined,
     wallScale: num(i.wallScale),
+    floorY: num(i.floorY),
     address: drop({ street: str(address.street, 200), zip: str(address.zip, 10) }),
     accessNotes: str(i.accessNotes, 1000),
     phone: str(i.phone, 30),
     consents: drop({ drill: bool(consents.drill), estimate: bool(consents.estimate), policy: bool(consents.policy) }),
-    outletOrSwitchInBay: bool(i.outletOrSwitchInBay),
+    outletOrSwitchInBay: i.outletOrSwitchInBay === 'unsure' ? ('unsure' as const) : bool(i.outletOrSwitchInBay),
     roomKind: oneOf(i.roomKind, ['living', 'kitchen', 'bath', 'exterior'] as const),
   });
 }

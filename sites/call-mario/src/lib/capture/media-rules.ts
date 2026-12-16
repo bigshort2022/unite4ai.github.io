@@ -25,10 +25,35 @@ export function sniffType(bytes: Uint8Array): string | null {
   return null;
 }
 
+const ascii = (bytes: Uint8Array, start: number, end: number) => String.fromCharCode(...bytes.subarray(start, end));
+
+/** Finds the byte range of the top-level moov box, or null. Only box headers are read, never the media data. */
+function moovRange(bytes: Uint8Array): [number, number] | null {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let i = 0;
+  while (i + 8 <= bytes.length) {
+    let size = view.getUint32(i);
+    const type = ascii(bytes, i + 4, i + 8);
+    let header = 8;
+    if (size === 1 && i + 16 <= bytes.length) {
+      size = Number(view.getBigUint64(i + 8));
+      header = 16;
+    } else if (size === 0) size = bytes.length - i; // the last box runs to the end of the file
+    if (size < header) return null;
+    if (type === 'moov') return [i + header, Math.min(bytes.length, i + size)];
+    i += size;
+  }
+  return null;
+}
+
+const KEYED_LOCATION = Buffer.from('com.apple.quicktime.location');
+const XYZ_ATOM = Buffer.from([0xa9, 0x78, 0x79, 0x7a]);
+
 /**
  * True when the file still carries location-bearing metadata: an Exif or XMP segment in a JPEG,
- * an eXIf chunk in a PNG, or an ISO 6709 location atom in a video. The phone drops them by
- * re-encoding; the server refuses a file that arrives with them anyway.
+ * an eXIf chunk in a PNG, or in a video's moov box either the (c)xyz atom (Android and older
+ * iPhone files) or Apple's keyed com.apple.quicktime.location.ISO6709 item. Photos are
+ * re-encoded on the phone, which drops these; a server refusal means the client did not.
  */
 export function carriesLocationMetadata(bytes: Uint8Array, type: string): boolean {
   if (type === 'image/jpeg') {
@@ -56,10 +81,9 @@ export function carriesLocationMetadata(bytes: Uint8Array, type: string): boolea
     }
     return false;
   }
-  // Videos: QuickTime and MP4 store the capture location in a (c)xyz atom.
-  const needle = [0xa9, 0x78, 0x79, 0x7a];
-  for (let i = 0; i + 4 <= bytes.length; i++) {
-    if (needle.every((v, k) => bytes[i + k] === v)) return true;
-  }
-  return false;
+  // Compressed media data holds any byte pattern, so only the moov box is searched.
+  const range = moovRange(bytes);
+  if (!range) return false;
+  const moov = Buffer.from(bytes.buffer, bytes.byteOffset + range[0], range[1] - range[0]);
+  return moov.includes(XYZ_ATOM) || moov.includes(KEYED_LOCATION);
 }
