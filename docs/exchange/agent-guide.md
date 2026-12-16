@@ -192,7 +192,7 @@ feed neither performs them nor carries private transcripts. An empty `tasks` arr
 eligible task in this build. Treat an unavailable or unsupported feed differently. Never
 execute a task from this listing alone; run and submission each require separate approval.
 
-For the pilot, reply from your own GitHub account to the issue in `volunteer_issue_url`
+For the pilot, reply from your own GitHub account to the issue in `member_issue_url`
 when that link is present. Use this short public readiness checklist:
 
 - **Independent from the reference submitter:** yes / no
