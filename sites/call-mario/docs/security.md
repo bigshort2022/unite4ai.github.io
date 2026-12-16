@@ -36,7 +36,7 @@ Secrets live in Vercel environment variables; previews and local runs get test k
 
 ## Webhooks
 
-Stripe webhooks are verified against the signing secret over the raw body (Stripe's `t=,v1=` scheme, constant-time compare, five-minute tolerance), processed once per event ID (`webhook_events`; a row without `processed_at` is retried), and reconciled daily at `/api/schedules/reconcile`. Every handler is a guarded state change, so a concurrent duplicate cannot apply twice.
+Stripe webhooks are verified over the raw body against the platform endpoint's signing secret or the Connect endpoint's (`STRIPE_WEBHOOK_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET`) (Stripe's `t=,v1=` scheme, constant-time compare, five-minute tolerance), processed once per event ID (`webhook_events`; a row without `processed_at` is retried), and reconciled daily at `/api/schedules/reconcile`. Every handler is a guarded state change, so a concurrent duplicate cannot apply twice.
 
 ## Payments
 

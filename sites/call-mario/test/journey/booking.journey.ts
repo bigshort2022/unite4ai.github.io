@@ -124,8 +124,20 @@ async function journey(browser: Browser, profile: string): Promise<void> {
   await page.waitForFunction(() => document.querySelector('#checkout-error')?.textContent?.includes('declined'));
   assert.equal(await page.locator('#confirm').isDisabled(), false, 'a declined card can be tried again');
   await page.selectOption('#card', 'pm_card_visa');
-  await page.locator('#confirm').dblclick();
+  // The book response is held for 2.5 s, longer than two countdown ticks; a second tap in that time must send nothing.
+  let bookRequests = 0;
+  await page.route('**/api/jobs/*/book', async (route) => {
+    bookRequests++;
+    await new Promise((r) => setTimeout(r, 2500));
+    await route.continue();
+  });
+  await page.locator('#confirm').click();
+  await page.waitForTimeout(1600);
+  assert.equal(await page.locator('#confirm').isDisabled(), true, 'Book stays disabled while the request runs, across countdown ticks');
+  await page.locator('#confirm').click({ force: true });
   await page.getByRole('heading', { name: 'Waiting for Mario to accept' }).waitFor();
+  assert.equal(bookRequests, 1, 'two taps sent one book request');
+  await page.unroute('**/api/jobs/*/book');
   await page.screenshot({ path: join(OUT, '05-waiting-for-mario.png'), fullPage: true });
 
   // 4. Mario declines: the page offers new times and a new booking goes through on the same job.

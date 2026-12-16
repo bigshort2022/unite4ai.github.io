@@ -90,40 +90,52 @@ function tick(): void {
   if (!hold) return;
   const left = Math.max(0, Math.floor((new Date(hold.expiresAt).getTime() - Date.now()) / 1000));
   el('#countdown').textContent = left > 0 ? `Time left on the hold: ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : 'The hold ended. Pick a time again.';
-  el<HTMLButtonElement>('#confirm').disabled = left === 0;
+  el<HTMLButtonElement>('#confirm').disabled = confirming || left === 0;
   if (left === 0) clearInterval(timer);
 }
 
+// The countdown redraws the button every second, so the guard is a flag it honours, not the button's own disabled state.
+let confirming = false;
+
 el('#confirm').addEventListener('click', async () => {
-  if (!hold) return;
-  const confirm = el<HTMLButtonElement>('#confirm');
-  // A second tap while the first is in flight would send a second card hold for the same slot.
-  if (confirm.disabled) return;
-  confirm.disabled = true;
+  if (!hold || confirming) return;
+  confirming = true;
+  el<HTMLButtonElement>('#confirm').disabled = true;
   const error = el('#checkout-error');
   error.textContent = '';
-  const res = rescheduling
-    ? await call('reschedule', 'POST', { slotId: hold.slotId })
-    : await call('book', 'POST', { slotId: hold.slotId, paymentMethod: el<HTMLSelectElement>('#card').value });
-  if (!res.ok) {
-    error.textContent = res.data.error ?? 'Could not book.';
+  try {
+    const res = rescheduling
+      ? await call('reschedule', 'POST', { slotId: hold.slotId })
+      : await call('book', 'POST', { slotId: hold.slotId, paymentMethod: el<HTMLSelectElement>('#card').value });
+    if (!res.ok) {
+      error.textContent = res.data.error ?? 'Could not book.';
+      return;
+    }
+    rescheduling = false;
+    hold = undefined;
+    clearInterval(timer);
+    await refresh();
+  } catch {
+    error.textContent = 'Could not reach the server. Check your connection and try again.';
+  } finally {
+    confirming = false;
     tick();
-    return;
   }
-  rescheduling = false;
-  hold = undefined;
-  clearInterval(timer);
-  await refresh();
 });
 
 el('#pay-now').addEventListener('click', async () => {
   const button = el<HTMLButtonElement>('#pay-now');
   if (button.disabled) return;
   button.disabled = true;
-  const res = await call('pay', 'POST', { paymentMethod: el<HTMLSelectElement>('#pay-card').value });
-  el('#pay-error').textContent = res.ok ? '' : (res.data.error ?? 'Could not take payment.');
-  button.disabled = false;
-  if (res.ok) await refresh();
+  try {
+    const res = await call('pay', 'POST', { paymentMethod: el<HTMLSelectElement>('#pay-card').value });
+    el('#pay-error').textContent = res.ok ? '' : (res.data.error ?? 'Could not take payment.');
+    if (res.ok) await refresh();
+  } catch {
+    el('#pay-error').textContent = 'Could not reach the server. Check your connection and try again.';
+  } finally {
+    button.disabled = false;
+  }
 });
 
 el('#reschedule').addEventListener('click', async () => {

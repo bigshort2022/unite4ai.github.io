@@ -125,7 +125,7 @@ try {
     // Stripe's own recorded events for this run's intents, with their real payload fields, signed here with the local secret
     // because Stripe delivers to a public endpoint this script does not have. The transcript says so.
     const mine = new Set((await ctx.db.query<{ stripe_payment_intent_id: string }>('SELECT stripe_payment_intent_id FROM payments')).rows.map((r) => r.stripe_payment_intent_id));
-    const wanted = new Set(['charge.refunded', 'payment_intent.canceled', 'payment_intent.amount_capturable_updated']);
+    const wanted = new Set(['charge.refunded', 'payment_intent.canceled']);
     let recorded: Array<{ id: string; type: string; data: { object: { id?: string; payment_intent?: string } } }> = [];
     for (let attempt = 0; attempt < 10 && recorded.length === 0; attempt++) {
       if (attempt > 0) await new Promise((r) => setTimeout(r, 2000));
@@ -133,12 +133,24 @@ try {
       const listing = (await res.json()) as { data?: typeof recorded };
       recorded = (listing.data ?? []).filter((e) => wanted.has(e.type) && mine.has(e.data.object.payment_intent ?? e.data.object.id ?? ''));
     }
+    // Put each referenced payment back to the state before the event, so the replay has to move it by reading Stripe's own fields.
+    const intentOf = (e: (typeof recorded)[number]) => (e.type === 'charge.refunded' ? e.data.object.payment_intent : e.data.object.id)!;
+    for (const e of recorded) {
+      if (e.type === 'charge.refunded') await ctx.db.query("UPDATE payments SET state = 'captured', refunded_cents = 0 WHERE stripe_payment_intent_id = $1", [intentOf(e)]);
+      else await ctx.db.query("UPDATE payments SET state = 'held' WHERE stripe_payment_intent_id = $1", [intentOf(e)]);
+    }
     const statuses: number[] = [];
     for (const event of recorded) {
       const raw = JSON.stringify(event);
       statuses.push((await handleStripeWebhook(ctx, raw, stripeSignatureHeader(raw, webhookSecret, Math.floor(ctx.clock.now().getTime() / 1000)))).status);
     }
-    step('Stripe-recorded events replayed through the handler (signed locally, not delivered by Stripe)', recorded.length > 0 && statuses.every((s) => s === 200) ? 'pass' : 'fail', { events: recorded.map((e) => e.type), statuses });
+    let moved = recorded.length > 0;
+    for (const e of recorded) {
+      const row = (await ctx.db.query<{ state: string; refunded_cents: number }>('SELECT state, refunded_cents FROM payments WHERE stripe_payment_intent_id = $1', [intentOf(e)])).rows[0];
+      const amount = (e.data.object as { amount_refunded?: number }).amount_refunded;
+      moved &&= e.type === 'charge.refunded' ? row?.state === 'refunded' && row.refunded_cents === amount : row?.state === 'released';
+    }
+    step('Stripe-recorded events replayed through the handler (signed locally, not delivered by Stripe)', moved && statuses.every((s) => s === 200) ? 'pass' : 'fail', { events: recorded.map((e) => e.type), statuses, moved });
   }
 } finally {
   await ctx.close();

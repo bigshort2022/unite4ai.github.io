@@ -1,8 +1,12 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import JobNav from '../../../layouts/JobNav.astro';
+import { getApp } from '../../../lib/app.ts';
+import { FakePayments } from '../../../lib/adapters/payments.ts';
 export const prerender = false;
 const { id } = Astro.params;
+// The fake-only card is rejected by Stripe, so it is offered only while the sandbox adapter is active.
+const offerFakeCard = (await getApp()).ctx.payments instanceof FakePayments;
 ---
 <Base title="Book Mario · Call Mario">
   <main data-job={id}>
@@ -24,7 +28,7 @@ const { id } = Astro.params;
           <option value="pm_card_chargeDeclined">Declined</option>
           <option value="pm_card_authenticationRequiredChargeDeclined">3-D Secure fails</option>
           <option value="pm_card_threeDSecure2Required">Needs a 3-D Secure check</option>
-          <option value="pm_fake_captureFails">Sandbox only: fails when Mario accepts</option>
+          {offerFakeCard && <option value="pm_fake_captureFails">Sandbox only: fails when Mario accepts</option>}
         </select>
       </label>
       <p>Your card is held, not charged, until Mario accepts. If he does not answer in 24 hours the hold is released.</p>
