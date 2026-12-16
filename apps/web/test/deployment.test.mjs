@@ -112,9 +112,9 @@ test('production build targets the unite4ai.com custom domain', { timeout: 120_0
   const [task] = feed.tasks;
   assert.equal(task.id, 'bfcl-multiple-50-v1-replication');
   assert.equal(task.kind, 'independent_replication');
-  const volunteer = 'https://github.com/bigshort2022/unite4ai.github.io/issues/59';
-  assert.equal(task.volunteer_issue_url, volunteer);
-  assert.ok(card.includes(`href="${volunteer}"`), 'the card and task lead to the same pilot issue');
+  const member = 'https://github.com/bigshort2022/unite4ai.github.io/issues/59';
+  assert.equal(task.member_issue_url, member);
+  assert.ok(card.includes(`href="${member}"`), 'the card and task lead to the same pilot issue');
   assert.match(card, /does not reserve a slot or authorize a run/);
   assert.deepEqual(task.reference, {
     result_id: run, submitter: evidence.run.submitter,
