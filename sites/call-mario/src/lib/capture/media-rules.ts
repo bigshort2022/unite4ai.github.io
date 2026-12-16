@@ -46,8 +46,16 @@ function moovRange(bytes: Uint8Array): [number, number] | null {
   return null;
 }
 
-const KEYED_LOCATION = Buffer.from('com.apple.quicktime.location');
-const XYZ_ATOM = Buffer.from([0xa9, 0x78, 0x79, 0x7a]);
+// No Buffer here: the phone's browser script imports this module for the size constants.
+const KEYED_LOCATION = Uint8Array.from('com.apple.quicktime.location', (c) => c.charCodeAt(0));
+const XYZ_ATOM = Uint8Array.of(0xa9, 0x78, 0x79, 0x7a);
+
+function includesBytes(haystack: Uint8Array, needle: Uint8Array): boolean {
+  for (let i = 0; i + needle.length <= haystack.length; i++) {
+    if (needle.every((v, k) => haystack[i + k] === v)) return true;
+  }
+  return false;
+}
 
 /**
  * True when the file still carries location-bearing metadata: an Exif or XMP segment in a JPEG,
@@ -84,6 +92,6 @@ export function carriesLocationMetadata(bytes: Uint8Array, type: string): boolea
   // Compressed media data holds any byte pattern, so only the moov box is searched.
   const range = moovRange(bytes);
   if (!range) return false;
-  const moov = Buffer.from(bytes.buffer, bytes.byteOffset + range[0], range[1] - range[0]);
-  return moov.includes(XYZ_ATOM) || moov.includes(KEYED_LOCATION);
+  const moov = bytes.subarray(range[0], range[1]);
+  return includesBytes(moov, XYZ_ATOM) || includesBytes(moov, KEYED_LOCATION);
 }
