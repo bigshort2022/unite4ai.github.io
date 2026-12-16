@@ -1,8 +1,23 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "items": [
+        {
+          "title": "Europe’s Six-Year Grid Wait Pushes Data Centers Toward On-Site Power",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/europe-s-six-year-grid-wait-pushes-data-centers-toward-on-site-power",
+          "date": "2026-12-16T10:00:00.000Z"
+        },
+        {
+          "title": "The One System Your Data Center Didn’t Make Redundant",
+          "url": "https://www.datacenterknowledge.com/colocation/the-one-system-your-data-center-didn-t-make-redundant",
+          "date": "2026-12-15T17:00:00.000Z"
+        },
+        {
+          "title": "Data Center NDAs Lose Ground as Cities Push Back",
+          "url": "https://www.datacenterknowledge.com/regulations/data-center-ndas-lose-ground-as-cities-push-back",
+          "date": "2026-12-15T14:30:00.000Z"
+        },
         {
           "title": "The Infrastructure That Got You Here May Be Costing You Too Much",
           "url": "https://www.datacenterknowledge.com/cloud/the-infrastructure-that-got-you-here-may-be-costing-you-too-much",
@@ -27,71 +42,56 @@
           "title": "Data Center Expansion Outpaces Monitoring, Survey Finds",
           "url": "https://www.datacenterknowledge.com/cooling/data-center-expansion-outpaces-monitoring-survey-finds",
           "date": "2026-12-11T17:30:39.000Z"
-        },
-        {
-          "title": "IDCA Chief Calls for Military-Protected Data Center Hubs",
-          "url": "https://www.datacenterknowledge.com/data-center-construction/idca-chief-calls-for-military-protected-data-center-hubs",
-          "date": "2026-12-10T17:55:17.000Z"
-        },
-        {
-          "title": "Latin America’s Data Center Growth Hits Power Limits",
-          "url": "https://www.datacenterknowledge.com/data-center-site-selection/latin-america-s-data-center-growth-hits-power-limits",
-          "date": "2026-12-10T10:00:00.000Z"
-        },
-        {
-          "title": "Hot Bricks Could Unlock Clean Data Center Power",
-          "url": "https://www.datacenterknowledge.com/energy-power-supply/hot-bricks-could-unlock-clean-data-center-power",
-          "date": "2026-12-09T18:36:57.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "items": [
         {
-          "title": "EE to pilot 2G switch-off trials next year ahead of phased retirement from 2029",
-          "url": "https://www.datacenterdynamics.com/en/news/ee-to-pilot-2g-switch-off-trials-next-year-ahead-of-phased-retirement-from-2029/",
-          "date": "2026-12-15T13:40:36.000Z"
+          "title": "GPU power management start-up Neuralwatt raises $7m in seed funding",
+          "url": "https://www.datacenterdynamics.com/en/news/gpu-power-management-start-up-neuralwatt-raises-7m-in-seed-funding/",
+          "date": "2026-12-16T13:47:50.000Z"
         },
         {
-          "title": "Equinix backs Amogy ammonia-to-power pilot project at Jurong Island in Singapore",
-          "url": "https://www.datacenterdynamics.com/en/news/equinix-backs-amogy-ammonia-to-power-pilot-project-at-jurong-island-in-singapore/",
-          "date": "2026-12-15T13:20:34.000Z"
+          "title": "Nokia to support BT's IP network overhaul",
+          "url": "https://www.datacenterdynamics.com/en/news/nokia-to-support-bts-ip-network-overhaul/",
+          "date": "2026-12-16T13:40:16.000Z"
         },
         {
-          "title": "Oracle completes OpenAI's Abilene Stargate campus in Texas ahead of schedule",
-          "url": "https://www.datacenterdynamics.com/en/news/oracle-completes-openais-abilene-stargate-campus-in-texas-ahead-of-schedule/",
-          "date": "2026-12-15T13:01:22.000Z"
+          "title": "KPN launches first 5G Standalone network in the Netherlands",
+          "url": "https://www.datacenterdynamics.com/en/news/kpn-launches-first-5g-standalone-network-in-the-netherlands/",
+          "date": "2026-12-16T13:32:00.000Z"
         },
         {
-          "title": "Corevex Digital launches to deploy prefabricated AI data centers at energized sites",
-          "url": "https://www.datacenterdynamics.com/en/news/corevex-digital-launches-to-deploy-prefabricated-ai-data-centers-at-energized-sites/",
-          "date": "2026-12-15T13:00:48.000Z"
+          "title": "DCMS clears BT's takeover of broadband rival TalkTalk in UK",
+          "url": "https://www.datacenterdynamics.com/en/news/dcms-clears-bts-takeover-of-broadband-rival-talktalk-in-uk/",
+          "date": "2026-12-16T12:49:57.000Z"
         },
         {
-          "title": "Nscale and Ionic Digital briefly explored merger",
-          "url": "https://www.datacenterdynamics.com/en/news/nscale-and-ionic-digital-briefly-explored-merger/",
-          "date": "2026-12-15T12:44:46.000Z"
+          "title": "Microsoft recruiting for carbon-free energy director",
+          "url": "https://www.datacenterdynamics.com/en/news/microsoft-recruiting-for-carbon-free-energy-director/",
+          "date": "2026-12-16T12:19:18.000Z"
         },
         {
-          "title": "Nokia to cut more than 200 jobs in Finland - report",
-          "url": "https://www.datacenterdynamics.com/en/news/nokia-to-cut-more-than-200-jobs-in-finland-report/",
-          "date": "2026-12-15T12:43:52.000Z"
+          "title": "Quantinuum invests $40m in photonics firm Monarch Quantum",
+          "url": "https://www.datacenterdynamics.com/en/news/quantinuum-invests-40m-in-photonics-firm-monarch-quantum/",
+          "date": "2026-12-16T12:16:58.000Z"
         },
         {
-          "title": "atNorth to explore the use of data center waste heat for direct air capture at DEN02 data center in Denmark",
-          "url": "https://www.datacenterdynamics.com/en/news/atnorth/",
-          "date": "2026-12-15T12:32:01.000Z"
+          "title": "Rocket Lab secures $591m Viasat contract to build satellites for Equatys",
+          "url": "https://www.datacenterdynamics.com/en/news/rocket-lab-secures-591m-viasat-contract-to-build-satellites-for-equatys/",
+          "date": "2026-12-16T12:06:21.000Z"
         },
         {
-          "title": "Telehouse Europe signs 10-year PPA with RWE for London Docklands data center",
-          "url": "https://www.datacenterdynamics.com/en/news/telehouse-europe-signs-10-year-ppa-with-rwe-for-london-docklands-data-center/",
-          "date": "2026-12-15T12:31:14.000Z"
+          "title": "UpCloud pledges €45m investment in Swedish cloud capacity",
+          "url": "https://www.datacenterdynamics.com/en/news/upcloud-pledges-45m-investment-in-swedish-cloud-capacity/",
+          "date": "2026-12-16T10:56:15.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
