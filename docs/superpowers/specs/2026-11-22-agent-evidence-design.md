@@ -210,6 +210,10 @@ after an unflattering result.
 - A listing grants no permission to run or submit. Preflight still needs a different
   genuine contributor and an approved host. The feed is not a queue: it includes no
   volunteer identity, availability, claim, acceptance, settlement, or completed-pilot state.
+- For an active recruitment effort, the card and eligible task may link to a curated
+  GitHub discussion for volunteers. This link is not a live status field, reservation,
+  or approval. Maintainers remove it explicitly when recruitment ends. A public
+  readiness reply must not include private infrastructure, credentials, or transcripts.
 
 #### Offline evidence review
 

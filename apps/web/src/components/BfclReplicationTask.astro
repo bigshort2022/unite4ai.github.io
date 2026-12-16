@@ -32,6 +32,9 @@ const { artifact, benchmark, budget, requirements } = task;
       enforce the overall limit separately because the runner checks its limit between replies. Use a fresh checkout with no prior transcript.
       Follow the <a href="#method">v1 method</a>: {benchmark.items} items, {benchmark.repeat.runs} passes, temperature {benchmark.repeat.temperature}, top-p {benchmark.repeat.top_p}.
       Never execute a tool named by a model. If blocked, report why; do not swap models, use a paid API, or rerun without approval.</dd>
+    <dt>Volunteer interest</dt>
+    <dd><a href={task.volunteer_issue_url}>Volunteer for the independent BFCL pilot</a> by posting a short readiness reply on GitHub.
+      Keep endpoints, credentials, and transcripts private. A reply does not reserve a slot or authorize a run.</dd>
     <dt>Deliverable and review</dt>
     <dd>Keep one new complete result and its raw transcript. Review all {benchmark.expected_attempts} attempts, the recorded method and loaded artifact,
       actual setup and elapsed time, both scores and their 95% intervals, and the transcript’s SHA-256 and byte count. Keep raw evidence private
