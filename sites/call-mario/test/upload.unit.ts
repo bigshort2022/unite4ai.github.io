@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { FakeStorage } from '../src/lib/adapters/storage.ts';
 import { getJob, postUploadToken, putChecklist, putUpload } from '../src/lib/capture/handlers.ts';
 import { carriesLocationMetadata, MAX_PHOTO_BYTES, TOKEN_TTL_MS } from '../src/lib/capture/media-rules.ts';
 import { issueUploadToken, verifyUploadToken } from '../src/lib/capture/tokens.ts';
@@ -110,14 +111,48 @@ test('an upload that names a different label than its token cannot choose where 
   await ctx.close();
 });
 
-test('two overlapping uploads for one slot leave the newest, never an empty slot', async () => {
+/** Holds the first put until released, so a later upload can replace the first one before its blob lands. */
+class HeldFirstPut extends FakeStorage {
+  release!: () => void;
+  reached!: () => void;
+  readonly #held = new Promise<void>((resolve) => (this.release = resolve));
+  readonly atPut = new Promise<void>((resolve) => (this.reached = resolve));
+  #first = true;
+
+  override async put(path: string, bytes: Uint8Array, contentType: string): Promise<void> {
+    if (this.#first) {
+      this.#first = false;
+      this.reached();
+      await this.#held;
+    }
+    return super.put(path, bytes, contentType);
+  }
+}
+
+test('an upload replaced before its blob lands leaves no orphan blob and the newest photo stays', async () => {
+  const ctx = await makeContext();
+  const storage = new HeldFirstPut();
+  ctx.storage = storage;
+  const job = await newJob(ctx, ME);
+  const [first, second] = await Promise.all([1, 2].map(() => tokenFor(ctx, job, 'image/jpeg', jpegBytes(), 'wall')));
+  const slow = send(ctx, job, first!, jpegBytes(), 'image/jpeg');
+  await storage.atPut;
+  assert.equal((await send(ctx, job, second!, jpegBytes(), 'image/jpeg')).status, 201);
+  storage.release();
+  assert.equal((await slow).status, 201);
+  const { rows } = await ctx.db.query<{ blob_path: string }>('SELECT blob_path FROM media WHERE job_id = $1 AND deleted_at IS NULL', [job]);
+  assert.equal(rows.length, 1);
+  assert.deepEqual(await ctx.storage.list(`jobs/${job}/`), [rows[0]!.blob_path], 'the replaced first upload left no blob behind');
+  await ctx.close();
+});
+
+test('three overlapping uploads for one slot leave one live row', async () => {
   const ctx = await makeContext();
   const job = await newJob(ctx, ME);
   const tokens = await Promise.all([1, 2, 3].map(() => tokenFor(ctx, job, 'image/jpeg', jpegBytes(), 'wall')));
   const results = await Promise.all(tokens.map((t) => send(ctx, job, t, jpegBytes(), 'image/jpeg')));
   assert.deepEqual(results.map((r) => r.status), [201, 201, 201]);
   assert.equal(await live(ctx, job), 1);
-  assert.equal((await ctx.storage.list(`jobs/${job}/`)).length, 1);
   await ctx.close();
 });
 

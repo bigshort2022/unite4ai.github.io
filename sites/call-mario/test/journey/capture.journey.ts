@@ -105,6 +105,14 @@ async function journey(browser: Browser, profile: string): Promise<void> {
   await mkdir(OUT, { recursive: true });
   const { defaultBrowserType: _engine, ...phone } = devices[profile]!;
   const context = await browser.newContext(phone);
+  // The dev server's toolbar would cover parts of the kept screenshots.
+  await context.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      const style = document.createElement('style');
+      style.textContent = 'astro-dev-toolbar { display: none !important; }';
+      document.head.append(style);
+    });
+  });
   const page = await context.newPage();
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
