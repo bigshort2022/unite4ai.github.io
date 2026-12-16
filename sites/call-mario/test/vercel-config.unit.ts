@@ -22,9 +22,9 @@ test('security headers and a CSP with no inline scripts are set', () => {
 
 test('each declared schedule has a route file', () => {
   for (const cron of config.crons) {
-    assert.match(cron.path, /^\/api\/schedules\/(alerts|deadlines|retention)$/);
+    assert.match(cron.path, /^\/api\/schedules\/(alerts|deadlines|retention|reconcile)$/);
   }
-  assert.equal(config.crons.length, 3);
+  assert.equal(config.crons.length, 4);
 });
 
 test('a schedule route refuses a caller without the cron secret and answers a stub with it', async () => {

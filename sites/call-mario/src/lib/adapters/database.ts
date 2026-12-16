@@ -26,7 +26,8 @@ export async function migrate(db: Database, dir: string = MIGRATIONS_DIR): Promi
 
 export async function createPgliteDatabase(): Promise<Database> {
   const { PGlite } = await import('@electric-sql/pglite');
-  const pg = new PGlite();
+  const { btree_gist } = await import('@electric-sql/pglite/contrib/btree_gist');
+  const pg = new PGlite({ extensions: { btree_gist } });
   return {
     query: async <T>(sql: string, params?: unknown[]) => ({ rows: (await pg.query<T>(sql, params)).rows }),
     exec: async (sql) => {

@@ -54,8 +54,12 @@ function fill(job: JobView): void {
 function paint(job: JobView): void {
   renderStatus(status, job);
   book.disabled = job.gate.locked;
-  note.textContent = job.gate.locked ? '' : 'Every required item is done. Booking opens in the next release of this sandbox.';
+  note.textContent = job.gate.locked ? '' : 'Every required item is done. Pick a time next.';
 }
+
+book.addEventListener('click', () => {
+  location.href = `/job/${jobId}/book`;
+});
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 let current: JobView;

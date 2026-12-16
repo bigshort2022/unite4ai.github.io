@@ -18,6 +18,8 @@ Built directly by the crew (R01-R07 as one slice), not through the mario-loop te
 
 ## Piece 3: booking and payments
 
+Built directly by the crew (R08-R14 as one slice), as the builder answer on the plan says, not through the mario-loop template. Mario's accept, decline, cancel and complete are API routes (`/api/mario/jobs/:id/:action`) behind the same sandbox sign-in, restricted to `MARIO_ALLOWLIST_EMAIL`; the brief page that calls them is R20 and the emailed-code sign-in is R15. The alert outbox rows are written here; sending them is R16. A card that needs a 3-D Secure challenge books nothing (the sandbox page cannot run one); the card-entry widget arrives with go-live.
+
 | ID | Behaviour | Acceptance test |
 |---|---|---|
 | R08 | Availability windows, blocked dates, ZIP list and slot sizing by job duration | A 3 h job needs a 3 h slot; out-of-area ZIP and blocked dates are hidden |
