@@ -1,0 +1,44 @@
+# Call Mario: request queue (R01-R22)
+
+Each request is one behaviour with its acceptance test (`test/<name>.unit.ts`, or a Playwright journey for R22). Render it with `bun run agent:request mario-loop "<request>"`. Do them in order within a piece. Requests marked careful go through an independent review. Specs: `spec.md`; limits: `security.md`.
+
+## Piece 2: capture, TV preview, checklist
+
+| ID | Behaviour | Acceptance test |
+|---|---|---|
+| R01 | Checklist schema and booking gate: booking stays locked while any required item is missing | Each missing required item keeps the gate locked; "not sure" on the wall books with a flag |
+| R02 | Uncertainty flags from checklist answers and the media summary | Typed cases for every flag in the spec, including customer and model disagreeing on the wall |
+| R03 | TV geometry and letter-sheet scale | Synthetic wall: a 65 in TV draws at 56.7 x 31.9 in within 1%; label says "estimate ±2 in" |
+| R04 (careful) | Upload tokens (job-scoped, 10 min, type and size caps, 12 files) and on-phone JPEG re-encode | Expired, wrong-type, oversized and 13th-file uploads refused; re-encoded photo has no location data |
+| R05 (careful) | Authenticated media serving with `Cache-Control: private, no-store` | Anonymous and other-customer reads refused; deleted media returns 404 |
+| R06 | Capture page (phone camera, photos, optional video) | Page renders at iPhone and Pixel widths; uploads go through R04 tokens |
+| R07 | Preview island and checklist page | Placement saved to the job; checklist reflects R01 state |
+
+## Piece 3: booking and payments
+
+| ID | Behaviour | Acceptance test |
+|---|---|---|
+| R08 | Availability windows, blocked dates, ZIP list and slot sizing by job duration | A 3 h job needs a 3 h slot; out-of-area ZIP and blocked dates are hidden |
+| R09 | Slot holds (15 min) | Concurrent holds on one slot: exactly one wins; an expired hold frees the slot |
+| R10 | Price list and quote | Quote by TV size plus add-ons from placeholder prices |
+| R11 (careful) | Card hold at booking and signed, idempotent webhooks | Test cards: success holds, decline and 3-D Secure failure create no booking; a replayed webhook changes nothing |
+| R12 (careful) | Payment states and cancellation policy | Accept captures; decline, 24 h timeout and early cancel release; cancel under 48 h applies the fee; Mario cancel refunds fully |
+| R13 (careful) | Connect onboarding and gating | A test connected account with incomplete details keeps booking hidden |
+| R14 (careful) | Payout-failed and dispute flags | A failed transfer and a dispute event flag the job |
+
+## Piece 4: Mario's brief and alerts
+
+| ID | Behaviour | Acceptance test |
+|---|---|---|
+| R15 | Mario sign-in (allowlisted email, one-time code) and job inbox | Non-allowlisted email refused; inbox lists only Mario's jobs |
+| R16 | Alert outbox, retries (1, 5, 15, 60 min) and channel fallback | A provider failure retries on schedule, then falls back; fake clock |
+| R17 | Reminders (1 h, 12 h) and 24 h auto-decline | Fake clock: reminders fire; at 24 h the job declines and the hold is released |
+| R18 | Media summary adapter use (recorded fixture) | Every field marked advisory; customer answers win and conflicts become flags |
+| R19 | Tools, difficulty and roadmap rules | Typed rule tables; brick above a fireplace with in-wall power scores 5 |
+| R20 | Job brief page with flag ticks, Accept and Decline | Accept stays disabled until every flag is ticked; texts carry no address or photos |
+| R21 (careful) | Retention sweep and deletion | Fake clock: intake media gone at 30 days, completion photos at 120 days; blobs return 404 |
+| R22 | End-to-end journey | Playwright on iPhone and Pixel viewports, capture to payout, synthetic media only |
+
+## Rules for every request
+
+Tests use the fakes in `src/lib/adapters/` and the generator in `src/lib/media/synthetic.ts`. No new dependency unless the request says so (Playwright arrives with R22). Edit only the files the request names.

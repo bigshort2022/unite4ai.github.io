@@ -21,7 +21,8 @@ if (!process.versions.bun && Number(process.versions.node.split('.')[0]) !== 24)
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const SUSTAIN = join(ROOT, 'sites/sustainability');
-const USAGE = 'usage: verify.mjs [--only hub|sustain] [--list]  (env: AGENT_STEP_TIMEOUT=<seconds > 0>, AGENT_VERIFY_LOG_DIR=<dir>)';
+const MARIO = join(ROOT, 'sites/call-mario');
+const USAGE = 'usage: verify.mjs [--only hub|sustain|mario] [--list]  (env: AGENT_STEP_TIMEOUT=<seconds > 0>, AGENT_VERIFY_LOG_DIR=<dir>)';
 // Per stream, keep at most the last 32 Mi characters of output (the tail is what matters).
 const MAX_OUTPUT = 32 * 1024 * 1024;
 // The summary's tail: last 20 lines, then at most the last 4 Ki characters (prefixed "…" when cut).
@@ -38,6 +39,12 @@ const STEP_SETS = {
     { name: 'sustain-test', cwd: SUSTAIN, cmd: 'npm test' },
     { name: 'sustain-check', cwd: SUSTAIN, cmd: 'npx astro check' },
     { name: 'sustain-build', cwd: SUSTAIN, cmd: 'npm run build' },
+  ],
+  // Opt-in: the default run (no --only) covers hub and sustain only.
+  mario: [
+    { name: 'mario-test', cwd: MARIO, cmd: 'npm test' },
+    { name: 'mario-check', cwd: MARIO, cmd: 'npx astro check' },
+    { name: 'mario-build', cwd: MARIO, cmd: 'npm run build' },
   ],
 };
 

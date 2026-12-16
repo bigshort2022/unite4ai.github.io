@@ -1,0 +1,8 @@
+{
+  "advisory": true,
+  "wallGuess": { "material": "plaster on lath", "confidence": 0.6, "evidence": "Hairline cracks and a slightly wavy surface near the window casing." },
+  "outlets": ["Outlet 14 in below the planned TV spot, same stud bay"],
+  "obstacles": ["Baseboard heater cover to the left"],
+  "labelReadings": ["65 in", "55 lb", "VESA 400x300"],
+  "summary": "Painted interior wall, probably plaster. Outlet sits below the planned spot. Mario should confirm the wall type on site."
+}
