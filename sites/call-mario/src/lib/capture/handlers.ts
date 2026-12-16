@@ -196,12 +196,12 @@ export async function putUpload(ctx: CaptureContext, request: Request, jobId: st
     throw error;
   }
 
-  // A retake replaces earlier files of the same kind and label. Only rows older than this one by (created_at, id) go, so when
+  // A retake replaces earlier files of the same kind and label. Only rows inserted before this one (by seq) go, so when
   // two uploads for a slot overlap, the newest wins instead of each deleting the other.
   const { rows: replaced } = await ctx.db.query<{ blob_path: string }>(
     `UPDATE media SET deleted_at = $4
      WHERE job_id = $1 AND deleted_at IS NULL AND id <> $2 AND kind = $3 AND label IS NOT DISTINCT FROM $5
-       AND (created_at, id) < (SELECT created_at, id FROM media WHERE id = $2)
+       AND seq < (SELECT seq FROM media WHERE id = $2)
      RETURNING blob_path`,
     [jobId, id, kind, ctx.clock.now().toISOString(), claims.label],
   );
