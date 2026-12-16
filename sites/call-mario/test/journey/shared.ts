@@ -47,7 +47,7 @@ const stopDaemon = () => spawnSync('npx', ['astro', 'dev', 'stop'], { stdio: 'ig
 /** Starts the dev server and returns its stop; waits until /api/health answers. */
 export async function startServer(): Promise<() => void> {
   stopDaemon();
-  const server = spawn('npx', ['astro', 'dev', '--port', String(PORT), '--host', '127.0.0.1'], { stdio: 'ignore', detached: true });
+  const server = spawn('npx', ['astro', 'dev', '--port', String(PORT), '--host', '127.0.0.1'], { stdio: 'ignore', detached: true, env: { ...process.env, CALL_MARIO_BASE_URL: BASE } }); // the fake onboarding link returns to this origin
   const stop = () => {
     stopDaemon();
     try {
