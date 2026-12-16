@@ -27,7 +27,7 @@ export async function createAdapters(env: Env, overrides: Partial<Adapters> = {}
     storage: new FakeStorage(),
     payments:
       env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET
-        ? new StripePayments({ secretKey: env.STRIPE_SECRET_KEY, webhookSecret: env.STRIPE_WEBHOOK_SECRET, live: false })
+        ? new StripePayments({ secretKey: env.STRIPE_SECRET_KEY, webhookSecret: env.STRIPE_WEBHOOK_SECRET, connectWebhookSecret: env.STRIPE_CONNECT_WEBHOOK_SECRET, live: false })
         : new FakePayments(),
     email: new FakeEmail(),
     text: new FakeText(),

@@ -30,6 +30,10 @@ export interface MarioRow {
   timezone: string;
 }
 
+/** States in which a job can be shown times: a fresh job, one Mario declined or let lapse (the customer is offered new slots), and a live booking that may move. */
+const TIME_STATES = ['draft', 'ready', 'declined', 'expired', 'held', 'accepted'];
+const NEW_BOOKING_STATES = ['draft', 'ready', 'declined', 'expired'];
+
 const JOB_COLUMNS = 'id, customer_email, state, checklist, mario_id, quote_cents, window_start, window_end, accept_by, reschedules';
 const iso = (d: Date) => d.toISOString();
 
@@ -97,6 +101,7 @@ export async function listSlots(ctx: BookingContext, job: JobRow): Promise<SlotL
   const base = { durationMinutes, difficulty: score, quote: quoteFor(job.checklist) };
   const mario = await openMario(ctx);
   if (!mario) return { open: false, ...base, slots: [] };
+  if (!TIME_STATES.includes(job.state)) return { open: true, ...base, slots: [] };
   const { windows, blockedDates } = await marioWindows(ctx, mario.id);
   const slots = generateSlots({
     windows,
@@ -115,7 +120,7 @@ const isOverlap = (error: unknown) => ['23P01', '23505'].includes((error as { co
 
 /** Reserves a slot for 15 minutes. The database's no-overlap rule decides between concurrent holds: one insert wins. */
 export async function holdSlot(ctx: BookingContext, job: JobRow, startsAt: string): Promise<Result<{ slotId: string; startsAt: string; endsAt: string; expiresAt: string }>> {
-  if (!['draft', 'ready', 'held', 'accepted'].includes(job.state)) return fail(409, 'This job cannot take a new time.');
+  if (!TIME_STATES.includes(job.state)) return fail(409, 'This job cannot take a new time.');
   const gate = bookingGate(job.checklist, await photoSet(ctx, job.id));
   if (gate.locked) return fail(409, 'Finish the checklist before picking a time.', { missing: gate.missing.map((m) => m.id) });
   const mario = await openMario(ctx);
@@ -137,9 +142,9 @@ export async function holdSlot(ctx: BookingContext, job: JobRow, startsAt: strin
   return { ok: true, slotId, startsAt: slot.startsAt, endsAt: slot.endsAt, expiresAt };
 }
 
-/** Books a held slot and authorizes the card without charging it. A decline or failed 3-D Secure books nothing and keeps the hold for a retry. */
+/** Books a held slot and authorizes the card without charging it. A decline or failed 3-D Secure books nothing and keeps the hold for a retry. No idempotency key is sent: a key is bound to its first request's parameters, so a retry with another card would be refused by Stripe. */
 export async function bookJob(ctx: BookingContext, job: JobRow, input: { slotId: string; paymentMethod: string }): Promise<Result<{ state: string; windowStart: string; windowEnd: string; amountCents: number }>> {
-  if (!['draft', 'ready'].includes(job.state)) return fail(409, 'This job is already booked.');
+  if (!NEW_BOOKING_STATES.includes(job.state)) return fail(409, 'This job is already booked.');
   if (!input.paymentMethod) return fail(400, 'Choose a card.');
   const gate = bookingGate(job.checklist, await photoSet(ctx, job.id));
   if (gate.locked) return fail(409, 'Finish the checklist before booking.');
@@ -151,7 +156,7 @@ export async function bookJob(ctx: BookingContext, job: JobRow, input: { slotId:
   const held = await ctx.db.query('SELECT 1 FROM slots WHERE id = $1 AND job_id = $2 AND hold_expires_at > $3', [input.slotId, job.id, now]);
   if (held.rows.length === 0) return fail(409, 'Your hold on that time ended. Pick a time again.');
 
-  const hold = await ctx.payments.hold({ jobId: job.id, amountCents: quote.totalCents, paymentMethod: input.paymentMethod, idempotencyKey: `hold:${job.id}:${input.slotId}` });
+  const hold = await ctx.payments.hold({ jobId: job.id, amountCents: quote.totalCents, paymentMethod: input.paymentMethod });
   if (!hold.ok) {
     const error = hold.reason === 'card_declined' ? 'That card was declined.' : hold.reason === 'authentication_failed' ? 'Card authentication failed.' : 'That card needs a security check this sandbox cannot run. Use another card.';
     return fail(402, error, { reason: hold.reason });
@@ -173,7 +178,14 @@ export async function bookJob(ctx: BookingContext, job: JobRow, input: { slotId:
       "UPDATE jobs SET state = 'held', mario_id = $2, quote_cents = $3, window_start = $4, window_end = $5, accept_by = $6, address = $7, zip = $8, difficulty = $9 WHERE id = $1",
       [job.id, mario.id, quote.totalCents, slot.starts_at, slot.ends_at, acceptBy, job.checklist.address?.street ?? null, job.checklist.address?.zip ?? null, estimateDifficulty(job.checklist).score],
     );
-    await ctx.db.query("INSERT INTO payments (id, job_id, stripe_payment_intent_id, amount_cents, state) VALUES ($1, $2, $3, $4, 'held')", [`pay_${randomUUID()}`, job.id, hold.paymentIntentId, quote.totalCents]);
+    // One payments row per job: booking again after a decline or lapse reuses it, so the reads of "the job's payment" stay unambiguous.
+    const reused = await ctx.db.query(
+      "UPDATE payments SET stripe_payment_intent_id = $2, amount_cents = $3, state = 'held', refunded_cents = 0, fee_cents = 0, paid_out_cents = 0, paid_out_at = NULL, payout_account = NULL WHERE job_id = $1 RETURNING id",
+      [job.id, hold.paymentIntentId, quote.totalCents],
+    );
+    if (reused.rows.length === 0) {
+      await ctx.db.query("INSERT INTO payments (id, job_id, stripe_payment_intent_id, amount_cents, state) VALUES ($1, $2, $3, $4, 'held')", [`pay_${randomUUID()}`, job.id, hold.paymentIntentId, quote.totalCents]);
+    }
     await notify(ctx, job.id, 'mario', 'mario_new_job');
     await notify(ctx, job.id, 'customer', 'customer_booked');
     return { ok: true, state: 'held', windowStart: iso(new Date(slot.starts_at)), windowEnd: iso(new Date(slot.ends_at)), amountCents: quote.totalCents };
@@ -248,30 +260,37 @@ export async function payAgain(ctx: BookingContext, job: JobRow, paymentMethod: 
   if (job.state !== 'payment_needed') return fail(409, 'No payment is needed.');
   const old = await paymentOf(ctx, job.id);
   if (!old) return fail(409, 'No payment on this job.');
-  const hold = await ctx.payments.hold({ jobId: job.id, amountCents: old.amount_cents, paymentMethod, idempotencyKey: `repay:${job.id}:${old.stripe_payment_intent_id}` });
-  if (!hold.ok) return fail(402, 'That card was declined.', { reason: hold.reason });
+  // Claim first, so a cancel, an expiry or a second pay request that lands during the card step cannot leave a charge on a dead job.
+  if (!(await claim(ctx, job.id, ['payment_needed'], 'accepted'))) return fail(409, 'No payment is needed.');
+  const back = () => revert(ctx, job.id, 'accepted', 'payment_needed');
+  const hold = await ctx.payments.hold({ jobId: job.id, amountCents: old.amount_cents, paymentMethod });
+  if (!hold.ok) {
+    await back();
+    return fail(402, 'That card was declined.', { reason: hold.reason });
+  }
   try {
     await ctx.payments.capture(hold.paymentIntentId);
   } catch {
     await ctx.payments.release(hold.paymentIntentId).catch(() => undefined);
+    await back();
     return fail(402, 'That card could not be charged.');
   }
-  await ctx.payments.release(old.stripe_payment_intent_id).catch(() => undefined);
+  // Point the payment at the new intent before the old one is released, so the old intent's canceled event finds no payment to act on.
   await ctx.db.query("UPDATE payments SET stripe_payment_intent_id = $2, state = 'captured' WHERE id = $1", [old.id, hold.paymentIntentId]);
-  await claim(ctx, job.id, ['payment_needed'], 'accepted');
+  await ctx.payments.release(old.stripe_payment_intent_id).catch(() => undefined);
   await notify(ctx, job.id, 'customer', 'job_accepted');
   return { ok: true, state: 'accepted' };
 }
 
 /** Ends a held job without a charge: decline, 24 h timeout or early customer cancel all land here. */
 async function releaseJob(ctx: BookingContext, jobId: string, from: readonly string[], to: 'declined' | 'expired' | 'cancelled', extra = ''): Promise<boolean> {
-  const first = from[0]!;
+  const before = (await loadJobRow(ctx, jobId))?.state ?? from[0]!;
   if (!(await claim(ctx, jobId, from, to, extra))) return false;
   try {
     await releaseHold(ctx, jobId);
   } catch (error) {
     // The release did not go through: put the job back so the next deadline run or retry tries again.
-    await revert(ctx, jobId, to, first);
+    await revert(ctx, jobId, to, before);
     throw error;
   }
   await freeSlot(ctx, jobId);

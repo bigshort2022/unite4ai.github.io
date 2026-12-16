@@ -21,17 +21,18 @@ const base: SlotRequest = {
   busy: [],
 };
 
-test('a 3 h job gets only 3 h slots that fit the window: 09:00 to 14:00 starts on a 30 min grid', () => {
-  const tuesday = generateSlots(base).filter((s) => s.start.toISOString().startsWith('2026-01-06'));
-  assert.equal(tuesday.length, 11);
+test('a window is an arrival window: a 3 h job may start any 30 min step from 09:00 to 16:30 and run past 17:00', () => {
+  const tuesday = generateSlots(base).filter((s) => s.start.toISOString() < '2026-01-07T08:00:00Z'); // Tuesday local, which spills past midnight UTC
+  assert.equal(tuesday.length, 16);
   assert.ok(tuesday.every((s) => s.end.getTime() - s.start.getTime() === 3 * 3_600_000));
   assert.equal(tuesday[0]!.start.toISOString(), '2026-01-06T17:00:00.000Z');
-  assert.equal(tuesday.at(-1)!.end.toISOString(), '2026-01-07T01:00:00.000Z'); // last slot ends 17:00 local
+  assert.equal(tuesday.at(-1)!.start.toISOString(), '2026-01-07T00:30:00.000Z'); // 16:30 local
+  assert.equal(tuesday.at(-1)!.end.toISOString(), '2026-01-07T03:30:00.000Z'); // ends 19:30 local
 });
 
-test('a 90 min job fits more slots than a 3 h job in the same window', () => {
-  const short = generateSlots({ ...base, durationMinutes: 90 }).filter((s) => s.start.toISOString().startsWith('2026-01-06'));
-  assert.equal(short.length, 14); // starts 09:00 to 15:30
+test('a narrow 08:00-10:00 window still offers a 3 h job its four arrival times', () => {
+  const narrow = generateSlots({ ...base, windows: [{ weekday: 2, startMinute: 8 * 60, endMinute: 10 * 60 }] }).filter((s) => s.start.toISOString().startsWith('2026-01-06'));
+  assert.equal(narrow.length, 4);
 });
 
 test('a ZIP outside the service list gets no slots', () => {

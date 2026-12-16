@@ -108,16 +108,20 @@ export async function handleStripeWebhook(ctx: BookingContext, rawBody: string, 
 export interface ReconcileReport {
   payments: number;
   accounts: number;
+  /** Rows Stripe could not answer for; they are tried again tomorrow and never stop the rest. */
+  failed: number;
 }
 
 /** Daily: asks Stripe what it holds and fixes whatever a missed webhook left behind. Safe to run any time. */
 export async function reconcile(ctx: BookingContext): Promise<ReconcileReport> {
   let payments = 0;
+  let failed = 0;
   const open = await ctx.db.query<{ job_id: string; stripe_payment_intent_id: string; state: string }>(
     `SELECT p.job_id, p.stripe_payment_intent_id, p.state FROM payments p JOIN jobs j ON j.id = p.job_id
      WHERE p.state IN ('held','captured') AND j.state IN ('held','accepted','payment_needed')`,
   );
   for (const row of open.rows) {
+    try {
     const reading = await ctx.payments.retrievePayment(row.stripe_payment_intent_id);
     if (row.state === 'held' && reading.state === 'captured') {
       await setPayment(ctx, row.job_id, 'captured');
@@ -134,8 +138,17 @@ export async function reconcile(ctx: BookingContext): Promise<ReconcileReport> {
       await setPayment(ctx, row.job_id, 'refunded', { refunded_cents: reading.refundedCents });
       payments++;
     }
+    } catch {
+      failed++;
+    }
   }
   const accounts = await ctx.db.query<{ id: string }>('SELECT id FROM mario_accounts WHERE stripe_account_id IS NOT NULL');
-  for (const { id } of accounts.rows) await refreshMarioAccount(ctx, id);
-  return { payments, accounts: accounts.rows.length };
+  for (const { id } of accounts.rows) {
+    try {
+      await refreshMarioAccount(ctx, id);
+    } catch {
+      failed++;
+    }
+  }
+  return { payments, accounts: accounts.rows.length, failed };
 }

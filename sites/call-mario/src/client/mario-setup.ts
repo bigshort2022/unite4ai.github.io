@@ -51,4 +51,19 @@ el<HTMLFormElement>('#availability').addEventListener('submit', async (event) =>
   el('#availability-note').textContent = res.ok ? 'Saved.' : (res.data.error ?? 'Could not save.');
 });
 
+/** Show what is saved so one more save changes one thing instead of erasing the rest. */
+async function prefill(): Promise<void> {
+  const res = await api<{ windows: { weekday: number; start: string; end: string }[]; blockedDates: string[]; serviceZips: string[] }>('availability');
+  if (!res.ok) return;
+  const form = el<HTMLFormElement>('#availability');
+  for (const w of res.data.windows) {
+    form.querySelector<HTMLInputElement>(`[data-day="${w.weekday}"]`)!.checked = true;
+    form.querySelector<HTMLInputElement>(`[data-start="${w.weekday}"]`)!.value = w.start;
+    form.querySelector<HTMLInputElement>(`[data-end="${w.weekday}"]`)!.value = w.end;
+  }
+  (form.elements.namedItem('blocked') as HTMLTextAreaElement).value = res.data.blockedDates.join('\n');
+  (form.elements.namedItem('zips') as HTMLInputElement).value = res.data.serviceZips.join(', ');
+}
+
+await prefill();
 await showStatus();

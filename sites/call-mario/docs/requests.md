@@ -22,7 +22,7 @@ Built directly by the crew (R08-R14 as one slice), as the builder answer on the 
 
 | ID | Behaviour | Acceptance test |
 |---|---|---|
-| R08 | Availability windows, blocked dates, ZIP list and slot sizing by job duration | A 3 h job needs a 3 h slot; out-of-area ZIP and blocked dates are hidden |
+| R08 | Availability windows, blocked dates, ZIP list and slot sizing by job duration | A 3 h job takes a 3 h slot that starts inside an arrival window; out-of-area ZIP and blocked dates are hidden |
 | R09 | Slot holds (15 min) | Concurrent holds on one slot: exactly one wins; an expired hold frees the slot |
 | R10 | Price list and quote | Quote by TV size plus add-ons from placeholder prices |
 | R11 (careful) | Card hold at booking and signed, idempotent webhooks | Test cards: success holds, decline and 3-D Secure failure create no booking; a replayed webhook changes nothing |
@@ -36,9 +36,9 @@ Built directly by the crew (R08-R14 as one slice), as the builder answer on the 
 |---|---|---|
 | R15 | Sign-in by emailed one-time code for customers (replacing the sandbox cookie sign-in) and for Mario (allowlisted email), and Mario's job inbox | Wrong or expired code refused; non-allowlisted email refused for Mario; a customer sees only their own jobs; inbox lists only Mario's jobs |
 | R16 | Alert outbox, retries (1, 5, 15, 60 min) and channel fallback | A provider failure retries on schedule, then falls back; fake clock |
-| R17 | Reminders (1 h, 12 h) and 24 h auto-decline | Fake clock: reminders fire; at 24 h the job declines and the hold is released |
+| R17 | Reminders (1 h, 12 h) and 24 h auto-decline (the 24 h auto-decline is already built in `runDeadlines`; build only the reminders) | Fake clock: reminders fire; at 24 h the job declines and the hold is released |
 | R18 | Media summary adapter use (recorded fixture) | Every field marked advisory; customer answers win and conflicts become flags |
-| R19 | Tools, difficulty and roadmap rules | Typed rule tables; brick above a fireplace with in-wall power scores 5 |
+| R19 | Tools, difficulty and roadmap rules (difficulty and duration rules are already built in `src/lib/booking/duration.ts`; extend them, do not rebuild) | Typed rule tables; brick above a fireplace with in-wall power scores 5 |
 | R20 | Job brief page with flag ticks, Accept and Decline | Accept stays disabled until every flag is ticked; texts carry no address or photos |
 | R21 (careful) | Retention sweep and deletion | Fake clock: intake media gone at 30 days, completion photos at 120 days; blobs return 404 |
 | R22 | End-to-end journey | Playwright on iPhone and Pixel viewports, capture to payout, synthetic media only |

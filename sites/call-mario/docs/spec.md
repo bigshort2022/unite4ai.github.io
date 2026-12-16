@@ -63,7 +63,7 @@ A fixed menu by TV size plus add-ons (masonry, fireplace, in-wall power, Mario-s
 
 ## Availability and slots
 
-Mario sets weekly arrival windows, blocked dates and a ZIP service list. Slots are sized by the job's duration. A 15-minute hold covers checkout; a uniqueness rule prevents double booking. Bookings stay hidden until his Stripe account can receive payouts.
+Mario sets weekly arrival windows, blocked dates and a ZIP service list. Slots are sized by the job's duration: a slot's start falls inside an arrival window, the job may run past the window's end, and overlapping jobs are refused. A 15-minute hold covers checkout; a uniqueness rule prevents double booking. Bookings stay hidden until his Stripe account can receive payouts.
 
 ## Payments (recorded choice: hold at booking, charge on accept, pay on completion)
 

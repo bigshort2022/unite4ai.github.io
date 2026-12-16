@@ -210,7 +210,7 @@ test('the daily reconcile applies what missed webhooks left behind: a capture, a
     ctx.payments.intents.get(intentId)!.refundedCents = 4000;
     await reconcile(ctx);
     assert.deepEqual((await ctx.db.query('SELECT state, refunded_cents FROM payments WHERE job_id = $1', [job.id])).rows[0], { state: 'refunded', refunded_cents: 4000 });
-    assert.deepEqual(await reconcile(ctx), { payments: 0, accounts: 1 }, 'a second run finds nothing to fix');
+    assert.deepEqual(await reconcile(ctx), { payments: 0, accounts: 1, failed: 0 }, 'a second run finds nothing to fix');
   } finally {
     await ctx.close();
   }
@@ -230,6 +230,26 @@ test('the daily reconcile applies what missed webhooks left behind: a capture, a
   }
 });
 
+test('one payment Stripe cannot answer for is counted and does not stop the rest of the daily reconcile', async () => {
+  const ctx = await makeBookingContext();
+  try {
+    const first = await booked(ctx);
+    ctx.payments.intents.delete(first.intentId); // Stripe answers "no such payment intent" for this row
+    await openBooking(ctx);
+    const second = await readyJob(ctx, 'b@example.test');
+    const hold = await holdFirst(ctx, second, 8);
+    await bookJob(ctx, second, { slotId: hold.slotId, paymentMethod: TEST_CARDS.success });
+    const secondIntent = (await ctx.db.query<{ stripe_payment_intent_id: string }>('SELECT stripe_payment_intent_id FROM payments WHERE job_id = $1', [second.id])).rows[0]!.stripe_payment_intent_id;
+    ctx.payments.intents.get(secondIntent)!.state = 'released'; // a cancelled hold whose webhook never arrived
+    const report = await reconcile(ctx);
+    assert.equal(report.failed, 1);
+    assert.equal(report.payments, 1, 'the second payment is still reconciled');
+    assert.equal((await loadJobRow(ctx, second.id))!.state, 'expired');
+  } finally {
+    await ctx.close();
+  }
+});
+
 test('scheduled routes need the cron secret; deadlines and reconcile run with it', async () => {
   const ctx = await makeBookingContext();
   try {
@@ -241,7 +261,7 @@ test('scheduled routes need the cron secret; deadlines and reconcile run with it
     const ok = await call('deadlines', 'Bearer cron_fake');
     assert.equal(ok.status, 200);
     assert.deepEqual(await ok.json(), { expired: 0, failed: 0, holdsCleared: 0 });
-    assert.deepEqual(await (await call('reconcile', 'Bearer cron_fake')).json(), { payments: 0, accounts: 0 });
+    assert.deepEqual(await (await call('reconcile', 'Bearer cron_fake')).json(), { payments: 0, accounts: 0, failed: 0 });
   } finally {
     await ctx.close();
   }

@@ -140,3 +140,12 @@ test('createAdapters uses the real adapter only with both test keys, the fake wi
   }
   await assert.rejects(createAdapters(parseEnv({ STRIPE_SECRET_KEY: 'sk_test_x' })), /both/);
 });
+
+test('Connect events signed with the Connect endpoint secret verify; an unknown secret still fails', () => {
+  const payments = new StripePayments({ secretKey: 'sk_test_x', webhookSecret: 'whsec_platform', connectWebhookSecret: 'whsec_connect', live: false });
+  const now = 1_800_000_000;
+  const body = JSON.stringify({ id: 'evt_c', type: 'account.updated', data: { object: { id: 'acct_1' } } });
+  assert.equal(payments.verifyWebhook(body, stripeSignatureHeader(body, 'whsec_connect', now), now).id, 'evt_c');
+  assert.equal(payments.verifyWebhook(body, stripeSignatureHeader(body, 'whsec_platform', now), now).id, 'evt_c');
+  assert.throws(() => payments.verifyWebhook(body, stripeSignatureHeader(body, 'whsec_other', now), now), /signature/);
+});

@@ -100,3 +100,11 @@ test('createAdapters wires fakes with a migrated database in the sandbox, and re
   }
   await assert.rejects(createAdapters(parseEnv({ VERCEL_ENV: 'production', CALL_MARIO_LIVE: '1' })), /not built yet/);
 });
+
+test('the fake honours idempotency keys like Stripe: same key and parameters give the same intent, other parameters throw', async () => {
+  const payments = new FakePayments();
+  const first = await payments.hold({ jobId: 'j1', amountCents: 9900, paymentMethod: TEST_CARDS.success, idempotencyKey: 'k1' });
+  const again = await payments.hold({ jobId: 'j1', amountCents: 9900, paymentMethod: TEST_CARDS.success, idempotencyKey: 'k1' });
+  assert.deepEqual(again, first);
+  await assert.rejects(payments.hold({ jobId: 'j1', amountCents: 9900, paymentMethod: TEST_CARDS.declined, idempotencyKey: 'k1' }), /idempotent/);
+});

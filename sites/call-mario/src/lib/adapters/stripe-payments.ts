@@ -16,6 +16,8 @@ type Form = Record<string, string | number | boolean | undefined>;
 export interface StripeOptions {
   secretKey: string;
   webhookSecret: string;
+  /** Signing secret of the Connect endpoint, which delivers account.updated and payout.failed. */
+  connectWebhookSecret?: string;
   live: boolean;
   fetch?: Fetch;
 }
@@ -53,7 +55,7 @@ interface Intent {
 
 export class StripePayments implements PaymentsAdapter {
   readonly #key: string;
-  readonly #webhookSecret: string;
+  readonly #webhookSecrets: string[];
   readonly #fetch: Fetch;
 
   constructor(options: StripeOptions) {
@@ -61,7 +63,7 @@ export class StripePayments implements PaymentsAdapter {
       throw new Error('Refusing a Stripe key that is not a test key outside live mode.');
     }
     this.#key = options.secretKey;
-    this.#webhookSecret = options.webhookSecret;
+    this.#webhookSecrets = [options.webhookSecret, ...(options.connectWebhookSecret ? [options.connectWebhookSecret] : [])];
     this.#fetch = options.fetch ?? fetch;
   }
 
@@ -172,7 +174,7 @@ export class StripePayments implements PaymentsAdapter {
   }
 
   verifyWebhook(rawBody: string, signatureHeader: string, nowSeconds: number = Math.floor(Date.now() / 1000)): StripeEvent {
-    verifyStripeSignature(rawBody, signatureHeader, this.#webhookSecret, nowSeconds);
+    verifyStripeSignature(rawBody, signatureHeader, this.#webhookSecrets, nowSeconds);
     return JSON.parse(rawBody);
   }
 }

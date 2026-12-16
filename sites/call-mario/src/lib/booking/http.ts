@@ -1,6 +1,6 @@
 import { FakePayments } from '../adapters/payments.ts';
 import { customerOf } from '../capture/handlers.ts';
-import { accountStatus, ensureMario, refreshMarioAccount, saveAvailability, startOnboarding } from './connect.ts';
+import { accountStatus, ensureMario, loadAvailability, refreshMarioAccount, saveAvailability, startOnboarding } from './connect.ts';
 import { fail, type BookingContext, type Failure } from './context.ts';
 import { acceptJob, bookJob, cancelByCustomer, cancelByMario, completeJob, declineJob, holdSlot, listSlots, loadJobRow, payAgain, rescheduleJob, runDeadlines, type JobRow } from './service.ts';
 import { handleStripeWebhook, reconcile } from './webhooks.ts';
@@ -96,6 +96,12 @@ export async function getBooking(ctx: BookingContext, request: Request, jobId: s
     canReschedule: job.reschedules < 1,
     payment: pay.rows[0] ? { state: pay.rows[0].state, refundedCents: pay.rows[0].refunded_cents, feeCents: pay.rows[0].fee_cents } : null,
   });
+}
+
+export async function getAvailability(ctx: BookingContext, request: Request): Promise<Response> {
+  const who = marioEmailOf(ctx, request);
+  if ('response' in who) return who.response;
+  return send(await loadAvailability(ctx, who.email));
 }
 
 export async function putAvailability(ctx: BookingContext, request: Request): Promise<Response> {

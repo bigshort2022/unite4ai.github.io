@@ -46,6 +46,9 @@ export interface PaymentsAdapter {
   verifyWebhook(rawBody: string, signatureHeader: string, nowSeconds?: number): StripeEvent;
 }
 
+/** Fake only: authorizes, then fails at capture, which is how a card that is good today and bad on accept day behaves. Stripe has no such test method for manual capture. */
+export const FAKE_CAPTURE_FAILS = 'pm_fake_captureFails';
+
 /** Stripe's documented test payment methods. */
 export const TEST_CARDS = {
   success: 'pm_card_visa',
@@ -68,12 +71,15 @@ interface FakeIntent {
   state: PaymentState;
   refundedCents: number;
   transferredTo?: string;
+  failCapture?: boolean;
 }
 
 export class FakePayments implements PaymentsAdapter {
   readonly intents = new Map<string, FakeIntent>();
   readonly accounts = new Map<string, AccountFlags & { email: string }>();
   readonly #failures = new Map<Failable, number>();
+  /** Stripe keeps the first answer for an idempotency key and refuses the key with different parameters; so does this. */
+  readonly #keyed = new Map<string, { signature: string; result: HoldResult }>();
   #seq = 0;
 
   /** The next `count` calls of `method` throw, as a Stripe outage would. */
@@ -89,18 +95,29 @@ export class FakePayments implements PaymentsAdapter {
     }
   }
 
-  async hold(input: { jobId: string; amountCents: number; paymentMethod: string }): Promise<HoldResult> {
+  async hold(input: { jobId: string; amountCents: number; paymentMethod: string; idempotencyKey?: string }): Promise<HoldResult> {
+    if (input.idempotencyKey) {
+      const signature = JSON.stringify([input.jobId, input.amountCents, input.paymentMethod]);
+      const seen = this.#keyed.get(input.idempotencyKey);
+      if (seen && seen.signature !== signature) throw new Error('Keys for idempotent requests can only be used with the same parameters they were first used with.');
+      if (seen) return seen.result;
+      const result = await this.hold({ ...input, idempotencyKey: undefined });
+      this.#keyed.set(input.idempotencyKey, { signature, result });
+      return result;
+    }
     if (input.paymentMethod === TEST_CARDS.declined) return { ok: false, reason: 'card_declined' };
     if (input.paymentMethod === TEST_CARDS.threeDSecureFails) return { ok: false, reason: 'authentication_failed' };
     if (input.paymentMethod === TEST_CARDS.threeDSecureRequired) return { ok: false, reason: 'authentication_required' };
     const paymentIntentId = `pi_fake_${++this.#seq}`;
-    this.intents.set(paymentIntentId, { jobId: input.jobId, amountCents: input.amountCents, state: 'held', refundedCents: 0 });
+    this.intents.set(paymentIntentId, { jobId: input.jobId, amountCents: input.amountCents, state: 'held', refundedCents: 0, failCapture: input.paymentMethod === FAKE_CAPTURE_FAILS });
     return { ok: true, paymentIntentId };
   }
 
   async capture(id: string): Promise<void> {
     this.#maybeFail('capture');
-    this.#expect(id, 'held').state = 'captured';
+    const intent = this.#expect(id, 'held');
+    if (intent.failCapture) throw new Error('Card could not be charged (fake)');
+    intent.state = 'captured';
   }
 
   async release(id: string): Promise<void> {

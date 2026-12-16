@@ -57,6 +57,21 @@ export async function accountStatus(ctx: BookingContext, email: string): Promise
   };
 }
 
+/** What the setup page shows: the saved windows as HH:MM, blocked dates and ZIPs, so saving again changes one thing instead of erasing the rest. */
+export async function loadAvailability(ctx: BookingContext, email: string): Promise<AvailabilityInput> {
+  const marioId = await ensureMario(ctx, email);
+  const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const windows = await ctx.db.query<{ weekday: number; start_minute: number; end_minute: number }>('SELECT weekday, start_minute, end_minute FROM availability_windows WHERE mario_id = $1 ORDER BY weekday, start_minute', [marioId]);
+  const blocked = await ctx.db.query<{ day: string }>("SELECT to_char(day, 'YYYY-MM-DD') AS day FROM blocked_dates WHERE mario_id = $1 ORDER BY day", [marioId]);
+  const mario = (await loadMario(ctx, marioId))!;
+  return {
+    windows: windows.rows.map((w) => ({ weekday: w.weekday, start: hhmm(w.start_minute), end: hhmm(w.end_minute) })),
+    blockedDates: blocked.rows.map((b) => b.day),
+    serviceZips: mario.service_zips,
+    timezone: mario.timezone,
+  };
+}
+
 export interface AvailabilityInput {
   windows: Array<{ weekday: number; start: string; end: string }>;
   blockedDates: string[];

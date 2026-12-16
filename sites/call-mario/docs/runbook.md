@@ -34,9 +34,9 @@ Answer the check authorization and each edit approval. Review the diff against t
 
 ## Stripe test mode
 
-The sandbox runs the in-memory fake by default. To run against Stripe's test API, set `STRIPE_SECRET_KEY` (an `sk_test_` or `rk_test_` key from a Stripe sandbox) and `STRIPE_WEBHOOK_SECRET` together in `.env`; setting one alone refuses to start. `npm run stripe:acceptance` then drives the real adapter through hold, capture, transfer, decline, 3-D Secure, refund and a replayed signed webhook, and prints one JSON line per step. It needs `ACCEPTANCE_CONNECTED_ACCOUNT`, an Express test account that finished Stripe's hosted onboarding, for the transfer steps. Never run it with a live key; the script and the guard both refuse one.
+The sandbox runs the in-memory fake by default. To run against Stripe's test API, set `STRIPE_SECRET_KEY` (an `sk_test_` or `rk_test_` key from a Stripe sandbox) and `STRIPE_WEBHOOK_SECRET` together in `.env`; setting one alone refuses to start. Stripe signs platform events and Connect events with different endpoint secrets, so configure two endpoints at `/api/webhooks/stripe`: a platform endpoint for `payment_intent.*`, `charge.refunded` and `charge.dispute.created` (its secret is `STRIPE_WEBHOOK_SECRET`), and a Connect endpoint listening to connected accounts for `account.updated` and `payout.failed` (its secret is `STRIPE_CONNECT_WEBHOOK_SECRET`). `npm run stripe:acceptance` then drives the real adapter through hold, capture, transfer, decline, 3-D Secure, refund and a replayed signed webhook, and prints one JSON line per step. It needs `ACCEPTANCE_CONNECTED_ACCOUNT`, an Express test account that finished Stripe's hosted onboarding, for the transfer steps; the Account Link from `/mario/setup` completes in test mode with Stripe's documented test values and needs no Stripe sign-in. Never run it with a live key; the script and the guard both refuse one.
 
-Placeholders to set at go-live, all in `src/lib/booking/config.ts`: the price list, the late fee, the platform share, Mario's time zone and windows.
+Placeholders to set at go-live: the price list, the late fee and the platform share in `src/lib/booking/config.ts`. Mario's time zone defaults in migration `0003_booking.sql` and his weekly arrival windows, blocked dates and ZIPs are saved from `/mario/setup`.
 
 ## Review
 

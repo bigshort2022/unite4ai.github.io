@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TEST_CARDS } from '../src/lib/adapters/payments.ts';
-import { acceptJob, bookJob, cancelByCustomer, cancelByMario, holdSlot, listSlots, loadJobRow, rescheduleJob } from '../src/lib/booking/service.ts';
+import { acceptJob, bookJob, cancelByCustomer, completeJob, cancelByMario, holdSlot, listSlots, loadJobRow, rescheduleJob } from '../src/lib/booking/service.ts';
 import { PRICE_LIST } from '../src/lib/booking/config.ts';
 import { holdFirst, makeBookingContext, openBooking, readyJob, type TestContext } from './booking-helpers.ts';
 
@@ -105,7 +105,6 @@ test('once the window has started the customer cannot cancel; completed and canc
     const { job, hold } = await bookAt(ctx, 4, true);
     hoursBefore(ctx, hold.startsAt, -1);
     assert.equal((await cancelByCustomer(ctx, job)).ok, false);
-    hoursBefore(ctx, hold.startsAt, 100);
   } finally {
     await ctx.close();
   }
@@ -116,6 +115,15 @@ test('once the window has started the customer cannot cancel; completed and canc
     assert.equal((await cancelByCustomer(ctx2, (await loadJobRow(ctx2, job.id))!)).ok, false);
   } finally {
     await ctx2.close();
+  }
+  const ctx3 = await makeBookingContext();
+  try {
+    const { job } = await bookAt(ctx3, 4, true);
+    assert.equal((await completeJob(ctx3, job.id)).ok, true);
+    assert.equal((await cancelByCustomer(ctx3, (await loadJobRow(ctx3, job.id))!)).ok, false);
+    assert.equal((await loadJobRow(ctx3, job.id))!.state, 'completed');
+  } finally {
+    await ctx3.close();
   }
 });
 

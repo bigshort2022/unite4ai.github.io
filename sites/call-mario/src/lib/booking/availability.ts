@@ -60,7 +60,7 @@ function nextDay(day: string): string {
 
 const weekdayOf = (day: string): number => new Date(`${day}T00:00:00Z`).getUTCDay();
 
-/** Slots are `durationMinutes` long, start on a 30-minute grid inside a window and never overlap `busy`. Outside the ZIP list there are none. */
+/** Windows are arrival windows: a slot's start must fall inside one, and the job may run past its end. Slots are `durationMinutes` long, start on a 30-minute grid and never overlap `busy`. Outside the ZIP list there are none. */
 export function generateSlots(req: SlotRequest): Interval[] {
   if (!req.serviceZips.includes(req.zip)) return [];
   const length = Math.ceil(req.durationMinutes / SLOT_STEP_MINUTES) * SLOT_STEP_MINUTES;
@@ -71,7 +71,7 @@ export function generateSlots(req: SlotRequest): Interval[] {
   for (let i = 0; i <= HORIZON_DAYS; i++, day = nextDay(day)) {
     if (blocked.has(day)) continue;
     for (const w of req.windows.filter((x) => x.weekday === weekdayOf(day))) {
-      for (let start = w.startMinute; start + length <= w.endMinute; start += SLOT_STEP_MINUTES) {
+      for (let start = w.startMinute; start < w.endMinute; start += SLOT_STEP_MINUTES) {
         const startsAt = zonedInstant(day, start, req.timezone);
         const endsAt = new Date(startsAt.getTime() + length * 60_000);
         if (startsAt.getTime() < earliest) continue;

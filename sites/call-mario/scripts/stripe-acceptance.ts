@@ -64,15 +64,28 @@ try {
   } else {
     step('onboarded account opens booking', 'pass');
 
-    for (const [name, card, reason] of [
-      ['declined card creates no booking', TEST_CARDS.declined, 'card_declined'],
-      ['failed 3-D Secure creates no booking', TEST_CARDS.threeDSecureFails, 'authentication_failed'],
-      ['3-D Secure challenge needed creates no booking', TEST_CARDS.threeDSecureRequired, 'authentication_required'],
+    // Stripe answers the failed-3-D-Secure card with requires_action on some API versions and a 402 on others; either way nothing books.
+    for (const [name, card, reasons] of [
+      ['declined card creates no booking', TEST_CARDS.declined, ['card_declined']],
+      ['failed 3-D Secure creates no booking', TEST_CARDS.threeDSecureFails, ['authentication_failed', 'authentication_required']],
+      ['3-D Secure challenge needed creates no booking', TEST_CARDS.threeDSecureRequired, ['authentication_required']],
     ] as const) {
-      const { job, slotId } = await slotOf(`${reason}@example.test`, 10);
+      const { job, slotId } = await slotOf(`${reasons[0]}-${card}@example.test`, 10);
       const out = await bookJob(ctx, job, { slotId, paymentMethod: card });
-      step(name, !out.ok && out.reason === reason && (await loadJobRow(ctx, job.id))!.state === 'draft' ? 'pass' : 'fail', { reason: out.ok ? null : out.reason });
+      step(name, !out.ok && reasons.some((r) => r === out.reason) && (await loadJobRow(ctx, job.id))!.state === 'draft' ? 'pass' : 'fail', { reason: out.ok ? null : out.reason });
     }
+
+    // A decline is not final: the same hold takes another card, and two taps on Book hold the card once.
+    const retry = await slotOf('retry@example.test', 12);
+    const declinedFirst = await bookJob(ctx, retry.job, { slotId: retry.slotId, paymentMethod: TEST_CARDS.declined });
+    const retried = await bookJob(ctx, retry.job, { slotId: retry.slotId, paymentMethod: TEST_CARDS.success });
+    step('a declined card can be replaced by another on the same hold', !declinedFirst.ok && retried.ok ? 'pass' : 'fail', { retry: retried.ok ? 'booked' : retried.error });
+
+    const twice = await slotOf('twice@example.test', 13);
+    const taps = await Promise.all([bookJob(ctx, twice.job, { slotId: twice.slotId, paymentMethod: TEST_CARDS.success }), bookJob(ctx, twice.job, { slotId: twice.slotId, paymentMethod: TEST_CARDS.success })]);
+    const twiceIntent = (await pay(twice.job.id))!.stripe_payment_intent_id;
+    const twiceReading = await ctx.payments.retrievePayment(twiceIntent);
+    step('two taps on Book book once and keep the winner\'s hold', taps.filter((t) => t.ok).length === 1 && twiceReading.state === 'held' ? 'pass' : 'fail', { results: taps.map((t) => (t.ok ? 'booked' : t.error)), stripe: twiceReading.state });
 
     const a = await slotOf('success@example.test', 14);
     const booked = await bookJob(ctx, a.job, { slotId: a.slotId, paymentMethod: TEST_CARDS.success });
@@ -108,6 +121,24 @@ try {
     const forged = await handleStripeWebhook(ctx, body, stripeSignatureHeader(body, 'whsec_forged', Math.floor(ctx.clock.now().getTime() / 1000)));
     const flagged = (await ctx.db.query<{ payment_flags: string[] }>('SELECT payment_flags FROM jobs WHERE id = $1', [a.job.id])).rows[0]!.payment_flags;
     step('signed webhook flags the job once; replay and forgery change nothing', first.status === 200 && replay.body.duplicate === true && forged.status === 400 && flagged.length === 1 ? 'pass' : 'fail', { flags: flagged });
+
+    // Stripe's own recorded events for this run's intents, with their real payload fields, signed here with the local secret
+    // because Stripe delivers to a public endpoint this script does not have. The transcript says so.
+    const mine = new Set((await ctx.db.query<{ stripe_payment_intent_id: string }>('SELECT stripe_payment_intent_id FROM payments')).rows.map((r) => r.stripe_payment_intent_id));
+    const wanted = new Set(['charge.refunded', 'payment_intent.canceled', 'payment_intent.amount_capturable_updated']);
+    let recorded: Array<{ id: string; type: string; data: { object: { id?: string; payment_intent?: string } } }> = [];
+    for (let attempt = 0; attempt < 10 && recorded.length === 0; attempt++) {
+      if (attempt > 0) await new Promise((r) => setTimeout(r, 2000));
+      const res = await fetch('https://api.stripe.com/v1/events?limit=100', { headers: { authorization: `Bearer ${key}` } });
+      const listing = (await res.json()) as { data?: typeof recorded };
+      recorded = (listing.data ?? []).filter((e) => wanted.has(e.type) && mine.has(e.data.object.payment_intent ?? e.data.object.id ?? ''));
+    }
+    const statuses: number[] = [];
+    for (const event of recorded) {
+      const raw = JSON.stringify(event);
+      statuses.push((await handleStripeWebhook(ctx, raw, stripeSignatureHeader(raw, webhookSecret, Math.floor(ctx.clock.now().getTime() / 1000)))).status);
+    }
+    step('Stripe-recorded events replayed through the handler (signed locally, not delivered by Stripe)', recorded.length > 0 && statuses.every((s) => s === 200) ? 'pass' : 'fail', { events: recorded.map((e) => e.type), statuses });
   }
 } finally {
   await ctx.close();

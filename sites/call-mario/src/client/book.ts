@@ -96,6 +96,10 @@ function tick(): void {
 
 el('#confirm').addEventListener('click', async () => {
   if (!hold) return;
+  const confirm = el<HTMLButtonElement>('#confirm');
+  // A second tap while the first is in flight would send a second card hold for the same slot.
+  if (confirm.disabled) return;
+  confirm.disabled = true;
   const error = el('#checkout-error');
   error.textContent = '';
   const res = rescheduling
@@ -103,12 +107,23 @@ el('#confirm').addEventListener('click', async () => {
     : await call('book', 'POST', { slotId: hold.slotId, paymentMethod: el<HTMLSelectElement>('#card').value });
   if (!res.ok) {
     error.textContent = res.data.error ?? 'Could not book.';
+    tick();
     return;
   }
   rescheduling = false;
   hold = undefined;
   clearInterval(timer);
   await refresh();
+});
+
+el('#pay-now').addEventListener('click', async () => {
+  const button = el<HTMLButtonElement>('#pay-now');
+  if (button.disabled) return;
+  button.disabled = true;
+  const res = await call('pay', 'POST', { paymentMethod: el<HTMLSelectElement>('#pay-card').value });
+  el('#pay-error').textContent = res.ok ? '' : (res.data.error ?? 'Could not take payment.');
+  button.disabled = false;
+  if (res.ok) await refresh();
 });
 
 el('#reschedule').addEventListener('click', async () => {
@@ -143,6 +158,7 @@ async function refresh(): Promise<void> {
   const live = ['held', 'accepted', 'payment_needed'].includes(state);
   el('#pick').hidden = live && !rescheduling;
   el('#checkout').hidden = !hold;
+  el('#pay').hidden = state !== 'payment_needed';
   el('#booked').hidden = !(live || state in TITLES);
   el('#booked-title').textContent = TITLES[state] ?? '';
   const windowText = booking.data.windowStart ? `Window: ${when(booking.data.windowStart)}. ` : '';

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TEST_CARDS } from '../src/lib/adapters/payments.ts';
-import { acceptJob, bookJob, completeJob, declineJob, loadJobRow, payAgain, runDeadlines } from '../src/lib/booking/service.ts';
+import { acceptJob, bookJob, cancelByCustomer, completeJob, declineJob, loadJobRow, payAgain, runDeadlines } from '../src/lib/booking/service.ts';
 import { holdFirst, makeBookingContext, openBooking, readyJob, type TestContext } from './booking-helpers.ts';
 
 // Source: the captain's payment answer (hold at booking, charge when Mario accepts within 24 h, pay him on completion);
@@ -256,6 +256,72 @@ test('the app never stores card or bank details: no such column exists in any ta
     const { rows } = await ctx.db.query<{ table_name: string; column_name: string }>("SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public'");
     const risky = rows.filter((r) => /card|bank|iban|routing|pan$|cvc|cvv|ssn|tax_id|dob|birth/i.test(r.column_name));
     assert.deepEqual(risky, []);
+  } finally {
+    await ctx.close();
+  }
+});
+
+test('two pay-again requests at once charge once: the claim lets one through and the loser charges nothing', async () => {
+  const ctx = await makeBookingContext();
+  try {
+    const { job } = await booked(ctx);
+    ctx.payments.failNext('capture');
+    await acceptJob(ctx, job.id);
+    const row = (await loadJobRow(ctx, job.id))!;
+    const results = await Promise.all([payAgain(ctx, row, TEST_CARDS.success), payAgain(ctx, row, TEST_CARDS.success)]);
+    assert.deepEqual(results.map((r) => r.ok).sort(), [false, true]);
+    assert.equal([...ctx.payments.intents.values()].filter((i) => i.state === 'captured').length, 1);
+    assert.equal(await state(ctx, job.id), 'accepted');
+  } finally {
+    await ctx.close();
+  }
+});
+
+test('a cancel whose release fails leaves a payment-needed job payment needed, not waiting for Mario', async () => {
+  const ctx = await makeBookingContext();
+  try {
+    const { job } = await booked(ctx);
+    ctx.payments.failNext('capture');
+    await acceptJob(ctx, job.id);
+    ctx.payments.failNext('release');
+    await assert.rejects(cancelByCustomer(ctx, (await loadJobRow(ctx, job.id))!));
+    assert.equal(await state(ctx, job.id), 'payment_needed');
+  } finally {
+    await ctx.close();
+  }
+});
+
+test('after Mario declines, the customer can hold and book a new time; the job keeps one payment row', async () => {
+  const ctx = await makeBookingContext();
+  try {
+    const { job } = await booked(ctx);
+    await declineJob(ctx, job.id);
+    const again = await holdFirst(ctx, (await loadJobRow(ctx, job.id))!, 6);
+    const result = await bookJob(ctx, (await loadJobRow(ctx, job.id))!, { slotId: again.slotId, paymentMethod: TEST_CARDS.success });
+    assert.ok(result.ok, result.ok ? '' : result.error);
+    assert.equal(await state(ctx, job.id), 'held');
+    const rows = (await ctx.db.query<{ state: string; stripe_payment_intent_id: string }>('SELECT state, stripe_payment_intent_id FROM payments WHERE job_id = $1', [job.id])).rows;
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0]!.state, 'held');
+    assert.equal(ctx.payments.intents.get(rows[0]!.stripe_payment_intent_id)?.state, 'held');
+    assert.ok(await acceptJob(ctx, job.id));
+    assert.equal(await state(ctx, job.id), 'accepted');
+  } finally {
+    await ctx.close();
+  }
+});
+
+test('after the 24 h deadline expires a job, the customer can book again', async () => {
+  const ctx = await makeBookingContext();
+  try {
+    const { job } = await booked(ctx);
+    ctx.clock.advance(25 * 3_600_000);
+    await runDeadlines(ctx);
+    assert.equal(await state(ctx, job.id), 'expired');
+    const row = (await loadJobRow(ctx, job.id))!;
+    const again = await holdFirst(ctx, row, 6);
+    assert.ok((await bookJob(ctx, row, { slotId: again.slotId, paymentMethod: TEST_CARDS.success })).ok);
+    assert.equal(await state(ctx, job.id), 'held');
   } finally {
     await ctx.close();
   }
