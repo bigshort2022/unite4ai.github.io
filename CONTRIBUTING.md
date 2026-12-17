@@ -402,6 +402,8 @@ Every pull request runs the same gate:
 4. **Evaluations** — a result file matches the schema with no unknown keys; references a real model and benchmark, and the benchmark's current version or a listed previous one; is a full run (`n` equals the benchmark's item count); has a filename ending in the first 8 hex characters of its evidence hash; shares that hash with no other result, except that a measured result shares it with the run it was measured on; stays under 16 KB; and has a score within the benchmark's range. A result of a measured benchmark must score exactly its `perf.tokens_per_second` and sit beside the result of the run it was measured on: same model, run, setup, `n`, `perf` and evidence, and of the current version when the measured result is. Model cards must not set `slug`
 5. **Exchange** — strict bounded records, exact finding hashes, compatible evidence, distinct reviewers, valid supersession and grafts; status and state are computed, not authored
 6. **Build** — the site must build cleanly with your change
+7. **Baseline history** — a registered baseline manifest, benchmark version or entry cannot be removed or changed in place. Add a new entry instead, and withdraw an entry with a reason
+8. **Tests** — `bun test` runs across the apps, packages and scripts
 
 A red check is information, not judgment. The message names the file and the field.
 
