@@ -79,6 +79,7 @@ async function journey(browser: Browser, profile: string): Promise<void> {
   await mario.click('#onboard');
   await mario.waitForURL(/fake_onboarding/);
   await mario.goto(`${BASE}/mario/setup`);
+  await mario.waitForFunction(() => document.querySelector('#account-status')?.textContent); // the button shows only once the status is known
   if (await mario.locator('#sandbox-complete').isVisible()) await mario.click('#sandbox-complete'); // already finished on the second profile
   await mario.waitForFunction(() => document.querySelector('#account-status')?.textContent?.includes('Customers can book you'));
   await mario.reload();
