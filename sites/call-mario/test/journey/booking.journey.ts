@@ -146,6 +146,7 @@ async function journey(browser: Browser, profile: string): Promise<void> {
   assert.equal((await api(mario, `/api/mario/jobs/${jobId}/decline`, 'POST')).status, 200);
   await page.reload();
   await page.getByRole('heading', { name: 'Mario could not take this job' }).waitFor();
+  assert.equal(await page.locator('#cancel').isVisible(), false, 'a declined job has nothing to cancel');
   await page.locator('#slots button').first().click();
   await page.locator('#checkout:not([hidden])').waitFor();
   await page.selectOption('#card', 'pm_fake_captureFails');
@@ -158,6 +159,7 @@ async function journey(browser: Browser, profile: string): Promise<void> {
   await page.reload();
   await page.getByRole('heading', { name: 'Payment needed' }).waitFor();
   await page.locator('#pay:not([hidden])').waitFor();
+  assert.equal(await page.locator('#reschedule').isVisible(), false, 'no reschedule while payment is needed');
   await page.screenshot({ path: join(OUT, '07-payment-needed.png'), fullPage: true });
   await page.click('#pay-now');
   await page.getByRole('heading', { name: 'Mario accepted' }).waitFor();
