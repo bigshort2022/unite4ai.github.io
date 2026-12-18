@@ -5,7 +5,7 @@ import { postDeletion, getMarioMedia, putCompletionPhoto, postMarioJobAction, po
 import { loadBrief } from '../src/lib/brief/service.ts';
 import { getMedia } from '../src/lib/capture/handlers.ts';
 import { cancelByCustomer, declineJob, loadJobRow, runDeadlines } from '../src/lib/booking/service.ts';
-import { COMPLETION_RETENTION_DAYS, INTAKE_RETENTION_DAYS, requestDeletion, runRetention } from '../src/lib/retention.ts';
+import { requestDeletion, runRetention } from '../src/lib/retention.ts';
 import { MARIO } from './booking-helpers.ts';
 import { bookedJob, CUSTOMER, jpegBytes, makeBriefContext, marioRequest, postJson, type BriefTestContext } from './brief-helpers.ts';
 import { cookieFor } from './helpers.ts';
@@ -44,7 +44,7 @@ test('intake media goes 30 days after completion, completion photos 120 days aft
     const completedAt = new Date((await ctx.db.query<{ completed_at: string }>('SELECT completed_at FROM jobs WHERE id = $1', [id])).rows[0]!.completed_at);
     assert.equal(completedAt.getTime(), ctx.clock.now().getTime(), 'completion is stamped by the app clock');
 
-    ctx.clock.advance(INTAKE_RETENTION_DAYS * DAY - 1000);
+    ctx.clock.advance(30 * DAY - 1000);
     assert.deepEqual(await runRetention(ctx), { intakeAtOnce: 0, intakeAfter30Days: 0, completionAfter120Days: 0, requested: 0 });
     assert.equal((await customerRead(ctx, id, wall.id)).status, 200);
 
@@ -56,7 +56,7 @@ test('intake media goes 30 days after completion, completion photos 120 days aft
     assert.equal(await ctx.storage.get(wall.path), null, 'the blob itself is gone');
     assert.equal((await marioRead(ctx, id, completionId)).status, 200, 'the completion photo stays');
 
-    ctx.clock.advance((COMPLETION_RETENTION_DAYS - INTAKE_RETENTION_DAYS) * DAY - 1000);
+    ctx.clock.advance((120 - 30) * DAY - 1000);
     assert.equal((await runRetention(ctx)).completionAfter120Days, 0);
     ctx.clock.advance(1000);
     assert.equal((await runRetention(ctx)).completionAfter120Days, 1);

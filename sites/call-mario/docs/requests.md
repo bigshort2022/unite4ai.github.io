@@ -32,6 +32,8 @@ Built directly by the crew (R08-R14 as one slice), as the builder answer on the 
 
 ## Piece 4: Mario's brief and alerts
 
+Built directly by the crew (R15-R22 as one slice), as the builder answer on the plan says. The customer's emailed-code sign-in is built beside Mario's; the sandbox cookie sign-in stays for tests. R17's reminders count from booking. R22 is `npm run journey:mario`. Not built: video frames for the summary, address anonymization after 24 months, Resend and Twilio runs against the providers' own test modes (the adapters are tested with recorded answers).
+
 | ID | Behaviour | Acceptance test |
 |---|---|---|
 | R15 | Sign-in by emailed one-time code for customers (replacing the sandbox cookie sign-in) and for Mario (allowlisted email), and Mario's job inbox | Wrong or expired code refused; non-allowlisted email refused for Mario; a customer sees only their own jobs; inbox lists only Mario's jobs |
