@@ -38,6 +38,12 @@ The sandbox runs the in-memory fake by default. To run against Stripe's test API
 
 Placeholders to set at go-live: the price list, the late fee and the platform share in `src/lib/booking/config.ts`. Mario's time zone defaults in migration `0003_booking.sql` and his weekly arrival windows, blocked dates and ZIPs are saved from `/mario/setup`.
 
+## Alerts, summaries and retention
+
+- Set `MARIO_PHONE` (E.164) for Mario's texts; without it his alerts go by email only. `ALERT_FROM_EMAIL` defaults to Resend's `onboarding@resend.dev`. Resend's test addresses are `delivered@resend.dev` and `bounced@resend.dev`; Twilio's test credentials need the sender `+15005550006`. Setting `RESEND_API_KEY` or the Twilio trio swaps the fake for the real adapter, so use test keys.
+- Setting `ANTHROPIC_API_KEY` makes the media summary call `claude-opus-5-5` (about 10 cents a job). Leave it unset to use the recorded fixture. Setting it is the consent to those calls.
+- `/api/schedules/alerts` (every 5 minutes) queues reminders, makes pending summaries and sends the outbox. `/api/schedules/retention` (daily) sweeps media.
+
 ## Review
 
 Every request gets a diff review and a gate run. Requests touching uploads, media access, payments or webhooks get a careful, independent review before merge.
@@ -51,7 +57,7 @@ Every request gets a diff review and a gate run. Requests touching uploads, medi
 
 ## Incident steps
 
-1. Alerts not arriving: check the outbox for rows with attempts at 4 and no `sent_at`; check provider status; the fallback channel should have sent. Fix the provider key if it expired, then let the schedule retry.
+1. Alerts not arriving: check the outbox for rows with `status = 'failed'` (five attempts) and read `last_error` (provider and status only); a message is undelivered when both rows of its `group_id` failed; check provider status; the fallback channel should have sent. Fix the provider key if it expired, then let the schedule retry.
 2. Webhook failures: Stripe retries; the daily reconcile catches the rest. Replaying an event must change nothing.
 3. Payout failed or dispute: the job is flagged for Mario; handle it in Stripe's dashboard.
 4. Suspected media exposure: rotate the Blob token, list recent reads, delete the affected job's media, and note the job IDs only.

@@ -1,22 +1,10 @@
-import { fitWithin } from '../lib/capture/reencode.ts';
 import { loadJob, renderStatus, type JobView } from './api.ts';
+import { reencode } from './reencode.ts';
 
 const root = document.querySelector<HTMLElement>('[data-job]')!;
 const jobId = root.dataset.job!;
 const status = document.querySelector<HTMLElement>('#status')!;
 const MAX_VIDEO_SECONDS = 30;
-
-/** Redraws the photo in a canvas and exports JPEG: that drops Exif, including GPS, and caps the long edge at 2048 px. */
-export async function reencode(file: Blob): Promise<Blob> {
-  const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  const { width, height } = fitWithin(bitmap.width, bitmap.height);
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, width, height);
-  bitmap.close();
-  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not encode the photo.'))), 'image/jpeg', 0.85));
-}
 
 async function upload(blob: Blob, label: string | null): Promise<void> {
   const tokenRes = await fetch(`/api/jobs/${jobId}/upload-token`, {

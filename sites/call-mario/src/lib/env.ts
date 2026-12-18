@@ -15,6 +15,8 @@ export const ENV_NAMES = [
   'MARIO_ALLOWLIST_EMAIL',
   'SESSION_SECRET',
   'CALL_MARIO_BASE_URL',
+  'ALERT_FROM_EMAIL',
+  'MARIO_PHONE',
 ] as const;
 
 export type EnvName = (typeof ENV_NAMES)[number];

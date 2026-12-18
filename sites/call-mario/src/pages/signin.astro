@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+export const prerender = false;
+---
+<Base title="Sign in · Call Mario">
+  <main>
+    <h1 id="title">Sign in</h1>
+    <form id="request" novalidate>
+      <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+      <button type="submit">Email me a code</button>
+    </form>
+    <form id="verify" novalidate hidden>
+      <p>We sent a six-digit code. It works once, for 10 minutes.</p>
+      <label>Code <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required /></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="signin-error" role="alert"></p>
+  </main>
+  <script>
+    import '../client/signin.ts';
+  </script>
+</Base>

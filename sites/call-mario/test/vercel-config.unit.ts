@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { scheduleStub } from '../src/lib/schedule.ts';
+import { scheduleAllowed } from '../src/lib/booking/http.ts';
 
-// Source: the accepted plan's vercel.json: folder-limited ignore command, security headers, CSP, stubbed schedules.
+// Source: the accepted plan's vercel.json: folder-limited ignore command, security headers, CSP, scheduled routes.
 const config = JSON.parse(readFileSync(join(import.meta.dirname, '../vercel.json'), 'utf8'));
 const headers = new Map<string, string>(config.headers[0].headers.map((h: { key: string; value: string }) => [h.key, h.value]));
 
@@ -27,15 +27,10 @@ test('each declared schedule has a route file', () => {
   assert.equal(config.crons.length, 4);
 });
 
-test('a schedule route refuses a caller without the cron secret and answers a stub with it', async () => {
-  process.env.CRON_SECRET = 'cron_fake';
-  try {
-    const route = scheduleStub('alerts');
-    const call = (auth?: string) => route({ request: new Request('http://x.test/', { headers: auth ? { authorization: auth } : {} }) } as never) as Response;
-    assert.equal(call().status, 401);
-    assert.equal(call('Bearer wrong').status, 401);
-    assert.equal(call('Bearer cron_fake').status, 501);
-  } finally {
-    delete process.env.CRON_SECRET;
-  }
+test('a schedule route is open only to a caller with the cron secret, and never when the secret is unset', () => {
+  const call = (auth: string | undefined, secret: string | undefined) => scheduleAllowed(new Request('http://x.test/', { headers: auth ? { authorization: auth } : {} }), secret);
+  assert.equal(call(undefined, 'cron_fake'), false);
+  assert.equal(call('Bearer wrong', 'cron_fake'), false);
+  assert.equal(call('Bearer cron_fake', 'cron_fake'), true);
+  assert.equal(call('Bearer undefined', undefined), false);
 });

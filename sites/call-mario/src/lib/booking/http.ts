@@ -9,7 +9,7 @@ import { handleStripeWebhook, reconcile } from './webhooks.ts';
 
 const NO_STORE = { 'Cache-Control': 'private, no-store' } as const;
 
-function send(body: unknown, status = 200): Response {
+export function send(body: unknown, status = 200): Response {
   return Response.json(body, { status, headers: NO_STORE });
 }
 
@@ -22,14 +22,14 @@ function answer(result: { ok: true } | Failure, okStatus = 200): Response {
   return send(rest, status);
 }
 
-const bodyOf = async (request: Request): Promise<Record<string, unknown>> => {
+export const bodyOf = async (request: Request): Promise<Record<string, unknown>> => {
   const body = await request.json().catch(() => ({}));
   return body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
 };
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 
 /** Anonymous is 401; someone else's job answers 404 so job ids reveal nothing. */
-async function ownedJob(ctx: BookingContext, request: Request, jobId: string): Promise<{ job: JobRow } | { response: Response }> {
+export async function ownedJob(ctx: BookingContext, request: Request, jobId: string): Promise<{ job: JobRow } | { response: Response }> {
   const email = customerOf(ctx, request);
   if (!email) return { response: send({ error: 'Sign in first.' }, 401) };
   const job = await loadJobRow(ctx, jobId);
@@ -38,7 +38,7 @@ async function ownedJob(ctx: BookingContext, request: Request, jobId: string): P
 }
 
 /** Sandbox stand-in for Mario's allowlisted sign-in (R15): the signed session email must equal MARIO_ALLOWLIST_EMAIL. */
-function marioEmailOf(ctx: BookingContext, request: Request): { email: string } | { response: Response } {
+export function marioEmailOf(ctx: BookingContext, request: Request): { email: string } | { response: Response } {
   const email = customerOf(ctx, request);
   if (!email) return { response: send({ error: 'Sign in first.' }, 401) };
   if (!ctx.marioEmail || email !== ctx.marioEmail.toLowerCase()) return { response: send({ error: 'Not found.' }, 404) };
