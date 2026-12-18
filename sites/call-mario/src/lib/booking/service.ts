@@ -50,16 +50,18 @@ export async function openMario(ctx: BookingContext): Promise<MarioRow | undefin
   return rows[0];
 }
 
-/** Queues the alert rows for both channels; the sender is a later slice. Rows carry no address, phone or photo. */
+/** Queues the alert rows for both channels; the outbox sender (alerts/outbox.ts) delivers them. Rows carry no address, phone or photo. The two rows of one message share a group id so each can see the other's outcome. */
 export async function notify(ctx: BookingContext, jobId: string, audience: 'customer' | 'mario', kind: string): Promise<void> {
+  const groupId = `grp_${randomUUID()}`;
   for (const channel of ['sms', 'email'] as const) {
-    await ctx.db.query('INSERT INTO outbox (id, job_id, channel, kind, audience, next_attempt_at) VALUES ($1, $2, $3, $4, $5, $6)', [
+    await ctx.db.query('INSERT INTO outbox (id, job_id, channel, kind, audience, next_attempt_at, group_id, created_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $6)', [
       `out_${randomUUID()}`,
       jobId,
       channel,
       kind,
       audience,
       iso(ctx.clock.now()),
+      groupId,
     ]);
   }
 }
@@ -419,7 +421,7 @@ export async function completeJob(ctx: BookingContext, jobId: string): Promise<R
   const account = rows[0];
   if (!account?.stripe_account_id || !account.payouts_enabled) return fail(409, 'Mario cannot receive payouts yet.');
   const paidOutCents = pay.amount_cents - Math.floor((pay.amount_cents * PRICE_LIST.platformFeeBps) / 10_000);
-  if (!(await claim(ctx, jobId, ['accepted'], 'completed', ', completed_at = now()'))) return fail(409, 'Only an accepted job can be completed.');
+  if (!(await claim(ctx, jobId, ['accepted'], 'completed', `, completed_at = '${iso(ctx.clock.now())}'`))) return fail(409, 'Only an accepted job can be completed.');
   try {
     await ctx.payments.transferToMario(pay.stripe_payment_intent_id, account.stripe_account_id, paidOutCents);
   } catch (error) {

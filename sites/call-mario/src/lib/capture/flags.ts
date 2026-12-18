@@ -1,3 +1,4 @@
+import { normalizeMaterial } from '../brief/rules.ts';
 import type { Checklist, WallMaterial } from './checklist.ts';
 
 /** Items Mario must tick before accepting. Spec: docs/spec.md, "Flags Mario must tick before accepting". */
@@ -43,17 +44,6 @@ const FLAG_TEXT: Record<FlagId, string> = {
   fireplace: 'Above a fireplace: heat, gas and masonry.',
   'vesa-mismatch': 'The VESA read from the label differs from the one entered.',
 };
-
-function normalizeMaterial(text: string): WallMaterial | null {
-  const t = text.toLowerCase();
-  if (/plaster/.test(t)) return 'plaster';
-  if (/brick|masonry/.test(t)) return 'brick';
-  if (/concrete/.test(t)) return 'concrete';
-  if (/tile/.test(t)) return 'tile';
-  if (/drywall|gypsum|sheetrock/.test(t)) return 'drywall';
-  if (/metal/.test(t)) return 'metal-stud';
-  return null;
-}
 
 /** Customer answers win; a model guess that disagrees only adds a flag. */
 export function computeFlags(list: Checklist, input: { wallGuess?: ModelWallGuess; labelVesa?: { width: number; height: number } } = {}): Flag[] {

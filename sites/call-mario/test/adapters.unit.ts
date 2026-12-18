@@ -29,7 +29,7 @@ test('storage lists only objects under the prefix', async () => {
 test('migrations apply once and enforce no overlapping slots per Mario', async () => {
   const db = await createPgliteDatabase();
   try {
-    assert.deepEqual(await migrate(db), ['0001_init.sql', '0002_capture.sql', '0003_booking.sql']);
+    assert.deepEqual(await migrate(db), ['0001_init.sql', '0002_capture.sql', '0003_booking.sql', '0004_brief.sql']);
     assert.deepEqual(await migrate(db), []);
     await db.query("INSERT INTO mario_accounts (id, email) VALUES ('m1', 'mario@example.test')");
     await db.query("INSERT INTO slots (id, mario_id, starts_at, ends_at) VALUES ('s1', 'm1', '2026-01-10T18:00Z', '2026-01-10T20:00Z')");
