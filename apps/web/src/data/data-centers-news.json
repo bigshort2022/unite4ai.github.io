@@ -1,8 +1,13 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "items": [
+        {
+          "title": "Data Center Power Planning: 5 Trends for 2027",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/data-center-power-planning-5-trends-for-2027",
+          "date": "2026-12-18T10:00:00.000Z"
+        },
         {
           "title": "Planned EU Data Centers Could Add Belgium-Sized Emissions",
           "url": "https://www.datacenterknowledge.com/sustainability/planned-eu-data-centers-could-add-belgium-sized-emissions",
@@ -37,61 +42,56 @@
           "title": "Why 2026 Became a Turning Point for Data Center Public Opinion",
           "url": "https://www.datacenterknowledge.com/data-center-construction/why-2026-became-a-turning-point-for-data-center-public-opinion",
           "date": "2026-12-14T10:00:00.000Z"
-        },
-        {
-          "title": "The 800 VDC Shift Runs Through Every Connection Point",
-          "url": "https://www.datacenterknowledge.com/energy-power-supply/the-800-vdc-shift-runs-through-every-connection-point",
-          "date": "2026-12-11T18:52:15.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "items": [
         {
-          "title": "AT&T progresses Open RAN push, with 70% of network traffic running on \"open-capable\" platforms",
-          "url": "https://www.datacenterdynamics.com/en/news/att-progresses-open-ran-push-with-70-of-network-traffic-running-on-open-capable-platforms/",
-          "date": "2026-12-17T12:56:43.000Z"
+          "title": "Khazna closes $1.3bn financing for UAE data center build out",
+          "url": "https://www.datacenterdynamics.com/en/news/khazna-closes-13bn-financing-for-uae-data-center-build-out/",
+          "date": "2026-12-18T13:58:46.000Z"
         },
         {
-          "title": "Microsoft data centers in New Jersey and France face lawsuits",
-          "url": "https://www.datacenterdynamics.com/en/news/microsoft-data-centers-in-new-jersey-and-france-face-lawsuits/",
-          "date": "2026-12-17T12:40:36.000Z"
+          "title": "North Carolina Bitcoin mine set to be converted into AI site",
+          "url": "https://www.datacenterdynamics.com/en/news/north-carolina-bitcoin-mine-set-to-be-converted-into-ai-site/",
+          "date": "2026-12-18T13:56:18.000Z"
         },
         {
-          "title": "Quantum firm Orca Computing raises £32m in Series B round, appoints new CTO",
-          "url": "https://www.datacenterdynamics.com/en/news/quantum-firm-orca-computing-raises-32m-in-series-b-round-appoints-new-cto/",
-          "date": "2026-12-17T12:37:09.000Z"
+          "title": "Pasqal signs MoU with Humain to bring quantum computing to the cloud",
+          "url": "https://www.datacenterdynamics.com/en/news/pasqal-signs-mou-with-humain-to-bring-quantum-computing-to-the-cloud/",
+          "date": "2026-12-18T13:11:27.000Z"
         },
         {
-          "title": "Samsung to support KDDI's AI-RAN adoption across Japan",
-          "url": "https://www.datacenterdynamics.com/en/news/samsung-to-support-kddis-ai-ran-adoption-across-japan/",
-          "date": "2026-12-17T12:26:00.000Z"
+          "title": "Meta denies reports it is behind data center target, claims to have achieved annual 2026 goal",
+          "url": "https://www.datacenterdynamics.com/en/news/meta-denies-reports-it-is-behind-data-center-target-claims-to-have-achieved-annual-2026-goal/",
+          "date": "2026-12-18T12:55:30.000Z"
         },
         {
-          "title": "Grid management firm Camus Energy expands partnership with Pennsylvania utility PPL",
-          "url": "https://www.datacenterdynamics.com/en/news/grid-management-firm-camus-energy-expands-partnership-with-pennsylvania-utility-ppl/",
-          "date": "2026-12-17T12:20:30.000Z"
+          "title": "Cologix gains approval for data center outside Minneapolis, Minnesota",
+          "url": "https://www.datacenterdynamics.com/en/news/cologix-gains-approval-for-data-center-outside-minneapolis-minnesota/",
+          "date": "2026-12-18T12:44:15.000Z"
         },
         {
-          "title": "AI clouds Roman AI and Featherless launch",
-          "url": "https://www.datacenterdynamics.com/en/news/ai-clouds-roman-ai-and-featherless-launch/",
-          "date": "2026-12-17T12:08:56.000Z"
+          "title": "Frontier signs $84m carbon removal deal with surficial mineralization firm Arca in Canada",
+          "url": "https://www.datacenterdynamics.com/en/news/frontier-signs-84m-carbon-removal-deal-with-surficial-mineralization-firm-arca-in-canada/",
+          "date": "2026-12-18T12:37:44.000Z"
         },
         {
-          "title": "Bridge DC signs MoU with Itochu to develop data centers in Japan",
-          "url": "https://www.datacenterdynamics.com/en/news/bridge-dc-signs-mou-with-itochu-to-develop-data-centers-in-japan/",
-          "date": "2026-12-17T11:55:43.000Z"
+          "title": "Anax Power and GRC partner to deploy modular data centers powered by gas pipeline pressure",
+          "url": "https://www.datacenterdynamics.com/en/news/anax-power-and-grc-partner-to-deploy-modular-data-centers-powered-by-gas-pipeline-pressure/",
+          "date": "2026-12-18T12:27:27.000Z"
         },
         {
-          "title": "Colt DCS data center in London reaches ready for service",
-          "url": "https://www.datacenterdynamics.com/en/news/colt-dcs-data-center-in-london-reaches-ready-for-service/",
-          "date": "2026-12-17T11:48:16.000Z"
+          "title": "Nautilus sells floating barge data center in California",
+          "url": "https://www.datacenterdynamics.com/en/news/nautilus-sells-floating-barge-data-center-in-california/",
+          "date": "2026-12-18T12:18:32.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
