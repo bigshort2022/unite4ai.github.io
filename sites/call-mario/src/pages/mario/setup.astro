@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+export const prerender = false;
+---
+<Base title="Mario setup · Call Mario">
+  <main>
+    <h1>Mario setup</h1>
+    <p>Sandbox page. Sign in with the allowlisted Mario email on the home page first.</p>
+    <section>
+      <h2>Payouts</h2>
+      <p id="account-status" aria-live="polite"></p>
+      <button type="button" id="onboard">Set up payouts with Stripe</button>
+      <button type="button" id="sandbox-complete" hidden>Sandbox: finish onboarding</button>
+      <p>Stripe hosts the identity and bank pages. Booking stays hidden from customers until payouts are enabled.</p>
+    </section>
+    <section>
+      <h2>Weekly arrival windows</h2>
+      <form id="availability" novalidate>
+        <fieldset id="days"></fieldset>
+        <label>Blocked dates (one per line, YYYY-MM-DD) <textarea name="blocked" rows="3"></textarea></label>
+        <label>Service ZIP codes (comma separated) <input name="zips" inputmode="numeric" /></label>
+        <button type="submit">Save availability</button>
+        <p id="availability-note" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script>
+    import '../../client/mario-setup.ts';
+  </script>
+</Base>

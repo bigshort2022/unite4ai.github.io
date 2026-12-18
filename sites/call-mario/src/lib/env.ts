@@ -5,6 +5,7 @@ export const ENV_NAMES = [
   'BLOB_READ_WRITE_TOKEN',
   'STRIPE_SECRET_KEY',
   'STRIPE_WEBHOOK_SECRET',
+  'STRIPE_CONNECT_WEBHOOK_SECRET',
   'RESEND_API_KEY',
   'TWILIO_ACCOUNT_SID',
   'TWILIO_AUTH_TOKEN',
@@ -13,6 +14,7 @@ export const ENV_NAMES = [
   'CRON_SECRET',
   'MARIO_ALLOWLIST_EMAIL',
   'SESSION_SECRET',
+  'CALL_MARIO_BASE_URL',
 ] as const;
 
 export type EnvName = (typeof ENV_NAMES)[number];

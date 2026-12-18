@@ -26,10 +26,10 @@ test('storage lists only objects under the prefix', async () => {
   assert.deepEqual(await storage.list('jobs/j1/'), ['jobs/j1/a.jpg']);
 });
 
-test('migrations apply once and enforce one booking per Mario and start time', async () => {
+test('migrations apply once and enforce no overlapping slots per Mario', async () => {
   const db = await createPgliteDatabase();
   try {
-    assert.deepEqual(await migrate(db), ['0001_init.sql', '0002_capture.sql']);
+    assert.deepEqual(await migrate(db), ['0001_init.sql', '0002_capture.sql', '0003_booking.sql']);
     assert.deepEqual(await migrate(db), []);
     await db.query("INSERT INTO mario_accounts (id, email) VALUES ('m1', 'mario@example.test')");
     await db.query("INSERT INTO slots (id, mario_id, starts_at, ends_at) VALUES ('s1', 'm1', '2026-01-10T18:00Z', '2026-01-10T20:00Z')");
@@ -58,11 +58,15 @@ test('hold, capture and transfer move a payment through its states; skipping cap
   assert.equal(payments.intents.get(held.paymentIntentId)?.state, 'paid_out');
 });
 
-test('webhook signatures: a signed body verifies, a tampered body is refused', () => {
+test('webhook signatures: a signed body verifies; a tampered body, a wrong secret and a stale timestamp are refused', () => {
   const payments = new FakePayments();
-  const body = JSON.stringify({ id: 'evt_1', type: 'payment_intent.succeeded', data: {} });
-  assert.equal(payments.verifyWebhook(body, signFakeWebhook(body)).id, 'evt_1');
-  assert.throws(() => payments.verifyWebhook(`${body} `, signFakeWebhook(body)), /signature/);
+  const body = JSON.stringify({ id: 'evt_1', type: 'payment_intent.succeeded', data: { object: {} } });
+  const now = 1_767_632_400;
+  assert.equal(payments.verifyWebhook(body, signFakeWebhook(body, now), now).id, 'evt_1');
+  assert.throws(() => payments.verifyWebhook(`${body} `, signFakeWebhook(body, now), now), /signature/);
+  assert.throws(() => payments.verifyWebhook(body, signFakeWebhook(body, now, 'whsec_other'), now), /signature/);
+  assert.throws(() => payments.verifyWebhook(body, signFakeWebhook(body, now), now + 301), /tolerance/);
+  assert.throws(() => payments.verifyWebhook(body, 'v1=deadbeef', now), /signature/);
 });
 
 test('a channel fails on demand, then recovers', async () => {
@@ -95,4 +99,12 @@ test('createAdapters wires fakes with a migrated database in the sandbox, and re
     await adapters.database.close();
   }
   await assert.rejects(createAdapters(parseEnv({ VERCEL_ENV: 'production', CALL_MARIO_LIVE: '1' })), /not built yet/);
+});
+
+test('the fake honours idempotency keys like Stripe: same key and parameters give the same intent, other parameters throw', async () => {
+  const payments = new FakePayments();
+  const first = await payments.hold({ jobId: 'j1', amountCents: 9900, paymentMethod: TEST_CARDS.success, idempotencyKey: 'k1' });
+  const again = await payments.hold({ jobId: 'j1', amountCents: 9900, paymentMethod: TEST_CARDS.success, idempotencyKey: 'k1' });
+  assert.deepEqual(again, first);
+  await assert.rejects(payments.hold({ jobId: 'j1', amountCents: 9900, paymentMethod: TEST_CARDS.declined, idempotencyKey: 'k1' }), /idempotent/);
 });

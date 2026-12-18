@@ -36,4 +36,8 @@ Secrets live in Vercel environment variables; previews and local runs get test k
 
 ## Webhooks
 
-Stripe webhooks are verified against the signing secret over the raw body, processed once per event ID (`webhook_events`), and reconciled daily.
+Stripe webhooks are verified over the raw body against the platform endpoint's signing secret or the Connect endpoint's (`STRIPE_WEBHOOK_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET`) (Stripe's `t=,v1=` scheme, constant-time compare, five-minute tolerance), processed once per event ID (`webhook_events`; a row without `processed_at` is retried), and reconciled daily at `/api/schedules/reconcile`. Every handler is a guarded state change, so a concurrent duplicate cannot apply twice.
+
+## Payments
+
+Test mode only until go-live: `StripePayments` refuses any key that is not `sk_test_` or `rk_test_` unless live mode is on, and `loadEnv` refuses live keys outside production. Cards are held with manual capture, charged when Mario accepts, and paid out by a transfer tied to the charge when the job is completed. The app stores only Stripe object IDs, the connected account ID and three capability flags; there is no card, bank or identity column in any table. Mario's Connect account is Stripe Express with hosted onboarding.
