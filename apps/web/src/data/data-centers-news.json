@@ -1,7 +1,7 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-20",
+      "asOf": "2026-12-21",
       "items": [
         {
           "title": "Data Center Power Planning: 5 Trends for 2027",
@@ -46,8 +46,38 @@
       ]
     },
     "dcd": {
-      "asOf": "2026-12-20",
+      "asOf": "2026-12-21",
       "items": [
+        {
+          "title": "Telecom Italia secures €500m financing from EIB to boost 5G, cloud, and data center infrastructure in Italy",
+          "url": "https://www.datacenterdynamics.com/en/news/telecom-italia-secures-500m-financing-from-eib-to-boost-5g-cloud-and-data-center-infrastructure-in-italy/",
+          "date": "2026-12-21T13:11:25.000Z"
+        },
+        {
+          "title": "Aggreko launches UPS rental fleet for North American data center customers",
+          "url": "https://www.datacenterdynamics.com/en/news/aggreko-launches-ups-rental-fleet-for-north-american-data-center-customers/",
+          "date": "2026-12-21T12:35:27.000Z"
+        },
+        {
+          "title": "Nscale's paused Monarch Compute Campus suffered partial building collapse - report",
+          "url": "https://www.datacenterdynamics.com/en/news/nscales-paused-monarch-compute-campus-suffered-partial-building-collapse-report/",
+          "date": "2026-12-21T11:38:33.000Z"
+        },
+        {
+          "title": "Predictive intelligence company Epochal taps Crusoe Cloud for compute capacity",
+          "url": "https://www.datacenterdynamics.com/en/news/predictive-intelligence-company-epochal-taps-crusoe-cloud-for-compute-capacity/",
+          "date": "2026-12-21T10:46:29.000Z"
+        },
+        {
+          "title": "Granite deploys containerized data center in Copenhagen, Denmark",
+          "url": "https://www.datacenterdynamics.com/en/news/granite-deploys-containerized-data-center-in-copenhagen-denmark/",
+          "date": "2026-12-21T09:37:25.000Z"
+        },
+        {
+          "title": "Lithuania to build €130 million AI supercomputer",
+          "url": "https://www.datacenterdynamics.com/en/news/lithuania-to-build-130-million-ai-supercomputer/",
+          "date": "2026-12-21T09:36:21.000Z"
+        },
         {
           "title": "Four Nokia execs to depart amid disagreements with CEO - report",
           "url": "https://www.datacenterdynamics.com/en/news/four-nokia-execs-to-depart-amid-disagreements-with-ceo-report/",
@@ -57,41 +87,11 @@
           "title": "Indonesia's MettaDC partners with local real estate firm for two data center projects",
           "url": "https://www.datacenterdynamics.com/en/news/indonesias-mettadc-partners-with-local-real-estate-firm-for-two-data-center-projects/",
           "date": "2026-12-18T16:29:24.000Z"
-        },
-        {
-          "title": "Gov't data centers launch in India and South Korea",
-          "url": "https://www.datacenterdynamics.com/en/news/govt-data-centers-launch-in-india-and-south-korea/",
-          "date": "2026-12-18T16:27:36.000Z"
-        },
-        {
-          "title": "Digital boiler startup Superheat launches GPU-powered water heating system",
-          "url": "https://www.datacenterdynamics.com/en/news/digital-boiler-startup-superheat-launches-gpu-powered-water-heating-system/",
-          "date": "2026-12-18T16:24:50.000Z"
-        },
-        {
-          "title": "Iren launches cloud service in Canada",
-          "url": "https://www.datacenterdynamics.com/en/news/iren-launches-cloud-service-in-canada/",
-          "date": "2026-12-18T16:19:39.000Z"
-        },
-        {
-          "title": "Nvidia begins to lay out terms for 'regional cloud providers'",
-          "url": "https://www.datacenterdynamics.com/en/news/nvidia-begins-to-lay-out-terms-for-regional-cloud-providers/",
-          "date": "2026-12-18T16:11:37.000Z"
-        },
-        {
-          "title": "DCD podcast out now: Rich Miller, the OG data center journalist",
-          "url": "https://www.datacenterdynamics.com/en/news/dcd-podcast-out-now-rich-miller-the-og-data-center-journalist/",
-          "date": "2026-12-18T16:10:12.000Z"
-        },
-        {
-          "title": "Zain, Ooredoo expand regional tower JV in Middle East",
-          "url": "https://www.datacenterdynamics.com/en/news/zain-ooredoo-expand-regional-tower-jv-in-middle-east/",
-          "date": "2026-12-18T16:05:20.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-20",
+      "asOf": "2026-12-21",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
