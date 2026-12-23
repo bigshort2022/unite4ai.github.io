@@ -1,8 +1,13 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "items": [
+        {
+          "title": "Why Data Center Curtailment Must Be Built into SLAs",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/why-data-center-curtailment-must-be-built-into-slas",
+          "date": "2026-12-22T23:26:45.000Z"
+        },
         {
           "title": "5 Data Center Networking Trends to Watch in 2027",
           "url": "https://www.datacenterknowledge.com/networking/5-data-center-networking-trends-to-watch-in-2027",
@@ -37,61 +42,56 @@
           "title": "Europe’s Six-Year Grid Wait Pushes Data Centers Toward On-Site Power",
           "url": "https://www.datacenterknowledge.com/energy-power-supply/europe-s-six-year-grid-wait-pushes-data-centers-toward-on-site-power",
           "date": "2026-12-16T10:00:00.000Z"
-        },
-        {
-          "title": "The One System Your Data Center Didn’t Make Redundant",
-          "url": "https://www.datacenterknowledge.com/colocation/the-one-system-your-data-center-didn-t-make-redundant",
-          "date": "2026-12-15T17:00:00.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "items": [
         {
-          "title": "Astrolight tests 2,000km satellite link at sea, suggests small optical terminals are the future",
-          "url": "https://www.datacenterdynamics.com/en/news/astrolight-tests-2000km-satellite-link-at-sea-suggests-small-optical-terminals-are-the-future/",
-          "date": "2026-12-22T12:39:52.000Z"
+          "title": "Nvidia mulls development of data center in Albania, country’s prime minister says",
+          "url": "https://www.datacenterdynamics.com/en/news/nvidia-mulls-development-of-data-center-in-albania-countrys-prime-minister-says/",
+          "date": "2026-12-23T12:07:43.000Z"
         },
         {
-          "title": "Trane Technologies to pay $6.75bn for cooling vendor BAC",
-          "url": "https://www.datacenterdynamics.com/en/news/trane-technologies-to-pay-675bn-for-cooling-vendor-bac/",
-          "date": "2026-12-22T12:21:00.000Z"
+          "title": "Nebius signs $778m GPU deal with State of Israel",
+          "url": "https://www.datacenterdynamics.com/en/news/nebius-signs-778m-gpu-deal-with-state-of-israel/",
+          "date": "2026-12-22T17:38:45.000Z"
         },
         {
-          "title": "Rocket firm Blue Origin closes $10bn+ funding round",
-          "url": "https://www.datacenterdynamics.com/en/news/rocket-firm-blue-origin-closes-10bn-funding-round/",
-          "date": "2026-12-22T11:06:39.000Z"
+          "title": "Macquarie to transfer control of Hull fiber company KCOM to lenders - report",
+          "url": "https://www.datacenterdynamics.com/en/news/macquarie-to-transfer-control-of-hull-fiber-company-kcom-to-lenders-report/",
+          "date": "2026-12-22T17:29:17.000Z"
         },
         {
-          "title": "Sparkle inks contract for new subsea cable linking Italy and Israel",
-          "url": "https://www.datacenterdynamics.com/en/news/sparkle-inks-contract-for-new-subsea-cable-linking-italy-and-israel/",
-          "date": "2026-12-22T11:04:18.000Z"
+          "title": "SpaceX calls for cancellation of BEAD amid claims from some US senators that program has favored its Starlink service",
+          "url": "https://www.datacenterdynamics.com/en/news/spacex-wants-bead-scrapped/",
+          "date": "2026-12-22T17:28:00.000Z"
         },
         {
-          "title": "AT&T, Verizon, and T-Mobile US tap AST SpaceMobile as first satellite JV partner",
-          "url": "https://www.datacenterdynamics.com/en/news/att-verizon-and-t-mobile-us-tap-ast-spacemobile-as-first-satellite-jv-partner/",
-          "date": "2026-12-22T11:01:23.000Z"
+          "title": "XGS starts test drilling for Meta-linked enhanced geothermal project in New Mexico",
+          "url": "https://www.datacenterdynamics.com/en/news/xgs-starts-test-drilling-for-meta-linked-enhanced-geothermal-project-in-new-mexico/",
+          "date": "2026-12-22T17:13:58.000Z"
         },
         {
-          "title": "DCD Magazine issue 63 out now: The Virginia demand dilemma",
-          "url": "https://www.datacenterdynamics.com/en/news/dcd-magazine-issue-63-out-now-the-virginia-demand-dilemma/",
-          "date": "2026-12-21T17:07:41.000Z"
+          "title": "UK government could pause post-2030 grid connection offers, threatening data center development - report",
+          "url": "https://www.datacenterdynamics.com/en/news/uk-government-could-pause-post-2030-grid-connection-offers-threatening-data-center-development-report/",
+          "date": "2026-12-22T17:10:32.000Z"
         },
         {
-          "title": "French trio sign binding agreement to snap up SFR",
-          "url": "https://www.datacenterdynamics.com/en/news/french-trio-sign-binding-agreement-to-snap-up-sfr/",
-          "date": "2026-12-21T16:07:25.000Z"
+          "title": "DataOne hit with $2m fine for operating gas generators at Vineland, New Jersey, data center without a permit",
+          "url": "https://www.datacenterdynamics.com/en/news/dataone-hit-with-2m-fine-for-operating-gas-generators-at-vineland-new-jersey-data-center-without-a-permit/",
+          "date": "2026-12-22T16:28:24.000Z"
         },
         {
-          "title": "Hawk Ridge urges Array Digital Infrastructure to explore sale of remaining assets",
-          "url": "https://www.datacenterdynamics.com/en/news/hawk-ridge-urges-array-digital-infrastructure-to-explore-sale-of-remaining-assets/",
-          "date": "2026-12-21T16:01:59.000Z"
+          "title": "Nokia and Finnish Border Guard to boost counter-drone capabilities",
+          "url": "https://www.datacenterdynamics.com/en/news/nokia-and-finnish-border-guard-to-boost-counter-drone-capabilities/",
+          "date": "2026-12-22T15:44:34.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
