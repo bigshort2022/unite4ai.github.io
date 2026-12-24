@@ -19,8 +19,8 @@ correspondence, buyer names, legal advice and draft applications out of it. Comm
 conclusions the owner approves for publication.
 
 **Progress (2026-12-23):** public-source research for tasks 1 and 2 has started. No supplier
-has qualified yet and nobody has been contacted. Findings are kept outside this repository
-until the owner approves publishing them.
+has qualified and nobody has been contacted; the owner has decided not to contact suppliers or
+buyers for now. Findings: [research report](../2026-12-23-gpu-resale-supply-and-demand-report.md).
 
 ## Order of work
 

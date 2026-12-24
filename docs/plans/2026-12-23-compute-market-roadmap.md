@@ -20,7 +20,7 @@ at the first gate that shows it cannot work.
 | Offline simulator (`scripts/benchmarks/market-sim*`) | Built, 28 tests passed on 2026-12-16. **Local only: not committed or on GitHub** |
 | Full repository gate | Not green on Kali: validate, typecheck and build pass; `bun test` did not finish in 120 s |
 | Drill across the physical devices | Not run |
-| Suppliers and buyers | Research of public sources started 2026-12-23; nobody contacted, no supplier qualified |
+| Suppliers and buyers | [Research report](../2026-12-23-gpu-resale-supply-and-demand-report.md) from public sources; no supplier qualified, nobody contacted |
 | Legal, seed capital | Not started |
 
 ## Plans, in order
