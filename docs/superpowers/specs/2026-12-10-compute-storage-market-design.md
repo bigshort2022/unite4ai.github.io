@@ -1,7 +1,9 @@
 # Compute and Storage Market Design
 
-Draft for the owner's review, 2026-12-10. Records decisions the owner made in conversation
-on 2026-12-10. For Unite4AI's own market only, it supersedes:
+Draft revised 2026-12-16 after the [four-device investigation](../../plans/2026-12-15-compute-storage-market-investigation.md).
+The investigation's line references describe the 2026-12-10 draft with the fund revision.
+Only a private, zero-money simulation is authorized by this revision. The commercial
+design below is conditional, not a deployed service. For Unite4AI's own market only, it supersedes:
 
 - the **external handoff** scope decision in `2026-11-19-global-exchange-pages-design.md`
   ("Unite4AI does not custody funds, execute payments, dispatch jobs, maintain a live order
@@ -25,8 +27,9 @@ its public feeds.
 2. Start with a **quoted resale offer** for GPU-hours and storage.
 3. Build for **agents on Solana and Base**, including Coinbase agent tooling.
 4. It is a **crypto exchange with a Hyperliquid-style back end**.
-5. The dealer works **back-to-back**: as riskless principal, it buys upstream only after
-   the buyer has paid. It holds no warehoused capacity.
+5. The dealer works **back-to-back**. It reserves its own spending capacity before
+   accepting payment and buys upstream only after finality. This is not riskless: a
+   refund can leave the dealer with unrecoverable supplier costs.
 6. **Privacy first.**
 7. The consensus chain is **chosen by available grant programs**. The section
    [Chain selection by grants](#chain-selection-by-grants) defines the method and applies
@@ -38,10 +41,10 @@ its public feeds.
 
 ## Objective
 
-First answer for a buyer, human or agent: **what does one hour of a named GPU grade, or one
-GB-month of a named storage grade, cost right now as a firm price? It should be payable in
-USDC on Solana or Base, delivered with no account, and refunded automatically if not
-delivered.**
+First answer for a buyer: **can we deliver a named GPU-hour or storage month below
+your maximum total, with a positive contribution after costs?** An estimate is not
+payable. A reserved purchase fixes the price, supplier and policy; the seller owes
+delivery or a refund. No automatic substitution.
 
 Later answer, once the venue opens: the same question across many sellers, on one book.
 
@@ -56,7 +59,7 @@ design keeps that property from the first day and adds consensus later.
 |---|---|---|
 | One consistent order of all actions | One sequencer orders signed inputs into blocks | Phase 3: replicated BFT validator set |
 | Book and balances live in the core state, not in a side database | Quotes, orders, fulfilment state and the ledger exist only in the engine state. Databases are rebuildable projections | Same |
-| Signed actions; "API wallets" may sign for an account but not withdraw ([nonces and API wallets](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/nonces-and-api-wallets)) | Payment signs the purchase (x402) | Phase 2: agent wallets with scopes, caps and expiry, never withdrawal |
+| Signed actions | Payer signs the purchase terms separately from x402 payment authorization | Phase 2: scoped, capped and expiring agent wallets, never withdrawal |
 | Per-signer nonce set: the 100 highest are kept, each within (T − 2 days, T + 1 day) | Adopted for every signed action | Same |
 | Integer tick and lot sizes | Integer USDC atomic units and integer quantities | Same |
 | Validator-signed withdrawals from a bridge ([USDC and legacy bridge](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/usdc)) | No deposits. Refunds go from a treasury under policy | Phase 2: vaults on Solana and Base, M-of-N signers, a dispute window and a pause guardian. Phase 3: validators sign |
@@ -70,15 +73,16 @@ time.
 ## Roles and conflicts of interest
 
 - **Dealer (phase 1).** The operating entity chosen in the legal gate sells to buyers as
-  principal. It is the seller of record, sets the price and earns the spread. It buys the
-  matching capacity from an upstream provider only after payment settles.
+  principal. It is the seller of record and earns the realized spread on delivered
+  service. It buys the matching capacity only after payment finality.
 - **Venue (phase 2).** Third-party sellers post offers in the same standard grades. The
   dealer becomes one participant on the book.
 
 The dealer must not use the venue against its participants. These rules are enforced in
 code and stated on the market's pages:
 
-1. Dealer quotes, orders and fills carry a `dealer` flag in every public feed and receipt.
+1. Every quote and private receipt discloses dealer participation. Public reports
+   separate dealer activity from third-party totals subject to cohort suppression.
 2. The dealer's account has no permission any other account lacks. It gets the same API,
    the same data and the same fees, and it never sees another participant's open orders
    beyond public market data. Venue operator keys and dealer keys are held by different
@@ -91,17 +95,19 @@ code and stated on the market's pages:
 
 ## Products (phase 1)
 
-Every product is a **grade**: one versioned, public set of fields that each upstream offer
-is translated into. A quote names exactly one grade and one upstream provider.
+Separate the **grade** (versioned technical requirements) from an **offer** (grade,
+named provider, exact region, data policy digest, duration, price and expiry).
+Changing provider or policy always requires a fresh buyer decision.
 
 ### GPU-hours
 
 - **Grade fields:** GPU model, memory per GPU, GPUs per instance, interconnect, vCPU, RAM,
-  local disk, region class (continent), upstream provider and its data-handling policy.
+  local disk and region class (continent).
   Only non-interruptible upstream capacity is eligible. Example grade ID:
   `gpu/h100-sxm-80gb/x1/eu`.
-- **Quantity:** one instance of the grade × whole hours, from 1 to 168. It starts as soon as
-  the instance is provisioned, with a 15-minute provisioning deadline.
+- **Quantity:** one instance × 1–168 whole hours. Require allocation evidence and
+  buyer-verifiable access within 15 minutes of payment finality. Start the rental at
+  verified readiness; require a provider-side cutoff independent of our machines.
 - **Delivery:** the instance accepts the buyer's SSH public key. Its address and any
   credentials are returned sealed to the buyer's key (see [Privacy first](#privacy-first)).
 - **Extension:** the buyer requests a new quote before the end time. There is no automatic
@@ -111,16 +117,16 @@ is translated into. A quote names exactly one grade and one upstream provider.
 
 ### Storage-months
 
-- **Grade fields:** S3-compatible object storage, region class, upstream provider,
-  durability and availability as the upstream publishes them (documented, not measured
-  by us), and an egress allowance. Example: `s3/standard/eu`.
+- **Grade fields:** S3-compatible object storage, region class, documented durability
+  and availability (not measurements), and hard byte, request and egress allowances.
 - **Quantity:** quota in whole GB (10 GB to 10 TB) × whole months (1 to 12), prepaid.
 - **Delivery:** a bucket and a key scoped to that bucket, sealed to the buyer's key. Data
   flows directly between buyer and upstream; Unite4AI runs no proxy.
-- **Quota:** enforced through the upstream usage API. Over quota, the key is downgraded to
-  read-only until the buyer buys more quota.
+- **Quota:** provider-enforced ceilings before writes, reads and charges, including
+  during grace. Meter polling is reconciliation only. Reject unbounded spending.
 - **End:** the bucket is read-only for a 7-day grace period, then deleted through the
-  upstream API. The deletion is recorded and appears on the receipt.
+  upstream API. Fund grace in advance. Confirm deletion of versions and incomplete
+  uploads, document backup retention and retain the cleanup evidence.
 
 ### Not in phase 1
 
@@ -141,16 +147,18 @@ One adapter per upstream provider, all with the same interface:
 | `usage(ref)` | Metered usage (storage bytes, egress) |
 | `invoiceLines(period)` | Upstream charges, for reconciliation |
 
-**Eligibility.** An upstream is eligible only after phase 0 records, with sources and a
-date, that:
+**Eligibility.** Record dated evidence for the exact resale product. A listing,
+provider badge or API is not approval. Require all of the following:
 
-1. its terms allow resale, or provisioning for third parties;
-2. its API can provision, report status and terminate;
+1. explicit contractual authority to resell the service to the intended users;
+2. idempotent provisioning, lookup after timeout, allocation evidence, native expiry,
+   termination and verified cleanup (including any separately billed disk);
 3. its billing data is enough to reconcile against the ledger;
-4. for storage, it offers per-bucket scoped keys that can be downgraded to read-only, and
-   a usage API;
-5. we can pay it (card, invoice or USDC);
-6. it publishes a data-handling policy.
+4. hard limits on all billable resources, including storage requests and egress;
+   bucket-scoped revocable credentials and enforceable read-only grace for storage;
+5. strictly prepaid terms, no overdraft, card fallback or post-paid exposure;
+6. documented privacy, wiping, refund and abuse policies, and bounded all-in cost
+   including minimum top-ups, termination, support and nonrecoverable charges.
 
 The directory's compute markets (Akash, io.net, Vast.ai, among others) and conventional
 clouds are candidates; none is assumed eligible. Launch needs at least two eligible GPU
@@ -159,25 +167,21 @@ product.
 
 **How back-to-back pricing works:**
 
-1. A quote is the upstream cost at quote time plus the dealer spread. It is valid for 60
-   seconds.
-2. Nothing is bought upstream until payment settles.
-3. If the upstream cost has risen by settlement time, the dealer absorbs the difference up
-   to the spread.
-4. Beyond that, or if the upstream fails, the fulfilment worker tries the next eligible
-   upstream of the same grade under the same rule.
-5. If none can fill, the buyer gets a 100% refund within 15 minutes.
-
-The quote names the provider that will fill it. If a different provider fills, the
-receipt says so, and the buyer may cancel for a full refund before provisioning.
+1. Compare dated direct and dealer prices against a nonbinding buyer ceiling.
+   Decline missing evidence, nonpositive contribution or unbounded exposure.
+2. Reserve for one named offer before issuing a 60-second authorization window.
+   Repricing cannot exceed the approved maximum supplier cost or buyer total.
+3. After finality, provision only against that reservation. On an uncertain response,
+   look up the original operation before retrying. Never switch suppliers.
+4. If unavailable or over budget, owe a full refund. A new supplier needs a new
+   purchase. Track any orphaned resource separately until teardown is confirmed.
 
 **Spread.** The maximum spread per product is published. Each month, the realised
 average spread per grade is published with its order count. Quotes show the price and the
 upstream provider, not the upstream cost.
 
-**Capital at risk.** Only the prepaid credit balances held with upstream providers, plus
-any loss the dealer absorbs. Both are paid for from the fund and capped as fractions of
-it (see [The fund](#the-fund)).
+**Capital at risk.** Reserve the entire worst-case unrecoverable cost and fees, not
+just repricing or expected loss (see [The fund](#the-fund)).
 
 ## Architecture
 
@@ -206,7 +210,7 @@ flowchart LR
 | Component | Responsibility | Language | Trust |
 |---|---|---|---|
 | Engine | `apply(state, block) -> (state, events)`. Integer arithmetic, ordered maps, no clock, no randomness, no I/O | Rust library | The only authority on state |
-| Sequencer | Verifies signatures, nonces and input permissions. Orders inputs, cuts a block every 250 ms when there is input, persists the block before acknowledging it, signs the block header | Rust service | Holds the block-signing key |
+| Sequencer | Checks authority, orders inputs including durable timers, targets 250 ms batches, acknowledges only after durable replicated commit | Rust service | Single fenced writer and block-signing key |
 | Block log | Append-only, hash-chained blocks plus periodic snapshots. Replicated to a second region and to object storage | — | Integrity is checked on every restart by replay |
 | Gateway | Public API, x402 resource server (official x402 and CDP SDKs), MCP server, WebSocket streams, rate limits | TypeScript (Bun, Hono) | No keys that move funds |
 | Observers | Turn facilitator settlements and finalized chain events into signed inputs | TypeScript | Each observer key may submit only its own input types |
@@ -220,9 +224,16 @@ facilitator responses) happens outside the engine and enters only as a signed in
 block. Block time is the timestamp the sequencer assigns. Given the same log, the engine
 produces the same state root on any machine.
 
-**Block header:** height, previous block hash, timestamp (ms), root of the block's inputs,
-state root, sequencer signature. The state root is a sparse Merkle root over account
-leaves: balance, open orders hash and nonce-set hash.
+**Block header:** height, previous hash, timestamp, input root, state root and signature.
+Commit balances, reservations, nonces, limits, timers, operation references and an
+append-only history of closed-order and refund receipt digests. Verify inclusion
+against authenticated historical headers and the signing key valid at that height.
+
+**Recovery:** fence the former writer and dispatch workers before promotion. Restore
+the last acknowledged journal and encrypted delivery material, verify roots and
+reconcile all uncertain external operations by stable ID before resuming. If fencing
+or coverage cannot be proved, do not promote. Deadlines need durable wakeups even
+with no client traffic. An outage does not extend a lease or erase a refund.
 
 **Accounts** are CAIP-10 addresses (`eip155:8453:0x…`, `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp:…`).
 Base signatures use EIP-712 typed data. Solana signatures are ed25519 over a canonical,
@@ -233,12 +244,13 @@ only on its own chain; bridging is out of scope.
 
 | Input | Signed by | Phase |
 |---|---|---|
-| `quote` (grade, quantity, duration, `maxTotal`) | Gateway (quotes need no account) | 1 |
-| `paymentSettled` (chain, transaction, payer, amount, quote ID, delivery key) | Observer | 1 |
-| `fulfilment` (order ID, new state, evidence hash) | Fulfilment worker | 1 |
-| `refundSent` (order ID, chain, transaction) | Observer | 1 |
+| `reserve` (purchase ID, terms digest, payer approval, evidence and limit snapshot) | Gateway and payer | 1 |
+| `payment` (purchase ID, transfer identity, inclusion time, pending/final/reversed) | Observer | 1 |
+| `fulfilment` (purchase ID, provider operation ID, state, evidence hash) | Fulfilment worker | 1 |
+| `refund` (payment ID, operation ID, amount, due/broadcast/confirmed, transfer reference) | Treasury or observer for its own stage | 1 |
+| `tick`, `reconcile` (deadlines, balances and quotas) | Scheduler or observer | 1 |
 | `halt` / `resume` | Operator multisig | 1 |
-| `approveAgent`, `placeOrder`, `cancel`, `withdraw` | Account or its agent wallet | 2 |
+| `placeOrder`, `cancel`; `approveAgent` and `withdraw` require the owner | Account or scoped agent for trading only | 2 |
 | `depositFinalized` | Observer | 2 |
 
 **Ledger.** Double-entry, in USDC atomic units. Accounts include:
@@ -247,47 +259,40 @@ only on its own chain; bridging is out of scope.
 - earned revenue, upstream payables, refunds payable and fees;
 - the fund's two sleeves, trading capital and operating reserve.
 
-In every block, the sum of all entries changes by exactly the external flows recorded in
-that block. This invariant is tested and checked at runtime; a violation halts the engine.
+Debits equal credits per asset. Reconcile external balances to recorded flows;
+internal releases, transfers and closing entries create no money. On mismatch
+halt admission and keep liabilities visible.
 
 ## Payment and settlement
 
 ### Phase 1: one x402 payment per order
 
-1. `GET /v1/quote?grade=…&quantity=…&duration=…&maxTotal=…` returns a signed quote. It is
-   valid for 60 seconds and names the upstream provider and its data policy.
-2. `POST /v1/orders` with the quote ID and the buyer's delivery public key returns `402`.
-   The payment requirements are the exact quote total in USDC, on Base (`eip155:8453`) or
-   Solana mainnet, using the `exact` scheme and paid to the treasury address for that
-   chain. The authorization expires no later than the quote.
-3. The client pays with its own wallet and retries. The gateway verifies and settles
-   through the CDP facilitator. The facilitator screens every payment against OFAC
-   sanctions lists and Know Your Transaction checks, and settles on both Base and Solana
-   with `exact`, `upto` and `batch-settlement`. The first 1,000 on-chain transactions per
-   month are free, then each costs $0.001
-   ([CDP Facilitator](https://docs.cdp.coinbase.com/x402/seller/facilitator), read
-   2026-12-10).
-4. An observer submits `paymentSettled`. The engine creates the order, and the gateway
-   returns the order ID and a signed receipt.
+1. `GET /v1/quote` is nonbinding. `POST /v1/orders` first records a unique purchase
+   ID and atomically reserves all limits. Payer authorization binds the ID, grade,
+   quantity, term, offer and policy digest, chain, token, payee, total, expiry and
+   SSH/delivery keys. Never permit a changed body on retry.
+2. Only then return `402` for that chain's exact USDC amount. Use the screened
+   [CDP facilitator](https://docs.cdp.coinbase.com/x402/seller/facilitator) and
+   [upfront settlement](https://docs.x402.org/schemes/exact.md) before dispatch.
+   Stop new purchases if screening is unavailable. A [payment identifier](https://docs.x402.org/extensions/payment-identifier.md)
+   helps retries but is neither payer consent nor the authoritative payment ledger.
+3. Record every transfer once by network, transaction and log/instruction index.
+   The eligibility clock is canonical inclusion in `[issued, expires)`, not observer
+   arrival or finalization. A pending transfer keeps its hold; release an unused hold
+   only after a reconciled cutoff. Reversals never provision. Wait for Base L1 batch
+   finality or Solana `finalized` before spending. Disclose the [Base wait](https://docs.base.org/specifications/transactions/transaction-finality)
+   separately from the quote window and provisioning deadline.
+4. Only one eligible finalized payment can fund a purchase. Unmatched, late and
+   extra finalized transfers remain liabilities with their own payment IDs, even
+   without an order. Return verified funds to the original payer on the same chain;
+   reconcile uncertain or blocked returns instead of losing the obligation.
+5. For failure, record refund due immediately. Target broadcast within 15 minutes
+   of the obligation, report confirmation separately. Persist the intent before
+   sending; check its outcome before retry. Never refund more than the unearned
+   balance or spend a refund as trading capital.
 
-A payment that settles after its quote has expired is refunded in full; it never becomes
-an order. If the facilitator is unavailable, ordering halts; the system never switches
-to an unscreened path. Test networks are Base Sepolia and Solana Devnet, which the same
-facilitator supports.
-
-**Finality.**
-- **Base, phase 1 order sizes:** provisioning starts once the facilitator confirms
-  settlement. The ledger then marks the payment finalized when Base finalizes it.
-  Reconciliation catches a reorganised payment, and the dealer absorbs that loss.
-- **Solana:** the observer waits for `finalized` commitment.
-- **Phase 2 deposits:** credited only at finality on both chains.
-
-**Settlement asset.** USDC only. Upstream providers bill in USD. Quoting halts if two
-independent USDC/USD references both deviate from 1.00 by more than 1%.
-
-**Refunds** go to the paying address, on the same chain, in USDC. They are automatic for
-every failure state in [Execution tracking](#execution-tracking), with a target of 15
-minutes. The refund transaction is recorded on the order.
+Halt new purchases on missing or conflicting exchange-rate evidence or a USDC/USD
+deviation above 1%. Test networks, only after approval, are Base Sepolia and Solana Devnet.
 
 ### Phase 2: accounts, vaults and withdrawals
 
@@ -310,12 +315,12 @@ or exempt from sanctions screening.
 |---|---|
 | Identity | No account, name, email or phone. An account is a wallet address |
 | Sanctions screening | The only identity check, by address: the facilitator screens x402 payers. In phase 2, a screening provider checks deposit and withdrawal addresses |
-| On-chain payments | Public by nature: payer, treasury address, amount and time. A buyer who wants orders unlinked pays from a fresh wallet. Phase 2 balances separate orders from chain transfers |
+| On-chain payments | Public payer, recipient, amount and time can link rare orders. Fresh addresses do not guarantee unlinkability. |
 | Delivery secrets | Sealed to the buyer's public key (X25519 sealed box), or the buyer's SSH public key is injected. Storage keys are generated, sealed, and the plaintext is discarded from memory. Ciphertext is kept for the order term plus 30 days, then only its hash |
 | Workloads and stored data | Unite4AI never logs into a buyer instance, installs agents on it, or reads stored objects. The upstream provider can: each quote names it and links its data policy. Client-side encryption is recommended for storage. Confidential computing is not claimed |
 | Request logs | Raw IP addresses are dropped after 72 hours. No third-party analytics, tracking or fingerprinting |
-| Public data | Aggregate depth, trade prints (grade, price, size, time, `dealer` flag) and per-block state roots, with no account identifiers |
-| Own-account proof | Every receipt carries a Merkle inclusion proof against a published state root. The verifier is open source |
+| Public data | Delayed weekly aggregates only, no individual prints. Suppress groups below ten distinct payers and complementary totals revealing suppressed groups. Check linkage before release. |
+| Own-account proof | Authenticate order, status and receipt access. Provide event inclusion proofs including after close. A proof attests to recorded history, not service quality. |
 | Legal requests | Counted and published in a periodic transparency report |
 
 **The verification gap.** The public cannot replay the full log as it can on Hyperliquid.
@@ -333,29 +338,33 @@ evidence hash, such as a hash of the upstream API response or of our probe resul
 
 ```mermaid
 stateDiagram-v2
-  [*] --> Paid: paymentSettled
-  Paid --> Sourcing
-  Sourcing --> Provisioning: upstream accepted
-  Sourcing --> Refunded: no eligible upstream within tolerance
-  Provisioning --> Active: instance reachable or bucket ready
-  Provisioning --> Refunded: deadline missed (GPU 15 min, storage 5 min)
-  Active --> Interrupted: upstream reports failure or probe fails for 10 min
-  Interrupted --> Active: replaced (buyer opted in at order time)
-  Interrupted --> PartiallyRefunded: unused hours refunded
-  Active --> Ended: end time reached
-  PartiallyRefunded --> Ended
+  [*] --> Reserved
+  Reserved --> Pending: transfer seen
+  Reserved --> Expired: reconciled cutoff
+  Pending --> Reversed
+  Pending --> Paid: eligible final payment
+  Pending --> RefundDue: late or unmatched final payment
+  Paid --> Provisioning
+  Provisioning --> Active: allocation and access verified
+  Provisioning --> RefundDue: unavailable or deadline missed
+  Active --> RefundDue: undelivered remainder
+  Active --> Grace: storage term ends
+  Grace --> Ended: deletion verified
+  Active --> Ended: GPU termination verified
+  RefundDue --> Broadcast
+  Broadcast --> Refunded: confirmed
   Refunded --> [*]
   Ended --> [*]
 ```
 
-**GPU monitoring.** The worker polls upstream status every 60 seconds and checks that the
-instance's SSH port accepts TCP connections. It never logs in. A replacement instance
-loses its disk state, and the buyer is told so at order time.
+**GPU monitoring.** Poll every 60 seconds. TCP reachability alone proves neither
+allocation nor access. Do not log in. Track interruption evidence, refund unused
+time and verify teardown independently of payment status.
 
 **Storage tracking.**
 - **Usage:** polled daily.
-- **Over quota:** the key is switched to read-only, then restored when the buyer buys more
-  quota.
+- **At quota:** the provider prevents overage immediately. Extra quota requires a
+  separate authorized purchase.
 - **End of term:** grace and deletion run on timers, and each step is recorded.
 
 **Receipts.** Every order has a receipt signed by the engine key. It records the grade,
@@ -376,7 +385,8 @@ interested party**. Missing measurements stay missing.
 **Reconciliation.**
 - **Hourly:** treasury balances on chain against the ledger.
 - **Daily:** upstream invoice lines against ledger payables.
-- **Halt rule:** any unexplained difference above $1 halts quoting until resolved.
+- **Before admission:** refresh provider balances and quotas independently of invoices.
+  Any unexplained mismatch or missing coverage halts new exposure until reconciled.
 
 ## The fund
 
@@ -403,15 +413,19 @@ Customer money is tracked in separate ledger accounts and never sizes a limit.
 
 **Two sleeves:**
 - **Operating reserve (R)** pays running costs: hosts, database, facilitator fees and
-  audits. Its target is three months of trailing running costs.
+  audits. Start with three months of documented budget; then use three months of
+  trailing costs. No admission below the approved reserve target.
 - **Trading capital (C)** pays for upstream float and absorbs dealer losses. All trading
   limits are fractions of C.
 
 **Measuring C, every block, in USDC atomic units:**
-1. Start with treasury USDC finalized on Base and Solana.
-2. Add upstream prepaid balances, at 90% of the value last reconciled. If reconciliation
-   is more than 2 hours old, count them as zero.
-3. Subtract refunds payable, upstream payables, unearned revenue and R.
+1. Start with finalized dealer USDC by chain, excluding segregated receipts, vaults,
+   bonds, reserve and other restricted amounts. If starting from gross treasury
+   balances, subtract those claims exactly once.
+2. Add 90% of fresh, usable, purchased provider balances, rounded down. Over two
+   hours old means zero. Exclude promotional, expired and unverified credits.
+3. Deduct uncovered payables and losses once. This valuation is not a spend limit:
+   credits at A cannot fund B, and a Solana balance cannot pay a Base fee.
 
 **Revenue is earned only as it is delivered:**
 - GPU revenue is earned per delivered hour;
@@ -420,9 +434,10 @@ Customer money is tracked in separate ledger accounts and never sizes a limit.
 A payment for undelivered time remains a liability, so C grows only by spread that has
 been earned.
 
-**Compounding.** At the end of each UTC day, net earned revenue first tops up R to its
-target, and the rest is added to C. Nothing is distributed. A distribution needs a new
-owner decision recorded in this spec, and may never take C below its high-water mark.
+**Compounding.** Record delivered revenue, supplier costs and fees once. Close each
+UTC day by allocating positive net earnings first to any reserve shortfall. The
+remainder is already reflected in C; never add it again. No distributions. Adjust
+the high-water mark for external contributions so they are not reported as profit.
 
 Because the trading limits scale with C, retained earnings raise the next day's
 capacity, and with it the earnings capacity. Growth is bounded by real demand and by the
@@ -457,16 +472,23 @@ backed by an owner decision recorded in this spec.
 | New order notional per payer address, rolling 24 hours | 20% |
 | Upstream prepaid float, all upstreams | 50% |
 | Upstream prepaid float plus in-flight orders, per upstream | 25% |
-| Losses the dealer absorbs, rolling 24 hours (each order is also capped at its spread) | 2% |
+| Realized losses over 24 hours plus reserved worst-case principal loss and fees | 2% |
 | Phase 2: dealer's resting quotes on the venue | 50% |
 
-**Drawdown brake:**
-- If C falls below 90% of its high-water mark, every fraction is halved.
-- Below 80%, quoting halts until the owner reviews.
-- The brake lifts automatically once C is back above the threshold.
+**Admission.** Atomically check every limit including outstanding holds before
+issuing payment terms. Lock provider-specific prepaid cost and quota, worst-case
+loss and same-chain transfer fees. Segregate each incoming payment in full for
+its own potential refund. Reserve open notional until delivered; amortize by
+completed service units. Storage grace still holds quota. Unknown inputs or
+zero eligible capital mean zero new spending. An admission stop never cancels
+outstanding duties.
 
-**Floor.** A grade whose smallest upstream unit costs more than the maximum single order
-is not quoted. So while the fund is small, the catalogue is small too.
+**Drawdown brake:** at or below 90% of peak halve limits; above 90% recover
+automatically unless latched. At or below 80% latch a hard stop. Recovery
+requires reconciled balances above 80% and explicit multisig review and resume.
+
+**Floor.** Do not offer a grade if the smallest all-in sale exceeds the current
+single-order cap, even when its raw upstream cost fits.
 
 Quotes are valid for 60 seconds. Per-address limits are easy to evade with new wallets;
 the global fractions are the real backstop.
@@ -544,6 +566,57 @@ Evidence checked 2026-12-10:
   Stack chain, an Arbitrum Orbit chain, a CometBFT chain, an SVM appchain) and the privacy
   chains, with whatever grants exist then.
 
+## Zero-money lab
+
+Run `node scripts/benchmarks/market-sim.mjs` from this checkout. No account,
+credentials, network, external writes to services, supplier calls, testnet or real
+payments. All figures are synthetic micro-USDC (1 USDC = 1,000,000 units).
+For sensitivity analysis copy `scripts/benchmarks/market-sim/lab.json` and pass
+`--inputs FILE` to `run` or `stress`; never include identifiers or secrets.
+
+```
+node scripts/benchmarks/market-sim.mjs run --journal demo.jsonl
+node scripts/benchmarks/market-sim.mjs stress --journal load.jsonl
+node scripts/benchmarks/market-sim.mjs replay load.jsonl
+```
+
+Use a new path. Keep the original root separately; replay verifies internal
+consistency, not authenticity against an attacker who rewrites the entire file.
+The mini is the private writer, M5 the buyer and restore rehearsal host, Kali a
+keyless x64 replay client. The iPhone is for discretionary review only; no
+routine timer or refund may depend on it. These are roles, not independent
+operators or regions. Never store production signing keys on development hosts.
+
+The lab models one named hour and a 30-day bucket plus seven days of grace.
+Use a virtual clock, deterministic state digests, synthetic intent bindings
+and a single local journal, not live wallet signatures or distributed consensus.
+Exercise settlement before and after expiry, duplicate events, supplier timeout,
+refund broadcast recovery and idle cleanup. Stress: ten GPU leases, ten buckets,
+ten read-only quotes per second for an accelerated hour. Report measured local
+resource use separately from simulated time. Reopening the journal models a lost
+writer; it does not prove regional failover. Require matching roots, no lost
+acknowledgments, duplicate effects, unresolved payments or abandoned resources.
+
+**Reading results.** `run` includes an intentionally missed storage deadline and
+a charged late allocation, so a negative `net` and one missed deadline are expected
+with the supplied fixture. `stress` models successful delivery. Both return JSON:
+`net` is earned less supplier costs and fees, before fixed overhead, not a forecast.
+`closingCapital` discounts remaining prepaid credit, so its change is not profit.
+`outstanding`, `unresolved` and the difference between `allocations` and `cleaned`
+must be zero. Check `peakActive` and `rejected` before interpreting any custom run.
+The summary reports local elapsed time and peak process memory, not a public SLA.
+
+Inputs describe two synthetic suppliers (one per product, not launch qualification).
+`cash` is unrestricted per network; `reserve` and `reserveTarget` are separate.
+Supplier `credit` is prepaid face value, `quota` in instances or GB, `eligible`
+and `bounded` are assumed rights and cost controls. Offers set `units`, all-in
+supplier `cost`, separate per-outcome `fee`, resale `price` and buyer `maxTotal`.
+Use integers only. State roots use the exact serialized field order. Finality,
+hourly supplier refresh and cleanup evidence are simulated, not independent checks.
+Recovery exercises replay of the acknowledged prefix inside one exclusive writer,
+not a process restart or a test of real host loss. No approval can clear a latched
+stop in the lab; change the starting scenario and run a new journal.
+
 ## Repository and stack
 
 **A new repository, `unite4ai/market`.** It holds the engine, sequencer, gateway, adapters,
@@ -570,8 +643,8 @@ needs two hosts in separate regions, a managed Postgres instance and object stor
 
 ## Delivery
 
-This spec is detailed enough to plan phases 0 and 1. Phases 2 and 3 set the direction;
-each gets its own design spec before it is planned.
+Only the offline lab runs in this repository. Production phases require separate
+approval, starting with the following gates. Phases 2 and 3 each need a new design.
 
 Each item is its own pull request in `unite4ai/market` unless stated otherwise. A phase
 starts only after the owner signs off the previous gate.
@@ -586,6 +659,12 @@ starts only after the owner signs off the previous gate.
 3. Grant scorecard re-run and the applications above.
 4. Threat model: sequencer and treasury keys, observer forgery, upstream account takeover,
    abuse, privacy leaks.
+5. Economics: compare actual buyer ceilings and dated all-in costs per product.
+   At fixed C and full normal turnover, 30 days permits at most 15C in new sales,
+   not income. Model delivered contribution, term overlap, adverse costs and reserve
+   replenishment. Do not assume demand from directory activity or simulated profits.
+6. Recovery: demonstrate independent backup and signer control, lost-phone recovery
+   without reduced quorum, stale-writer fencing and cleanup with no new traffic.
 
 **Gate:** the owner approves going ahead, the seed amount, the fractions in
 [Risk controls](#risk-controls), and the operating reserve's starting balance.
