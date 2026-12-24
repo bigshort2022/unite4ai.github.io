@@ -1,6 +1,6 @@
 # Call Mario: product spec
 
-Source: the accepted plan for Call Mario (customer-approved choices recorded in `runbook.md`). This is the target for the MVP; pieces 1 and 2 (scaffold; capture, preview, checklist) are built, the rest is not. Everything here is sandbox-first: every outside service has a fake or a test mode until go-live.
+Source: the accepted plan for Call Mario (customer-approved choices recorded in `runbook.md`). This is the target for the MVP; pieces 1 to 4 (scaffold; capture, preview, checklist; booking and payments; Mario's brief, alerts and retention) are built; the go-live plan is not. Everything here is sandbox-first: every outside service has a fake or a test mode until go-live.
 
 ## Goal
 
@@ -53,9 +53,17 @@ Always: multi-scanner, drill/driver, bits, sockets, 4 ft level, tape, drop cloth
 
 One private page: time window, address, payment state, advisory media summary, likely wall type with confidence, rule-based tools, difficulty with duration, the 8-step roadmap, flag ticks, Accept and Decline. Texts carry the time, ZIP and a sign-in link only: never the address or photos.
 
+## Sign-in
+
+Customers and Mario sign in with a six-digit code sent by email: one use, 10 minutes, five guesses, one code a minute and five an hour. Only the email in `MARIO_ALLOWLIST_EMAIL` gets a Mario code; any other address gets the same answer and no email. The sandbox `POST /api/session` stays for tests and is closed in live mode.
+
 ## Media summary
 
-A vision model (`claude-opus-5-5`) reads downscaled photos and six video frames and returns a fixed schema: wall guess with confidence and evidence, outlets, obstacles, label readings and a short summary. Every field is advisory. Customer answers win; conflicts become flags. About 10 cents a job. Sandbox tests use recorded output only.
+A vision model (`claude-opus-5-5`) reads downscaled photos and six video frames and returns a fixed schema: wall guess with confidence and evidence, outlets, obstacles, label readings and a short summary. Every field is advisory. Customer answers win; conflicts become flags. About 10 cents a job. Sandbox tests use recorded output only. The summary is made after booking (by the alert run or when Mario opens the brief), once per job; a failure is recorded, never blocks booking or Accept, and Mario can retry it. Customer answers win: the wall shows the customer's answer at 0.9 confidence, or the model's guess capped at 0.7 when the customer is unsure. Photos only for now: no video frames are sent.
+
+## Retention
+
+Intake media is deleted 30 days after completion and at the next sweep after a cancel, decline or expiry. Completion photos stay 120 days from upload. A customer can ask for deletion of an unbooked or finished job's media; an open dispute holds it until the flag clears. The daily sweep deletes the blob first, then marks the row, so a failed delete is retried.
 
 ## Prices
 
@@ -63,7 +71,7 @@ A fixed menu by TV size plus add-ons (masonry, fireplace, in-wall power, Mario-s
 
 ## Availability and slots
 
-Mario sets weekly arrival windows, blocked dates and a ZIP service list. Slots are sized by the job's duration. A 15-minute hold covers checkout; a uniqueness rule prevents double booking. Bookings stay hidden until his Stripe account can receive payouts.
+Mario sets weekly arrival windows, blocked dates and a ZIP service list. Slots are sized by the job's duration: a slot's start falls inside an arrival window, the job may run past the window's end, and overlapping jobs are refused. A 15-minute hold covers checkout; a uniqueness rule prevents double booking. Bookings stay hidden until his Stripe account can receive payouts.
 
 ## Payments (recorded choice: hold at booking, charge on accept, pay on completion)
 
@@ -79,7 +87,9 @@ Mario onboards through Stripe-hosted Connect pages. The app stores only the conn
 
 ## Alerts (recorded choice: text plus email)
 
-Each message is an outbox row. Retries at 1, 5, 15 and 60 minutes; a failed channel falls back to the other. Reminders to Mario at 1 h and 12 h. At 24 h the job auto-declines, the hold is released and the customer is offered new slots.
+Each message is two outbox rows, one text and one email, that share a group. Retries wait 1, 5, 15 and 60 minutes after the first four failures; a fifth failure ends the row. A channel that fails still leaves the message with its sibling, and a row with no destination (no phone for Mario, no number for the customer) is covered by the sibling or fails when the sibling cannot send either. Reminders to Mario at 1 h and 12 h after booking while he has not answered (a late run sends only the latest). At 24 h the job auto-declines, the hold is released and the customer is offered new slots.
+
+Mario's texts and emails carry the time window, the ZIP and a sign-in link: never the address, access notes, phone or photos. Customers get a message for each state (booked, accepted with a calendar file, payment needed, declined, refunded). Provider errors are stored without phone numbers or emails.
 
 ## Cancellation
 

@@ -8,8 +8,9 @@ Photos and video go from the phone straight to a private Blob store. Each upload
 
 ## Access
 
-- Customers sign in with an emailed one-time code and see only their own jobs.
-- Mario's email is on an allowlist (`MARIO_ALLOWLIST_EMAIL`).
+- Customers sign in with an emailed one-time code (six digits, one use, 10 minutes, five guesses, rate limited; only a keyed hash is stored) and see only their own jobs.
+- Mario's email is on an allowlist (`MARIO_ALLOWLIST_EMAIL`); no code is sent to any other address and the answer is the same either way.
+- Mario's inbox lists only his jobs and only their ZIP; the address and customer answers sit behind the job brief, and the brief's media route checks he owns the job.
 - Every media read goes through a route that checks job ownership next to the read and sends `Cache-Control: private, no-store`. No public media URLs, no CDN-cached media.
 - Tests: anonymous and other-customer reads are refused.
 - Scheduled routes require `Authorization: Bearer $CRON_SECRET`.
@@ -23,7 +24,7 @@ No card or bank details: Stripe hosts both. The app stores the connected account
 - Intake media is deleted 30 days after completion, or at once on cancel, decline or expiry.
 - Completion photos stay 120 days for chargebacks.
 - Addresses are anonymized after 24 months.
-- A customer deletion request removes media at once unless a dispute is open.
+- A customer deletion request removes media at once unless a dispute is open (then at the next sweep after it clears). A booked job must be cancelled first.
 - A daily schedule (`/api/schedules/retention`) runs the sweep. Tests use a fake clock and confirm deleted blobs return 404.
 
 ## Secrets and the sandbox guard
@@ -36,4 +37,8 @@ Secrets live in Vercel environment variables; previews and local runs get test k
 
 ## Webhooks
 
-Stripe webhooks are verified against the signing secret over the raw body, processed once per event ID (`webhook_events`), and reconciled daily.
+Stripe webhooks are verified over the raw body against the platform endpoint's signing secret or the Connect endpoint's (`STRIPE_WEBHOOK_SECRET`, `STRIPE_CONNECT_WEBHOOK_SECRET`) (Stripe's `t=,v1=` scheme, constant-time compare, five-minute tolerance), processed once per event ID (`webhook_events`; a row without `processed_at` is retried), and reconciled daily at `/api/schedules/reconcile`. Every handler is a guarded state change, so a concurrent duplicate cannot apply twice.
+
+## Payments
+
+Test mode only until go-live: `StripePayments` refuses any key that is not `sk_test_` or `rk_test_` unless live mode is on, and `loadEnv` refuses live keys outside production. Cards are held with manual capture, charged when Mario accepts, and paid out by a transfer tied to the charge when the job is completed. The app stores only Stripe object IDs, the connected account ID and three capability flags; there is no card, bank or identity column in any table. Mario's Connect account is Stripe Express with hosted onboarding.

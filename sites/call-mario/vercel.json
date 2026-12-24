@@ -4,7 +4,8 @@
   "crons": [
     { "path": "/api/schedules/alerts", "schedule": "*/5 * * * *" },
     { "path": "/api/schedules/deadlines", "schedule": "*/15 * * * *" },
-    { "path": "/api/schedules/retention", "schedule": "0 4 * * *" }
+    { "path": "/api/schedules/retention", "schedule": "0 4 * * *" },
+    { "path": "/api/schedules/reconcile", "schedule": "0 5 * * *" }
   ],
   "headers": [
     {

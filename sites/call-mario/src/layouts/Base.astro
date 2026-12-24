@@ -18,6 +18,7 @@ const { title } = Astro.props;
       nav { display: flex; gap: 1rem; margin-bottom: 1rem; }
       nav a[aria-current] { font-weight: 700; text-decoration: none; }
       button, .button, input, select, textarea { font: inherit; min-height: 44px; box-sizing: border-box; }
+      [hidden] { display: none !important; } /* the button rule below would otherwise show hidden buttons */
       .button, button { display: inline-block; padding: 0.5rem 1rem; border: 1px solid currentColor; border-radius: 8px; background: none; cursor: pointer; }
       .button input { position: absolute; opacity: 0; width: 1px; height: 1px; }
       button:disabled { opacity: 0.5; cursor: not-allowed; }

@@ -1,0 +1,6 @@
+{
+  "twilioInvalidTo": { "status": 400, "body": { "code": 21211, "message": "The 'To' number +15005550001 is not a valid phone number.", "more_info": "https://www.twilio.com/docs/errors/21211", "status": 400 } },
+  "twilioQueued": { "status": 201, "body": { "sid": "SMrecorded", "status": "queued" } },
+  "resendBounce": { "status": 422, "body": { "statusCode": 422, "name": "validation_error", "message": "Invalid `to` field." } },
+  "resendOk": { "status": 200, "body": { "id": "recorded-email-id" } }
+}

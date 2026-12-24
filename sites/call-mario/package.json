@@ -14,7 +14,10 @@
     "preview": "astro preview",
     "check": "astro check",
     "media": "node scripts/make-synthetic-media.ts",
-    "journey": "node test/journey/capture.journey.ts"
+    "journey": "node test/journey/capture.journey.ts",
+    "journey:booking": "node test/journey/booking.journey.ts",
+    "journey:mario": "node test/journey/mario.journey.ts",
+    "stripe:acceptance": "node scripts/stripe-acceptance.ts"
   },
   "dependencies": {
     "@astrojs/vercel": "^12.0.2",
