@@ -1,0 +1,62 @@
+---
+import Base from '../../../layouts/Base.astro';
+import JobNav from '../../../layouts/JobNav.astro';
+import { getApp } from '../../../lib/app.ts';
+import { FakePayments } from '../../../lib/adapters/payments.ts';
+export const prerender = false;
+const { id } = Astro.params;
+// The fake-only card is rejected by Stripe, so it is offered only while the sandbox adapter is active.
+const offerFakeCard = (await getApp()).ctx.payments instanceof FakePayments;
+---
+<Base title="Book Mario · Call Mario">
+  <main data-job={id}>
+    <JobNav id={id!} current="book" />
+    <h1>Book Mario</h1>
+    <section id="quote" aria-live="polite"></section>
+    <section id="pick">
+      <h2>Pick a time</h2>
+      <p id="pick-note"></p>
+      <div id="slots"></div>
+    </section>
+    <section id="checkout" hidden>
+      <h2>Hold your card</h2>
+      <p id="chosen"></p>
+      <p id="countdown" aria-live="polite"></p>
+      <label id="card-label">Test card (sandbox: no real card is used)
+        <select id="card">
+          <option value="pm_card_visa">Succeeds</option>
+          <option value="pm_card_chargeDeclined">Declined</option>
+          <option value="pm_card_authenticationRequiredChargeDeclined">3-D Secure fails</option>
+          <option value="pm_card_threeDSecure2Required">Needs a 3-D Secure check</option>
+          {offerFakeCard && <option value="pm_fake_captureFails">Sandbox only: fails when Mario accepts</option>}
+        </select>
+      </label>
+      <p>Your card is held, not charged, until Mario accepts. If he does not answer in 24 hours the hold is released.</p>
+      <button type="button" id="confirm">Hold my card and ask Mario</button>
+      <p id="checkout-error" role="alert"></p>
+    </section>
+    <section id="pay" hidden>
+      <h2>Pay for this booking</h2>
+      <p>Mario accepted, but the card on file could not be charged. Use a card to finish.</p>
+      <label>Test card (sandbox: no real card is used)
+        <select id="pay-card">
+          <option value="pm_card_visa">Succeeds</option>
+          <option value="pm_card_chargeDeclined">Declined</option>
+        </select>
+      </label>
+      <button type="button" id="pay-now">Pay now</button>
+      <p id="pay-error" role="alert"></p>
+    </section>
+    <section id="booked" hidden>
+      <h2 id="booked-title"></h2>
+      <p id="booked-detail"></p>
+      <p>Cancel for free until 48 hours before your window. After that a late fee may apply. If Mario cancels or finds the wall unsafe, you get a full refund.</p>
+      <button type="button" id="reschedule">Pick another time (one free change)</button>
+      <button type="button" id="cancel">Cancel this booking</button>
+      <p id="booked-error" role="alert"></p>
+    </section>
+  </main>
+  <script>
+    import '../../../client/book.ts';
+  </script>
+</Base>

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "workflow_id": "price-verification-v1",
+  "run_on_utc": "2026-11-30",
+  "evidence": "same-operator-paired-pilot",
+  "model": {
+    "name": "Qwen3-4B-Instruct-2507",
+    "checkpoint": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "hardware": "Apple M5, 32 GB",
+    "mlx_lm_version": "0.32.2",
+    "mlx_version": "0.32.4"
+  },
+  "case_count": 8,
+  "passes_per_setup": 1,
+  "paid_api_calls": 0,
+  "packet_sha256": "58f7f9f11e8eb5f1cafb19d107ba3da6b8232531e0da387674e020bc1894409d",
+  "reference_sha256": "cc99ea41b17d86c5db96b636f54b2e3db32dddc94d8359dd4b0bbd42880006fd",
+  "timing": "Sum of eight model-request elapsed times per setup, including the SSH tunnel and excluding server startup, offline calculation and scoring.",
+  "transcript_access": "private",
+  "transcript_scope": "Each digest covers the original JSONL lines for that setup, in case order, including their line endings.",
+  "setups": [
+    {
+      "id": "model",
+      "label": "4B calculates",
+      "elapsed_seconds": 22.839,
+      "source_correct": 6,
+      "rate_correct": 4,
+      "answer_correct": 4,
+      "exact_correct": 3,
+      "results": [
+        { "id": "exa-lite", "source_correct": true, "rate_correct": false, "answer_correct": false, "exact_correct": false },
+        { "id": "exa-contents", "source_correct": true, "rate_correct": true, "answer_correct": true, "exact_correct": true },
+        { "id": "exa-enterprise", "source_correct": true, "rate_correct": true, "answer_correct": true, "exact_correct": true },
+        { "id": "tavily-extract", "source_correct": false, "rate_correct": false, "answer_correct": false, "exact_correct": false },
+        { "id": "tavily-advanced", "source_correct": false, "rate_correct": false, "answer_correct": false, "exact_correct": false },
+        { "id": "tavily-missing", "source_correct": true, "rate_correct": true, "answer_correct": true, "exact_correct": true },
+        { "id": "firecrawl-topup", "source_correct": true, "rate_correct": true, "answer_correct": false, "exact_correct": false },
+        { "id": "firecrawl-monthly", "source_correct": true, "rate_correct": false, "answer_correct": true, "exact_correct": false }
+      ],
+      "private_transcript_sha256": "23b5782c3eddd4656286d39c6dc205251ad5a06753ec9e920734920a92976921"
+    },
+    {
+      "id": "code",
+      "label": "Code calculates from 4B rates",
+      "elapsed_seconds": 18.453,
+      "source_correct": 6,
+      "rate_correct": 2,
+      "answer_correct": 2,
+      "exact_correct": 2,
+      "results": [
+        { "id": "exa-lite", "source_correct": true, "rate_correct": false, "answer_correct": false, "exact_correct": false },
+        { "id": "exa-contents", "source_correct": true, "rate_correct": false, "answer_correct": false, "exact_correct": false },
+        { "id": "exa-enterprise", "source_correct": true, "rate_correct": true, "answer_correct": true, "exact_correct": true },
+        { "id": "tavily-extract", "source_correct": false, "rate_correct": false, "answer_correct": false, "exact_correct": false },
+        { "id": "tavily-advanced", "source_correct": false, "rate_correct": false, "answer_correct": false, "exact_correct": false },
+        { "id": "tavily-missing", "source_correct": true, "rate_correct": true, "answer_correct": true, "exact_correct": true },
+        { "id": "firecrawl-topup", "source_correct": true, "rate_correct": false, "answer_correct": false, "exact_correct": false },
+        { "id": "firecrawl-monthly", "source_correct": true, "rate_correct": false, "answer_correct": false, "exact_correct": false }
+      ],
+      "private_transcript_sha256": "b56cb9deef55e0a89b67714c1403de1b2830f56ff94260507a5fb97587f4709d"
+    }
+  ]
+}

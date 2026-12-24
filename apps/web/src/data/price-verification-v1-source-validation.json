@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "workflow_id": "price-verification-v1",
+  "run_on_utc": "2026-11-30",
+  "evidence": "same-operator-paired-rerun-with-code-only-control",
+  "model": {
+    "name": "Qwen3-4B-Instruct-2507",
+    "checkpoint": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "hardware": "Apple M5, 32 GB",
+    "mlx_lm_version": "0.32.2",
+    "mlx_version": "0.32.4"
+  },
+  "case_count": 8,
+  "priced_case_count": 6,
+  "passes_per_setup": 1,
+  "paid_api_calls": 0,
+  "packet_sha256": "58f7f9f11e8eb5f1cafb19d107ba3da6b8232531e0da387674e020bc1894409d",
+  "reference_sha256": "cc99ea41b17d86c5db96b636f54b2e3db32dddc94d8359dd4b0bbd42880006fd",
+  "timing": "Sum of per-case model request times, including the local SSH tunnel. Excludes model server startup, source-rule compilation, validation, calculation and offline scoring. Code-only elapsed time was not measured.",
+  "baseline_matches_prior_model_answers": true,
+  "transcript_access": "private",
+  "paired_model_transcript_sha256": "abdd6601b095f24ef2177b8340fea8a694c40ae0c9b418c008e69d6eb7d05740",
+  "code_only_answers_sha256": "0a9d600c795a88924e94126a8b2b6ac486f21f21533bac09c20badbd6d94e6f9",
+  "setups": [
+    {
+      "id": "model-rate",
+      "label": "Code uses the 4B’s extracted rate",
+      "source_correct": 6,
+      "rate_correct": 2,
+      "answer_correct": 2,
+      "exact_match_cases": ["exa-enterprise", "tavily-missing"],
+      "priced_case_correct": 0,
+      "model_calls": 8,
+      "model_request_seconds": 18.231
+    },
+    {
+      "id": "source-validated",
+      "label": "4B selects a rule; code validates and calculates",
+      "source_correct": 7,
+      "rate_correct": 7,
+      "answer_correct": 7,
+      "exact_match_cases": ["exa-lite", "exa-enterprise", "tavily-extract", "tavily-advanced", "tavily-missing", "firecrawl-topup", "firecrawl-monthly"],
+      "priced_case_correct": 5,
+      "model_calls": 8,
+      "model_request_seconds": 8.795,
+      "rejected_cases": [{ "id": "exa-contents", "reason": "model returned the rule ID instead of the task ID" }]
+    },
+    {
+      "id": "code-only",
+      "label": "Code-only control",
+      "source_correct": 8,
+      "rate_correct": 8,
+      "answer_correct": 8,
+      "exact_match_cases": ["exa-lite", "exa-contents", "exa-enterprise", "tavily-extract", "tavily-advanced", "tavily-missing", "firecrawl-topup", "firecrawl-monthly"],
+      "priced_case_correct": 6,
+      "model_calls": 0,
+      "model_request_seconds": null
+    }
+  ]
+}

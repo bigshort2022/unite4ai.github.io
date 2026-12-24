@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <style is:global>
+      :root { font-family: system-ui, sans-serif; line-height: 1.4; }
+      body { margin: 0; }
+      main { max-width: 36rem; margin: 0 auto; padding: 1rem; }
+      nav { display: flex; gap: 1rem; margin-bottom: 1rem; }
+      nav a[aria-current] { font-weight: 700; text-decoration: none; }
+      button, .button, input, select, textarea { font: inherit; min-height: 44px; box-sizing: border-box; }
+      [hidden] { display: none !important; } /* the button rule below would otherwise show hidden buttons */
+      .button, button { display: inline-block; padding: 0.5rem 1rem; border: 1px solid currentColor; border-radius: 8px; background: none; cursor: pointer; }
+      .button input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      .slots { list-style: none; padding: 0; }
+      .slots li { border-bottom: 1px solid #ccc; padding-bottom: 1rem; }
+      label { display: block; margin: 0.5rem 0; }
+      label input, label select, label textarea { display: block; width: 100%; }
+      label.inline input { display: inline; width: auto; min-height: 0; vertical-align: middle; margin-right: 0.5rem; }
+      fieldset { margin: 1rem 0; }
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

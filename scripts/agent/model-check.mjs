@@ -27,8 +27,9 @@ function fail(status, detail) {
 }
 
 const timeoutS = Number(process.env.AGENT_MODEL_TIMEOUT || 180);
-if (!Number.isFinite(timeoutS) || timeoutS <= 0) {
-  fail('not_ready', `AGENT_MODEL_TIMEOUT must be a positive number of seconds, got ${JSON.stringify(process.env.AGENT_MODEL_TIMEOUT)}`);
+// A timer delay above 2^31-1 ms overflows and fires at once.
+if (!Number.isFinite(timeoutS) || timeoutS <= 0 || timeoutS * 1000 > 2 ** 31 - 1) {
+  fail('not_ready', `AGENT_MODEL_TIMEOUT must be a positive number of seconds (at most 2147483), got ${JSON.stringify(process.env.AGENT_MODEL_TIMEOUT)}`);
 }
 
 let model = process.env.AGENT_MODEL || '';

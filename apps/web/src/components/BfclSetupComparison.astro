@@ -1,0 +1,57 @@
+---
+import type { EvalResult, RepeatResult } from '@unite4ai/schema';
+import { EXPORT_FILES, exportPath } from '../lib/eval-exports';
+import { evalRunAnchor, formatNumber } from '../lib/evals';
+
+interface Setup {
+  name: string;
+  result: EvalResult & { id: string };
+  repeat: RepeatResult;
+}
+interface Props {
+  setups: [Setup, Setup];
+}
+
+const { setups } = Astro.props;
+const columns = setups.map(({ name, result, repeat }) => {
+  const { hardware, runtime, format, quantization } = result.setup;
+  const seconds = Math.round(repeat.seconds_total);
+  return {
+    name, id: result.id, hardware, runtime, format, quantization, repeat,
+    allFive: `${repeat.item_pass_histogram[repeat.runs]}/${result.n} · ${formatNumber(repeat.pass_k)}%`,
+    allAttempts: `${repeat.run_correct.reduce((sum, count) => sum + count, 0)}/${result.n * repeat.runs} · ${formatNumber(repeat.pass_1)}%`,
+    elapsed: `${Math.floor(seconds / 60)}m ${String(seconds % 60).padStart(2, '0')}s`,
+  };
+});
+const interval = ([low, high]: [number, number]) => `95% CI ${formatNumber(low)}–${formatNumber(high)}%`;
+---
+<section id="setup-comparison" aria-labelledby="setup-comparison-title">
+  <h2 id="setup-comparison-title">4B vs. 27B: two tested setups</h2>
+  <p>Same BFCL v1 prompts and sampling settings, from the same submitter. This is a setup comparison, not independent replication.</p>
+  <div class="eval-scroll" tabindex="0" role="region" aria-labelledby="setup-comparison-title">
+    <table class="eval-table">
+      <caption class="sr-only">Published BFCL v1 results for the 4B and 27B setups</caption>
+      <thead>
+        <tr><th scope="col">Metric</th>{columns.map(({ name }) => <th scope="col">{name}</th>)}</tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Setup</th>{columns.map(({ hardware, runtime, format, quantization }) => <td>
+          {hardware.device} · {hardware.memory_gb} GB<small>{runtime} · {format} {quantization}</small>
+        </td>)}</tr>
+        <tr><th scope="row">Correct on all five attempts</th>{columns.map(({ allFive, repeat }) => <td class="num">
+          <strong>{allFive}</strong><small>{interval(repeat.pass_k_ci)}</small>
+        </td>)}</tr>
+        <tr><th scope="row">Correct across all attempts</th>{columns.map(({ allAttempts, repeat }) => <td class="num">
+          <strong>{allAttempts}</strong><small>{interval(repeat.pass_1_ci)}</small>
+        </td>)}</tr>
+        <tr><th scope="row">Run time</th>{columns.map(({ elapsed }) => <td class="num">{elapsed}</td>)}</tr>
+        <tr><th scope="row">Seconds per correct attempt</th>{columns.map(({ repeat }) => <td class="num">{repeat.seconds_per_success ?? '—'}</td>)}</tr>
+        <tr><th scope="row">Evidence</th>{columns.map(({ id, name }) => <td>
+          <a href={`#${evalRunAnchor(id)}`} aria-label={`Exact run for ${name}`}>Exact run</a>
+          <small><a href={exportPath(id, EXPORT_FILES.evidence)} aria-label={`Evidence JSON for ${name}`}>Evidence JSON</a></small>
+        </td>)}</tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">Hardware and runtimes differ, so the timing gap cannot be attributed to model size alone. This 50-item slice does not establish broader tool-calling performance.</p>
+</section>

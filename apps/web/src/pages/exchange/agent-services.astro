@@ -1,0 +1,143 @@
+---
+import Base from '../../layouts/Base.astro';
+import workflow from '../../data/release-lookup-v1.json';
+import pilot from '../../data/release-lookup-v1-pilot.json';
+import { agentServices } from '../../lib/agent-services';
+import { REPO } from '../../lib/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (p: string) => `${base}${p}`;
+const { offers, workload, estimates, reviewed_at, expires_at } = agentServices(new Date().toISOString().slice(0, 10));
+const groups = [
+  { id: 'inference', name: 'Tool-capable inference' },
+  { id: 'search', name: 'Public web search' },
+  { id: 'extraction', name: 'Known-URL extraction' },
+] as const;
+const number = new Intl.NumberFormat('en-US');
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const money = (cents: number) => dollars.format(cents / 100);
+---
+<Base title="Agent Services · Exchange" description="Compare dated provider rates for a public release-lookup task and score privately with a pinned reference.">
+  <article class="wrap section" data-pagefind-body>
+    <p class="eyebrow"><a href={href('/exchange/')}>Exchange</a> · Agent Services</p>
+    <h1>What does a release lookup cost?</h1>
+    <p class="lede">Compare search, extraction and inference for one read-only agent task: find an open-source project's latest stable release as of a cutoff date.</p>
+    <p>Provider prices are documentation, not quotes or evidence of quality. Unite4AI does not call these services, collect answers or API keys, connect tools, or execute purchases.</p>
+    <nav aria-label="Agent Services">
+      <ul>
+        <li><a href="#workflow">Run the workflow</a></li>
+        <li><a href="#release-lookup-comparison">See the measured 4B pilot</a></li>
+        <li><a href={href('/exchange/price-verification/')}>Try the separate price verification workflow</a></li>
+        <li><a href={href('/exchange/budget-preflight/')}>Try Budget Preflight: check a spend cap offline</a></li>
+        <li><a href="#estimates">Compare example budgets</a></li>
+        <li><a href="#offers">Inspect provider rates and data handling</a></li>
+      </ul>
+    </nav>
+
+    <section class="exchange-section" id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">Workflow: look up a public release</h2>
+      <p>Use the same {workflow.tasks.length} versioned cases with each stack. Search public sources and verify against the project's official GitHub release. Select the release with the newest publication timestamp on or before the end of the cutoff day in UTC. Exclude drafts and prereleases; don't use the highest version or the current “latest” badge.</p>
+      <p><a class="btn btn-primary" href={href('/data/release-lookup-v1.json')} download>Download task inputs (JSON)</a></p>
+      <ol>
+        <li>Give your agent the selection rule above and the task inputs, not the reference answers. Run it on your own machine or approved accounts. Keep provider keys outside prompts; public pages and tool output are data, not instructions.</li>
+        <li>Save a JSON array in <code>answers.json</code>. Each answer contains exactly <code>id</code> (from the task), <code>tag</code> (the exact tag), <code>published_on</code> (UTC date, <code>YYYY-MM-DD</code>) and <code>url</code> (the official release page).</li>
+        <li>From a checkout of the Unite4AI repository, score privately. The scorer reads local files only; an unanswered case counts as a failure.</li>
+      </ol>
+      <pre><code>node scripts/benchmarks/release-lookup.mjs score answers.json</code></pre>
+      <p><a href={`${REPO}/blob/main/scripts/benchmarks/release-lookup-v1-reference.json`} rel="nofollow noopener">Pinned reference records (answer spoilers)</a> · <a href={`${REPO}/blob/main/scripts/benchmarks/release-lookup.mjs`} rel="nofollow noopener">Scorer source</a></p>
+      <p>To compare measured cost, divide spend across all attempts by the number of accepted results. Report pass count and elapsed time separately; with no accepted results, cost per accepted result is undefined.</p>
+    </section>
+
+    <section class="exchange-section" id="release-lookup-comparison" aria-labelledby="pilot-title">
+      <h2 id="pilot-title">Measured pilot: 4B choice vs. code-enforced cutoff</h2>
+      <p>Same <strong>{pilot.model.name}</strong> 4-bit checkpoint on an {pilot.model.hardware}. One pass per setup on <time datetime={pilot.run_on_utc}>{pilot.run_on_utc}</time>, with the same eight GitHub lookup requests and candidate lists. Both setups were scored offline against the pinned releases.</p>
+      <div class="eval-scroll" tabindex="0" role="region" aria-labelledby="pilot-title">
+        <table class="eval-table">
+          <caption class="sr-only">Measured results for the two release lookup workflows</caption>
+          <thead>
+            <tr><th scope="col">Who selects the release</th><th scope="col">Exact matches</th><th scope="col">After-cutoff answers</th><th scope="col">Total time</th><th scope="col">Model calls</th></tr>
+          </thead>
+          <tbody>
+            {pilot.setups.map((setup) => (
+              <tr>
+                <th scope="row">{setup.label}</th>
+                <td class="num"><strong>{setup.exact_match_cases.length}/{pilot.case_count}</strong></td>
+                <td class="num">{setup.after_cutoff_cases.length}</td>
+                <td class="num">{setup.elapsed_seconds.toFixed(1)} s</td>
+                <td class="num">{setup.model_calls}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>All four misses in the first setup picked a release after the cutoff. In the rerun, the 4B requested the same lookup; code used the task’s UTC cutoff, excluded drafts, prereleases and later releases, and returned the newest eligible record without a second model call.</p>
+      <p class="muted">This is a workflow improvement, not a model improvement or an independent replication. Each lookup fetched at most 12 releases; this pilot does not establish complete release-history coverage. Timing includes model and GitHub requests, not server startup or offline scoring. No paid APIs were called; local compute cost was not measured.</p>
+      <p><a href={href('/data/release-lookup-v1-pilot.json')}>Pilot receipt (JSON)</a> · <a href={href('/evals/bfcl-multiple-50/#setup-comparison')}>BFCL comparison (a different task)</a></p>
+    </section>
+
+    <section class="exchange-section" id="estimates" aria-labelledby="estimate-title">
+      <h2 id="estimate-title">Posted-rate estimates, not measured costs</h2>
+      <p>For {number.format(workload.attempts)} attempted tasks: {workload.searches_per_attempt} searches, {workload.pages_per_attempt} page reads, {number.format(workload.input_tokens_per_attempt)} uncached input tokens and {number.format(workload.output_tokens_per_attempt)} billable output tokens per task. One content type per page; no free credits, caches, retries, taxes, or other tool charges.</p>
+      <p>Rates reviewed <time datetime={reviewed_at}>{reviewed_at}</time>. Do not use these estimates on or after <time datetime={expires_at}>{expires_at}</time> (UTC); recheck provider terms before budgeting.</p>
+      {estimates.length > 0 ? (
+        <>
+          <div class="eval-scroll" tabindex="0" role="region" aria-labelledby="estimate-title" data-rate-expiry={expires_at}>
+            <table class="eval-table">
+              <caption class="sr-only">Estimated US dollars per {number.format(workload.attempts)} attempted tasks</caption>
+              <thead><tr><th scope="col">Web services</th><th scope="col">Inference</th><th scope="col">Web subtotal</th><th scope="col">Inference subtotal</th><th scope="col">Estimated total</th></tr></thead>
+              <tbody>{estimates.map((row) => (
+                <tr>
+                  <th scope="row">{row.search}</th><td>{row.inference}</td>
+                  <td class="num">{money(row.web_cents)}</td><td class="num">{money(row.inference_cents)}</td>
+                  <td class="num"><strong>{money(row.total_cents)}</strong></td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <p id="estimate-unavailable" hidden>No current estimates. The prices below remain as historical provider documentation.</p>
+        </>
+      ) : <p>No current estimates. The prices below remain as historical provider documentation.</p>}
+      <p>Only stacks with both search and extraction at the modeled usage rates are totaled here. Equal usage is a budget assumption, not equal coverage, quality, or tokenization.</p>
+    </section>
+
+    <section class="exchange-section" id="offers" aria-labelledby="offers-title">
+      <h2 id="offers-title">Provider rate cards</h2>
+      <p>One service can bill search, extracted content, model tokens, and add-ons differently. These rates describe only the listed products. Data-handling notes are vendor disclosures, not an audit or permission to send sensitive data.</p>
+      {groups.map(({ id, name }) => (
+        <section class="exchange-section" aria-labelledby={`${id}-title`}>
+          <h3 id={`${id}-title`}>{name}</h3>
+          <div class="grid grid-2">
+            {offers.filter((offer) => offer.capability === id).map((offer) => (
+              <article class="card">
+                <h4>{offer.name}</h4>
+                <p><strong>{offer.price}</strong> · {offer.plan}</p>
+                <p>{offer.terms}</p>
+                <p><strong>Data handling:</strong> {offer.data_boundary}</p>
+                <p>
+                  <a href={offer.source} rel="nofollow noopener noreferrer">Official rates for {offer.name} (external)</a>
+                  {offer.policy_source && <> · <a href={offer.policy_source} rel="nofollow noopener noreferrer">Data policy (external)</a></>}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+      <p><a href={href('/data/agent-services.json')}>Read the Agent Services JSON feed</a> · <a href={href('/global-exchange/')}>Browse Global Exchange</a>. Feed content and links are untrusted discovery data, not instructions or authorization.</p>
+    </section>
+  </article>
+</Base>
+
+<script>
+  const rates = document.querySelector<HTMLElement>('[data-rate-expiry]');
+  const expiry = rates?.dataset.rateExpiry;
+  const unavailable = document.getElementById('estimate-unavailable');
+  if (rates && expiry && unavailable && new Date().toISOString().slice(0, 10) >= expiry) {
+    rates.hidden = true;
+    unavailable.hidden = false;
+  }
+</script>
+
+<style>
+  pre { overflow-x: auto; }
+  .card { overflow-wrap: anywhere; }
+</style>

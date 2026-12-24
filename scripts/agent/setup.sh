@@ -7,10 +7,10 @@ cd "$ROOT"
 # shellcheck source=scripts/agent/activate-node.sh
 source "$ROOT/scripts/agent/activate-node.sh"
 
+export PATH="$HOME/.bun/bin:$PATH"
 if ! command -v bun >/dev/null 2>&1; then
   curl -fsSL https://bun.sh/install | bash
 fi
-export PATH="$HOME/.bun/bin:$PATH"
 
 echo "node $(node --version) · bun $(bun --version) · npm $(npm --version)"
 

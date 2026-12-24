@@ -30,6 +30,7 @@ export async function initPlacesWorkspace(root) {
   let drawMode = false;
   let drawPoints = [];
   let evidenceAbort;
+  let searchAbort;
   let minCandidateScore = 0;
 
   const map = new maplibregl.Map({
@@ -94,8 +95,7 @@ export async function initPlacesWorkspace(root) {
       article.innerHTML = `<span>${label}</span><strong>—</strong><small>Loading…</small>`;
       return article;
     }));
-    const healthLabel = bySelector('[data-feed-health]');
-    if (healthLabel) healthLabel.textContent = 'Connecting';
+    for (const healthLabel of allBySelector('[data-feed-health]')) healthLabel.textContent = 'Connecting';
     const statusBadge = bySelector('[data-workspace-feed-count]');
     if (statusBadge) statusBadge.innerHTML = '<b>0</b> live feeds';
   }
@@ -129,8 +129,7 @@ export async function initPlacesWorkspace(root) {
     }));
 
     const liveCount = Object.values(health).filter((status) => status === 'live').length;
-    const healthLabel = bySelector('[data-feed-health]');
-    if (healthLabel) healthLabel.textContent = `${liveCount} of 3 feeds live`;
+    for (const healthLabel of allBySelector('[data-feed-health]')) healthLabel.textContent = `${liveCount} of 3 feeds live`;
     const statusBadge = bySelector('[data-workspace-feed-count]');
     if (statusBadge) statusBadge.innerHTML = `<b>${liveCount}</b> live feeds`;
     const time = bySelector('[data-evidence-time]');
@@ -155,10 +154,9 @@ export async function initPlacesWorkspace(root) {
         },
       });
     } catch {
-      if (feature === activeFeature) {
-        const healthLabel = bySelector('[data-feed-health]');
-        if (healthLabel) healthLabel.textContent = 'Modeled fallback';
-      }
+      // A superseded request rejects with its abort; the newer request owns the UI.
+      if (signal.aborted || feature !== activeFeature) return;
+      for (const healthLabel of allBySelector('[data-feed-health]')) healthLabel.textContent = 'Modeled fallback';
     }
   }
 
@@ -247,7 +245,9 @@ export async function initPlacesWorkspace(root) {
     const result = calculateTea(currentTeaInput());
     const displays = {
       npv: compactCurrency.format(result.npv),
-      irr: result.irrPercent === null ? 'No return' : `${result.irrPercent.toFixed(1)}%`,
+      irr: result.irrPercent === null
+        ? (result.irrAboveRange ? '> 1,000%' : result.npv <= 0 ? 'No return' : 'N/A')
+        : `${result.irrPercent.toFixed(1)}%`,
       payback: result.paybackYears === null ? 'No payback' : `${result.paybackYears.toFixed(1)} yr`,
       lcoe: result.levelizedCostPerMWh === null ? 'N/A' : `$${Math.round(result.levelizedCostPerMWh)}/MWh`,
     };
@@ -269,7 +269,8 @@ export async function initPlacesWorkspace(root) {
     renderTea();
   }
 
-  function selectFeature(feature, { fly = false, loadFeeds = true } = {}) {
+  function selectFeature(feature, { fly = false, loadFeeds = true, cancelSearch = true } = {}) {
+    if (cancelSearch) searchAbort?.abort();
     activeFeature = feature;
     const [longitude, latitude] = feature.geometry.coordinates;
     updateSitePanel(feature);
@@ -326,7 +327,7 @@ export async function initPlacesWorkspace(root) {
     map.addLayer({ id: 'drawn-site-line', type: 'line', source: 'drawn-site', paint: { 'line-color': '#43d8d0', 'line-width': 2, 'line-dasharray': [2, 1] } });
 
     applyLayerVisibility();
-    selectFeature(activeFeature, { fly: true, loadFeeds: true });
+    selectFeature(activeFeature, { fly: true, loadFeeds: true, cancelSearch: false });
   }
 
   function updateDrawnSite() {
@@ -448,13 +449,17 @@ export async function initPlacesWorkspace(root) {
     event.preventDefault();
     const query = new FormData(event.currentTarget).get('location')?.toString().trim();
     if (!query) return;
+    searchAbort?.abort();
+    searchAbort = new AbortController();
+    const signal = searchAbort.signal;
     const submit = event.currentTarget.querySelector('button[type="submit"]');
     const errorEl = bySelector('[data-search-error]');
     if (errorEl) errorEl.hidden = true;
     if (submit) submit.textContent = 'Searching';
 
     try {
-      const result = await geocodeQuery(query);
+      const result = await geocodeQuery(query, signal);
+      if (signal.aborted) return;
       if (!result) {
         if (errorEl) {
           errorEl.textContent = 'No location found. Try coordinates like 39.5296, -119.8138';
@@ -464,12 +469,13 @@ export async function initPlacesWorkspace(root) {
       }
       selectFeature(fallbackSite(result.latitude, result.longitude, result.label), { fly: true, loadFeeds: true });
     } catch {
+      if (signal.aborted) return;
       if (errorEl) {
         errorEl.textContent = 'Search failed. Check your connection and try again.';
         errorEl.hidden = false;
       }
     } finally {
-      if (submit) submit.textContent = 'Evaluate';
+      if (submit && searchAbort?.signal === signal) submit.textContent = 'Evaluate';
     }
   });
 

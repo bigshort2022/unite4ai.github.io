@@ -9,11 +9,12 @@ export const FEED_TTLS = Object.freeze({
 });
 
 const round = (value, digits = 1) => Number(Number(value).toFixed(digits));
-const average = (values = []) => values.length
-  ? values.reduce((total, value) => total + Number(value || 0), 0) / values.length
-  : 0;
-const maximum = (values = []) => values.length ? Math.max(...values.map(Number)) : 0;
-const sum = (values = []) => values.reduce((total, value) => total + Number(value || 0), 0);
+const validSeries = (values) => Array.isArray(values) && values.length > 0 && values.every(Number.isFinite);
+const average = (values) => validSeries(values)
+  ? values.reduce((total, value) => total + value, 0) / values.length
+  : NaN;
+const maximum = (values) => validSeries(values) ? Math.max(...values) : NaN;
+const sum = (values) => validSeries(values) ? values.reduce((total, value) => total + value, 0) : NaN;
 
 export function evidence({
   key,
@@ -45,7 +46,9 @@ export function evidence({
 
 export function normalizePower(payload, observedAt = new Date().toISOString()) {
   const parameters = payload?.properties?.parameter;
-  if (!parameters?.ALLSKY_SFC_SW_DWN) throw new Error('NASA POWER response is missing solar data');
+  if (!Number.isFinite(parameters?.ALLSKY_SFC_SW_DWN?.ANN) || parameters.ALLSKY_SFC_SW_DWN.ANN < 0) {
+    throw new Error('NASA POWER response is missing solar data');
+  }
 
   const common = {
     source: 'NASA POWER',
@@ -59,15 +62,17 @@ export function normalizePower(payload, observedAt = new Date().toISOString()) {
 
   return [
     evidence({ ...common, key: 'solar-resource', label: 'Solar resource', value: round(parameters.ALLSKY_SFC_SW_DWN.ANN, 2), unit: 'kWh/m²/day' }),
-    evidence({ ...common, key: 'mean-temperature', label: 'Mean temperature', value: round(parameters.T2M?.ANN ?? 0, 1), unit: '°C' }),
-    evidence({ ...common, key: 'wind-speed', label: 'Mean wind speed', value: round(parameters.WS10M?.ANN ?? 0, 1), unit: 'm/s' }),
-    evidence({ ...common, key: 'precipitation', label: 'Mean precipitation', value: round(parameters.PRECTOTCORR?.ANN ?? 0, 1), unit: 'mm/day' }),
-  ];
+    evidence({ ...common, key: 'mean-temperature', label: 'Mean temperature', value: round(parameters.T2M?.ANN ?? NaN, 1), unit: '°C' }),
+    evidence({ ...common, key: 'wind-speed', label: 'Mean wind speed', value: round(parameters.WS10M?.ANN ?? NaN, 1), unit: 'm/s' }),
+    evidence({ ...common, key: 'precipitation', label: 'Mean precipitation', value: round(parameters.PRECTOTCORR?.ANN ?? NaN, 1), unit: 'mm/day' }),
+  ].filter((record) => Number.isFinite(record.value) && record.value !== -999);
 }
 
 export function normalizeForecast(payload, observedAt = new Date().toISOString()) {
   const daily = payload?.daily;
-  if (!daily?.time?.length) throw new Error('Open-Meteo response is missing daily data');
+  if (!daily?.time?.length || !validSeries(daily.temperature_2m_max)) {
+    throw new Error('Open-Meteo response is missing daily data');
+  }
 
   const common = {
     source: 'Open-Meteo',
@@ -84,12 +89,12 @@ export function normalizeForecast(payload, observedAt = new Date().toISOString()
     evidence({ ...common, key: 'forecast-low', label: 'Forecast mean low', value: round(average(daily.temperature_2m_min), 1), unit: '°C' }),
     evidence({ ...common, key: 'forecast-rain', label: 'Forecast precipitation', value: round(sum(daily.precipitation_sum), 1), unit: 'mm total' }),
     evidence({ ...common, key: 'forecast-wind', label: 'Forecast peak wind', value: round(maximum(daily.wind_speed_10m_max), 1), unit: 'km/h' }),
-  ];
+  ].filter((record) => Number.isFinite(record.value));
 }
 
 export function normalizePvWatts(payload, observedAt = new Date().toISOString()) {
   const outputs = payload?.outputs;
-  if (!Number.isFinite(Number(outputs?.ac_annual))) {
+  if (!Number.isFinite(outputs?.ac_annual) || outputs.ac_annual < 0) {
     throw new Error('NREL PVWatts response is missing annual production');
   }
 
@@ -105,8 +110,8 @@ export function normalizePvWatts(payload, observedAt = new Date().toISOString())
 
   return [
     evidence({ ...common, key: 'pv-production', label: 'PV production', value: round(outputs.ac_annual, 0), unit: 'kWh/kW/year' }),
-    evidence({ ...common, key: 'pv-capacity-factor', label: 'PV capacity factor', value: round(outputs.capacity_factor ?? 0, 1), unit: '%' }),
-  ];
+    evidence({ ...common, key: 'pv-capacity-factor', label: 'PV capacity factor', value: round(outputs.capacity_factor ?? NaN, 1), unit: '%' }),
+  ].filter((record) => Number.isFinite(record.value));
 }
 
 export function fallbackEvidence(observedAt) {
@@ -123,7 +128,6 @@ export function fallbackEvidence(observedAt) {
     evidence({ ...common, key: 'solar-resource', label: 'Solar resource', value: 5.8, unit: 'kWh/m²/day', source: 'Prototype model' }),
     evidence({ ...common, key: 'forecast-high', label: 'Forecast mean high', value: 24, unit: '°C', source: 'Prototype model' }),
     evidence({ ...common, key: 'pv-production', label: 'PV production', value: 1640, unit: 'kWh/kW/year', source: 'Prototype model' }),
-    evidence({ ...common, key: 'energy-price', label: 'Average energy price', value: 11.2, unit: '¢/kWh', source: 'Cached state example', coverage: 'state', status: 'cached' }),
   ];
 }
 
@@ -131,7 +135,8 @@ export async function fetchJson(url, { signal, timeoutMs = 12_000 } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const onAbort = () => controller.abort();
-  signal?.addEventListener('abort', onAbort);
+  if (signal?.aborted) controller.abort();
+  else signal?.addEventListener('abort', onAbort);
   try {
     const response = await fetch(url, { signal: controller.signal });
     if (!response.ok) throw new Error(`Source request failed with ${response.status}`);
@@ -174,7 +179,7 @@ export async function fetchPvWatts(latitude, longitude, observedAt, options = {}
   const isUs = latitude >= 24 && latitude <= 50 && longitude >= -125 && longitude <= -66;
   const query = new URLSearchParams({
     api_key: nrelApiKey(),
-    azimuth: '180',
+    azimuth: latitude < 0 ? '0' : '180',
     system_capacity: '1',
     losses: '14',
     array_type: '1',
@@ -218,10 +223,12 @@ export function mergeEvidenceResults(settled, fallback, observedAt) {
 }
 
 export async function fetchAllEvidence({ latitude, longitude, signal } = {}) {
+  signal?.throwIfAborted();
   const observedAt = new Date().toISOString();
   const fallback = fallbackEvidence(observedAt);
   const settled = await Promise.allSettled(
     FEED_REQUESTS.map(([, request]) => request(latitude, longitude, observedAt, { signal })),
   );
+  signal?.throwIfAborted();
   return mergeEvidenceResults(settled, fallback, observedAt);
 }

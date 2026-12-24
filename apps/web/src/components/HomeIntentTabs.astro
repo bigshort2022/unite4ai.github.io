@@ -34,7 +34,7 @@ const paths = [
     ))}
   </div>
   {paths.map(({ id, heading, body, actions, art }) => (
-    <div class="intent-panel" id={`home-intent-panel-${id}`}>
+    <article class="intent-panel" id={`home-intent-panel-${id}`}>
       <div>
         <h3>{heading}</h3>
         <p>{body}</p>
@@ -49,7 +49,7 @@ const paths = [
           <path d={art} />
         </svg>
       </div>
-    </div>
+    </article>
   ))}
 </section>
 
@@ -96,8 +96,8 @@ const paths = [
   const root = document.querySelector('[data-home-intents]');
   const tablist = root?.querySelector<HTMLElement>('.intent-tabs');
   if (root && tablist) {
-    const tabs = tablist.querySelectorAll('button');
-    const panels = root.querySelectorAll<HTMLElement>('.intent-panel');
+    const tabs = Array.from(tablist.querySelectorAll('button'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('.intent-panel'));
 
     function select(index: number) {
       tabs.forEach((tab, i) => {

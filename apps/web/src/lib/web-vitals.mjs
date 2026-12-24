@@ -1,9 +1,12 @@
 /**
- * Privacy-preserving Web Vitals beacon — no cookies, sampled async reporting.
- * Sends aggregate LCP/INP/CLS to a self-hosted endpoint or logs in dev.
+ * Privacy-preserving Web Vitals beacon — no cookies. Logs LCP in dev; in a build it posts to
+ * PUBLIC_VITALS_URL and does nothing when that is unset (the static site has no /api of its own).
+ * A cross-origin endpoint also needs its origin in the Base.astro CSP `connect-src`.
  */
 export function initWebVitals() {
   if (typeof window === 'undefined' || !('PerformanceObserver' in window)) return;
+  const endpoint = import.meta.env.PUBLIC_VITALS_URL;
+  if (!import.meta.env.DEV && !endpoint) return;
 
   const report = (metric) => {
     const payload = {
@@ -17,7 +20,7 @@ export function initWebVitals() {
       return;
     }
     try {
-      navigator.sendBeacon?.('/api/vitals', JSON.stringify(payload));
+      navigator.sendBeacon?.(endpoint, JSON.stringify(payload));
     } catch {
       // Non-blocking — vitals reporting must never affect UX.
     }

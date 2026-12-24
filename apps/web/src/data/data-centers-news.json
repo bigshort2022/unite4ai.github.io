@@ -1,0 +1,123 @@
+{
+  "sources": {
+    "dck": {
+      "asOf": "2026-12-23",
+      "items": [
+        {
+          "title": "Why Data Center Curtailment Must Be Built into SLAs",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/why-data-center-curtailment-must-be-built-into-slas",
+          "date": "2026-12-22T23:26:45.000Z"
+        },
+        {
+          "title": "5 Data Center Networking Trends to Watch in 2027",
+          "url": "https://www.datacenterknowledge.com/networking/5-data-center-networking-trends-to-watch-in-2027",
+          "date": "2026-12-21T18:53:30.000Z"
+        },
+        {
+          "title": "US Chip Controls Reshape Southeast Asia’s Data Centers",
+          "url": "https://www.datacenterknowledge.com/data-center-site-selection/us-chip-controls-reshape-southeast-asia-s-data-centers",
+          "date": "2026-12-21T17:34:25.000Z"
+        },
+        {
+          "title": "If the Government Orders an AI Stop, Who Executes It?",
+          "url": "https://www.datacenterknowledge.com/regulations/if-the-government-orders-an-ai-stop-who-executes-it-",
+          "date": "2026-12-21T16:58:00.000Z"
+        },
+        {
+          "title": "Orbital AI Still Depends on Earth Networks",
+          "url": "https://www.datacenterknowledge.com/edge-data-centers/orbital-ai-still-depends-on-earth-networks",
+          "date": "2026-12-21T16:40:50.000Z"
+        },
+        {
+          "title": "Data Center Power Planning: 5 Trends for 2027",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/data-center-power-planning-5-trends-for-2027",
+          "date": "2026-12-18T10:00:00.000Z"
+        },
+        {
+          "title": "Planned EU Data Centers Could Add Belgium-Sized Emissions",
+          "url": "https://www.datacenterknowledge.com/sustainability/planned-eu-data-centers-could-add-belgium-sized-emissions",
+          "date": "2026-12-17T10:00:00.000Z"
+        },
+        {
+          "title": "Europe’s Six-Year Grid Wait Pushes Data Centers Toward On-Site Power",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/europe-s-six-year-grid-wait-pushes-data-centers-toward-on-site-power",
+          "date": "2026-12-16T10:00:00.000Z"
+        }
+      ]
+    },
+    "dcd": {
+      "asOf": "2026-12-23",
+      "items": [
+        {
+          "title": "Nvidia mulls development of data center in Albania, country’s prime minister says",
+          "url": "https://www.datacenterdynamics.com/en/news/nvidia-mulls-development-of-data-center-in-albania-countrys-prime-minister-says/",
+          "date": "2026-12-23T12:07:43.000Z"
+        },
+        {
+          "title": "Nebius signs $778m GPU deal with State of Israel",
+          "url": "https://www.datacenterdynamics.com/en/news/nebius-signs-778m-gpu-deal-with-state-of-israel/",
+          "date": "2026-12-22T17:38:45.000Z"
+        },
+        {
+          "title": "Macquarie to transfer control of Hull fiber company KCOM to lenders - report",
+          "url": "https://www.datacenterdynamics.com/en/news/macquarie-to-transfer-control-of-hull-fiber-company-kcom-to-lenders-report/",
+          "date": "2026-12-22T17:29:17.000Z"
+        },
+        {
+          "title": "SpaceX calls for cancellation of BEAD amid claims from some US senators that program has favored its Starlink service",
+          "url": "https://www.datacenterdynamics.com/en/news/spacex-wants-bead-scrapped/",
+          "date": "2026-12-22T17:28:00.000Z"
+        },
+        {
+          "title": "XGS starts test drilling for Meta-linked enhanced geothermal project in New Mexico",
+          "url": "https://www.datacenterdynamics.com/en/news/xgs-starts-test-drilling-for-meta-linked-enhanced-geothermal-project-in-new-mexico/",
+          "date": "2026-12-22T17:13:58.000Z"
+        },
+        {
+          "title": "UK government could pause post-2030 grid connection offers, threatening data center development - report",
+          "url": "https://www.datacenterdynamics.com/en/news/uk-government-could-pause-post-2030-grid-connection-offers-threatening-data-center-development-report/",
+          "date": "2026-12-22T17:10:32.000Z"
+        },
+        {
+          "title": "DataOne hit with $2m fine for operating gas generators at Vineland, New Jersey, data center without a permit",
+          "url": "https://www.datacenterdynamics.com/en/news/dataone-hit-with-2m-fine-for-operating-gas-generators-at-vineland-new-jersey-data-center-without-a-permit/",
+          "date": "2026-12-22T16:28:24.000Z"
+        },
+        {
+          "title": "Nokia and Finnish Border Guard to boost counter-drone capabilities",
+          "url": "https://www.datacenterdynamics.com/en/news/nokia-and-finnish-border-guard-to-boost-counter-drone-capabilities/",
+          "date": "2026-12-22T15:44:34.000Z"
+        }
+      ]
+    },
+    "federal-register": {
+      "asOf": "2026-12-23",
+      "items": [
+        {
+          "title": "Accelerating Federal Permitting of Data Center Infrastructure",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-28/pdf/2025-14212.pdf",
+          "date": "2025-07-28",
+          "type": "Executive order"
+        },
+        {
+          "title": "NTIA Listening Session on Bolstering Data Center Growth, Resilience and Security",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-17/pdf/2025-11170.pdf",
+          "date": "2025-06-17",
+          "type": "Notice"
+        },
+        {
+          "title": "Expansion of Validated End User Authorization: Data Center Validated End User Authorization",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-10-02/pdf/2024-22587.pdf",
+          "date": "2024-10-02",
+          "type": "Final rule"
+        },
+        {
+          "title": "Request for Comments on Bolstering Data Center Growth, Resilience, and Security",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-04/pdf/2024-19524.pdf",
+          "date": "2024-09-04",
+          "type": "Notice"
+        }
+      ]
+    }
+  }
+}

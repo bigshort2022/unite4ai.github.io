@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -85,8 +85,24 @@ test('verify refuses to run under a Node other than 24', () => {
   assert.match(r.stderr, /Node 24 \(running 22\.0\.0\).*source scripts\/agent\/activate-node\.sh/);
 });
 
-test('verify rejects a non-numeric AGENT_STEP_TIMEOUT', () => {
-  assert.equal(runVerify(['--list'], { AGENT_STEP_TIMEOUT: 'abc' }).status, 2);
+test('Node activation reports an unavailable nvm toolchain with and without errexit', { timeout: 120_000 }, (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'activate-node-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, 'nvm'));
+  writeFileSync(join(dir, 'nvm/nvm.sh'), 'nvm() { return 42; }\n');
+  for (const flags of [[], ['-e']]) {
+    const result = spawnSync('bash', [...flags, '-c', 'source "$1"; exit "$?"', 'activate-test', join(ROOT, 'scripts/agent/activate-node.sh')], {
+      encoding: 'utf8', env: { ...process.env, NVM_DIR: join(dir, 'nvm') }, timeout: 10_000,
+    });
+    assert.equal(result.status, 1, result.stdout + result.stderr);
+    assert.match(result.stderr, /Node.js 24 is required and nvm could not provide it/);
+  }
+});
+
+test('verify rejects invalid or overflowing AGENT_STEP_TIMEOUT values', () => {
+  for (const value of ['abc', '0', '-1', 'Infinity', '2147483.648']) {
+    assert.equal(runVerify(['--list'], { AGENT_STEP_TIMEOUT: value }).status, 2, value);
+  }
 });
 
 test('verify stops at the first failing step and reports it as JSON', () => {
@@ -330,15 +346,17 @@ test('model-check reports no_model when the server lists none', async () => {
   }
 });
 
-test('model-check rejects a non-numeric AGENT_MODEL_TIMEOUT before any request', async () => {
+test('model-check rejects invalid or overflowing AGENT_MODEL_TIMEOUT before any request', async () => {
   const { server, url, requests } = await stubServer(listModels(['m']));
   try {
-    const r = await runAsync(MODEL_CHECK, [], { AGENT_MODEL_BASE_URL: url, AGENT_MODEL: '', AGENT_MODEL_TIMEOUT: 'abc' });
-    assert.equal(r.status, 1, r.stdout + r.stderr);
-    const out = JSON.parse(r.last);
-    assert.equal(out.status, 'not_ready');
-    assert.match(out.detail, /AGENT_MODEL_TIMEOUT/);
-    assert.deepEqual(requests, []);
+    for (const value of ['abc', '0', '-1', 'Infinity', '2147483.648']) {
+      const r = await runAsync(MODEL_CHECK, [], { AGENT_MODEL_BASE_URL: url, AGENT_MODEL: '', AGENT_MODEL_TIMEOUT: value });
+      assert.equal(r.status, 1, r.stdout + r.stderr);
+      const out = JSON.parse(r.last);
+      assert.equal(out.status, 'not_ready');
+      assert.match(out.detail, /AGENT_MODEL_TIMEOUT/);
+      assert.deepEqual(requests, []);
+    }
   } finally {
     server.close();
   }

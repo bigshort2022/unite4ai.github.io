@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "price-verification-v1",
+  "answers": [
+    { "id": "exa-lite", "status": "priced", "sources": ["exa-search"], "rate": { "usd_mills": 4000, "per": 1000, "unit": "search_requests", "rounding": "proportional" }, "amount_usd_mills": 10000 },
+    { "id": "exa-contents", "status": "priced", "sources": ["exa-contents"], "rate": { "usd_mills": 1000, "per": 1000, "unit": "content_views", "rounding": "proportional" }, "amount_usd_mills": 2500 },
+    { "id": "exa-enterprise", "status": "insufficient", "sources": ["exa-enterprise"], "rate": null, "amount_usd_mills": null },
+    { "id": "tavily-extract", "status": "priced", "sources": ["tavily-credit", "tavily-extract"], "rate": { "usd_mills": 8, "per": 5, "unit": "successful_urls", "rounding": "proportional" }, "amount_usd_mills": 24 },
+    { "id": "tavily-advanced", "status": "priced", "sources": ["tavily-credit", "tavily-search"], "rate": { "usd_mills": 16, "per": 1, "unit": "search_requests", "rounding": "proportional" }, "amount_usd_mills": 4400 },
+    { "id": "tavily-missing", "status": "insufficient", "sources": ["tavily-extract"], "rate": null, "amount_usd_mills": null },
+    { "id": "firecrawl-topup", "status": "priced", "sources": ["firecrawl-topup"], "rate": { "usd_mills": 5000, "per": 1000, "unit": "additional_credits", "rounding": "ceil_groups" }, "amount_usd_mills": 10000 },
+    { "id": "firecrawl-monthly", "status": "priced", "sources": ["firecrawl-hobby"], "rate": { "usd_mills": 19000, "per": 1, "unit": "months", "rounding": "proportional" }, "amount_usd_mills": 57000 }
+  ]
+}
