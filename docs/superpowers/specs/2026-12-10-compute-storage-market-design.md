@@ -38,6 +38,10 @@ its public feeds.
    runs on capital Unite4AI holds and has earned. It does not borrow or use credit
    lines. Earnings are retained so the fund compounds, and limits grow only as the fund
    does. See [The fund](#the-fund).
+9. **Loss budget is released as service is delivered**, provided the supplier refunds
+   unused time. Otherwise the full cost stays held until the order ends (2026-12-23).
+10. **The GPU pilot may launch with one qualified GPU supplier**, closely supervised, with
+    no substitution. Storage suppliers are not required for it (2026-12-23).
 
 ## Objective
 
@@ -161,9 +165,10 @@ provider badge or API is not approval. Require all of the following:
    including minimum top-ups, termination, support and nonrecoverable charges.
 
 The directory's compute markets (Akash, io.net, Vast.ai, among others) and conventional
-clouds are candidates; none is assumed eligible. Launch needs at least two eligible GPU
-upstreams and two eligible storage upstreams, so that no single provider can end the
-product.
+clouds are candidates; none is assumed eligible. The supervised GPU pilot (phase 1b) needs
+one eligible GPU upstream. If that supplier fails, sales stop and buyers are refunded.
+Unsupervised or larger-scale GPU sales need a second eligible GPU upstream, and storage
+sales (phase 1c) need two eligible storage upstreams.
 
 **How back-to-back pricing works:**
 
@@ -180,8 +185,8 @@ product.
 average spread per grade is published with its order count. Quotes show the price and the
 upstream provider, not the upstream cost.
 
-**Capital at risk.** Reserve the entire worst-case unrecoverable cost and fees, not
-just repricing or expected loss (see [The fund](#the-fund)).
+**Capital at risk.** At admission, reserve the entire worst-case unrecoverable cost and
+fees, not just repricing or expected loss. Release follows [Risk controls](#risk-controls).
 
 ## Architecture
 
@@ -483,6 +488,13 @@ completed service units. Storage grace still holds quota. Unknown inputs or
 zero eligible capital mean zero new spending. An admission stop never cancels
 outstanding duties.
 
+**Releasing loss budget.** If the supplier contractually refunds unused service, release
+the held supplier cost in proportion to completed units: hours for GPU, days for storage.
+Round the remaining hold up. The network fee stays held until the order closes. Without
+that refund right, hold the full cost until the order ends. On interruption, book the
+actual loss at once and release the rest of the hold only after the supplier's refund is
+confirmed.
+
 **Drawdown brake:** at or below 90% of peak halve limits; above 90% recover
 automatically unless latched. At or below 80% latch a hard stop. Recovery
 requires reconciled balances above 80% and explicit multisig review and resume.
@@ -655,7 +667,8 @@ starts only after the owner signs off the previous gate.
    wallet-only privacy model is permissible, and the money-transmission analysis for the
    phase 2 balances.
 2. Supply scout: the eligibility record for each candidate upstream, with sources and
-   dates. At least two GPU and two storage upstreams must pass.
+   dates. One GPU upstream must pass before phase 1b, and two storage upstreams before
+   phase 1c.
 3. Grant scorecard re-run and the applications above.
 4. Threat model: sequencer and treasury keys, observer forgery, upstream account takeover,
    abuse, privacy leaks.
@@ -676,7 +689,8 @@ starts only after the owner signs off the previous gate.
 - The receipt verifier library.
 
 **Gate:** replay determinism and ledger invariants pass; every failure path refunds; a
-human and an agent each complete a GPU and a storage order end to end.
+human and an agent each complete a GPU and a storage order end to end. The storage
+supplier may be simulated until one qualifies for phase 1c.
 
 **Phase 1b: mainnet GPU-hours** under fund-based limits. The market app, MCP server and
 public execution statistics ship, and the Global Exchange entry and AX links go live (this
@@ -706,7 +720,8 @@ Decide on zkVM proving.
 - **Fund properties:** customer money never counts towards C. No order is accepted
   beyond a limit computed from C. Unearned revenue never reaches C. The drawdown brake
   halves the limits at 90% of the high-water mark and halts quoting at 80%. A stale
-  reconciliation zeroes upstream balances in the calculation.
+  reconciliation zeroes upstream balances in the calculation. Held loss budget falls only
+  with completed units, and never for a supplier without a refund right.
 - **Fuzzing:** of action decoding, signatures, and the nonce window.
 - **Adapter contract tests:** against recorded upstream responses, plus scheduled sandbox
   runs.

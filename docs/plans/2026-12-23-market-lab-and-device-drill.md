@@ -64,14 +64,16 @@ Write the failing tests first, in `journal.test.mjs` and `cli.test.mjs`.
   refunds, allocations and cleanup, with no duplicates. Recovery events make the journal
   roots differ, so compare outcomes, not roots.
 
-### 4. Model the D1 decision
+### 4. Implement decision D1
 
-- [ ] Once the owner decides D1 in the [roadmap](2026-12-23-compute-market-roadmap.md),
-  update the spec first, then `risk.mjs`.
-- [ ] If the held cost is released with delivery, test each day boundary, interruption
-  mid-term, and that a supplier with non-refundable terms still holds the full cost.
-- [ ] Add a report of 30-day sales capacity per product for a given capital, so the owner
-  can compare options without reading code.
+The rule is in the spec under "Releasing loss budget". `risk.mjs` still holds the full cost.
+
+- [ ] Add a `refundsUnused` flag to each synthetic supplier. Release the held cost per
+  completed unit when it is true, and hold the full cost when it is false.
+- [ ] Test each unit boundary, rounding, interruption mid-term with the supplier refund
+  pending and then confirmed, and a supplier without a refund right.
+- [ ] Add a report of 30-day sales capacity per product for a given capital. Check it
+  against the figures in the [roadmap](2026-12-23-compute-market-roadmap.md).
 
 ### 5. Run the drill on the real machines
 

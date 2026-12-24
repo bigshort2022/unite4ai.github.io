@@ -20,7 +20,8 @@ at the first gate that shows it cannot work.
 | Offline simulator (`scripts/benchmarks/market-sim*`) | Built, 28 tests passed on 2026-12-16. **Local only: not committed or on GitHub** |
 | Full repository gate | Not green on Kali: validate, typecheck and build pass; `bun test` did not finish in 120 s |
 | Drill across the physical devices | Not run |
-| Suppliers, legal, seed capital, buyers | Nothing qualified or decided |
+| Suppliers and buyers | Research of public sources started 2026-12-23; nobody contacted, no supplier qualified |
+| Legal, seed capital | Not started |
 
 ## Plans, in order
 
@@ -38,19 +39,19 @@ Not planned here: storage sales on mainnet (phase 1c), the venue and vaults (pha
 consensus (phase 3). The spec requires a new design for phases 2 and 3. The
 trader-skills work is a separate product with its own plan.
 
-## Decisions for the owner
+## Owner decisions
 
-| # | Decision | Why it matters | Recommendation |
-|---|---|---|---|
-| D1 | How long an active order holds loss budget | See below: storage barely sells under the current rule | Release it as service is delivered, if the supplier's terms support it |
-| D2 | Seed capital and operating reserve | Sets every limit | Decide after plan 2 has real supplier prices |
-| D3 | Launch with one GPU supplier, or keep the "two GPU + two storage" gate | The gate blocks a GPU-only pilot | Amend to allow one supervised GPU supplier with no substitution |
-| D4 | Where production code lives | The spec names a new `unite4ai/market` repository | Private until the security review |
+| # | Decision | Status |
+|---|---|---|
+| D1 | How long an active order holds loss budget | **Decided 2026-12-23:** release as service is delivered, if the supplier refunds unused time; otherwise hold the full cost |
+| D2 | Seed capital and operating reserve | Open; decide after plan 2 has real supplier prices |
+| D3 | Number of suppliers needed to launch | **Decided 2026-12-23:** one closely supervised GPU supplier, no substitution |
+| D4 | Where production code lives | Open; recommend a private `unite4ai/market` repository until the security review |
 
-### D1: the 2% loss rule makes storage nearly unsellable
+### D1: why it was needed, and what it changes
 
-The simulator holds an order's full supplier cost and fee against the 2% loss limit until
-the order's term ends. Results with its synthetic prices (GPU-hour: $2.00 cost, $2.40 price;
+The simulator still uses the old rule: it holds an order's full supplier cost and fee
+against the 2% loss limit until the term ends. Results with its synthetic prices (GPU-hour: $2.00 cost, $2.40 price;
 bucket-month: $1.00 cost, $1.20 price; $0.01 fee):
 
 - Ten GPU-hours plus ten buckets at once were all accepted at $1,510 of trading capital.
@@ -60,12 +61,22 @@ bucket-month: $1.00 cost, $1.20 price; $0.01 fee):
 - A 168-hour GPU order at the same rate would need about $16,800 of capital.
 
 Rule of thumb: capital must be at least 50 times the total supplier cost and fees at risk.
-Short GPU rentals recycle that budget hourly; month-long storage does not. Options:
+Short GPU rentals recycle that budget hourly; month-long storage does not.
 
-1. Keep the rule and sell GPU-hours only.
-2. Release the held cost in step with delivery. Only valid if undelivered service is
-   refundable by the supplier or its cost is no longer at risk.
-3. Raise the 2% limit. This accepts larger losses and is not recommended.
+Modelled effect of D1 on buckets, with $1,000 of capital and unlimited demand:
+
+| Rule | First 30 days | Later 30-day periods |
+|---|---:|---:|
+| Hold full cost to the end | 19 | 19 |
+| Release daily (D1) | 49 | 37 |
+
+At these prices 37 buckets contribute about $7 a month, so **D1 helps but storage stays
+marginal**. Sell GPU-hours first.
+
+**Point to revisit:** the supplier-refund condition is stricter than the arithmetic needs.
+Buyer revenue is earned day by day, so the loss from an interruption shrinks daily even if
+the supplier refunds nothing. In the model, the released hold still covered that loss on
+every day of the term. The condition is kept as an extra margin until the owner changes it.
 
 ## Stop conditions
 

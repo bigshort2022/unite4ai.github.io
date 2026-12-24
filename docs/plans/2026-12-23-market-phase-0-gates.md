@@ -1,5 +1,5 @@
 ---
-status: planned
+status: in-progress
 depends: []
 specs:
   - docs/superpowers/specs/2026-12-10-compute-storage-market-design.md
@@ -17,6 +17,10 @@ actions: each needs the owner's go-ahead.
 **Confidentiality:** this repository is public. Keep account balances, supplier
 correspondence, buyer names, legal advice and draft applications out of it. Commit only
 conclusions the owner approves for publication.
+
+**Progress (2026-12-23):** public-source research for tasks 1 and 2 has started. No supplier
+has qualified yet and nobody has been contacted. Findings are kept outside this repository
+until the owner approves publishing them.
 
 ## Order of work
 
@@ -42,7 +46,8 @@ alongside them. Tasks 4 to 6 are worth doing only if 1 and 2 look viable.
 | Refunds and interruptions | What we recover if the machine fails |
 
 - [ ] Ask suppliers the unanswered questions, after the owner approves the message.
-- [ ] Repeat for storage only if decision D1 makes storage worth selling.
+- [ ] Leave storage suppliers until the GPU pilot has been decided. D1 leaves storage
+  marginal, and D3 does not require it.
 
 ### 2. Demand and unit economics
 
@@ -50,14 +55,17 @@ alongside them. Tasks 4 to 6 are worth doing only if 1 and 2 look viable.
   automatic refund if not delivered.
 - [ ] Ask at least ten prospective buyers (agent operators, researchers) for the most they
   would pay and what they use today. State that nothing is for sale. Record refusals too.
-- [ ] Collect direct supplier prices for the same grade at the same times.
+- [ ] Ask which existing account-free sellers they have tried, and why they would or would not
+  choose us instead. Paying in USDC without an account is already available elsewhere.
+- [ ] Collect direct supplier and existing-seller prices for the same grade at the same times.
 - [ ] Put the results into a private copy of the simulator's `lab.json` and run it at low,
   middle and high capital.
 - [ ] Calculate, per product: contribution after all variable costs, orders per month needed
   to cover fixed costs, and capital needed to carry them. Capital must be at least 50 times
   the supplier cost and fees at risk at one time.
 
-**Pass:** the median buyer maximum exceeds total cost plus fees, and the break-even order
+**Pass:** the median buyer maximum exceeds total cost plus fees, buyers name a specific reason
+to prefer us over existing sellers, and the break-even order
 count is plausible given what those buyers said they use. Ten conversations can reject the
 idea; they cannot prove demand.
 
@@ -95,13 +103,12 @@ idea; they cannot prove demand.
 ### 6. Decision paper
 
 - [ ] One page for the owner: evidence for each gate, unknowns, the seed and reserve needed,
-  D1 and D3 from the [roadmap](2026-12-23-compute-market-roadmap.md), and a go or no-go
+  D2 and D4 from the [roadmap](2026-12-23-compute-market-roadmap.md), and a go or no-go
   recommendation.
 
 ## Done when
 
-- [ ] At least one GPU offer has every requirement at **yes** with dated evidence. (The spec
-  currently requires two GPU and two storage suppliers; D3 decides whether that changes.)
+- [ ] At least one GPU offer has every requirement at **yes** with dated evidence (D3).
 - [ ] Buyer and cost evidence passes or fails task 2's test explicitly.
 - [ ] Counsel has answered the phase 1 questions.
 - [ ] The owner has recorded go or no-go, the seed, the reserve and the limits.

@@ -65,9 +65,9 @@ responsibility:
 
 ### 4. Delivery
 
-- [ ] Build one GPU and one storage adapter for the suppliers that passed plan 2. Use a
-  supplier sandbox or recorded responses. A real supplier order costs money and needs
-  separate approval, even on testnet.
+- [ ] Build one adapter for the GPU supplier that passed plan 2, using a supplier sandbox or
+  recorded responses. Use a simulated storage supplier until a real one qualifies. A real
+  supplier order costs money and needs separate approval, even on testnet.
 - [ ] After a timeout, look up the original operation before retrying. Never switch supplier.
 - [ ] Verify the GPU model and buyer access before starting the rental clock.
 - [ ] Confirm teardown separately from payment status.
@@ -88,7 +88,8 @@ responsibility:
 
 ## Done when
 
-- [ ] A person and an agent have each completed both products on testnet.
+- [ ] A person and an agent have each completed both products on testnet, with the storage
+  supplier clearly marked as simulated if none has qualified.
 - [ ] Every failure test ends with the correct refund and no abandoned resource.
 - [ ] Engine roots match across machines; the verifier accepts valid receipts and rejects
   altered ones.
