@@ -1,7 +1,7 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "items": [
         {
           "title": "Why Data Center Curtailment Must Be Built into SLAs",
@@ -46,52 +46,52 @@
       ]
     },
     "dcd": {
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "items": [
         {
-          "title": "Nvidia mulls development of data center in Albania, country’s prime minister says",
-          "url": "https://www.datacenterdynamics.com/en/news/nvidia-mulls-development-of-data-center-in-albania-countrys-prime-minister-says/",
-          "date": "2026-12-23T12:07:43.000Z"
+          "title": "Megaport in talks to supply $140m worth of AI infrastructure through Latitude.sh",
+          "url": "https://www.datacenterdynamics.com/en/news/megaport-in-talks-to-supply-140m-worth-of-ai-infrastructure-through-latitudesh/",
+          "date": "2026-12-24T10:57:00.000Z"
         },
         {
-          "title": "Nebius signs $778m GPU deal with State of Israel",
-          "url": "https://www.datacenterdynamics.com/en/news/nebius-signs-778m-gpu-deal-with-state-of-israel/",
-          "date": "2026-12-22T17:38:45.000Z"
+          "title": "Megaspeed to face criminal charges in Singapore - report",
+          "url": "https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report/",
+          "date": "2026-12-24T10:51:00.000Z"
         },
         {
-          "title": "Macquarie to transfer control of Hull fiber company KCOM to lenders - report",
-          "url": "https://www.datacenterdynamics.com/en/news/macquarie-to-transfer-control-of-hull-fiber-company-kcom-to-lenders-report/",
-          "date": "2026-12-22T17:29:17.000Z"
+          "title": "Kioxia studying cosmic radiation fault tolerance firmware for SSDs in low Earth orbit",
+          "url": "https://www.datacenterdynamics.com/en/news/kioxia-studying-cosmic-radiation-fault-tolerance-firmware-for-ssds-in-low-earth-orbit/",
+          "date": "2026-12-24T10:47:00.000Z"
         },
         {
-          "title": "SpaceX calls for cancellation of BEAD amid claims from some US senators that program has favored its Starlink service",
-          "url": "https://www.datacenterdynamics.com/en/news/spacex-wants-bead-scrapped/",
-          "date": "2026-12-22T17:28:00.000Z"
+          "title": "Out now: The End of Year Supplement 2026",
+          "url": "https://www.datacenterdynamics.com/en/news/out-now-the-end-of-year-supplement-2026/",
+          "date": "2026-12-24T10:41:00.000Z"
         },
         {
-          "title": "XGS starts test drilling for Meta-linked enhanced geothermal project in New Mexico",
-          "url": "https://www.datacenterdynamics.com/en/news/xgs-starts-test-drilling-for-meta-linked-enhanced-geothermal-project-in-new-mexico/",
-          "date": "2026-12-22T17:13:58.000Z"
+          "title": "New sovereign cloud launched by Thales in Germany",
+          "url": "https://www.datacenterdynamics.com/en/news/new-sovereign-cloud-launched-by-thales-in-germany/",
+          "date": "2026-12-23T15:16:40.000Z"
         },
         {
-          "title": "UK government could pause post-2030 grid connection offers, threatening data center development - report",
-          "url": "https://www.datacenterdynamics.com/en/news/uk-government-could-pause-post-2030-grid-connection-offers-threatening-data-center-development-report/",
-          "date": "2026-12-22T17:10:32.000Z"
+          "title": "Humain signs deals for AI data center power infrastructure",
+          "url": "https://www.datacenterdynamics.com/en/news/humain-signs-deals-for-ai-data-center-power-infrastructure/",
+          "date": "2026-12-23T15:06:54.000Z"
         },
         {
-          "title": "DataOne hit with $2m fine for operating gas generators at Vineland, New Jersey, data center without a permit",
-          "url": "https://www.datacenterdynamics.com/en/news/dataone-hit-with-2m-fine-for-operating-gas-generators-at-vineland-new-jersey-data-center-without-a-permit/",
-          "date": "2026-12-22T16:28:24.000Z"
+          "title": "FCC needs more time to review Verizon's copper retirement plans",
+          "url": "https://www.datacenterdynamics.com/en/news/fcc-needs-more-time-to-review-verizons-copper-retirement-plans/",
+          "date": "2026-12-23T14:53:51.000Z"
         },
         {
-          "title": "Nokia and Finnish Border Guard to boost counter-drone capabilities",
-          "url": "https://www.datacenterdynamics.com/en/news/nokia-and-finnish-border-guard-to-boost-counter-drone-capabilities/",
-          "date": "2026-12-22T15:44:34.000Z"
+          "title": "Vodafone leverages physical AI for 4G and 5G antenna trials in Athens, Greece",
+          "url": "https://www.datacenterdynamics.com/en/news/vodafone-leverages-physical-ai-for-4g-and-5g-antenna-trials-in-athens-greece/",
+          "date": "2026-12-23T14:49:44.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
