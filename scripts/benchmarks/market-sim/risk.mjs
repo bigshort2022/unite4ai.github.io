@@ -11,6 +11,12 @@ export function capital(s) {
   return value;
 }
 
+// Supplier cost that delivered service has not yet covered. Without a refund right it is
+// all held until the order ends.
+function heldCost({ cost, periods, completed }, { refundsUnused }) {
+  return refundsUnused ? Math.ceil(cost * (periods - completed) / periods) : cost;
+}
+
 function hardStop(value, highWater) {
   return value <= 0 || value * 5 <= highWater * 4;
 }
@@ -64,11 +70,13 @@ export function admit(s, q) {
     }
     const sameProvider = order.provider === q.provider;
     if (order.status === 'grace' && sameProvider) units += order.units;
+    // A failed order still holds whatever its supplier has agreed to refund but not yet paid.
+    loss += order.claimLoss ?? 0;
     if (!exposed.has(order.status)) continue;
 
     open += order.remaining;
     upstream[order.provider] += order.price;
-    loss += order.cost + order.fee;
+    loss += heldCost(order, s.providers[order.provider]) + order.fee;
     if (order.chain === q.chain) fees += order.fee;
     if (sameProvider) {
       units += order.units;

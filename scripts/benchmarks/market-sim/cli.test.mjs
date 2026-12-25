@@ -63,3 +63,67 @@ test('zero capital, unknown fields and attempts to enable live settlement fail c
   run(['run', '--inputs', path], 1);
   run(['run', '--live'], 2);
 });
+
+function killed(args) {
+  const r = spawnSync('node', [cli, ...args], { encoding: 'utf8', timeout: 120_000 });
+  assert.equal(r.signal, 'SIGKILL', r.stderr);
+  assert.equal(r.stdout, '');
+}
+const outcome = ({ root, events, journalBytes, generation, recoveries, local, ...rest }) => rest;
+const outside = path => readFileSync(`${path}.outside`, 'utf8').trimEnd().split('\n').sort();
+
+test('a killed run resumes to the same outcome at every stop, without repeating external effects',
+  { timeout: 120_000 }, t => {
+    const dir = folder(t);
+    const whole = join(dir, 'whole.jsonl');
+    const expected = run(['run', '--journal', whole]);
+    assert.equal(new Set(outside(whole)).size, outside(whole).length);
+    for (const stop of ['acknowledgment', 'provider-acceptance', 'refund-broadcast']) {
+      const source = join(dir, `${stop}.jsonl`);
+      const next = join(dir, `${stop}-2.jsonl`);
+      killed(['run', '--journal', source, '--stop-after', stop]);
+      run(['replay', source], 1);
+      const r = run(['resume', source, '--journal', next]);
+      assert.deepEqual(outcome(r), outcome(expected), stop);
+      assert.deepEqual(outside(source), outside(whole), stop);
+      assert.equal(r.generation, 2);
+      assert.ok(r.recoveries.includes('crash'));
+      assert.equal(run(['replay', next]).root, r.root);
+      run(['resume', source, '--journal', `${next}x`], 1);
+    }
+  });
+
+test('a resumed run can crash again and still finish once', { timeout: 120_000 }, t => {
+  const dir = folder(t);
+  const path = n => join(dir, `${n}.jsonl`);
+  const expected = run(['stress']);
+  killed(['stress', '--journal', path(1), '--stop-after', 'acknowledgment']);
+  killed(['resume', path(1), '--journal', path(2), '--stop-after', 'provider-acceptance']);
+  // Without the original record of effects, resuming would repeat them.
+  run(['resume', path(2), '--journal', path(3)], 1);
+  const r = run(['resume', path(2), '--journal', path(3), '--outside', `${path(1)}.outside`]);
+  assert.deepEqual(outcome(r), outcome(expected));
+  assert.equal(r.generation, 3);
+});
+
+test('resume needs the recorded position; unreachable or unjournaled stops are refused', { timeout: 120_000 }, t => {
+  const dir = folder(t);
+  const path = join(dir, 'a.jsonl');
+  killed(['run', '--journal', path, '--stop-after', 'acknowledgment']);
+  rmSync(`${path}.ack`);
+  run(['resume', path, '--journal', join(dir, 'b.jsonl')], 1);
+  run(['run', '--stop-after', 'acknowledgment'], 2);
+  run(['run', '--journal', join(dir, 'c.jsonl'), '--stop-after', 'nowhere'], 2);
+  run(['stress', '--journal', join(dir, 'd.jsonl'), '--stop-after', 'refund-broadcast'], 1);
+});
+
+test('capacity matches the published storage figures under both loss rules', { timeout: 120_000 }, () => {
+  const r = run(['capacity', '--capital', '1000']);
+  assert.deepEqual(r.storage.holdFullCost, { first30Days: 19, later30Days: 19, contribution: 3_610_000 });
+  assert.deepEqual(r.storage.releaseAsDelivered, { first30Days: 49, later30Days: 37, contribution: 7_030_000 });
+  assert.deepEqual(r.gpu.holdFullCost, r.gpu.releaseAsDelivered);
+  assert.equal(run(['capacity', '--capital', '20']).gpu.holdFullCost.first30Days, 0);
+  run(['capacity'], 2);
+  run(['capacity', '--capital', '1.5'], 2);
+  run(['capacity', '--capital', '2001'], 2);
+});

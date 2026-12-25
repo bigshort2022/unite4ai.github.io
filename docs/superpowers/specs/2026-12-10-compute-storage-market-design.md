@@ -590,6 +590,9 @@ For sensitivity analysis copy `scripts/benchmarks/market-sim/lab.json` and pass
 node scripts/benchmarks/market-sim.mjs run --journal demo.jsonl
 node scripts/benchmarks/market-sim.mjs stress --journal load.jsonl
 node scripts/benchmarks/market-sim.mjs replay load.jsonl
+node scripts/benchmarks/market-sim.mjs run --journal a.jsonl --stop-after refund-broadcast
+node scripts/benchmarks/market-sim.mjs resume a.jsonl --journal b.jsonl
+node scripts/benchmarks/market-sim.mjs capacity --capital 1000
 ```
 
 Use a new path. Keep the original root separately; replay verifies internal
@@ -625,8 +628,18 @@ and `bounded` are assumed rights and cost controls. Offers set `units`, all-in
 supplier `cost`, separate per-outcome `fee`, resale `price` and buyer `maxTotal`.
 Use integers only. State roots use the exact serialized field order. Finality,
 hourly supplier refresh and cleanup evidence are simulated, not independent checks.
-Recovery exercises replay of the acknowledged prefix inside one exclusive writer,
-not a process restart or a test of real host loss. No approval can clear a latched
+`refundsUnused` states whether the supplier refunds unused service; it is false in the
+supplied inputs because no supplier has confirmed it.
+
+**Crash and resume.** `--stop-after` kills the process at one of three points. A journal keeps
+its last acknowledged position in `FILE.ack` and the simulated supplier and chain effects in
+`FILE.outside`. `resume` needs both. It continues in a new file under a higher writer
+generation and looks up each outside effect before repeating it. On one file system the old
+writer is fenced automatically. **Across machines it is not:** confirm that the old writer has
+stopped before resuming a copy. The lab has not been tested against real host loss.
+
+`capacity` reports the most sales the limits allow in 30 days under both loss-budget rules.
+It assumes constant capital and unlimited demand, so it is a ceiling, not a forecast. No approval can clear a latched
 stop in the lab; change the starting scenario and run a new journal.
 
 ## Repository and stack

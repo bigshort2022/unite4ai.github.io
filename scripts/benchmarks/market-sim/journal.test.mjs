@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { openJournal, replayJournal } from './journal.mjs';
+import { openJournal, replayJournal, resumeJournal } from './journal.mjs';
 
 function add(state, event) {
   state ??= { total: 0 };
@@ -92,4 +92,94 @@ test('replay checks intermediate roots, input history and the exact completion b
   }
   writeFileSync(path, [first, second, end].join('\n'));
   assert.throws(() => replayJournal(path, add));
+});
+
+// Two acknowledged events; the writer is left open, as a crash would leave its file.
+function crashed(t) {
+  const { path, writer } = fixture(t);
+  writer.append({ amount: 1 });
+  const early = writer.position();
+  writer.append({ amount: 2 });
+  return { path, writer, early, position: writer.position(), next: `${path}.next` };
+}
+
+test('resume continues in a new file, leaves the source untouched and records a higher generation', (t) => {
+  const { path, position, next } = crashed(t);
+  const before = readFileSync(path);
+  const resumed = resumeJournal(path, next, add, position);
+  t.after(() => resumed.close());
+  assert.deepEqual(resumed.events, [{ amount: 1 }, { amount: 2 }]);
+  assert.deepEqual(resumed.append({ amount: 4 }), { total: 7 });
+  assert.deepEqual(resumed.recover(), { total: 7 });
+  const result = resumed.finish();
+  assert.equal(result.generation, 2);
+  assert.equal(result.events, 3);
+  assert.deepEqual(replayJournal(next, add), result);
+  assert.deepEqual(readFileSync(path), before);
+  assert.equal(statSync(next).mode & 0o777, 0o600);
+});
+
+test('a torn final line is dropped, but durable events past the recorded position are kept', (t) => {
+  const { path, early, next } = crashed(t);
+  appendFileSync(path, '{"n":3,"previous":"');
+  const resumed = resumeJournal(path, next, add, early);
+  t.after(() => resumed.close());
+  assert.deepEqual(resumed.append({ amount: 5 }), { total: 8 });
+  assert.equal((resumed.finish(), replayJournal(next, add)).events, 3);
+});
+
+test('resume refuses missing, torn or different acknowledged history and leaves the source resumable', (t) => {
+  const { path, position, next } = crashed(t);
+  const whole = readFileSync(path, 'utf8');
+  const [first] = whole.split('\n');
+  for (const text of ['', first + '\n', whole.slice(0, -1), whole.replace('"amount":1', '"amount":3'), whole + '{}\n']) {
+    writeFileSync(path, text);
+    assert.throws(() => resumeJournal(path, next, add, position));
+    assert.equal(existsSync(next), false);
+  }
+  writeFileSync(path, whole);
+  assert.throws(() => resumeJournal(path, next, add, { ...position, tip: 'f'.repeat(64) }));
+  assert.throws(() => resumeJournal(path, path, add, position));
+  resumeJournal(path, next, add, position).close();
+});
+
+test('resume refuses a journal that already finished', (t) => {
+  const { path, writer, position, next } = crashed(t);
+  writer.finish();
+  assert.throws(() => resumeJournal(path, next, add, position), /complete/i);
+});
+
+test('the old writer is fenced and its generation cannot extend the resumed journal', (t) => {
+  const { path, writer, position, next } = crashed(t);
+  const stale = fixture(t);
+  stale.writer.append({ amount: 1 });
+  stale.writer.append({ amount: 2 });
+  stale.writer.append({ amount: 9 }); // The line the old writer would have written next.
+  const oldLine = readFileSync(stale.path, 'utf8').split('\n')[2];
+
+  const resumed = resumeJournal(path, next, add, position);
+  assert.throws(() => writer.append({ amount: 9 }), /fenced/i);
+  assert.throws(() => writer.finish(), /closed/);
+  assert.throws(() => resumeJournal(path, `${next}2`, add, position), /fenced/i);
+  resumed.finish();
+
+  const lines = readFileSync(next, 'utf8').trimEnd().split('\n');
+  writeFileSync(next, [...lines.slice(0, -1), oldLine, lines.at(-1)].join('\n') + '\n');
+  assert.throws(() => replayJournal(next, add), /mismatch/i);
+});
+
+test('a second crash resumes at generation three; generations cannot be skipped or removed', (t) => {
+  const { path, position, next } = crashed(t);
+  const second = resumeJournal(path, next, add, position);
+  t.after(() => second.close());
+  second.append({ amount: 3 });
+  const last = `${path}.last`;
+  const third = resumeJournal(next, last, add, second.position());
+  assert.equal(third.finish().generation, 3);
+  const lines = readFileSync(last, 'utf8').trimEnd().split('\n');
+  const marker = lines.findIndex(line => line.includes('"generation":2'));
+  for (const edited of [lines.toSpliced(marker, 1), lines.with(marker, lines[marker].replace(':2', ':4'))]) {
+    writeFileSync(last, edited.join('\n') + '\n');
+    assert.throws(() => replayJournal(last, add));
+  }
 });

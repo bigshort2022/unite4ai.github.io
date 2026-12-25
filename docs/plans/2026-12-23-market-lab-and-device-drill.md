@@ -1,5 +1,5 @@
 ---
-status: planned
+status: in-progress
 depends: []
 specs:
   - docs/superpowers/specs/2026-12-10-compute-storage-market-design.md
@@ -15,12 +15,11 @@ Everything stays dependency-free Node `.mjs` with synthetic inputs.
 
 ## Known gaps
 
-- `recover()` re-reads the journal inside the same running process. There is no way to
-  resume an unfinished journal after a real crash, or on another machine.
-- `replay` accepts only completed journals.
-- Nothing stops an old writer from continuing after another machine takes over.
+- Fencing the old writer works only on one file system. Between machines, the operator must
+  confirm that it has stopped.
 - The stress run compresses an hour into under a second, so it says nothing about sustained
   load, disk growth or thermal behaviour.
+- Nothing has run on the real machines yet.
 
 ## Tasks
 
@@ -38,41 +37,42 @@ Everything stays dependency-free Node `.mjs` with synthetic inputs.
 
 ### 2. Merge the simulator
 
-- [ ] Review the existing files: `scripts/benchmarks/market-sim.mjs` and
+- [x] Review the existing files: `scripts/benchmarks/market-sim.mjs` and
   `scripts/benchmarks/market-sim/{engine,risk,journal}.mjs`, `lab.json` and four test files.
-- [ ] Open one pull request containing only the simulator. Confirm CI's bare `bun test`
+- [x] Open one pull request containing only the simulator. Confirm CI's bare `bun test`
   collects its 28 tests.
 
 ### 3. Resume after a real crash
 
 Write the failing tests first, in `journal.test.mjs` and `cli.test.mjs`.
 
-- [ ] Add `resumeJournal(source, destination, reduce, expected)` to `journal.mjs`.
+- [x] Add `resumeJournal(source, destination, reduce, expected)` to `journal.mjs`.
   `expected` is the last acknowledged event count and chain tip, recorded outside the source
   file. It verifies the source, copies it to a new file and continues there. It never
   modifies the source.
-- [ ] Handle a torn final line: discard it only if every event up to `expected` is intact.
+- [x] Handle a torn final line: discard it only if every event up to `expected` is intact.
   Refuse if the source is shorter than `expected`.
-- [ ] Add a writer generation number. Resuming records a higher generation. Test that an
+- [x] Add a writer generation number. Resuming records a higher generation. Test that an
   old-generation writer cannot extend the resumed journal.
-- [ ] Move the simulated supplier and refund outcomes out of process memory into a separate
+- [x] Move the simulated supplier and refund outcomes out of process memory into a separate
   file. They stand for the outside world, so they must survive the crash and be looked up
   by operation ID before any retry.
-- [ ] Add `--stop-after acknowledgment|provider-acceptance|refund-broadcast` and a `resume`
+- [x] Add `--stop-after acknowledgment|provider-acceptance|refund-broadcast` and a `resume`
   command to the CLI. Each stop kills the process without cleanup.
-- [ ] Test all three stops: the resumed run must match an uninterrupted run's payments,
+- [x] Test all three stops: the resumed run must match an uninterrupted run's payments,
   refunds, allocations and cleanup, with no duplicates. Recovery events make the journal
   roots differ, so compare outcomes, not roots.
 
 ### 4. Implement decision D1
 
-The rule is in the spec under "Releasing loss budget". `risk.mjs` still holds the full cost.
+The rule is in the spec under "Releasing loss budget". Suppliers without a confirmed
+refund right still hold the full cost.
 
-- [ ] Add a `refundsUnused` flag to each synthetic supplier. Release the held cost per
+- [x] Add a `refundsUnused` flag to each synthetic supplier. Release the held cost per
   completed unit when it is true, and hold the full cost when it is false.
-- [ ] Test each unit boundary, rounding, interruption mid-term with the supplier refund
+- [x] Test each unit boundary, rounding, interruption mid-term with the supplier refund
   pending and then confirmed, and a supplier without a refund right.
-- [ ] Add a report of 30-day sales capacity per product for a given capital. Check it
+- [x] Add a report of 30-day sales capacity per product for a given capital. Check it
   against the figures in the [roadmap](2026-12-23-compute-market-roadmap.md).
 
 ### 5. Run the drill on the real machines

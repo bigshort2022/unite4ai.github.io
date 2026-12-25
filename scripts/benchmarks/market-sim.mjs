@@ -1,23 +1,61 @@
 #!/usr/bin/env node
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { parseArgs } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
+import { capacity } from './market-sim/capacity.mjs';
 import { apply, report } from './market-sim/engine.mjs';
-import { openJournal, replayJournal } from './market-sim/journal.mjs';
+import { openJournal, replayJournal, resumeJournal } from './market-sim/journal.mjs';
+import { openOutside } from './market-sim/outside.mjs';
+
+const stops = ['acknowledgment', 'provider-acceptance', 'refund-broadcast'];
 
 const help = `Offline simulation only. Synthetic balances in micro-USDC, no keys or network.
-  node scripts/benchmarks/market-sim.mjs [run|stress] [--inputs FILE] [--journal NEW_FILE]
+  node scripts/benchmarks/market-sim.mjs [run|stress] [--inputs FILE] [--journal NEW_FILE [--stop-after POINT]]
+  node scripts/benchmarks/market-sim.mjs resume FILE --journal NEW_FILE [--outside FILE] [--stop-after POINT]
   node scripts/benchmarks/market-sim.mjs replay FILE
+  node scripts/benchmarks/market-sim.mjs capacity --capital 1..2000 [--inputs FILE]
 run (default): delivery, late/extra payments, reversal and timeout with recovery.
 stress: ten GPU leases, ten buckets and 36,000 quote probes over a virtual hour.
-Inputs default to market-sim/lab.json. Without --journal the private journal is temporary.`;
+capacity: most sales the limits allow in 30 days at that whole-USDC capital, under both
+  loss-budget rules.
+Inputs default to market-sim/lab.json. Without --journal the private journal is temporary.
+--stop-after kills the process at ${stops.join(', ')}.
+A journal keeps FILE.ack (last acknowledged position) and FILE.outside (supplier and chain
+effects) beside it. Resume reads both; copy all three to resume on another machine, and only
+after confirming that the old writer has stopped.`;
 
-function simulate(journal, mode, inputs) {
-  let s;
-  const send = (type, fields) => { s = journal.append({ type, ...fields }); };
+/**
+ * Drive one scenario. A resumed run repeats the same script: events already in the journal
+ * are checked and skipped, and the first new one is written after them.
+ */
+function simulate({ journal, outside, acknowledge, mode, inputs, stopAfter }) {
+  let s = null;
+  const recorded = journal.events ?? [];
+  let next = 0;
+  let live = recorded.length === 0;
+  const write = event => {
+    s = journal.append(event);
+    acknowledge(journal.position());
+  };
+  const send = (type, fields) => {
+    const event = { type, ...fields };
+    if (!live) {
+      // An earlier resume left its own marker, which this script does not issue.
+      while (recorded[next]?.after === 'crash') s = apply(s, recorded[next++]);
+      if (next < recorded.length) {
+        if (!isDeepStrictEqual(recorded[next], event)) throw new Error('Journal does not match this scenario');
+        s = apply(s, recorded[next++]);
+        return;
+      }
+      live = true;
+      write({ type: 'recovered', after: 'crash' });
+    }
+    write(event);
+  };
   const recover = after => {
-    s = journal.recover();
+    if (stopAfter === after && next === recorded.length) process.kill(process.pid, 'SIGKILL');
+    if (live) s = journal.recover();
     send('recovered', { after });
   };
   send('init', { mode, inputs });
@@ -45,29 +83,20 @@ function simulate(journal, mode, inputs) {
     if (p.id === 'reorg') send('reverse', p);
   }
 
-  // These sets model *external* outcomes that survive loss of the local response.
-  // Lookup by operation ID must precede any retry, even on a freshly replayed writer.
-  const leases = new Set();
-  const broadcasts = new Set();
-  const allocate = id => {
-    const key = s.orders[id].operation;
-    if (leases.has(key)) throw new Error('Duplicate supplier allocation');
-    leases.add(key);
-  };
+  let provisioned = 0;
+  let refunds = 0;
   function provision(id) {
     send('dispatch', { id });
     if (id === 'timeout') return;
-    allocate(id);
-    if (leases.size === 1) recover('provider-acceptance');
-    if (leases.has(s.orders[id].operation)) send('allocated', { id });
+    outside.ensure(s.orders[id].operation);
+    if (++provisioned === 1) recover('provider-acceptance');
+    send('allocated', { id });
   }
   function refund(p) {
     send('broadcast', p);
-    const key = s.payments[p.tx].operation;
-    if (broadcasts.has(key)) throw new Error('Duplicate refund');
-    broadcasts.add(key);
-    if (broadcasts.size === 1) recover('refund-broadcast');
-    if (broadcasts.has(s.payments[p.tx].operation)) send('confirmed', p);
+    outside.ensure(s.payments[p.tx].operation);
+    if (++refunds === 1) recover('refund-broadcast');
+    send('confirmed', p);
   }
   // Inclusion precedes expiry on both rails. Finality delays are illustrative.
   // Stress aligns both finality observations so all 20 leases start together.
@@ -83,8 +112,12 @@ function simulate(journal, mode, inputs) {
       send('tick', { now: now + 300 });
       refund(transfers.find(p => p.id === 'timeout'));
       // The delayed allocation was billable despite the full refund. Tear it down.
-      allocate('timeout');
+      outside.ensure(s.orders.timeout.operation);
       send('allocated', { id: 'timeout' });
+      if (s.orders.timeout.claim) {
+        outside.ensure('reimburse:timeout');
+        send('supplier-refund', { id: 'timeout' });
+      }
     }
   }
   if (stress) {
@@ -95,44 +128,73 @@ function simulate(journal, mode, inputs) {
   }
   for (let day = 0; day < 37; day++) send('day');
   const summary = report(s);
-  if (summary.unresolved || summary.outstanding || summary.cleaned !== leases.size ||
-      summary.allocations !== leases.size || summary.refundedPayments !== broadcasts.size) {
+  const leases = outside.count('provision');
+  if (summary.unresolved || summary.outstanding || summary.pendingClaims || summary.cleaned !== leases ||
+      summary.allocations !== leases || summary.refundedPayments !== outside.count('refund')) {
     throw new Error('Unresolved payment or resource at end of scenario');
   }
+  if (stopAfter) throw new Error(`Scenario finished without reaching ${stopAfter}`);
   return journal.finish();
 }
 
-function run(mode, options) {
-  const path = options.inputs ?? new URL('./market-sim/lab.json', import.meta.url);
-  const inputs = JSON.parse(readFileSync(path, 'utf8'));
+function loadInputs(options) {
+  return JSON.parse(readFileSync(options.inputs ?? new URL('./market-sim/lab.json', import.meta.url), 'utf8'));
+}
+
+function run(mode, options, source) {
+  const start = source ? null : { mode, inputs: loadInputs(options) };
   const temp = options.journal ? null : mkdtempSync(join(tmpdir(), 'market-sim-'));
+  const path = options.journal ?? join(temp, 'session.jsonl');
   let journal;
   try {
-    journal = openJournal(options.journal ?? join(temp, 'session.jsonl'), apply);
-    return simulate(journal, mode, inputs);
+    // Open this first, so a missing record cannot leave the source fenced.
+    const outside = openOutside(options.outside ?? `${source ?? path}.outside`, Boolean(source));
+    journal = source
+      ? resumeJournal(source, path, apply, JSON.parse(readFileSync(`${source}.ack`, 'utf8')))
+      : openJournal(path, apply);
+    // Replace atomically: a kill between the two calls leaves the previous position.
+    const acknowledge = position => {
+      writeFileSync(`${path}.ack.tmp`, JSON.stringify(position), { mode: 0o600 });
+      renameSync(`${path}.ack.tmp`, `${path}.ack`);
+    };
+    acknowledge(journal.position());
+    const first = start ?? journal.events[0];
+    return simulate({ journal, outside, acknowledge, mode: first.mode, inputs: first.inputs,
+      stopAfter: options['stop-after'] });
   } finally {
     journal?.close();
     if (temp) rmSync(temp, { recursive: true, force: true });
   }
 }
 
+const allowed = {
+  run: ['inputs', 'journal', 'stop-after'], stress: ['inputs', 'journal', 'stop-after'],
+  resume: ['journal', 'outside', 'stop-after'], replay: [], capacity: ['capital', 'inputs'],
+};
+
 function main() {
+  const string = { type: 'string' };
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
-    help: { type: 'boolean' }, inputs: { type: 'string' }, journal: { type: 'string' },
+    help: { type: 'boolean' }, inputs: string, journal: string, outside: string, capital: string, 'stop-after': string,
   } });
   if (values.help) return console.log(help);
   const [mode = 'run', path] = positionals;
-  const replay = mode === 'replay';
-  if (replay ? positionals.length !== 2 || Object.keys(values).length :
-      !['run', 'stress'].includes(mode) || positionals.length > 1 || Object.values(values).includes('')) {
+  const takesFile = mode === 'replay' || mode === 'resume';
+  if (!Object.hasOwn(allowed, mode) || (takesFile ? positionals.length !== 2 || !path : positionals.length > 1) ||
+      Object.entries(values).some(([key, value]) => !value || !allowed[mode].includes(key)) ||
+      (mode === 'resume' && !values.journal) ||
+      (values['stop-after'] && (!values.journal || !stops.includes(values['stop-after']))) ||
+      (mode === 'capacity' && !(/^[1-9]\d*$/.test(values.capital ?? '') && Number(values.capital) <= 2000))) {
     throw new Error(help);
   }
   process.exitCode = 1;
+  if (mode === 'capacity') return console.log(JSON.stringify(capacity(loadInputs(values), Number(values.capital))));
   const start = performance.now();
-  const { state, root, events, bytes } = replay ? replayJournal(path, apply) : run(mode, values);
-  console.log(JSON.stringify({ ...report(state), root, events, journalBytes: bytes,
+  const { state, root, events, bytes, generation } = mode === 'replay'
+    ? replayJournal(path, apply)
+    : run(mode, values, mode === 'resume' ? path : undefined);
+  console.log(JSON.stringify({ ...report(state), root, events, generation, journalBytes: bytes,
     local: { elapsedMs: Math.round(performance.now() - start), maxRssKiB: process.resourceUsage().maxRSS } }));
-  process.exitCode = 0;
 }
 
 try {

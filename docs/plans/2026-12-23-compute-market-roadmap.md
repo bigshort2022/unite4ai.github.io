@@ -17,7 +17,7 @@ at the first gate that shows it cannot work.
 | Item | State |
 |---|---|
 | [Market design](../superpowers/specs/2026-12-10-compute-storage-market-design.md) | Revised after the [investigation](2026-12-15-compute-storage-market-investigation.md); awaiting owner review |
-| Offline simulator (`scripts/benchmarks/market-sim*`) | Built, 28 tests passed on 2026-12-16. **Local only: not committed or on GitHub** |
+| Offline simulator (`scripts/benchmarks/market-sim*`) | Merged in PR #109. Crash recovery and decision D1 added 2026-12-25 |
 | Full repository gate | Not green on Kali: validate, typecheck and build pass; `bun test` did not finish in 120 s |
 | Drill across the physical devices | Not run |
 | Suppliers and buyers | [Research report](../2026-12-23-gpu-resale-supply-and-demand-report.md) from public sources; no supplier qualified, nobody contacted |
@@ -50,8 +50,9 @@ trader-skills work is a separate product with its own plan.
 
 ### D1: why it was needed, and what it changes
 
-The simulator still uses the old rule: it holds an order's full supplier cost and fee
-against the 2% loss limit until the term ends. Results with its synthetic prices (GPU-hour: $2.00 cost, $2.40 price;
+The original rule holds an order's full supplier cost and fee against the 2% loss limit until
+the term ends. The simulator still applies it to suppliers without a refund right. Results with
+its synthetic prices (GPU-hour: $2.00 cost, $2.40 price;
 bucket-month: $1.00 cost, $1.20 price; $0.01 fee):
 
 - Ten GPU-hours plus ten buckets at once were all accepted at $1,510 of trading capital.
@@ -64,6 +65,8 @@ Rule of thumb: capital must be at least 50 times the total supplier cost and fee
 Short GPU rentals recycle that budget hourly; month-long storage does not.
 
 Modelled effect of D1 on buckets, with $1,000 of capital and unlimited demand:
+
+(Reproduce with `market-sim.mjs capacity --capital 1000`.)
 
 | Rule | First 30 days | Later 30-day periods |
 |---|---:|---:|
