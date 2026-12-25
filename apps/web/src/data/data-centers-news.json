@@ -1,7 +1,7 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "items": [
         {
           "title": "Why Data Center Curtailment Must Be Built into SLAs",
@@ -46,8 +46,13 @@
       ]
     },
     "dcd": {
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "items": [
+        {
+          "title": "Maroc Telecom to merge Moov Africa and Celtiis in Benin",
+          "url": "https://www.datacenterdynamics.com/en/news/maroc-telecom-to-merge-moov-africa-and-celtiis-in-benin/",
+          "date": "2026-12-24T15:17:12.000Z"
+        },
         {
           "title": "Megaport in talks to supply $140m worth of AI infrastructure through Latitude.sh",
           "url": "https://www.datacenterdynamics.com/en/news/megaport-in-talks-to-supply-140m-worth-of-ai-infrastructure-through-latitudesh/",
@@ -82,16 +87,11 @@
           "title": "FCC needs more time to review Verizon's copper retirement plans",
           "url": "https://www.datacenterdynamics.com/en/news/fcc-needs-more-time-to-review-verizons-copper-retirement-plans/",
           "date": "2026-12-23T14:53:51.000Z"
-        },
-        {
-          "title": "Vodafone leverages physical AI for 4G and 5G antenna trials in Athens, Greece",
-          "url": "https://www.datacenterdynamics.com/en/news/vodafone-leverages-physical-ai-for-4g-and-5g-antenna-trials-in-athens-greece/",
-          "date": "2026-12-23T14:49:44.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
