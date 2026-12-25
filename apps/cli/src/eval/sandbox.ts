@@ -21,32 +21,35 @@ export interface SandboxOptions {
   recoveryDir?: string;
 }
 
-const PYTHON = `import json,sys\np=json.load(sys.stdin)\ng={}\nexec(compile(p['code'],'<candidate>','exec'),g)\nresult=g[p['functionName']](*p['args'])\nprint(json.dumps(result,allow_nan=False,separators=(',',':')))\n`;
+/** Printed before any candidate code runs, so its absence proves the environment failed, not the model. */
+const STARTED = 'u4ai-sandbox-started\n';
+const PYTHON = `import json,sys\np=json.load(sys.stdin)\nprint('${STARTED.trim()}',flush=True)\ng={}\nexec(compile(p['code'],'<candidate>','exec'),g)\nresult=g[p['functionName']](*p['args'])\nprint(json.dumps(result,allow_nan=False,separators=(',',':')))\n`;
+/** Bytes kept from each of stdout and stderr; a command that writes more is killed. */
 const OUTPUT_LIMIT = 64 * 1024;
 
 async function dockerCommand(binary: string, args: string[], timeoutMs: number, input?: string) {
-  return await new Promise<{ code: number | null; stdout: string; stderr: string; timedOut: boolean }>((resolve, reject) => {
+  return await new Promise<{ code: number | null; stdout: string; stderr: string; timedOut: boolean; exceeded: boolean }>((resolve, reject) => {
     const child = spawn(binary, args, { stdio: ['pipe', 'pipe', 'pipe'] });
     const output: Buffer[] = [];
     const errors: Buffer[] = [];
-    let size = 0;
     let exceeded = false;
     let timedOut = false;
     const timer = setTimeout(() => { timedOut = true; child.kill('SIGKILL'); }, timeoutMs);
-    child.stdout.on('data', (chunk: Buffer) => {
-      size += chunk.length;
-      if (size > OUTPUT_LIMIT) { exceeded = true; child.kill('SIGKILL'); } else output.push(chunk);
-    });
-    child.stderr.on('data', (chunk: Buffer) => {
-      size += chunk.length;
-      if (size > OUTPUT_LIMIT) { exceeded = true; child.kill('SIGKILL'); } else errors.push(chunk);
-    });
+    const collect = (chunks: Buffer[]) => {
+      let size = 0;
+      return (chunk: Buffer) => {
+        if (size < OUTPUT_LIMIT) chunks.push(chunk.subarray(0, OUTPUT_LIMIT - size));
+        size += chunk.length;
+        if (size > OUTPUT_LIMIT) { exceeded = true; child.kill('SIGKILL'); }
+      };
+    };
+    child.stdout.on('data', collect(output));
+    child.stderr.on('data', collect(errors));
     child.stdin.on('error', () => {});
     child.on('error', (error) => { clearTimeout(timer); reject(new Error(`sandbox Docker error: ${error.message}`)); });
     child.on('close', (code) => {
       clearTimeout(timer);
-      if (exceeded) { reject(new Error('sandbox output limit exceeded')); return; }
-      resolve({ code, stdout: Buffer.concat(output).toString('utf8'), stderr: Buffer.concat(errors).toString('utf8'), timedOut });
+      resolve({ code, stdout: Buffer.concat(output).toString('utf8'), stderr: Buffer.concat(errors).toString('utf8'), timedOut, exceeded });
     });
     child.stdin.end(input);
   });
@@ -64,7 +67,10 @@ async function cleanupGuard(leasePath: string) {
   return (clean: boolean) => { child.stdin.end(clean ? 'done\n' : undefined); };
 }
 
-/** Compare candidate JSON with benchmark-owned expected values outside the candidate container. */
+/**
+ * Compare candidate JSON with benchmark-owned expected values outside the candidate container.
+ * An outcome describes the candidate; a sandbox that never started it throws instead.
+ */
 export async function runIsolatedCode(options: SandboxOptions): Promise<{
   outcome: 'pass' | 'fail' | 'timeout'; output_sha256: string; sandbox_image: string;
 }> {
@@ -139,10 +145,15 @@ export async function runIsolatedCode(options: SandboxOptions): Promise<{
       }
       const result = await dockerCommand(options.docker, ['--host', options.endpoint, 'start', '-a', '-i', id], options.timeoutMs,
         JSON.stringify({ code: options.code, functionName: options.functionName, args: test.args }));
-      outputHash.update(JSON.stringify({ status: result.code, timedOut: result.timedOut, output: result.stdout }));
+      if (!result.stdout.startsWith(STARTED)) {
+        const detail = result.timedOut ? `no start within ${options.timeoutMs} ms` : result.stderr.trim().slice(0, 300) || `exit code ${result.code}`;
+        throw new Error(`sandbox did not start the candidate: ${detail}`);
+      }
+      const candidateOutput = result.stdout.slice(STARTED.length);
+      outputHash.update(JSON.stringify({ status: result.code, timedOut: result.timedOut, exceeded: result.exceeded, output: result.exceeded ? '' : candidateOutput }));
       if (result.timedOut) return { outcome: 'timeout', output_sha256: outputHash.digest('hex'), sandbox_image: options.image };
       let output: unknown;
-      try { output = JSON.parse(result.stdout); } catch { return { outcome: 'fail', output_sha256: outputHash.digest('hex'), sandbox_image: options.image }; }
+      try { output = JSON.parse(candidateOutput); } catch { return { outcome: 'fail', output_sha256: outputHash.digest('hex'), sandbox_image: options.image }; }
       if (result.code !== 0 || !isDeepStrictEqual(output, test.expected)) {
         return { outcome: 'fail', output_sha256: outputHash.digest('hex'), sandbox_image: options.image };
       }

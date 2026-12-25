@@ -30,7 +30,7 @@
       <nav class="navigation" aria-label="Review navigation"><button type="button" id="previous">Previous</button><span id="position"></span><button type="button" id="next">Next</button></nav>
     </section>
     <section class="actions" aria-labelledby="actions-heading"><h2 id="actions-heading">Session actions</h2>
-      <div class="action"><h3>Reveal model identities</h3><p>Revealing identities may influence your remaining judgments.</p><button type="button" id="reveal">Reveal identities</button><p id="identities" aria-live="polite"></p></div>
+      <div class="action"><h3>Reveal model identities</h3><p>Revealing identities may influence your remaining judgments. Exports state how many votes were cast, changed or undone afterwards.</p><button type="button" id="reveal">Reveal identities</button><p id="identities" aria-live="polite"></p></div>
       <form id="export-form" class="action"><h3>Export review</h3><p>Aggregate exports contain anonymous per-prompt count clusters; in small reviews these may disclose individual outcomes. Training exports can include prompts and responses. Exports and public artifacts may not be retractable. Inspect each export before sharing.</p>
         <p>Training export requires a separately pinned split manifest supplied with <code>--split-manifest</code> and <code>--split-manifest-sha256</code> on the CLI, with explicit train and held-out group assignments. Export fails closed without it. Checks cover only the supplied manifest, not unlisted data.</p>
         <label class="check"><input id="consent-aggregate" type="checkbox"> I consent to exporting aggregate judgments.</label>

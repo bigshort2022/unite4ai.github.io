@@ -224,7 +224,12 @@ export const preferenceResultSchema = z.strictObject({
   setup_b: preferenceSetupSchema,
   reviewer: evalIdentity,
   date: z.iso.date(),
-  protocol: z.strictObject({ version: line(50), seed: z.number().int().nonnegative().max(0xffffffff) }),
+  protocol: z.strictObject({
+    version: line(50),
+    seed: z.number().int().nonnegative().max(0xffffffff),
+    /** Items voted on, changed or cleared after the reviewer saw the model identities; 0 means fully blind. */
+    changed_after_reveal: z.number().int().nonnegative(),
+  }),
   counts: preferenceCountsSchema,
   item_counts: z.array(preferenceCountsSchema).min(1).max(10000),
   evidence_sha256: sha256Hex,

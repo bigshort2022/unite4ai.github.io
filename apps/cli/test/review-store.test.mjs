@@ -110,7 +110,7 @@ test('votes and undo create revisions and retain only the latest choice in state
     assert.equal(store.privateData().items.find((item) => item.id === id).choice, choice);
   }
   for (const expected of ['neither', 'tie', 'B', 'A', null, null]) {
-    store.vote(id, null);
+    assert.equal(store.vote(id, null), expected);
     assert.equal(store.state().items.find((item) => item.id === id).choice, expected);
     assert.equal(store.privateData().items.find((item) => item.id === id).choice, expected);
   }
@@ -128,4 +128,23 @@ test('votes and undo create revisions and retain only the latest choice in state
   assert.equal(again.state().items.find((item) => item.id === id).choice, 'tie');
   again.delete();
   assert.throws(() => statSync(path));
+});
+
+test('votes cast, changed or undone after the reveal are marked, across a resume', (t) => {
+  const path = temporary(t);
+  let store = new ReviewStore(path, pack(), 'reviewer');
+  const [blind, changed, undone, late] = store.state().items.map((item) => item.id);
+  for (const id of [blind, changed, undone]) store.vote(id, 'A');
+  const marked = () => store.privateData().items.filter((item) => item.afterReveal).map((item) => item.id);
+  assert.deepEqual(marked(), []);
+  store.reveal();
+  assert.deepEqual(marked(), [], 'votes from before the reveal stay blind');
+  store.vote(changed, 'B');
+  store.vote(undone, null);
+  store.close();
+  store = new ReviewStore(path, pack(), 'reviewer');
+  store.reveal();
+  store.vote(late, 'tie');
+  assert.deepEqual(marked(), [changed, undone, late], 'a second reveal does not move the first');
+  store.close();
 });

@@ -67,7 +67,7 @@ The static site's [registry feed](https://unite4ai.com/data/registry-index.json)
 
 The [BFCL v1 setup comparison](https://unite4ai.com/evals/bfcl-multiple-50#setup-comparison) links the exact 4B and 27B runs and their evidence receipts. It compares two measured setups, not independent replications or a general model ranking.
 
-The [human preference workbench](/evals/preferences/) keeps review sessions local and
+The [human preference workbench](https://unite4ai.com/evals/preferences/) keeps review sessions local and
 publishes only explicitly submitted aggregate records. Human preferences are subjective
 and separate from automated benchmark scores; no training or model calls are required
 to browse them. See [CONTRIBUTING.md](CONTRIBUTING.md#private-paired-review) for the

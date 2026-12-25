@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { codeExecSuite } from '../src/eval/code-exec.ts';
 import { runIsolatedCode } from '../src/eval/sandbox.ts';
+import { fakeDocker, HOST_PYTHON, STARTED } from './fixtures/fake-docker.mjs';
 
 test('rejects unpinned images and never falls back to host execution', async () => {
   const dir = mkdtempSync(join(realpathSync(tmpdir()), 'u4ai-invalid-'));
@@ -18,34 +19,11 @@ test('rejects unpinned images and never falls back to host execution', async () 
 test('host supervisor compares untrusted output with hidden expected values in fresh containers', async () => {
   const dir = mkdtempSync(join(realpathSync(tmpdir()), 'u4ai-sandbox-fixture-'));
   try {
-    const engine = join(dir, 'engine');
     const state = join(dir, 'state');
-    writeFileSync(engine, `#!${process.execPath}
-const fs = require('node:fs');
-const args = process.argv.slice(2);
-const state = args[1].slice('unix://'.length);
-const op = args[2];
-const id = 'a'.repeat(64);
-if (op === 'info') console.log('fixture-daemon');
-else if (op === 'create') {
-  fs.writeFileSync(state + '.args', JSON.stringify(args));
-  fs.appendFileSync(state + '.events', 'create\\n');
-  console.log(id);
-} else if (op === 'inspect') {
-  const created = JSON.parse(fs.readFileSync(state + '.args', 'utf8'));
-  const image = created[created.indexOf('--entrypoint=/usr/bin/timeout') + 1];
-  const command = created[created.length - 1];
-  console.log(JSON.stringify([{ Id: id, Config: { Image: image, User: '65534:65534', Entrypoint: ['/usr/bin/timeout'], Cmd: ['--signal=KILL','10s','python3','-I','-c',command], Labels: {'org.unite4ai.sandbox.owner':created[created.indexOf('--label')+1].split('=')[1]} }, HostConfig: { AutoRemove:created.includes('--rm'), NetworkMode:fs.existsSync(state + '.unsafe') ? 'host' : 'none', ReadonlyRootfs:true, Privileged:false, PidMode:'', IpcMode:'private', Memory:268435456, NanoCpus:1000000000, PidsLimit:32, CapDrop:['ALL'], SecurityOpt:['no-new-privileges'], Binds:null, Tmpfs:{'/tmp':'rw,noexec,nosuid,nodev,size=16m'} }, Mounts:[] }]));
-} else if (op === 'start') {
-  let input = ''; process.stdin.on('data', c => input += c); process.stdin.on('end', () => {
-    fs.appendFileSync(state + '.inputs', input + '\\n');
+    const base = { functionName: 'f', ...fakeDocker(dir, `
     const request = JSON.parse(input);
-    console.log(request.code.includes('forge') ? '0' : JSON.stringify(request.args[0]));
-  });
-} else if (op === 'rm') fs.appendFileSync(state + '.events', 'rm\\n');
-else process.exitCode = 1;
-`, { mode: 0o700 });
-    const base = { docker: engine, endpoint: 'unix://' + state, image: 'fixture@sha256:' + 'a'.repeat(64), functionName: 'f', timeoutMs: 5000, recoveryDir: join(dir, 'recovery') };
+    console.log('${STARTED}');
+    console.log(request.code.includes('forge') ? '0' : JSON.stringify(request.args[0]));`) };
     const tests = [{ args: [1], expected: 1 }, { args: [2], expected: 2 }];
     assert.equal((await runIsolatedCode({ ...base, code: 'identity', tests })).outcome, 'pass');
     const createArgs = JSON.parse(readFileSync(state + '.args', 'utf8'));
@@ -66,4 +44,30 @@ else process.exitCode = 1;
 test('coding source rejects missing and unexpected fields', () => {
   assert.throws(() => codeExecSuite.items('{"id":"a","prompt":"p","tests":"pass","extra":1}', 1), /source/i);
   assert.throws(() => codeExecSuite.items('{"id":"a","prompt":"p"}', 1), /source/i);
+});
+
+const inSandbox = async (start, code, extra = {}) => {
+  const dir = mkdtempSync(join(realpathSync(tmpdir()), 'u4ai-sandbox-outcome-'));
+  try {
+    return await runIsolatedCode({ ...fakeDocker(dir, start), functionName: 'f', tests: [{ args: [1], expected: 1 }], code, ...extra });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+};
+
+test('a sandbox that never starts the candidate is an error, not a wrong answer', async () => {
+  const code = 'def f(x): return x';
+  await assert.rejects(inSandbox("console.error('python3: not found'); process.exitCode = 127;", code), /did not start.*python3: not found/);
+  await assert.rejects(inSandbox("console.error('Error response from daemon'); process.exitCode = 1;", code), /did not start.*daemon/);
+  await assert.rejects(inSandbox('setInterval(() => {}, 1000);', code, { timeoutMs: 700 }), /did not start.*700 ms/);
+});
+
+test('whatever the candidate does after it starts is its own outcome', async () => {
+  const outcome = async (code) => (await inSandbox(HOST_PYTHON, code)).outcome;
+  assert.equal(await outcome('def f(x): return x'), 'pass');
+  assert.equal(await outcome('def f(x): return x + 1'), 'fail');
+  assert.equal(await outcome('this is not python'), 'fail');
+  assert.equal(await outcome('raise SystemExit(127)'), 'fail', 'a candidate cannot pass its exit off as a broken image');
+  assert.equal(await outcome("print('x' * 200000)\ndef f(x): return x"), 'fail');
+  assert.equal(await outcome("import sys\nsys.stderr.write('x' * 200000)\ndef f(x): return x"), 'fail');
+  const hang = `console.log('${STARTED}'); setInterval(() => {}, 1000);`;
+  assert.equal((await inSandbox(hang, 'while True: pass', { timeoutMs: 1500 })).outcome, 'timeout');
 });

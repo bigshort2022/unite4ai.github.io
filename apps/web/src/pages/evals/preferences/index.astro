@@ -8,11 +8,11 @@ const entries = await loadPreferences();
 const benchmarks = [...new Set(entries.map(({data}) => data.benchmark))].sort();
 const percentage = (n: number) => `${(n * 100).toFixed(1)}%`;
 ---
-<Base title="Human preference evaluations" description="Blind, self-reported comparisons of open model responses.">
+<Base title="Human preference evaluations" description="Self-reported human comparisons of open model responses.">
   <section class="wrap section preference-workbench">
     <p class="eyebrow">Evaluation / Human evidence</p>
     <h1>Human preference <span class="grad-text">comparisons</span></h1>
-    <p class="lede">Blind reviews compare model responses to the same prompts. Preferences are subjective and self-reported; they do not establish correctness or verify reviewer independence.</p>
+    <p class="lede">Reviewers compare model responses to the same prompts with the model names hidden. A reviewer can reveal the names; each row says how many votes were cast, changed or undone after that. Preferences are subjective and self-reported; they do not establish correctness or verify reviewer independence.</p>
     <p><a href={href('/evals')}>← Automated evaluations</a> · <a href={href('/data/preferences.json')}>Public data (JSON)</a></p>
     {entries.length === 0 ? (
       <section class="empty" aria-labelledby="preferences-empty">
@@ -43,7 +43,7 @@ const percentage = (n: number) => `${(n * 100).toFixed(1)}%`;
                   <td><a href={href(`/registry/models/${data.setup_a.model}`)}>{data.setup_a.model}</a><br/><small>{data.setup_a.runtime} · {data.setup_a.quantization}</small></td>
                   <td><a href={href(`/registry/models/${data.setup_b.model}`)}>{data.setup_b.model}</a><br/><small>{data.setup_b.runtime} · {data.setup_b.quantization}</small></td>
                   <td>{summary.win_rate === null ? 'Not measured' : percentage(summary.win_rate)}<br/><small>{summary.interval ? `95% interval ${percentage(summary.interval[0])}–${percentage(summary.interval[1])}` : 'No decided outcomes'} · n={summary.denominator}</small></td>
-                  <td><small>{data.counts.wins} A · {data.counts.losses} B · {data.counts.ties} ties<br/>{data.counts.neither} neither · {data.counts.skips} skipped</small></td>
+                  <td><small>{data.counts.wins} A · {data.counts.losses} B · {data.counts.ties} ties<br/>{data.counts.neither} neither · {data.counts.skips} skipped<br/>{data.protocol.changed_after_reveal === 0 ? 'All votes blind' : `${data.protocol.changed_after_reveal} not blind (after reveal)`}</small></td>
                   <td><small>Self-reported: {data.reviewer}<br/>{data.date} · {id}<br/>Evidence {data.evidence_sha256.slice(0,12)}…</small></td>
                 </tr>
               ))}

@@ -62,6 +62,7 @@ test('review interactions authenticate requests and display hostile text literal
   const hostile = '<img src=x onerror=alert(1)>';
   const items = [{ id: 'one', prompt: [{ role: 'user', content: hostile }], replies: [hostile, 'B reply'], choice: null }, { id: 'two', prompt: [], replies: ['other', 'reply'], choice: null }];
   const store = new Map();
+  let voteResult = null;
   const context = {
     document: {
       getElementById: get,
@@ -78,7 +79,7 @@ test('review interactions authenticate requests and display hostile text literal
     setTimeout,
     fetch: async (path, options) => {
       calls.push({ path, options });
-      return { ok: true, json: async () => path === '/api/state' ? { benchmark: { id: 'test', version: '1' }, reviewer: 'reader', items } : { runs: [{ id: 'one', model: 'model one' }, { id: 'two', model: 'model two' }], items: [{ id: 'one', swap: false }, { id: 'two', swap: true }] }, blob: async () => new Blob(['{}']) };
+      return { ok: true, json: async () => path === '/api/state' ? { benchmark: { id: 'test', version: '1' }, reviewer: 'reader', items } : path === '/api/vote' ? { ok: true, choice: voteResult } : { runs: [{ id: 'one', model: 'model one' }, { id: 'two', model: 'model two' }], items: [{ id: 'one', swap: false }, { id: 'two', swap: true }] }, blob: async () => new Blob(['{}']) };
     },
   };
   vm.runInNewContext(await asset('app.js'), context);
@@ -88,13 +89,25 @@ test('review interactions authenticate requests and display hostile text literal
   assert.equal(context.replaced[2], '/');
   assert.equal(get('prompt').children[1].textContent, hostile);
   assert.equal(get('reply-a').textContent, hostile);
+  voteResult = 'A';
   buttons[0].click();
   await settled();
   assert.deepEqual(JSON.parse(calls.at(-1).options.body), { itemId: 'one', choice: 'A' });
   assert.equal(get('current-choice').textContent, 'Current choice: A');
+  voteResult = 'B';
+  buttons[1].click();
+  await settled();
+  voteResult = 'A';
   get('undo').click();
   await settled();
   assert.deepEqual(JSON.parse(calls.at(-1).options.body), { itemId: 'one', choice: null });
+  assert.equal(get('current-choice').textContent, 'Current choice: A', 'undo shows the earlier vote that the server restored');
+  assert.match(get('notice').textContent, /earlier vote counts again: A/);
+  voteResult = null;
+  get('undo').click();
+  await settled();
+  assert.equal(get('current-choice').textContent, 'Not yet reviewed.');
+  assert.equal(get('notice').textContent, 'Vote removed.');
   get('next').click();
   assert.equal(get('position').textContent, 'Item 2 of 2');
   get('previous').click();

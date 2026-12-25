@@ -175,7 +175,9 @@ Private review occurs in a short-lived, loopback-only local workbench. Two
 completed runs may be paired only when their benchmark, version, item cohort,
 split, prompt version and reconstructed prompt hashes match. Responses are
 shown blind in persisted randomized order. A reviewer can select A, B, tie,
-neither or skip; revisions do not double-count. Raw content and annotations
+neither or skip; revisions do not double-count. Items voted on, changed or
+cleared after identities are revealed are counted in the published record.
+Raw content and annotations
 stay local until an explicit, separately consented export.
 
 Preference reports show counts for all outcomes. The win-rate denominator

@@ -4,7 +4,7 @@ import { validatePreferences } from '../src/validate-preferences.ts';
 
 const hash = (c) => c.repeat(64);
 const setup = (model, digit) => ({model, run_sha256: hash(digit), runtime: 'mlx-lm', format: 'mlx', quantization: '4bit'});
-const rec = () => ({ schema_version: 1, benchmark: 'bench-a', benchmark_version: '1', prompt_version: '1', split: 'test', cohort_sha256: hash('a'), setup_a: setup('model-a','b'), setup_b: setup('model-b','c'), reviewer: 'alice', date: '2026-11-28', protocol: {version:'1',seed:42}, counts:{wins:1,losses:0,ties:0,neither:0,skips:0}, item_counts:[{wins:1,losses:0,ties:0,neither:0,skips:0}], evidence_sha256:hash('d') });
+const rec = () => ({ schema_version: 1, benchmark: 'bench-a', benchmark_version: '1', prompt_version: '1', split: 'test', cohort_sha256: hash('a'), setup_a: setup('model-a','b'), setup_b: setup('model-b','c'), reviewer: 'alice', date: '2026-11-28', protocol: {version:'1',seed:42,changed_after_reveal:0}, counts:{wins:1,losses:0,ties:0,neither:0,skips:0}, item_counts:[{wins:1,losses:0,ties:0,neither:0,skips:0}], evidence_sha256:hash('d') });
 const run = (model, digit) => ({model,benchmark:'bench-a',benchmark_version:'1',setup:{runtime:'mlx-lm',format:'mlx',quantization:'4bit'},evidence:{sha256:hash(digit)}});
 const catalog = {models:new Set(['model-a','model-b']), benchmarks:new Map([['bench-a',{version:'1',previous_versions:[]}]]), results:new Map([['run-a',run('model-a','b')],['run-b',run('model-b','c')]])};
 

@@ -393,7 +393,10 @@ const preferences = defineCollection({
     schema_version: z.literal(1), benchmark: contentId, benchmark_version: line(50),
     prompt_version: line(50), split: line(50), cohort_sha256: sha256Hex,
     setup_a: preferenceSetup, setup_b: preferenceSetup, reviewer: evalIdentity, date: z.iso.date(),
-    protocol: z.strictObject({ version: line(50), seed: z.number().int().nonnegative().max(0xffffffff) }),
+    protocol: z.strictObject({
+      version: line(50), seed: z.number().int().nonnegative().max(0xffffffff),
+      changed_after_reveal: z.number().int().nonnegative(),
+    }),
     counts: preferenceCounts, item_counts: z.array(preferenceCounts).min(1).max(10000),
     evidence_sha256: sha256Hex,
   }).superRefine((record, context) => {

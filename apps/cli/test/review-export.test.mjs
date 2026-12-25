@@ -6,7 +6,7 @@ import { preferenceResultSchema } from '@unite4ai/schema';
 
 const data = {
   pack: { schema_version: 1, benchmark: { id: 'suite', version: '1', source_sha256: 'a'.repeat(64), prompt_version: '1', split: 'train' }, runs: [{ id: 'd'.repeat(64), model: 'model-one', setup: { runtime: 'ollama', format: 'gguf', quantization: 'q4', secret: 'private-token' } }, { id: 'e'.repeat(64), model: 'model-two', setup: { runtime: 'ollama', format: 'gguf', quantization: 'q4' } }], items: [{ id: 'i', prompt: [{ role: 'user', content: 'private prompt' }], prompt_sha256: 'b'.repeat(64), replies: ['private one', 'private two'] }, { id: 'j', prompt: [{ role: 'user', content: 'other' }], prompt_sha256: 'c'.repeat(64), replies: ['x', 'y'] }] },
-  reviewer: 'reviewer', seed: 42, items: [{ id: 'i', swap: true, choice: 'A' }, { id: 'j', swap: false, choice: 'tie' }],
+  reviewer: 'reviewer', seed: 42, items: [{ id: 'i', swap: true, choice: 'A', afterReveal: false }, { id: 'j', swap: false, choice: 'tie', afterReveal: true }],
 };
 const bytes = Buffer.from(JSON.stringify({ schema_version: 1, assignments: [
   { prompt_sha256: 'b'.repeat(64), group: 'train-one', split: 'train' },
@@ -28,11 +28,13 @@ test('aggregate excludes private content and training resolves blind mapping', (
   for (const secret of ['private prompt', 'private one', 'private-token']) assert.equal(text.includes(secret), false);
   assert.equal(summary.counts.losses, 1);
   assert.equal(summary.counts.ties, 1);
+  assert.equal(summary.protocol.changed_after_reveal, 1);
   assert.throws(() => exportReview(data, { kind: 'training', consent: true, rights: 'I have permission' }), /manifest|lineage/i);
   const training = exportReview(data, { kind: 'training', consent: true, rights: 'I have permission' }, lineage);
   assert.equal(training.examples.length, 1);
   assert.equal(training.examples[0].chosen, 'private two');
   assert.equal(training.examples[0].rejected, 'private one');
+  assert.equal(training.examples[0].after_reveal, false);
 });
 
 test('aggregate rejects missing provenance and sorts anonymous item clusters', () => {
@@ -49,7 +51,7 @@ test('aggregate cannot export an empty review', () => {
 });
 
 test('repeated prompts share one bootstrap cluster', () => {
-  const repeated = { ...data, pack: { ...data.pack, items: [...data.pack.items, { ...data.pack.items[0], id: 'repeat' }] }, items: [...data.items, { id: 'repeat', swap: false, choice: 'B' }] };
+  const repeated = { ...data, pack: { ...data.pack, items: [...data.pack.items, { ...data.pack.items[0], id: 'repeat' }] }, items: [...data.items, { id: 'repeat', swap: false, choice: 'B', afterReveal: false }] };
   const summary = exportReview(repeated, { kind: 'aggregate', consent: true, rights: '' });
   assert.equal(summary.item_counts.length, 2);
   assert.equal(summary.item_counts.find((item) => item.losses === 2).losses, 2);

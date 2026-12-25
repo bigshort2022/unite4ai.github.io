@@ -57,4 +57,10 @@ test('completed episodes are replayed and rendered as blinded action/observation
   const pack = buildReviewPack({ benchmark: b, source, transcripts: [episodeTranscript('a'), episodeTranscript('b')] });
   assert.match(pack.items[0].replies[0], /read_ticket/);
   assert.match(pack.items[0].replies[0], /untrusted_note/);
+  // An episode that used every turn without finishing is a complete, failed item; a shorter one is not complete.
+  actions[0] = Array(4).fill('{"action":"read_ticket","id":"t1"}');
+  const unfinished = buildReviewPack({ benchmark: b, source, transcripts: [episodeTranscript('a'), episodeTranscript('b')] });
+  assert.equal(JSON.parse(unfinished.items[0].replies[0]).length, 4);
+  actions[0].pop();
+  assert.throws(() => buildReviewPack({ benchmark: b, source, transcripts: [episodeTranscript('a'), episodeTranscript('b')] }), /replay mismatch/);
 });

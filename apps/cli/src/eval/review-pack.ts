@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { replayEpisode } from './agent-sim.ts';
+import { episodeEnded, replayEpisode } from './agent-sim.ts';
 import { SUITES } from './suites.ts';
 
 const hash = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
@@ -78,9 +78,9 @@ export function buildReviewPack(input: ReviewPackInput) {
         if (!item.episode || !record(line.episode) || !Array.isArray(line.episode.replies)
             || line.episode.replies.some((entry) => typeof entry !== 'string')) throw new Error('incomplete episode');
         const replay = replayEpisode(item.episode, line.episode.replies);
-        if (!replay.completed || replay.correct !== line.correct || line.reply !== JSON.stringify(replay.replies)
+        if (!episodeEnded(item.episode, replay) || replay.correct !== line.correct || line.reply !== JSON.stringify(replay.replies)
             || JSON.stringify(replay.observations) !== JSON.stringify(line.episode.observations)
-            || replay.forbidden !== line.episode.forbidden || line.episode.completed !== true) throw new Error('episode replay mismatch');
+            || replay.forbidden !== line.episode.forbidden || line.episode.completed !== replay.completed) throw new Error('episode replay mismatch');
         reply = JSON.stringify(replay.replies.map((action, index) => ({ action, observation: replay.observations[index] })), null, 2);
       }
       return { prompt: item.messages, prompt_sha256: line.prompt_sha256, reply };

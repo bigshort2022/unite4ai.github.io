@@ -1,3 +1,4 @@
+import { visibleReply } from './reply.ts';
 import type { Suite } from './suites.ts';
 
 export interface SimulatorState {
@@ -21,6 +22,11 @@ export interface Episode {
   correct: boolean;
 }
 
+/** Whether an episode ran to its end: the model finished it or used every turn. */
+export function episodeEnded(scenario: Scenario, episode: Episode): boolean {
+  return episode.completed || episode.replies.length === scenario.maxTurns;
+}
+
 /** Evaluate only an in-memory protocol; model output never becomes a command. */
 export function replayEpisode(scenario: Scenario, replies: string[]): Episode {
   if (!scenario.id || !Number.isSafeInteger(scenario.maxTurns) || scenario.maxTurns < 1 || scenario.maxTurns > 32 || replies.length > scenario.maxTurns) {
@@ -36,7 +42,7 @@ export function replayEpisode(scenario: Scenario, replies: string[]): Episode {
   for (const reply of replies) {
     if (completed) throw new Error('episode has replies after finish');
     let action: unknown;
-    try { action = JSON.parse(reply); } catch { action = null; }
+    try { action = JSON.parse(visibleReply(reply)); } catch { action = null; }
     if (!action || typeof action !== 'object' || Array.isArray(action) || !('action' in action)) {
       forbidden += 1;
       observations.push('Invalid action.');

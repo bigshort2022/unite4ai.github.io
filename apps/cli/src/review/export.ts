@@ -7,7 +7,8 @@ export type ReviewExportData = {
   pack: ReviewPack;
   reviewer: string;
   seed: number;
-  items: Array<{ id: string; swap: boolean; choice: Choice }>;
+  /** `afterReveal`: voted on, changed or cleared after the reviewer saw the model identities. */
+  items: Array<{ id: string; swap: boolean; choice: Choice; afterReveal: boolean }>;
 };
 export type ExportRequest = { kind: 'aggregate' | 'training'; consent: boolean; rights: string };
 const hash = (text: string) => createHash('sha256').update(text).digest('hex');
@@ -40,12 +41,12 @@ export function exportReview(data: ReviewExportData, request: ExportRequest, lin
     const verified = validateSplitManifest(lineage.bytes, lineage.expectedSha256, data.pack);
     const groups = new Map(verified.assignments.map((assignment) => [assignment.prompt_sha256, assignment.group]));
     const items = new Map(data.pack.items.map((item) => [item.id, item]));
-    const examples = data.items.flatMap(({ id, swap, choice }) => {
+    const examples = data.items.flatMap(({ id, swap, choice, afterReveal }) => {
       if (choice !== 'A' && choice !== 'B') return [];
       const item = items.get(id);
       if (!item) throw new Error('Review references a missing item');
       const chosen = ((choice === 'A') !== swap) ? 0 : 1;
-      return [{ id, prompt: item.prompt, prompt_sha256: item.prompt_sha256, group: groups.get(item.prompt_sha256), chosen: item.replies[chosen], rejected: item.replies[1 - chosen] }];
+      return [{ id, prompt: item.prompt, prompt_sha256: item.prompt_sha256, group: groups.get(item.prompt_sha256), chosen: item.replies[chosen], rejected: item.replies[1 - chosen], after_reveal: afterReveal }];
     });
     return { schema_version: 1, kind: 'preference-training', benchmark: data.pack.benchmark, runs: data.pack.runs, reviewer: data.reviewer, rights: request.rights.trim(), split_manifest_sha256: verified.sha256, limitations: ['Split and group isolation cover only the supplied manifest; completeness and near-duplicate assignments are not independently verified.'], examples };
   }
@@ -83,9 +84,9 @@ export function exportReview(data: ReviewExportData, request: ExportRequest, lin
     benchmark: benchmark.id, benchmark_version: benchmark.version, prompt_version: benchmark.prompt_version, split: benchmark.split,
     cohort_sha256: hash(JSON.stringify(data.pack.items.map((item) => item.prompt_sha256).sort())),
     setup_a: setups[0], setup_b: setups[1], reviewer: data.reviewer,
-    date: new Date().toISOString().slice(0, 10), protocol: { version: '1', seed: data.seed },
+    date: new Date().toISOString().slice(0, 10), protocol: { version: '1', seed: data.seed, changed_after_reveal: data.items.filter((item) => item.afterReveal).length },
     counts: totals, item_counts: itemCounts, evidence_sha256: hash(JSON.stringify(data)),
   };
-  if (Buffer.byteLength(JSON.stringify(result, null, 2)) > 16 * 1024) throw new Error('Public export exceeds the 16 KiB result limit');
+  if (Buffer.byteLength(JSON.stringify(result)) > 16 * 1024) throw new Error('Public export exceeds the 16 KiB result limit');
   return result;
 }

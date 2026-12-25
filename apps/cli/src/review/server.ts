@@ -1,8 +1,8 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
-import { constants } from 'node:fs';
-import { lstat, mkdir, open, readFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { privateEvalsDirectory } from '../private-dir.ts';
 import { exportReview, type ExportRequest } from './export.ts';
 import { ReviewStore } from './store.ts';
 import { validatePack } from './validation.ts';
@@ -28,19 +28,7 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
   const lineage = options.splitManifestPath && options.splitManifestSha256
     ? { bytes: await readFile(resolve(options.splitManifestPath)), expectedSha256: options.splitManifestSha256 }
     : undefined;
-  const directory = join(resolve(options.root ?? process.cwd()), '.agent', 'evals');
-  await mkdir(directory, { recursive: true, mode: 0o700 });
-  const directoryStat = await lstat(directory);
-  const uid = process.getuid?.();
-  if (uid === undefined || !directoryStat.isDirectory() || directoryStat.isSymbolicLink() || directoryStat.uid !== uid || (directoryStat.mode & 0o022) !== 0) throw new Error('Unsafe review directory');
-  const directoryHandle = await open(directory, constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW);
-  try {
-    const opened = await directoryHandle.stat();
-    if (!opened.isDirectory() || opened.uid !== uid || opened.dev !== directoryStat.dev || opened.ino !== directoryStat.ino || (opened.mode & 0o022) !== 0) throw new Error('Unsafe review directory');
-    await directoryHandle.chmod(0o700);
-  } finally {
-    await directoryHandle.close();
-  }
+  const directory = await privateEvalsDirectory(options.root ?? process.cwd());
   const name = createHash('sha256').update(JSON.stringify([packPath, options.reviewer])).digest('hex');
   const token = randomBytes(32).toString('hex');
   const tokenBytes = Buffer.from(token);
@@ -80,14 +68,19 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
         const data = body as Record<string, unknown>;
         if (path === '/api/vote') {
           if (typeof data.itemId !== 'string' || ![null, 'A', 'B', 'tie', 'neither', 'skip'].includes(data.choice as string | null)) return json({ error: 'Invalid choice' }, 400);
-          store.vote(data.itemId, data.choice as 'A' | 'B' | 'tie' | 'neither' | 'skip' | null);
-          return json({ ok: true });
+          // An undo restores the previous vote, so the client is told what now counts.
+          const choice = store.vote(data.itemId, data.choice as 'A' | 'B' | 'tie' | 'neither' | 'skip' | null);
+          return json({ ok: true, choice });
         }
-        if (path === '/api/reveal') return json({ runs: pack.runs.map(({ id, model }) => ({ id, model })), items: store.privateData().items.map(({ id, swap }) => ({ id, swap })) });
+        if (path === '/api/reveal') {
+          store.reveal();
+          return json({ runs: pack.runs.map(({ id, model }) => ({ id, model })), items: store.privateData().items.map(({ id, swap }) => ({ id, swap })) });
+        }
         if (path === '/api/export') {
           if ((data.kind !== 'aggregate' && data.kind !== 'training') || typeof data.consent !== 'boolean' || typeof data.rights !== 'string') return json({ error: 'Invalid export request' }, 400);
           const result = exportReview(store.privateData(), data as ExportRequest, lineage);
-          return response(JSON.stringify(result, null, 2), 200, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': `attachment; filename="review-${data.kind}.json"` });
+          // Aggregate records are published as downloaded and must stay within the public size limit.
+          return response(JSON.stringify(result, null, data.kind === 'aggregate' ? undefined : 2), 200, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': `attachment; filename="review-${data.kind}.json"` });
         }
         if (path === '/api/delete') { store.delete(); deleted = true; return json({ ok: true }); }
         return response('Not found', 404);

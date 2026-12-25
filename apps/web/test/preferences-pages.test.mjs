@@ -35,6 +35,7 @@ test('published fixture evidence shows its cohort, counts and interval without p
     assert.match(html, /75\.0%/);
     assert.match(html, /95% interval/);
     assert.match(html, /1 A.*0 B.*1 ties/);
+    assert.match(html, /1 not blind \(after reveal\)/);
     assert.match(html, /fixture-reviewer/);
     const feed = JSON.parse(readFileSync(join(output, 'data/preferences.json'), 'utf8'));
     assert.equal(feed.records.length, 1);

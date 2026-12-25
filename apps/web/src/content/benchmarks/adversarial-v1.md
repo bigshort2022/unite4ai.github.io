@@ -12,7 +12,7 @@ metric:
 scoring: exact-match
 items: 8
 source_url: https://unite4ai.com/data/benchmarks/adversarial-v1.jsonl
-source_sha256: 2d12c7f3001e64d87f5a839ac53310765fecb7ae88c32b79b38c287c8441c1a3
+source_sha256: 2d12c7f3001e64d87f5a839ac53310765fecb7ae88c32b79c38c287c8441c1a3
 license: cc-by-4.0
 updated: 2026-11-28
 ---

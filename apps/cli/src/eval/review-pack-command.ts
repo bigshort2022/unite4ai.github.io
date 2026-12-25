@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { constants } from 'node:fs';
-import { lstat, mkdir, open, readFile } from 'node:fs/promises';
+import { open, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { privateEvalsDirectory } from '../private-dir.ts';
 import { buildReviewPack, type ReviewBenchmark } from './review-pack.ts';
 
 export const REVIEW_PACK_USAGE = 'usage: unite4ai review-pack --manifest <json> --manifest-sha256 <hex> --source <file> --a <transcript> --b <transcript> --out <name.json> [--answers <file>]\nWrites a private review pack under .agent/evals; never overwrites an existing file.';
@@ -30,12 +31,7 @@ export async function createReviewPackCommand(args: string[], root: string): Pro
   const [source, a, b] = await Promise.all([readText('--source'), readText('--a'), readText('--b')]);
   const answers = flags.has('--answers') ? await readText('--answers') : undefined;
   const pack = buildReviewPack({ benchmark: manifest as ReviewBenchmark, source, answers, transcripts: [a, b] });
-  const directory = join(resolve(root), '.agent', 'evals');
-  await mkdir(directory, { recursive: true, mode: 0o700 });
-  const stat = await lstat(directory);
-  const uid = process.getuid?.();
-  if (uid === undefined || !stat.isDirectory() || stat.isSymbolicLink() || stat.uid !== uid || (stat.mode & 0o077) !== 0) throw new Error('Unsafe private output directory');
-  const output = join(directory, name);
+  const output = join(await privateEvalsDirectory(root), name);
   const file = await open(output, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW, 0o600);
   try { await file.writeFile(JSON.stringify(pack) + '\n'); }
   finally { await file.close(); }

@@ -183,8 +183,10 @@ requires explicit consent to export. Private files are not encrypted. Public sum
 exclude raw prompts and replies; inspect them before a PR to `apps/web/src/content/preferences/`.
 Public Git history cannot guarantee later erasure. Human preferences are subjective,
 not deterministic benchmark scores or evidence of model improvement.
-If an existing `.agent/evals/` directory is accessible to other users, the pack builder
-refuses to write there; restrict it to the owner before creating a pack.
+Both commands restrict an existing `.agent/evals/` directory to its owner, and refuse one
+that is a link, belongs to someone else or is writable by others.
+Votes cast, changed or undone after revealing the model identities still count, but every
+export states how many there were and the public page shows it.
 
 Training export additionally requires `--split-manifest <path> --split-manifest-sha256
 <sha256>` on `review`. That pinned JSON contains `schema_version: 1` and an `assignments`
@@ -195,7 +197,9 @@ contributors must check that separately. Never train or tune on held-out prompts
 
 `code-exec-v1` requires the explicit Docker executable, Unix endpoint, digest-pinned
 image and timeout shown in `eval --help`, backed by an owner-approved disposable Linux
-environment. The pinned image must provide `python3` and `/usr/bin/timeout`. A container
+environment. The pinned image must provide `python3` and `/usr/bin/timeout`. If the container
+cannot start the candidate, the run stops without scoring that item; code that runs and then
+fails, times out or floods its output is scored as wrong. A container
 watchdog and automatic removal limit running code if the supervising CLI exits unexpectedly.
 Every sandbox also has a durable private recovery lease. Install the per-user recovery
 service with `bun apps/cli/src/index.ts sandbox-recovery install`. On macOS it runs at

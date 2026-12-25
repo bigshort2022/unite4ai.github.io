@@ -7,9 +7,9 @@ import { validatePack, type ReviewPack, type ReviewPromptMessage } from './valid
 export type ReviewChoice = 'A' | 'B' | 'tie' | 'neither' | 'skip' | null;
 export type ReviewItem = { id: string; prompt: ReviewPromptMessage[]; replies: [string, string]; choice: ReviewChoice };
 export type ReviewState = { benchmark: ReviewPack['benchmark']; items: ReviewItem[]; reviewer: string };
-export type ReviewPrivateData = { pack: ReviewPack; reviewer: string; seed: number; items: { id: string; swap: boolean; choice: ReviewChoice }[] };
+export type ReviewPrivateData = { pack: ReviewPack; reviewer: string; seed: number; items: { id: string; swap: boolean; choice: ReviewChoice; afterReveal: boolean }[] };
 
-type ItemRow = { id: string; swap: number; choice: ReviewChoice };
+type ItemRow = { id: string; swap: number; choice: ReviewChoice; after_reveal: number };
 
 // Key order is not part of pack identity, but array order and every JSON value are.
 function canonical(value: unknown): string {
@@ -80,7 +80,8 @@ export class ReviewStore {
       try {
         db.exec(`CREATE TABLE IF NOT EXISTS review_meta (id INTEGER PRIMARY KEY CHECK (id = 1), pack TEXT NOT NULL, reviewer TEXT NOT NULL, seed INTEGER NOT NULL);
           CREATE TABLE IF NOT EXISTS review_items (id TEXT PRIMARY KEY, position INTEGER NOT NULL UNIQUE, swap INTEGER NOT NULL CHECK (swap IN (0, 1)));
-          CREATE TABLE IF NOT EXISTS votes (revision INTEGER PRIMARY KEY AUTOINCREMENT, item_id TEXT NOT NULL REFERENCES review_items(id), action TEXT NOT NULL CHECK (action IN ('vote', 'undo')), choice TEXT CHECK (choice IS NULL OR choice IN ('A', 'B', 'tie', 'neither', 'skip')));`);
+          CREATE TABLE IF NOT EXISTS votes (revision INTEGER PRIMARY KEY AUTOINCREMENT, item_id TEXT NOT NULL REFERENCES review_items(id), action TEXT NOT NULL CHECK (action IN ('vote', 'undo')), choice TEXT CHECK (choice IS NULL OR choice IN ('A', 'B', 'tie', 'neither', 'skip')));
+          CREATE TABLE IF NOT EXISTS reveal (id INTEGER PRIMARY KEY CHECK (id = 1), revision INTEGER NOT NULL);`);
         const existing = db.prepare('SELECT pack, reviewer, seed FROM review_meta WHERE id = 1').get() as { pack: string; reviewer: string; seed: number } | undefined;
         if (existing) {
           const stored = validatePack(JSON.parse(existing.pack));
@@ -110,8 +111,11 @@ export class ReviewStore {
   }
 
   private rows(): ItemRow[] {
-    return this.db.prepare(`SELECT i.id, i.swap, (SELECT v.choice FROM votes v WHERE v.item_id = i.id ORDER BY v.revision DESC LIMIT 1) AS choice
-      FROM review_items i ORDER BY i.position`).all() as ItemRow[];
+    return this.db.prepare(`SELECT i.id, i.swap, v.choice, COALESCE(v.revision > r.revision, 0) AS after_reveal
+      FROM review_items i
+      LEFT JOIN votes v ON v.revision = (SELECT MAX(revision) FROM votes WHERE item_id = i.id)
+      LEFT JOIN reveal r ON r.id = 1
+      ORDER BY i.position`).all() as ItemRow[];
   }
 
   state(): ReviewState {
@@ -127,7 +131,13 @@ export class ReviewStore {
     };
   }
 
-  vote(itemId: string, choice: ReviewChoice): void {
+  /** Records that model identities were shown; every later vote, change or undo is no longer blind. */
+  reveal(): void {
+    this.db.prepare('INSERT OR IGNORE INTO reveal (id, revision) SELECT 1, COALESCE(MAX(revision), 0) FROM votes').run();
+  }
+
+  /** Saves a vote, or undoes the last one when `choice` is null; returns the choice that now counts. */
+  vote(itemId: string, choice: ReviewChoice): ReviewChoice {
     if (choice !== null && !['A', 'B', 'tie', 'neither', 'skip'].includes(choice)) throw new Error('invalid review choice');
     this.db.exec('BEGIN IMMEDIATE');
     try {
@@ -145,6 +155,7 @@ export class ReviewStore {
       const result = this.db.prepare('INSERT INTO votes (item_id, action, choice) SELECT id, ?, ? FROM review_items WHERE id = ?').run(choice === null ? 'undo' : 'vote', current, itemId);
       if (result.changes !== 1) throw new Error('unknown review item');
       this.db.exec('COMMIT');
+      return current;
     } catch (error) {
       this.db.exec('ROLLBACK');
       throw error;
@@ -156,7 +167,7 @@ export class ReviewStore {
       pack: JSON.parse(JSON.stringify(this.pack)) as ReviewPack,
       reviewer: this.reviewer,
       seed: this.seed,
-      items: this.rows().map(({ id, swap, choice }) => ({ id, swap: Boolean(swap), choice })),
+      items: this.rows().map(({ id, swap, choice, after_reveal }) => ({ id, swap: Boolean(swap), choice, afterReveal: Boolean(after_reveal) })),
     };
   }
 

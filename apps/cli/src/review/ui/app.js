@@ -104,9 +104,10 @@ async function vote(choice) {
   const item = state?.items[index];
   if (!item) return;
   await run(async () => {
-    await request('/api/vote', { itemId: item.id, choice });
-    item.choice = choice;
-    message(choice === null ? 'Vote removed.' : 'Vote saved.');
+    const saved = await (await request('/api/vote', { itemId: item.id, choice })).json();
+    item.choice = saved.choice;
+    if (choice !== null) message('Vote saved.');
+    else message(saved.choice === null ? 'Vote removed.' : `Undone. Your earlier vote counts again: ${saved.choice}.`);
   });
 }
 
@@ -115,7 +116,7 @@ $('undo').addEventListener('click', () => vote(null));
 $('previous').addEventListener('click', () => { if (!busy && index > 0) { index--; render(); } });
 $('next').addEventListener('click', () => { if (!busy && index < state.items.length - 1) { index++; render(); } });
 $('reveal').addEventListener('click', () => run(async () => {
-  if (!window.confirm('Reveal model identities? This may influence the rest of your review.')) return;
+  if (!window.confirm('Reveal model identities? This cannot be undone. Exports will state how many votes you cast, change or undo from now on.')) return;
   revealed = await (await request('/api/reveal', {})).json();
   render();
   message('Model identities revealed.');
