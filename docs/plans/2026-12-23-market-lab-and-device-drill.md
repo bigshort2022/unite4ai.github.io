@@ -1,5 +1,5 @@
 ---
-status: in-progress
+status: done
 depends: []
 specs:
   - docs/superpowers/specs/2026-12-10-compute-storage-market-design.md
@@ -24,14 +24,18 @@ Everything stays dependency-free Node `.mjs` with synthetic inputs.
 
 ### 1. Get a trustworthy test baseline
 
-- [ ] On Kali, run `bun test apps/cli/test/exchange.test.mjs` alone. In the 2026-12-16 23:34
+Done 2026-12-25. The two tests were slow, not broken: they pass alone, but took 5.1 and 6.9 seconds
+on a busy machine, over Bun's 5-second default. The full hub gate then passed on Kali with Node
+24.24.0 and Bun 1.4.0 in 345 seconds, 316 of them tests, under load averages of 8 to 19.
+
+- [x] On Kali, run `bun test apps/cli/test/exchange.test.mjs` alone. In the 2026-12-16 23:34
   gate log two of its tests failed at Bun's 5-second default timeout. Establish whether they
   are slow or broken before changing anything.
-- [ ] If only slow, give them the `{ timeout: 120_000 }` that `AGENTS.md` requires for
+- [x] If only slow, give them the `{ timeout: 120_000 }` that `AGENTS.md` requires for
   subprocess tests. Do the same in `market-sim/cli.test.mjs`, which currently sets a limit
   on the child process but not on the test.
-- [ ] Install Node 24 on Kali. The gate needs it and the machine has 22.
-- [ ] Run `node scripts/agent/verify.mjs --only hub` to completion and keep its JSON line.
+- [x] Install Node 24 on Kali. The gate needs it and the machine has 22.
+- [x] Run `node scripts/agent/verify.mjs --only hub` to completion and keep its JSON line.
   The earlier full run took about ten minutes, so allow for that.
 
 ### 2. Merge the simulator
@@ -101,7 +105,7 @@ off, though nothing contacts it.
 
 ## Done when
 
-- [ ] The simulator is on `main` and the hub gate passes on Node 24.
+- [x] The simulator is on `main` and the hub gate passes on Node 24.
 - [x] All three crash points recover on the M5 with zero lost acknowledgments and zero
   duplicate payments, refunds or allocations.
 - [x] The M5 and Kali report identical roots for the same journal.

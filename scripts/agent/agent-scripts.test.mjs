@@ -85,6 +85,26 @@ test('verify refuses to run under a Node other than 24', () => {
   assert.match(r.stderr, /Node 24 \(running 22\.0\.0\).*source scripts\/agent\/activate-node\.sh/);
 });
 
+test('Node activation installs Node 24 into an empty nvm under errexit', { timeout: 120_000 }, (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'activate-node-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, 'nvm/bin'), { recursive: true });
+  // Like the real nvm.sh: loading it with no Node installed fails unless told not to pick one.
+  writeFileSync(join(dir, 'nvm/nvm.sh'), `nvm() {
+  case "$1" in
+    install) touch "$NVM_DIR/bin/node" ;;
+    which) [ -e "$NVM_DIR/bin/node" ] && echo "$NVM_DIR/bin/node" ;;
+  esac
+}
+[ "\${1-}" = --no-use ] || return 3
+`);
+  const result = spawnSync('bash', ['-euo', 'pipefail', '-c', 'source "$1"; echo "$PATH"', 'activate-test', join(ROOT, 'scripts/agent/activate-node.sh')], {
+    encoding: 'utf8', env: { ...process.env, NVM_DIR: join(dir, 'nvm') }, timeout: 10_000,
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(result.stdout.startsWith(`${join(dir, 'nvm/bin')}:`));
+});
+
 test('Node activation reports an unavailable nvm toolchain with and without errexit', { timeout: 120_000 }, (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'activate-node-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
