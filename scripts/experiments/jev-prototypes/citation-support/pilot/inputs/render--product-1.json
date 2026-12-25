@@ -1,0 +1,21 @@
+{
+  "claim": "Render Network offers specialized rendering jobs and frames, not generic GPU-shell rental.",
+  "passages": [
+    {
+      "source": "https://know.rendernetwork.com/docs/get-started/quickstart.md (retrieved 2026-11-20)",
+      "text": "Complete a first render, from preparing a scene to reviewing and downloading the results."
+    },
+    {
+      "source": "https://know.rendernetwork.com/docs/get-started/quickstart.md (retrieved 2026-11-20)",
+      "text": "Open the scene and click **Create Job**. Choose the take, scene, or render target you want to render, then set a short frame range. Check the output format and the network settings before submitting."
+    },
+    {
+      "source": "https://rendernetwork.com/pricing (retrieved 2026-11-20)",
+      "text": "The Render Network offers consistent, easy to use pricing for GPU rendering services through the Burn Mint Equilibrium."
+    },
+    {
+      "source": "https://know.rendernetwork.com/docs/web-app/render-credits.md (retrieved 2026-11-20)",
+      "text": "Purchased credits can only be used for rendering and cannot be withdrawn. Business invoices are not available with **PayPal**."
+    }
+  ]
+}

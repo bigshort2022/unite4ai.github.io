@@ -1,0 +1,21 @@
+{
+  "claim": "Uniswap's on-chain asset exchange has route-specific slippage.",
+  "passages": [
+    {
+      "source": "https://developers.uniswap.org/docs/trading/overview (retrieved 2026-11-20)",
+      "text": "> **Safety Note**: When trading from smart contracts, you **must** enforce slippage limits via `amountOutMinimum` or use an onchain price oracle. Setting this to zero makes your contract vulnerable to sandwich attacks and price manipulation."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/overview (retrieved 2026-11-20)",
+      "text": "Always enforce slippage limits through `amountOutMinimum` or an onchain price oracle; setting it to zero leaves your contract vulnerable to sandwich attacks and price manipulation."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/overview (retrieved 2026-11-20)",
+      "text": "It abstracts away the complexity of finding the most efficient route based on current inputs (splitting and hopping between Uniswap v2, v3, v4, and UniswapX) and constructing transaction calldata."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started (retrieved 2026-11-20)",
+      "text": "2. The integrator makes a request for quote for their desired swap using a [`/quote`](/docs/api-reference/aggregator_quote) request.\n   1. Quotes are requested whether the integrator is seeking to perform a token for token swap, a cross-chain bridge, or a token wrap/unwrap.\n   2. The integrator specifies their desired execution paths (Uniswap protocols or UniswapX) through the `protocols` array (see more below).\n   3. The integrator receives back the best available quote and a fully-formed transaction for signature to approve the the swap.\n   4. When no permit signature needs to be embedded in the calldata, the `/quote` response also includes the ready-to-send swap transaction (`swapTransaction`), so step 3's `/swap` call is optional for those quotes."
+    }
+  ]
+}

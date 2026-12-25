@@ -1,0 +1,70 @@
+[
+  {
+    "from": "golem--product-1",
+    "request": "Include cost baselines and compatibility with MLX / 64GB Mac mini for every provider."
+  },
+  {
+    "from": "io-net--payment-2",
+    "request": "Include an average price per GPU hour where published, for all providers."
+  },
+  {
+    "from": "io-net--payment-3",
+    "request": "Automated test that every directory URL is valid and on the official domain."
+  },
+  {
+    "from": "nevermined--payment-1",
+    "request": "Robust URL verification."
+  },
+  {
+    "from": "fetch-ai--product-1",
+    "request": "Make evidence easy to verify (quote-highlight links)."
+  },
+  {
+    "from": "olas--payment-2",
+    "request": "Exchange scorecard: where it lives; metrics: market cap, asset listings, users, transaction volume/frequency by time and geography."
+  },
+  {
+    "from": "payman--product-1",
+    "request": "How to verify a provider's traffic/usage (private companies)."
+  },
+  {
+    "from": "payman--payment-1",
+    "request": "Look into Payman institutional funds custody claims."
+  },
+  {
+    "from": "render--payment-1",
+    "request": "Develop a metric-based ranking of each exchange."
+  },
+  {
+    "from": "render--payment-2",
+    "request": "Add a security test question to the evaluation going forward."
+  },
+  {
+    "from": "render--payment-2",
+    "request": "Add a score for security vulnerabilities, strengths and weaknesses per exchange."
+  },
+  {
+    "from": "render--payment-2",
+    "request": "A UI with in-depth, ongoing comparisons between exchanges."
+  },
+  {
+    "from": "request--product-1",
+    "request": "More security tests and checks using the information we already have."
+  },
+  {
+    "from": "request--product-1",
+    "request": "Persist labels and metadata in a database (referee suggested SQLAlchemy)."
+  },
+  {
+    "from": "singularitynet--payment-1",
+    "request": "Most efficient way to build a catalog of verified exchange/venue metrics."
+  },
+  {
+    "from": "superfluid--payment-2",
+    "request": "For special/novel protocols, write a critical review with an executive summary."
+  },
+  {
+    "from": "uniswap--payment-3",
+    "request": "Verify docs, whitepapers and protocols; store them as human- and AI-readable records."
+  }
+]

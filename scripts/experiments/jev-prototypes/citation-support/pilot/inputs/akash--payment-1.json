@@ -1,0 +1,21 @@
+{
+  "claim": "Akash Network's current documentation describes ACT-funded leases.",
+  "passages": [
+    {
+      "source": "https://akash.network/docs/getting-started/core-concepts/ (retrieved 2026-11-20)",
+      "text": "Funds held to pay for your deployment, in **ACT** (a USD-pegged compute credit). The provider is paid automatically per block from that escrow.\n\nWho fills it depends on how you deploy. With your own wallet, through Console Air or the CLI, you fund escrow yourself and top it up with ACT (or AKT when the circuit breaker is in effect). On the managed [Akash Console](https://console.akash.network) you never touch it: you add credits to your account and Console funds each deployment for you. See [How Funding Works](https://akash.network/docs/getting-started/how-funding-works)."
+    },
+    {
+      "source": "https://akash.network/docs/getting-started/core-concepts/ (retrieved 2026-11-20)",
+      "text": "An agreement between you and a provider. Locks in pricing and resources for your deployment."
+    },
+    {
+      "source": "https://akash.network/docs/getting-started/core-concepts/ (retrieved 2026-11-20)",
+      "text": "Your escrow pays the provider per block (\\~6 seconds) in **ACT**."
+    },
+    {
+      "source": "https://akash.network/docs/getting-started/how-funding-works/ (retrieved 2026-11-20)",
+      "text": "Credits are spent as your deployments run. Console converts them to the network’s ACT token behind the scenes, so nothing you do involves buying or holding crypto."
+    }
+  ]
+}

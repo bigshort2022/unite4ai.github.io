@@ -1,0 +1,21 @@
+{
+  "claim": "x402 payments settle on-chain.",
+  "passages": [
+    {
+      "source": "https://docs.x402.org/introduction (retrieved 2026-11-20)",
+      "text": "1. A buyer requests a resource from a server.\n2. If payment is required, the server responds with `402 Payment Required`, including payment instructions.\n3. The buyer prepares and submits a payment payload.\n4. The server verifies and settles the payment independently, or by leveraging an x402 facilitator's /verify and /settle endpoints.\n5. If payment is valid, the server provides the requested resource."
+    },
+    {
+      "source": "https://docs.x402.org/core-concepts/facilitator.md (retrieved 2026-11-20)",
+      "text": "The facilitator is a service that:\n\n* Verifies payment payloads submitted by clients.\n* Settles payments on the blockchain on behalf of servers."
+    },
+    {
+      "source": "https://docs.x402.org/core-concepts/facilitator.md (retrieved 2026-11-20)",
+      "text": "8. `Resource server` either settles the payment by interacting with a blockchain directly, or by POSTing the `Payment Payload` and `Payment Details` to the `/settle` endpoint of the `facilitator server`."
+    },
+    {
+      "source": "https://docs.x402.org/introduction (retrieved 2026-11-20)",
+      "text": "* **Built-in micropayment support**, making it easy to monetize usage-based services (including **[batch settlement](https://docs.x402.org/schemes/batch-settlement.md)** on EVM for high-volume, batched **onchain** redemption)"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+[
+  {
+    "inputId": "request--product-1",
+    "project": "request",
+    "field": "product",
+    "directoryText": "Payment requests, invoicing links and reconciliation.",
+    "claim": "Request Network provides payment requests, invoicing links and reconciliation.",
+    "urls": [
+      { "url": "https://docs.request.network/api-features/create-requests.md", "status": "fetched" },
+      { "url": "https://docs.request.network/llms.txt", "status": "fetched", "note": "Same-domain documentation index linked from the source page header; fetched raw text." }
+    ],
+    "notes": "Source page covers requests and invoice generation; 'reconciliation' appears only in llms.txt ('payment detection/reconciliation'). 'Payment links' wording appears in card titles, not as 'invoicing links'. Card passage copied from reader markdown (card syntax is reader rendering)."
+  },
+  {
+    "inputId": "request--payment-1",
+    "project": "request",
+    "field": "payment",
+    "directoryText": "On-chain payment references and indexed reconciliation.",
+    "claim": "Request Network uses on-chain payment references.",
+    "urls": [
+      { "url": "https://docs.request.network/api-features/create-requests.md", "status": "fetched" },
+      { "url": "https://docs.request.network/api-features/payment-detection.md", "status": "fetched", "note": "Same-domain page listed in llms.txt index; not linked directly from the source page body." }
+    ],
+    "notes": "Payment-detection page states references link on-chain transactions to requests; included LiFi fallback text, which describes confirmation when the final reference-bearing contract call fails. Source page mentions paymentReference only in diagram/code."
+  },
+  {
+    "inputId": "request--payment-2",
+    "project": "request",
+    "field": "payment",
+    "directoryText": "On-chain payment references and indexed reconciliation.",
+    "claim": "Request Network provides indexed reconciliation.",
+    "urls": [
+      { "url": "https://docs.request.network/api-features/create-requests.md", "status": "fetched" },
+      { "url": "https://docs.request.network/api-features/payment-detection.md", "status": "fetched" },
+      { "url": "https://docs.request.network/llms.txt", "status": "fetched" }
+    ],
+    "notes": "Indexing evidence is subgraph monitoring and 'blockchain indexing infrastructure' card; the word 'reconciliation' appears only in llms.txt. Card passage is reader markdown."
+  },
+  {
+    "inputId": "superfluid--product-1",
+    "project": "superfluid",
+    "field": "product",
+    "directoryText": "Continuous token balance accrual through streaming agreements.",
+    "claim": "Superfluid provides continuous token balance accrual through streaming agreements.",
+    "urls": [
+      { "url": "https://docs.superfluid.org/docs/concepts/overview/money-streaming", "status": "fetched", "note": "Page canonical is docs.superfluid.finance; fetched URL as listed." }
+    ],
+    "notes": "'Agreements' wording only appears as 'Constant Flow Agreements (Money Streaming)' in the Sentinels sentence. Passage 1 includes stream-termination conditions."
+  },
+  {
+    "inputId": "superfluid--payment-1",
+    "project": "superfluid",
+    "field": "payment",
+    "directoryText": "Time-accruing balance accounting with solvency buffers and liquidation mechanics.",
+    "claim": "Superfluid uses time-accruing balance accounting.",
+    "urls": [
+      { "url": "https://docs.superfluid.org/docs/concepts/overview/money-streaming", "status": "fetched" }
+    ],
+    "notes": "Included lump-sum actions caveat (affect Static Balance only). Formula rendered by reader as bullet list."
+  },
+  {
+    "inputId": "superfluid--payment-2",
+    "project": "superfluid",
+    "field": "payment",
+    "directoryText": "Time-accruing balance accounting with solvency buffers and liquidation mechanics.",
+    "claim": "Superfluid uses solvency buffers.",
+    "urls": [
+      { "url": "https://docs.superfluid.org/docs/concepts/overview/money-streaming", "status": "fetched" },
+      { "url": "https://docs.superfluid.org/docs/protocol/advanced-topics/solvency/liquidations-and-toga", "status": "fetched", "note": "Linked from source page ('Liquidations')." }
+    ],
+    "notes": "Included qualifiers: user responsibility to close streams, superApp owedDeposit without initial balance, and insolvent-period deficit after buffer is consumed."
+  },
+  {
+    "inputId": "superfluid--payment-3",
+    "project": "superfluid",
+    "field": "payment",
+    "directoryText": "Time-accruing balance accounting with solvency buffers and liquidation mechanics.",
+    "claim": "Superfluid has liquidation mechanics.",
+    "urls": [
+      { "url": "https://docs.superfluid.org/docs/concepts/overview/money-streaming", "status": "fetched" },
+      { "url": "https://docs.superfluid.org/docs/protocol/advanced-topics/solvency/liquidations-and-toga", "status": "fetched" }
+    ],
+    "notes": "Liquidation relies on external actors (Sentinels/PIC/Plebs/Pirates) closing streams; per-network deposit parameters not included."
+  },
+  {
+    "inputId": "sablier--product-1",
+    "project": "sablier",
+    "field": "product",
+    "directoryText": "Prefunded Lockup schedules and open-ended Flow debt accrual.",
+    "claim": "Sablier provides prefunded Lockup schedules and open-ended Flow debt accrual.",
+    "urls": [
+      { "url": "https://docs.sablier.com/concepts/lockup/overview", "status": "fetched" },
+      { "url": "https://docs.sablier.com/concepts/flow/overview", "status": "fetched", "note": "Linked from source page ('Flow')." }
+    ],
+    "notes": "Reader preserved hard line breaks mid-sentence in Sablier prose; kept verbatim. 'Prefunded' is implied by lock-up requirement, not stated with that word."
+  },
+  {
+    "inputId": "sablier--payment-1",
+    "project": "sablier",
+    "field": "payment",
+    "directoryText": "Contract-held tokens; withdrawability depends on the product, schedule and funding.",
+    "claim": "Sablier payments use contract-held tokens.",
+    "urls": [
+      { "url": "https://docs.sablier.com/concepts/lockup/overview", "status": "fetched" },
+      { "url": "https://docs.sablier.com/concepts/flow/overview", "status": "fetched" }
+    ],
+    "notes": "Lockup states tokens locked in a smart contract; Flow describes stream balance and flexible/partial funding, refunds and voiding of uncovered debt (Flow page does not explicitly say 'contract'). Hard line breaks kept verbatim."
+  },
+  {
+    "inputId": "sablier--payment-2",
+    "project": "sablier",
+    "field": "payment",
+    "directoryText": "Contract-held tokens; withdrawability depends on the product, schedule and funding.",
+    "claim": "Sablier withdrawability depends on the product, schedule and funding.",
+    "urls": [
+      { "url": "https://docs.sablier.com/concepts/lockup/overview", "status": "fetched" },
+      { "url": "https://docs.sablier.com/concepts/flow/overview", "status": "fetched" }
+    ],
+    "notes": "No single sentence states the three-way dependency; evidence is Lockup schedule example plus Flow covered debt = withdrawable amount and top-up requirement. Hard line breaks kept verbatim."
+  },
+  {
+    "inputId": "cow--product-1",
+    "project": "cow",
+    "field": "product",
+    "directoryText": "Intent-based token exchange through competitive solvers.",
+    "claim": "CoW Protocol provides intent-based token exchange through competitive solvers.",
+    "urls": [
+      { "url": "https://docs.cow.fi/cow-protocol/reference/contracts/core", "status": "fetched" },
+      { "url": "https://docs.cow.fi/cow-protocol/reference/contracts/core/settlement", "status": "fetched", "note": "Linked from source page (GPv2Settlement)." }
+    ],
+    "notes": "Fetched pages say 'user orders' signed off-chain, never 'intent'. Included allow-list/bond restriction on solvers."
+  },
+  {
+    "inputId": "cow--payment-1",
+    "project": "cow",
+    "field": "payment",
+    "directoryText": "On-chain settlement enforces order conditions and limit prices.",
+    "claim": "CoW Protocol on-chain settlement enforces order conditions.",
+    "urls": [
+      { "url": "https://docs.cow.fi/cow-protocol/reference/contracts/core", "status": "fetched" },
+      { "url": "https://docs.cow.fi/cow-protocol/reference/contracts/core/settlement", "status": "fetched" }
+    ],
+    "notes": "Passage 3 is the `appData` table-cell description (field name in adjacent cell, not included). Included zero-amount order issue. Other known issues not included: ERC-1271 signature replay by malicious solvers on-chain, EIP-712 fork replay."
+  },
+  {
+    "inputId": "cow--payment-2",
+    "project": "cow",
+    "field": "payment",
+    "directoryText": "On-chain settlement enforces order conditions and limit prices.",
+    "claim": "CoW Protocol on-chain settlement enforces limit prices.",
+    "urls": [
+      { "url": "https://docs.cow.fi/cow-protocol/reference/contracts/core", "status": "fetched" },
+      { "url": "https://docs.cow.fi/cow-protocol/reference/contracts/core/settlement", "status": "fetched" }
+    ],
+    "notes": "Included 'If the transaction does not revert' conditional and ERC-1271 surplus-manipulation issue."
+  },
+  {
+    "inputId": "uniswap--product-1",
+    "project": "uniswap",
+    "field": "product",
+    "directoryText": "Token liquidity, swaps and routed asset conversion.",
+    "claim": "Uniswap provides token liquidity, swaps and routed asset conversion.",
+    "urls": [
+      { "url": "https://developers.uniswap.org/docs/trading/overview", "status": "fetched", "note": "Reader used the site's markdown alternate overview.md." },
+      { "url": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started", "status": "fetched", "note": "Linked from source page; reader used markdown alternate getting-started.md." }
+    ],
+    "notes": "Evidence gap: fetched pages cover swap integration and routing only; no text on providing liquidity (only pools/market makers filling swaps)."
+  },
+  {
+    "inputId": "uniswap--payment-1",
+    "project": "uniswap",
+    "field": "payment",
+    "directoryText": "On-chain asset exchange with route-specific slippage and execution conditions.",
+    "claim": "Uniswap provides on-chain asset exchange.",
+    "urls": [
+      { "url": "https://developers.uniswap.org/docs/trading/overview", "status": "fetched" },
+      { "url": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started", "status": "fetched" }
+    ],
+    "notes": "Included API/SDK do-not-execute statements and UniswapX market-maker fill path. Passage 2 is an FAQ answer from a collapsed details block."
+  },
+  {
+    "inputId": "uniswap--payment-2",
+    "project": "uniswap",
+    "field": "payment",
+    "directoryText": "On-chain asset exchange with route-specific slippage and execution conditions.",
+    "claim": "Uniswap's on-chain asset exchange has route-specific slippage.",
+    "urls": [
+      { "url": "https://developers.uniswap.org/docs/trading/overview", "status": "fetched" },
+      { "url": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started", "status": "fetched" }
+    ],
+    "notes": "Evidence gap: slippage text is about smart-contract amountOutMinimum limits; no text explicitly ties slippage to route. Routing text included separately."
+  },
+  {
+    "inputId": "uniswap--payment-3",
+    "project": "uniswap",
+    "field": "payment",
+    "directoryText": "On-chain asset exchange with route-specific slippage and execution conditions.",
+    "claim": "Uniswap's on-chain asset exchange has route-specific execution conditions.",
+    "urls": [
+      { "url": "https://developers.uniswap.org/docs/trading/overview", "status": "fetched" },
+      { "url": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started", "status": "fetched" }
+    ],
+    "notes": "Passages: /order vs /swap fill paths, UniswapX minimum quote note, v4 hooks, Permit2 approval step. Nested list indentation kept as in reader markdown."
+  }
+]

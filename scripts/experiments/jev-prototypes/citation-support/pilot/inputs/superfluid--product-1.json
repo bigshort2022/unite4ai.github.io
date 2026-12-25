@@ -1,0 +1,21 @@
+{
+  "claim": "Superfluid provides continuous token balance accrual through streaming agreements.",
+  "passages": [
+    {
+      "source": "https://docs.superfluid.org/docs/concepts/overview/money-streaming (retrieved 2026-11-20)",
+      "text": "Money Streaming is a process where tokens are continuously transferred from a sender to a receiver at a defined per-second rate. The result of this process is a \"stream\". A stream is perpetual and will continue until canceled by the sender/the receiver or the sender's Super Token balance is depleted."
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/concepts/overview/money-streaming (retrieved 2026-11-20)",
+      "text": "When a stream is modified, the following are updated in the Superfluid contracts:\n\n1. New Netflow rate\n2. New CRUD timestamp\n3. New Static Balance: set to the Current Balance at the CRUD timestamp\n4. Real-Time Balance reset to zero\n\nThe Real-Time Balance then adjusts by-the-second at the netflow rate."
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/concepts/overview/money-streaming (retrieved 2026-11-20)",
+      "text": "**NOTE**: Creating a stream is a one-time action. The balance is dynamically calculated and does not require continuous transactions."
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/concepts/overview/money-streaming (retrieved 2026-11-20)",
+      "text": "Sentinels are external actors who monitor Constant Flow Agreements (Money Streaming), close streams of critical accounts, and earn buffer deposits."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "Fetch.ai / ASI provides Agentverse discovery and agent interaction, including ASI:One routing.",
+  "passages": [
+    {
+      "source": "https://docs.agentverse.ai/documentation/getting-started/agentverse-marketplace (retrieved 2026-11-20)",
+      "text": "The **Agentverse Marketplace** is your gateway to a dynamic ecosystem of AI-driven Agents, each designed to perform specialized tasks, automate workflows, and seamlessly integrate into decentralized applications. Whether you're looking to collaborate, deploy AI-powered services, or simply explore cutting-edge automation, the Marketplace provides a central hub where you can find and connect with registered Agents."
+    },
+    {
+      "source": "https://docs.agentverse.ai/documentation/getting-started/agentverse-marketplace (retrieved 2026-11-20)",
+      "text": "Think of the Agentverse Marketplace as an **Almanac Explorer**. It works as a platform designed to help you search, filter, and interact with Agents in a structured but intuitive way. Whether you need an autonomous trading bot, a logistics optimizer, or a conversational AI solution, you'll find the right Agent here with ease!"
+    },
+    {
+      "source": "https://docs.agentverse.ai/documentation/getting-started/agentverse-marketplace (retrieved 2026-11-20)",
+      "text": "Agents can register onto the Agentverse. Agents are indexed so that these can be called by ASI:One through [ASI:One Chat](https://asi1.ai/chat).\n\nWhen a user interacts with ASI:One Mini via [ASI:One Chat](https://asi1.ai/chat) or through the Agentverse Marketplace — the LLM interprets the query, routes it to the most relevant Agent function, and uses the result to provide a tailored, context-aware response."
+    },
+    {
+      "source": "https://docs.agentverse.ai/documentation/getting-started/agentverse-marketplace (retrieved 2026-11-20)",
+      "text": "Agents that are functionally compatible with ASI:One Mini will display a **Chat with Agent** button in the Agentverse. This allows users to send messages and receive responses from the Agent directly powered by ASI:One."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "io.net offers GPU cloud infrastructure and separately managed inference services.",
+  "passages": [
+    {
+      "source": "https://io.net/docs/guides/clouds/start-using-io-cloud (retrieved 2026-11-20)",
+      "text": "IO Cloud enables the deployment and management of on-demand, decentralized GPU clusters, giving users access to powerful GPU resources without significant hardware investments or the complexity of managing infrastructure. IO Cloud democratizes GPU access by leveraging a decentralized model, providing machine learning engineers and developers with the same seamless experience as traditional cloud providers."
+    },
+    {
+      "source": "https://io.net/docs/guides/clouds/start-using-io-cloud (retrieved 2026-11-20)",
+      "text": "Allows you to configure and deploy containers on powerful GPU-backed infrastructure through a simple, guided interface."
+    },
+    {
+      "source": "https://io.net/docs/guides/clouds/start-using-io-cloud (retrieved 2026-11-20)",
+      "text": "Covers the cluster types that io.net provisions and configures for you, rather than deploying them yourself from IO Cloud.\n\n* **Available Cluster Types:** Bare Metal, Kubernetes, Ray, and Confidential Compute.\n* **Provisioned for You:** Our specialists size the cluster, set it up to your specifications, and hand it over ready to use.\n* **Request Access:** Email our sales team with the cluster type you need, your preferred GPU type, and basic project details."
+    },
+    {
+      "source": "https://io.net/docs/guides/payment/io-credits (retrieved 2026-11-20)",
+      "text": "Use IO Credits to deploy compute or inference workloads."
+    }
+  ]
+}

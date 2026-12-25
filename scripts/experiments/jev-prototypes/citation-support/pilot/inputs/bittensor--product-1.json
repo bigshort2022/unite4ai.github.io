@@ -1,0 +1,17 @@
+{
+  "claim": "Bittensor provides independent subnet incentive markets producing services such as inference.",
+  "passages": [
+    {
+      "source": "https://www.bittensor.com/docs/concepts/network (retrieved 2026-11-20)",
+      "text": "Bittensor is a blockchain (the **subtensor** chain) that coordinates and pays\nfor useful work. The work itself happens off-chain, inside **subnets**; the\nchain records who participates, measures agreement about who is doing good\nwork, and emits the network's token, **TAO**, accordingly. The chain produces\none block every 12 seconds."
+    },
+    {
+      "source": "https://www.bittensor.com/docs/concepts/network (retrieved 2026-11-20)",
+      "text": "A subnet is an independent incentive market, identified by an integer\n**netuid**. Each subnet has:\n\n* an **owner** — the coldkey that registered it, who defines the incentive\n  mechanism and sets its [hyperparameters](/docs/tx/set-hyperparameter);\n* **miners** — hotkeys registered on the subnet that produce whatever the\n  subnet's mechanism demands (inference, storage, predictions, ...);\n* **validators** — hotkeys with enough stake behind them to hold a validator\n  permit; they score miners by [setting weights](/docs/tx/set-weights);\n* a liquidity pool pairing TAO with the subnet's own token, **alpha**."
+    },
+    {
+      "source": "https://www.bittensor.com/docs/concepts/network (retrieved 2026-11-20)",
+      "text": "Netuid 0 is the **root network**: it has no miners, no alpha token, and no\nvalidation work — it is the pool where TAO is staked directly. Root TAO\nstake counts toward validator stake weight on every subnet (see below) and\nearns a share of each subnet's dividends. Registration there is burn-based\nlike subnet registration (a full root network prunes its lowest-staked\nmember). By convention, root (TAO) is priced at 1.0 wherever subnet prices\nare summed."
+    }
+  ]
+}

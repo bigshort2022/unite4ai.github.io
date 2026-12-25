@@ -1,0 +1,21 @@
+{
+  "claim": "Uniswap's on-chain asset exchange has route-specific execution conditions.",
+  "passages": [
+    {
+      "source": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started (retrieved 2026-11-20)",
+      "text": "3. Depending upon the desired outcome and selected `protocols`, the integrator makes either an [`/order`](/docs/api-reference/post_order) or [`/swap`](/docs/api-reference/create_swap_transaction) API request\n   1. `/order` requests are submitted when the swap will be filled by a UniswapX RFQ market maker. In this case the order is \"gasless\" because the market maker will write the transaction to chain to fill the swap.\n   2. `/swap` requests are submitted when the swap will be filled by a \"classic\" v2, v3, or v4 Uniswap protocol pool, or in the event that the swap is a bridge or a token wrap/unwrap. This is a \"gasful\" transaction because the integrator will write the transaction to the chain to fill the swap."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started (retrieved 2026-11-20)",
+      "text": "> [!NOTE]\n> **UniswapX Minimum Quote Values**\n>\n> If using UniswapX protocols, quote requests must meet a per-chain minimum quotable size. Below that, UniswapX is included only when its quote improves on the AMM route by at least 0.2%.\n> \n>   Requests that meet neither condition return a 404 with `errorCode: QuoteAmountTooLowError`. See [Supported Chains](/docs/trading/swapping-api/supported-chains#uniswapx-chain-support) for details."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/overview (retrieved 2026-11-20)",
+      "text": "Hooks are external contracts that a Uniswap v4 pool calls at specific points during its lifecycle. For swaps, two hook functions are available:\n\n* **`beforeSwap`**: called before the swap executes. Can modify fees, enforce conditions, or reject the swap entirely.\n* **`afterSwap`**: called after the swap executes. Receives the resulting `BalanceDelta` and can perform follow-up logic."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started (retrieved 2026-11-20)",
+      "text": "1. The integrator checks if they have given the necessary approval to the [Permit2 contract](/docs/protocols/permit2/overview) to spend the token they intended to swap through a [`/check_approval`](/docs/api-reference/check_approval) request.\n   1. If the approval is not yet in place, a fully-formed transaction is returned to the integrator to sign."
+    }
+  ]
+}

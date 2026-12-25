@@ -1,0 +1,267 @@
+[
+  {
+    "inputId": "virtuals-acp--product-1",
+    "project": "virtuals-acp",
+    "field": "product",
+    "directoryText": "Agent task offerings with budgets, escrow and deliverable approval.",
+    "claim": "Virtuals ACP provides agent task offerings with budgets, escrow and deliverable approval.",
+    "urls": [
+      {
+        "url": "https://os.virtuals.io/acp/concepts",
+        "status": "fetched"
+      }
+    ],
+    "notes": "Offerings, phases (budget_set/funded), escrow and approval all on source. Evaluator row qualifies approval (optional; Client assumes role if none). Lifecycle code block includes reader 'Copy' button text."
+  },
+  {
+    "inputId": "virtuals-acp--payment-1",
+    "project": "virtuals-acp",
+    "field": "payment",
+    "directoryText": "Current concepts describe USDC escrow released on approval or returned on rejection.",
+    "claim": "Virtuals ACP's current concepts documentation describes USDC escrow that is released on approval.",
+    "urls": [
+      {
+        "url": "https://os.virtuals.io/acp/concepts",
+        "status": "fetched"
+      }
+    ],
+    "notes": "Phase table: 'Approved — escrow released to Provider'. Fee-split table qualifies release (Provider 95% or 90%). Fund-transfer jobs show principal funds can be involved beyond the service fee."
+  },
+  {
+    "inputId": "virtuals-acp--payment-2",
+    "project": "virtuals-acp",
+    "field": "payment",
+    "directoryText": "Current concepts describe USDC escrow released on approval or returned on rejection.",
+    "claim": "Virtuals ACP's current concepts documentation describes USDC escrow that is returned on rejection.",
+    "urls": [
+      {
+        "url": "https://os.virtuals.io/acp/concepts",
+        "status": "fetched"
+      }
+    ],
+    "notes": "Phase table: 'Rejected — escrow returned to Client'. Lifecycle shows rejected only from submitted; expired path has no stated escrow outcome. Lifecycle code block includes reader 'Copy' button text."
+  },
+  {
+    "inputId": "olas--product-1",
+    "project": "olas",
+    "field": "product",
+    "directoryText": "Mech-delivered tools, LLM access and other agent tasks.",
+    "claim": "Olas Mech Marketplace provides Mech-delivered tools, LLM access and other agent tasks.",
+    "urls": [
+      {
+        "url": "https://stack.olas.network/mech-client/",
+        "status": "fetched",
+        "note": "reader output paginated (lines 1-300 and 301-576); both parts read"
+      }
+    ],
+    "notes": "Tool list/describe examples show LLM tools (OpenAI GPT-4) and prediction tools; no explicit 'other agent tasks' wording. Olas note says it does not review Mechs or their claims. Box-drawing tool tables copied as rendered."
+  },
+  {
+    "inputId": "olas--payment-1",
+    "project": "olas",
+    "field": "payment",
+    "directoryText": "Chain-specific token, prepaid and subscription options; check the selected Mech and client version.",
+    "claim": "Olas Mech Marketplace offers chain-specific token payment options.",
+    "urls": [
+      {
+        "url": "https://stack.olas.network/mech-client/",
+        "status": "fetched",
+        "note": "reader output paginated (lines 1-300 and 301-576); both parts read"
+      }
+    ],
+    "notes": "Chain table shows per-chain OLAS/USDC (USDG on Robinhood) support; payment type is declared per Mech. Directory advisory 'check the selected Mech and client version' not made a separate claim (3-claim cap); page does not mention client-version dependence."
+  },
+  {
+    "inputId": "olas--payment-2",
+    "project": "olas",
+    "field": "payment",
+    "directoryText": "Chain-specific token, prepaid and subscription options; check the selected Mech and client version.",
+    "claim": "Olas Mech Marketplace offers prepaid payment options.",
+    "urls": [
+      {
+        "url": "https://stack.olas.network/mech-client/",
+        "status": "fetched",
+        "note": "reader output paginated (lines 1-300 and 301-576); both parts read"
+      }
+    ],
+    "notes": "Prepaid is optional (per-request is alternative); native prepaid available on all listed chains; token prepaid per chain table."
+  },
+  {
+    "inputId": "olas--payment-3",
+    "project": "olas",
+    "field": "payment",
+    "directoryText": "Chain-specific token, prepaid and subscription options; check the selected Mech and client version.",
+    "claim": "Olas Mech Marketplace offers subscription payment options.",
+    "urls": [
+      {
+        "url": "https://stack.olas.network/mech-client/",
+        "status": "fetched",
+        "note": "reader output paginated (lines 1-300 and 301-576); both parts read"
+      }
+    ],
+    "notes": "NVM subscriptions limited to Gnosis and Base per key line; Nevermined note qualifies per-request max price."
+  },
+  {
+    "inputId": "singularitynet--product-1",
+    "project": "singularitynet",
+    "field": "product",
+    "directoryText": "Registry and marketplace for callable AI services.",
+    "claim": "SingularityNET is a registry and marketplace for callable AI services.",
+    "urls": [
+      {
+        "url": "https://dev.singularitynet.io/docs/products/AIMarketplace/",
+        "status": "fetched"
+      },
+      {
+        "url": "https://dev.singularitynet.io/docs/products/AIMarketplace/payment-methods/",
+        "status": "fetched",
+        "note": "same-domain page linked from source; used for payment evidence only"
+      }
+    ],
+    "notes": "Source states marketplace is implemented separately from the decentralized registry and services can be published without being listed. 'Callable' not stated verbatim; invocation described."
+  },
+  {
+    "inputId": "singularitynet--payment-1",
+    "project": "singularitynet",
+    "field": "payment",
+    "directoryText": "Documented token-funded Multi-Party Escrow channels authorize service calls.",
+    "claim": "SingularityNET documents token-funded Multi-Party Escrow channels that authorize service calls.",
+    "urls": [
+      {
+        "url": "https://dev.singularitynet.io/docs/products/AIMarketplace/",
+        "status": "fetched"
+      },
+      {
+        "url": "https://dev.singularitynet.io/docs/products/AIMarketplace/payment-methods/",
+        "status": "fetched",
+        "note": "same-domain page linked from source; used for payment evidence only"
+      }
+    ],
+    "notes": "Source mentions 'multi-party escrow contract and atomic unidirectional channels for payments' and ASI (FET) token; payment-methods page describes wallet/channel funded with ASI (FET) before calls. No explicit statement that channels 'authorize' calls; free calls exist before payment."
+  },
+  {
+    "inputId": "fetch-ai--product-1",
+    "project": "fetch-ai",
+    "field": "product",
+    "directoryText": "Agentverse discovery and agent interaction, including ASI:One routing.",
+    "claim": "Fetch.ai / ASI provides Agentverse discovery and agent interaction, including ASI:One routing.",
+    "urls": [
+      {
+        "url": "https://docs.agentverse.ai/documentation/getting-started/agentverse-marketplace",
+        "status": "fetched",
+        "note": "reader used the page's markdown alternate (.md)"
+      },
+      {
+        "url": "https://docs.agentverse.ai/documentation/advanced-usages/agentverse-subscriptions-and-quotas",
+        "status": "fetched",
+        "note": "same-domain page linked from source sidebar (Stripe plan subscriptions/quotas); no payment-message text; not used"
+      }
+    ],
+    "notes": "Discovery, interaction and ASI:One routing described; ASI:One chat limited to compatible agents."
+  },
+  {
+    "inputId": "fetch-ai--payment-1",
+    "project": "fetch-ai",
+    "field": "payment",
+    "directoryText": "Payment messages identify external rails; they do not themselves transfer or verify funds.",
+    "claim": "Fetch.ai / ASI payment messages identify external payment rails.",
+    "urls": [
+      {
+        "url": "https://docs.agentverse.ai/documentation/getting-started/agentverse-marketplace",
+        "status": "fetched",
+        "note": "reader used the page's markdown alternate (.md)"
+      },
+      {
+        "url": "https://docs.agentverse.ai/documentation/advanced-usages/agentverse-subscriptions-and-quotas",
+        "status": "fetched",
+        "note": "same-domain page linked from source sidebar (Stripe plan subscriptions/quotas); no payment-message text; not used"
+      }
+    ],
+    "notes": "No text on payment messages or payment rails on source page or the one linked same-domain page checked; only payment-adjacent text is 'unlock monetization potential'. passages empty."
+  },
+  {
+    "inputId": "fetch-ai--payment-2",
+    "project": "fetch-ai",
+    "field": "payment",
+    "directoryText": "Payment messages identify external rails; they do not themselves transfer or verify funds.",
+    "claim": "Fetch.ai / ASI payment messages do not themselves transfer funds.",
+    "urls": [
+      {
+        "url": "https://docs.agentverse.ai/documentation/getting-started/agentverse-marketplace",
+        "status": "fetched",
+        "note": "reader used the page's markdown alternate (.md)"
+      },
+      {
+        "url": "https://docs.agentverse.ai/documentation/advanced-usages/agentverse-subscriptions-and-quotas",
+        "status": "fetched",
+        "note": "same-domain page linked from source sidebar (Stripe plan subscriptions/quotas); no payment-message text; not used"
+      }
+    ],
+    "notes": "No text on payment messages or fund transfer on source page or linked subscriptions page; passages empty."
+  },
+  {
+    "inputId": "fetch-ai--payment-3",
+    "project": "fetch-ai",
+    "field": "payment",
+    "directoryText": "Payment messages identify external rails; they do not themselves transfer or verify funds.",
+    "claim": "Fetch.ai / ASI payment messages do not themselves verify funds.",
+    "urls": [
+      {
+        "url": "https://docs.agentverse.ai/documentation/getting-started/agentverse-marketplace",
+        "status": "fetched",
+        "note": "reader used the page's markdown alternate (.md)"
+      },
+      {
+        "url": "https://docs.agentverse.ai/documentation/advanced-usages/agentverse-subscriptions-and-quotas",
+        "status": "fetched",
+        "note": "same-domain page linked from source sidebar (Stripe plan subscriptions/quotas); no payment-message text; not used"
+      }
+    ],
+    "notes": "No text on payment messages or fund verification on source page or linked subscriptions page; passages empty."
+  },
+  {
+    "inputId": "bittensor--product-1",
+    "project": "bittensor",
+    "field": "product",
+    "directoryText": "Independent subnet incentive markets producing services such as inference.",
+    "claim": "Bittensor provides independent subnet incentive markets producing services such as inference.",
+    "urls": [
+      {
+        "url": "https://www.bittensor.com/docs/concepts/network",
+        "status": "fetched",
+        "note": "server returned text/markdown via content negotiation"
+      }
+    ],
+    "notes": "Source calls a subnet 'an independent incentive market' and lists inference among miner outputs; root network has no miners."
+  },
+  {
+    "inputId": "bittensor--payment-1",
+    "project": "bittensor",
+    "field": "payment",
+    "directoryText": "TAO/alpha emissions and staking are not a universal customer-task checkout.",
+    "claim": "Bittensor TAO/alpha emissions are not a universal customer-task checkout.",
+    "urls": [
+      {
+        "url": "https://www.bittensor.com/docs/concepts/network",
+        "status": "fetched",
+        "note": "server returned text/markdown via content negotiation"
+      }
+    ],
+    "notes": "Page describes emissions to subnet participants; it never mentions customer payment or checkout, so the negative claim has only indirect evidence."
+  },
+  {
+    "inputId": "bittensor--payment-2",
+    "project": "bittensor",
+    "field": "payment",
+    "directoryText": "TAO/alpha emissions and staking are not a universal customer-task checkout.",
+    "claim": "Bittensor staking is not a universal customer-task checkout.",
+    "urls": [
+      {
+        "url": "https://www.bittensor.com/docs/concepts/network",
+        "status": "fetched",
+        "note": "server returned text/markdown via content negotiation"
+      }
+    ],
+    "notes": "Page describes staking as TAO/alpha pool swaps and stake weight for validator permits; no mention of customer payment or checkout, so evidence is indirect."
+  }
+]

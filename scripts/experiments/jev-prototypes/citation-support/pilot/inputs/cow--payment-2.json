@@ -1,0 +1,21 @@
+{
+  "claim": "CoW Protocol on-chain settlement enforces limit prices.",
+  "passages": [
+    {
+      "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core (retrieved 2026-11-20)",
+      "text": "1. User funds are **NOT** accessible *except* for settling an order authorized by the user\n2. A trade **MUST** be executed at the *limit price or better* as specified in the order\n3. Once an order is fulfilled, it **CANNOT** be traded again"
+    },
+    {
+      "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core/settlement (retrieved 2026-11-20)",
+      "text": "The parameters of the order are verified for validity:\n\n- The signature for the order matches the user's address\n- The order is not expired\n- The order was not previously filled\n- The current prices are equal to or better than what is specified in the order"
+    },
+    {
+      "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core/settlement (retrieved 2026-11-20)",
+      "text": "Normally, all orders in a settlement are settled with *uniform clearing prices*, which means that every user receives the same price for the same token.\n\nIf the transaction does not revert, each order will be executed during a settlement and the user will receive the desired token after the settlement."
+    },
+    {
+      "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core (retrieved 2026-11-20)",
+      "text": "An adversary can manipulate vulnerable [`ERC-1271`](/cow-protocol/reference/core/signing-schemes#erc-1271) orders, thereby transferring part of the expected surplus from the user order to an address that the adversary controls."
+    }
+  ]
+}

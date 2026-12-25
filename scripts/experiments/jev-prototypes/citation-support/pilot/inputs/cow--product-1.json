@@ -1,0 +1,21 @@
+{
+  "claim": "CoW Protocol provides intent-based token exchange through competitive solvers.",
+  "passages": [
+    {
+      "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core (retrieved 2026-11-20)",
+      "text": "The goal of the protocol is to bundle multiple user orders together to minimize fees deriving from using external liquidity sources and stave off maximal extractable value."
+    },
+    {
+      "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core (retrieved 2026-11-20)",
+      "text": "User orders are signed off-chain and sent to the protocol. [Solvers compete in an auction](/cow-protocol/reference/core/auctions/rewards) to settle the orders. Orders without a direct match are settled by the solver using on-chain liquidity sources through the use of *interactions*."
+    },
+    {
+      "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core/settlement (retrieved 2026-11-20)",
+      "text": "A solver monitors on-chain liquidity and on receiving batch-auction instances from the Protocol, it determines which orders can be matched, the clearing prices of the settlement, and what extra liquidity is necessary from the blockchain."
+    },
+    {
+      "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core/settlement (retrieved 2026-11-20)",
+      "text": "Allowing interactions by solvers, creates the possibility of malicious solvers that can steal funds from the settlement contract. This is why the Protocol only allows interactions to be executed by allow-listed solvers, and requires that the solver post a bond to the Protocol before it can be allowed."
+    }
+  ]
+}
