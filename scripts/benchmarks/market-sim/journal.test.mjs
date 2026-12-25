@@ -3,7 +3,7 @@ import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { openJournal, replayJournal, resumeJournal } from './journal.mjs';
+import { followJournal, openJournal, replayJournal, resumeJournal } from './journal.mjs';
 
 function add(state, event) {
   state ??= { total: 0 };
@@ -181,5 +181,74 @@ test('a second crash resumes at generation three; generations cannot be skipped 
   for (const edited of [lines.toSpliced(marker, 1), lines.with(marker, lines[marker].replace(':2', ':4'))]) {
     writeFileSync(last, edited.join('\n') + '\n');
     assert.throws(() => replayJournal(last, add));
+  }
+});
+
+// Connect a writer to a real follower file without a second process.
+function replicated(t) {
+  const dir = mkdtempSync(join(tmpdir(), 'market-follow-'));
+  const [path, copy] = [join(dir, 'a.jsonl'), join(dir, 'b.jsonl')];
+  const follower = followJournal(copy);
+  const link = { up: true, send: line => { if (link.up) follower.accept(line); }, settle: () => link.up };
+  const writer = openJournal(path, add, link);
+  t.after(() => {
+    writer.close();
+    follower.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+  return { path, copy, follower, link, writer };
+}
+
+test('a follower holds every acknowledged line, including the completion', (t) => {
+  const { path, copy, follower, writer } = replicated(t);
+  writer.append({ amount: 1 });
+  assert.deepEqual(follower.position(), writer.position());
+  writer.append({ amount: 2 });
+  const result = writer.finish();
+  assert.deepEqual(readFileSync(copy), readFileSync(path));
+  assert.deepEqual(replayJournal(copy, add), result);
+  assert.equal(statSync(copy).mode & 0o777, 0o600);
+});
+
+test('taking over the follower copy stops the old writer from acknowledging anything', (t) => {
+  const { copy, writer } = replicated(t);
+  writer.append({ amount: 1 });
+  const resumed = resumeJournal(copy, `${copy}.next`, add, writer.position());
+  t.after(() => resumed.close());
+  assert.throws(() => writer.append({ amount: 2 }), /fenced/i);
+  assert.throws(() => writer.append({ amount: 2 }), /closed/);
+  assert.deepEqual(resumed.append({ amount: 5 }), { total: 6 });
+});
+
+test('a resumed journal sends its whole history to a new follower', (t) => {
+  const { path, position, next } = crashed(t);
+  const follower = followJournal(`${next}.copy`);
+  t.after(() => follower.close());
+  resumeJournal(path, next, add, position, { send: follower.accept, settle: () => true }).finish();
+  assert.deepEqual(readFileSync(`${next}.copy`), readFileSync(next));
+});
+
+test('losing the follower is reported and the local journal stays usable', (t) => {
+  const { path, copy, link, writer } = replicated(t);
+  writer.append({ amount: 1 });
+  assert.equal(writer.replica(), 'ok');
+  link.up = false;
+  assert.deepEqual(writer.append({ amount: 2 }), { total: 3 });
+  assert.equal(writer.replica(), 'lost');
+  link.up = true; // A returning follower has a gap, so it must not be used again.
+  writer.append({ amount: 3 });
+  assert.equal((writer.finish(), replayJournal(path, add)).events, 3);
+  assert.throws(() => replayJournal(copy, add));
+});
+
+test('a follower refuses lines that do not extend its own history', (t) => {
+  const { path } = crashed(t);
+  const [first, second] = readFileSync(path, 'utf8').split('\n');
+  for (const bad of [[second], [first, first], ['{}'], ['nonsense'], [first, '{"complete":true,"tip":"x"}']]) {
+    const copy = `${path}.${bad.length}${bad.at(-1).length}`;
+    const follower = followJournal(copy);
+    for (const line of bad.slice(0, -1)) follower.accept(line);
+    assert.throws(() => follower.accept(bad.at(-1)));
+    assert.throws(() => follower.accept(first), /closed/);
   }
 });

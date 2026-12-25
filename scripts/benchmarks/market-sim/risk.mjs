@@ -29,6 +29,7 @@ export function mark(s) {
 
 // Project all holds, including the proposed purchase, without changing the ledger.
 export function admit(s, q) {
+  if (s.replicaLost) return 'replica';
   const value = capital(s);
   if (s.halted || hardStop(value, s.highWater)) return 'halted';
   if (s.reserve < s.reserveTarget) return 'reserve';
