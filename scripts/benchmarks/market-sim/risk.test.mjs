@@ -19,7 +19,7 @@ function state() {
 }
 
 function prior(status, extra = {}) {
-  return { ...quote, id: 'old', status, at: now, remaining: quote.price, ...extra };
+  return { ...quote, id: 'old', status, at: now, remaining: quote.price, periods: 1, completed: 0, ...extra };
 }
 
 test('credit is discounted and floored per supplier through exactly two hours', () => {
@@ -159,4 +159,29 @@ test('aggregate float is face value, not discounted credit', () => {
   assert.equal(admit(s, quote), 'upstream');
   s.providers.b.credit++;
   assert.equal(admit(s, quote), 'float');
+});
+
+test('held cost falls per completed unit, rounded up, only with a refund right; the fee stays', () => {
+  const s = state();
+  s.providers.b.credit = 0; // Keep C at 910,000: a loss budget of 18,200.
+  s.highWater = 910_000;
+  s.providers.b.refundsUnused = true;
+  const held = completed => {
+    s.orders.old = prior('active', { provider: 'b', cost: 10_000, periods: 3, completed });
+    // The largest new cost that still fits reveals how much the old order holds.
+    let cost = 18_200;
+    while (admit(s, { ...quote, price: 40_000, cost, fee: 0 }) === 'loss') cost--;
+    return 18_200 - cost;
+  };
+  assert.deepEqual([0, 1, 2, 3].map(held), [11_000, 7_667, 4_334, 1_000]);
+  s.providers.b.refundsUnused = false;
+  assert.deepEqual([0, 1, 2].map(held), [11_000, 11_000, 11_000]);
+});
+
+test('an unconfirmed supplier refund keeps holding loss budget after the order failed', () => {
+  const s = state();
+  s.orders.old = prior('failed', { claim: 13_000, claimLoss: 12_001 });
+  assert.equal(admit(s, quote), 'loss');
+  s.orders.old.claimLoss--;
+  assert.equal(admit(s, quote), null);
 });

@@ -28,10 +28,10 @@ function initialize({ inputs, mode }) {
   for (const value of [cash.base, cash.solana, reserve, reserveTarget]) count(value);
   for (const name of grades) {
     const p = providers[name];
-    fields(p, ['credit', 'quota', 'eligible', 'bounded']);
+    fields(p, ['credit', 'quota', 'eligible', 'bounded', 'refundsUnused']);
     count(p.credit);
     count(p.quota);
-    requireState(typeof p.eligible === 'boolean' && typeof p.bounded === 'boolean', 'Expected boolean supplier controls');
+    requireState([p.eligible, p.bounded, p.refundsUnused].every(v => typeof v === 'boolean'), 'Expected boolean supplier controls');
     p.asOf = 0;
     const offer = offers[name];
     fields(offer, ['cost', 'fee', 'price', 'maxTotal', 'units']);
@@ -76,7 +76,8 @@ function reserve(s, event) {
   const terms = { id, ...q, at: s.now, expires: s.now + 60, asset: 'USDC', payee: `lab:${chain}`,
     term: provider === 'gpu' ? 3600 : 30 * DAY, policy: `${provider}:v1`, delivery: `lab:${payer}:${id}` };
   const intent = createHash('sha256').update(JSON.stringify(terms)).digest('hex');
-  s.orders[id] = { ...terms, intent, status: 'reserved', remaining: q.price };
+  s.orders[id] = { ...terms, intent, status: 'reserved', remaining: q.price,
+    periods: provider === 'gpu' ? 1 : 30, completed: 0 };
 }
 
 function refundDue(s, p) {
@@ -155,9 +156,28 @@ function chargeFee(s, o) {
 function releaseFailed(s, o) {
   o.status = 'failed';
   chargeFee(s, o);
-  const amount = o.fee + (o.allocation ? o.cost : 0);
-  s.losses.push({ at: s.now, amount });
+  const cost = o.allocation ? o.cost : 0;
+  const loss = Math.max(0, cost + o.fee - (o.price - o.remaining));
+  // Unused service the supplier must refund. Hold its share of the loss until it is confirmed.
+  o.claim = s.providers[o.provider].refundsUnused ? Math.floor(cost * (o.periods - o.completed) / o.periods) : 0;
+  o.claimLoss = Math.min(loss, o.claim);
+  if (loss > o.claimLoss) s.losses.push({ at: s.now, amount: loss - o.claimLoss });
   if (o.allocation) s.cleaned++;
+}
+
+function settleClaim(s, { type, id }) {
+  requireState(Object.hasOwn(s.orders, id), 'Unknown purchase');
+  const o = s.orders[id];
+  if (o.settled) return requireState(o.settled === type, 'Supplier refund already settled');
+  requireState(o.claim > 0, 'No supplier refund is owed');
+  if (type === 'supplier-refund') {
+    s.providers[o.provider].credit += o.claim;
+    s.spent -= o.claim;
+  } else if (o.claimLoss) {
+    s.losses.push({ at: s.now, amount: o.claimLoss });
+  }
+  o.settled = type;
+  o.claimLoss = 0;
 }
 
 function supplier(s, { type, id }) {
@@ -204,15 +224,14 @@ function advance(s, now) {
       if (o.status === 'paid') releaseFailed(s, o);
     }
     if (o.status === 'active') {
-      const periods = o.provider === 'gpu' ? 1 : 30;
-      const done = Math.min(periods, Math.floor((now - o.start) / (o.term / periods)));
-      const remaining = o.price - Math.floor(o.price * done / periods);
+      o.completed = Math.min(o.periods, Math.floor((now - o.start) / (o.term / o.periods)));
+      const remaining = o.price - Math.floor(o.price * o.completed / o.periods);
       const earned = o.remaining - remaining;
       o.remaining = remaining;
       s.payments[o.tx].held -= earned;
       s.cash[o.chain] += earned;
       s.earned += earned;
-      if (done === periods) {
+      if (o.completed === o.periods) {
         s.payments[o.tx].status = 'delivered';
         chargeFee(s, o);
         o.status = o.provider === 'gpu' ? 'ended' : 'grace';
@@ -240,6 +259,7 @@ export function apply(s, e) {
     case 'observe': case 'final': case 'reverse': case 'broadcast': case 'confirmed': payment(s, e); break;
     case 'dispatch': case 'allocated': case 'unavailable': supplier(s, e); break;
     case 'interrupt': supplier(s, e); break;
+    case 'supplier-refund': case 'supplier-refused': settleClaim(s, e); break;
     case 'cutoff':
       for (const o of Object.values(s.orders)) {
         if (o.status === 'reserved' && s.now >= o.expires) o.status = 'expired';
@@ -283,6 +303,7 @@ export function report(s) {
     purchases: orders.length, delivered: orders.filter(o => o.status === 'ended').length,
     refundedPayments: payments.filter(p => p.status === 'refunded').length,
     unresolved: payments.filter(p => !['refunded', 'delivered', 'reversed'].includes(p.status)).length,
+    pendingClaims: orders.filter(o => o.claim > 0 && !o.settled).length,
     allocations: orders.filter(o => o.allocation).length, cleaned: s.cleaned, missedDeadlines: s.missed,
     peakActive: s.peakActive, rejected: s.rejected, quotes: s.quotes, available: s.available, recoveries: s.recoveries };
 }

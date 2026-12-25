@@ -4,8 +4,10 @@ import { readFileSync } from 'node:fs';
 import { apply, quote, report, DAY } from './engine.mjs';
 
 const inputs = JSON.parse(readFileSync(new URL('lab.json', import.meta.url)));
-function setup(provider = 'gpu', chain = 'solana') {
-  const s = apply(null, { type: 'init', inputs, mode: 'run' });
+function setup(provider = 'gpu', chain = 'solana', refundsUnused = false) {
+  const changed = structuredClone(inputs);
+  changed.providers[provider].refundsUnused = refundsUnused;
+  const s = apply(null, { type: 'init', inputs: changed, mode: 'run' });
   const send = (type, fields = {}) => apply(s, { type, ...fields });
   const request = { id: 'one', payer: 'alice', provider, chain };
   send('reserve', request);
@@ -143,4 +145,64 @@ test('no supplier substitution or spending beyond buyer ceiling; missing inputs 
   for (const invalid of [{}, { ...inputs, token: 'forbidden' }, { ...inputs, reserve: -1 }]) {
     assert.throws(() => apply(null, { type: 'init', inputs: invalid, mode: 'run' }));
   }
+});
+
+function activeBucket(refundsUnused) {
+  const lab = setup('storage', 'solana', refundsUnused);
+  for (const type of ['observe', 'final']) lab.send(type, lab.payment);
+  for (const type of ['dispatch', 'allocated']) lab.send(type, { id: 'one' });
+  return lab;
+}
+
+test('completed units advance exactly at each day boundary', () => {
+  const { s, send, order } = activeBucket(true);
+  send('tick', { now: DAY - 1 });
+  assert.equal(order.completed, 0);
+  send('tick', { now: DAY });
+  assert.equal(order.completed, 1);
+  send('tick', { now: 30 * DAY });
+  assert.equal(order.completed, 30);
+  assert.equal(s.losses.length, 0);
+});
+
+test('interruption books the actual loss, then the confirmed supplier refund restores credit once', () => {
+  const { s, send, order } = activeBucket(true);
+  const credit = s.providers.storage.credit;
+  send('tick', { now: 10 * DAY });
+  send('interrupt', { id: 'one' });
+  // Ten of thirty days earned 400,000; 666,666 of the 1,000,000 cost is owed back.
+  assert.equal(order.claim, 666_666);
+  assert.equal(order.claimLoss, 1_000_000 + 10_000 - 400_000);
+  assert.deepEqual(s.losses, []);
+  assert.equal(report(s).pendingClaims, 1);
+  assert.equal(s.providers.storage.credit, credit);
+  send('supplier-refund', { id: 'one' });
+  send('supplier-refund', { id: 'one' });
+  assert.equal(s.providers.storage.credit, credit + 666_666);
+  assert.equal(s.spent, 333_334);
+  assert.equal(order.claimLoss, 0);
+  assert.equal(report(s).pendingClaims, 0);
+});
+
+test('a refused supplier refund becomes a realized loss; no right means booking it at once', () => {
+  const refused = activeBucket(true);
+  refused.send('interrupt', { id: 'one' });
+  assert.deepEqual(refused.s.losses.map(l => l.amount), [10_000]);
+  refused.send('supplier-refused', { id: 'one' });
+  refused.send('supplier-refused', { id: 'one' });
+  assert.deepEqual(refused.s.losses.map(l => l.amount), [10_000, 1_000_000]);
+  assert.throws(() => refused.send('supplier-refund', { id: 'one' }), /already/);
+
+  const none = activeBucket(false);
+  none.send('tick', { now: 10 * DAY });
+  none.send('interrupt', { id: 'one' });
+  assert.deepEqual(none.s.losses.map(l => l.amount), [610_000]);
+  assert.equal(none.order.claim, 0);
+  assert.throws(() => none.send('supplier-refund', { id: 'one' }), /No supplier refund/);
+});
+
+test('the refund right must be stated explicitly', () => {
+  const missing = structuredClone(inputs);
+  delete missing.providers.gpu.refundsUnused;
+  assert.throws(() => apply(null, { type: 'init', inputs: missing, mode: 'run' }));
 });
