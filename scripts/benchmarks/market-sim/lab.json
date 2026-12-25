@@ -1,0 +1,13 @@
+{
+  "cash": { "base": 1200000000, "solana": 1200000000 },
+  "reserve": 30000000,
+  "reserveTarget": 30000000,
+  "providers": {
+    "gpu": { "eligible": true, "bounded": true, "credit": 60000000, "quota": 12 },
+    "storage": { "eligible": true, "bounded": true, "credit": 60000000, "quota": 1200 }
+  },
+  "offers": {
+    "gpu": { "cost": 2000000, "fee": 10000, "price": 2400000, "maxTotal": 2500000, "units": 1 },
+    "storage": { "cost": 1000000, "fee": 10000, "price": 1200000, "maxTotal": 1300000, "units": 100 }
+  }
+}
