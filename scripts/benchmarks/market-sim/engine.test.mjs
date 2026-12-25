@@ -206,3 +206,22 @@ test('the refund right must be stated explicitly', () => {
   delete missing.providers.gpu.refundsUnused;
   assert.throws(() => apply(null, { type: 'init', inputs: missing, mode: 'run' }));
 });
+
+test('losing the second machine stops new orders, voids the unconfirmed one and keeps existing duties', () => {
+  const { s, send, order, payment } = setup();
+  send('observe', payment);
+  send('reserve', { id: 'two', payer: 'bob', provider: 'gpu', chain: 'base' });
+  send('replica-lost', { unconfirmed: 'two' });
+  assert.equal(s.orders.two.status, 'expired');
+  send('reserve', { id: 'three', payer: 'carol', provider: 'gpu', chain: 'base' });
+  assert.equal(s.orders.three, undefined);
+  assert.equal(s.rejected.replica, 1);
+  send('final', payment);
+  send('dispatch', { id: 'one' });
+  send('allocated', { id: 'one' });
+  send('tick', { now: 3600 });
+  assert.equal(order.status, 'ended');
+  assert.equal(report(s).replicaLost, true);
+  send('replica-restored');
+  assert.equal(quote(s, 'gpu', 'base', 'carol').reason, null);
+});

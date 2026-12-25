@@ -11,7 +11,8 @@ const cli = fileURLToPath(new URL('../market-sim.mjs', import.meta.url));
 function run(args, status = 0) {
   const r = spawnSync('node', [cli, ...args], { encoding: 'utf8', timeout: 120_000 });
   assert.equal(r.status, status, `${r.error ?? ''} ${r.stderr} ${r.stdout}`);
-  return JSON.parse(status ? r.stderr : r.stdout);
+  // A follower shares stderr, so its own error may come first.
+  return JSON.parse((status ? r.stderr : r.stdout).trim().split('\n').at(-1));
 }
 function folder(t) {
   const dir = mkdtempSync(join(tmpdir(), 'market-lab-'));
@@ -152,3 +153,89 @@ test('real-time load records about one event a second and resumes to the acceler
     assert.ok(r.events > 3600);
     run(['run', '--realtime'], 2);
   });
+
+const quoted = text => `'${text}'`; // Temporary paths here never contain quotes.
+const follow = path => `${quoted(process.execPath.includes('bun') ? 'node' : process.execPath)} ${quoted(cli)} follow ${quoted(path)}`;
+// Confirms a fixed number of lines, then exits or goes silent.
+const failing = (lines, then) => `node -e ${quoted(`
+  const { createHash } = require("crypto"); let n = 0;
+  console.log("ready");
+  require("readline").createInterface({ input: process.stdin }).on("line", line => {
+    if (n++ < ${lines}) console.log("ok " + createHash("sha256").update(line).digest("hex"));
+    else if ("${then}" === "exit") process.exit(0);
+  });`)}`;
+
+test('every acknowledged event survives losing the writer and its files', { timeout: 120_000 }, t => {
+  const dir = folder(t);
+  const expected = run(['run']);
+  for (const stop of ['acknowledgment', 'provider-acceptance', 'refund-broadcast']) {
+    const [a, b] = [join(dir, `${stop}-a`), join(dir, `${stop}-b`)];
+    killed(['run', '--journal', a, '--follower', follow(b), '--stop-after', stop]);
+    assert.equal(readFileSync(`${b}.ack`, 'utf8'), readFileSync(`${a}.ack`, 'utf8'));
+    rmSync(a);
+    const r = run(['resume', b, '--journal', `${b}2`, '--outside', `${a}.outside`]);
+    assert.deepEqual(outcome(r), outcome(expected), stop);
+  }
+});
+
+test('the old writer stops when its follower copy is taken over', { timeout: 120_000 }, async t => {
+  const dir = folder(t);
+  const [a, b] = [join(dir, 'a'), join(dir, 'b')];
+  const child = spawn('node', [cli, 'stress', '--realtime', '--journal', a, '--follower', follow(b)]);
+  t.after(() => child.kill('SIGKILL'));
+  let errors = '';
+  child.stderr.on('data', chunk => { errors += chunk; });
+  const loaded = () => {
+    try {
+      return readFileSync(b, 'utf8').includes('"type":"load"');
+    } catch {
+      return false;
+    }
+  };
+  const exit = once(child, 'exit');
+  while (!loaded()) await new Promise(r => setTimeout(r, 20));
+  const r = run(['resume', b, '--journal', `${b}2`, '--outside', `${a}.outside`]);
+  assert.equal((await exit)[0], 1);
+  assert.match(errors, /fenced/i);
+  assert.deepEqual(outcome(r), outcome(run(['stress'])));
+});
+
+test('a lost or silent follower stops new orders while accepted ones finish', { timeout: 120_000 }, () => {
+  for (const then of ['exit', 'hang']) {
+    // Line 1 opens the run and lines 2 to 4 are orders; the fourth order is never confirmed.
+    const r = run(['stress', '--follower', failing(4, then)]);
+    assert.equal(r.replicaLost, true);
+    assert.equal(r.delivered, 3);
+    assert.equal(r.purchases, 4);
+    assert.equal(r.rejected.replica, 16);
+    assert.equal(r.available, 0);
+    assert.equal(r.outstanding + r.unresolved, 0);
+  }
+});
+
+test('losing the follower at any stage of the failure scenario still settles every payment', { timeout: 120_000 }, () => {
+  for (const lines of [1, 5, 6, 8, 15, 20, 24, 30, 45]) {
+    const r = run(['run', '--follower', failing(lines, 'exit')]);
+    assert.equal(r.replicaLost, true, `after ${lines}`);
+    assert.equal(r.outstanding + r.unresolved, 0, `after ${lines}`);
+    assert.equal(r.cleaned, r.allocations, `after ${lines}`);
+  }
+});
+
+test('a degraded run can resume with a new follower', { timeout: 120_000 }, t => {
+  const dir = folder(t);
+  const a = join(dir, 'a');
+  killed(['stress', '--journal', a, '--follower', failing(4, 'exit'), '--stop-after', 'acknowledgment']);
+  const r = run(['resume', a, '--journal', `${a}2`, '--follower', follow(`${a}3`)]);
+  assert.equal(r.replicaLost, false);
+  assert.ok(r.available > 0);
+  assert.equal(run(['replay', `${a}3`]).root, r.root);
+});
+
+test('a run does not start without a working follower', { timeout: 120_000 }, t => {
+  const path = join(folder(t), 'a');
+  assert.match(run(['run', '--journal', path, '--follower', 'exit 3'], 1).error, /follower/i);
+  assert.throws(() => readFileSync(path), { code: 'ENOENT' });
+  writeFileSync(path, 'existing');
+  run(['run', '--follower', follow(path)], 1);
+});

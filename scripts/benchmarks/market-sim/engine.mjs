@@ -286,6 +286,13 @@ export function apply(s, e) {
         advance(s, s.now + 1);
       }
       break;
+    case 'replica-lost':
+      // Accept nothing new without a second copy. The order that was in flight was never
+      // acknowledged, so its buyer has no terms to pay. Accepted orders still finish.
+      s.replicaLost = true;
+      if (e.unconfirmed && s.orders[e.unconfirmed]?.status === 'reserved') s.orders[e.unconfirmed].status = 'expired';
+      break;
+    case 'replica-restored': delete s.replicaLost; break;
     case 'recovered': s.recoveries.push(e.after); break;
     default: throw new Error('Unknown lab event');
   }
@@ -298,7 +305,7 @@ export function report(s) {
   const orders = Object.values(s.orders);
   const payments = Object.values(s.payments);
   return { simulation: true, mode: s.mode, unit: 'micro-USDC', virtualSeconds: s.now,
-    openingCapital: s.openingCapital, closingCapital: capital(s), reserve: s.reserve, halted: s.halted,
+    openingCapital: s.openingCapital, closingCapital: capital(s), reserve: s.reserve, halted: s.halted, replicaLost: s.replicaLost ?? false,
     earned: s.earned, spent: s.spent, fees: s.fees, net: assets(s) - s.initial,
     received: s.received, refunded: s.refunded, outstanding: s.received - s.earned - s.refunded,
     purchases: orders.length, delivered: orders.filter(o => o.status === 'ended').length,

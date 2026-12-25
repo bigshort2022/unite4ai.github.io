@@ -76,18 +76,69 @@ function syncDirectory(filename) {
   }
 }
 
-export function openJournal(path, reduce) {
-  return createWriter(toPath(path), reduce, genesis, []);
+/**
+ * `replica` optionally keeps a second copy: `send(line)` starts sending, and `settle()` returns
+ * true once every line sent is durable there, or false if the copy is lost. With one, `append`
+ * returns only after both copies are durable, or after `replica()` reports 'lost'.
+ */
+export function openJournal(path, reduce, replica) {
+  return createWriter(toPath(path), reduce, genesis, [], replica);
+}
+
+/**
+ * The receiving side: durably store lines that extend this copy, without interpreting them.
+ * Resuming from the copy fences it, which also stops the old writer: it gets no confirmation.
+ */
+export function followJournal(path) {
+  const filename = toPath(path);
+  const fd = openSync(filename, 'ax', 0o600);
+  let closed = false;
+  let events = 0;
+  let tip = null;
+  function close() {
+    if (!closed) closeSync(fd);
+    closed = true;
+  }
+  function check(ok, message) {
+    if (!ok) throw new Error(message);
+  }
+  function accept(line) {
+    check(!closed, 'Journal is closed');
+    try {
+      const record = JSON.parse(line);
+      const isEvent = 'event' in record;
+      check((record.complete ? record.tip : record.previous) === tip && (!isEvent || record.n === events + 1),
+        'Line does not extend this journal');
+      check(!existsSync(fence(filename)), 'Journal fenced: another writer has taken over');
+      writeFileSync(fd, `${line}\n`);
+      fsyncSync(fd);
+      check(!existsSync(fence(filename)), 'Journal fenced: another writer has taken over');
+      if (record.complete) return close();
+      tip = hash(line);
+      if (isEvent) events++;
+    } catch (error) {
+      close();
+      throw error;
+    }
+  }
+  try {
+    syncDirectory(filename);
+  } catch (error) {
+    close();
+    throw error;
+  }
+  return { accept, close, position: () => ({ events, tip }) };
 }
 
 /**
  * Continue an interrupted journal in a new file. `expected` is the last acknowledged
  * { events, tip }, recorded outside the source. The source itself is never written.
  *
- * A `.fenced` marker beside the source stops its old writer, but only on this file system.
- * For a copy made on another machine, confirm the old writer has stopped before resuming.
+ * A `.fenced` marker beside the source stops its old writer on this file system, and a remote
+ * writer that needs this copy's confirmation. For any other copy, or if that writer had already
+ * lost this follower, confirm the old writer has stopped before resuming.
  */
-export function resumeJournal(source, destination, reduce, expected) {
+export function resumeJournal(source, destination, reduce, expected, replica) {
   const from = toPath(source);
   const marker = fence(from);
   // Fence before reading: a write acknowledged earlier is visible below, and the old
@@ -112,18 +163,19 @@ export function resumeJournal(source, destination, reduce, expected) {
     });
     if (!reached) throw new Error('Journal does not contain the last acknowledged event');
     const next = takeOver(head);
-    return { ...createWriter(toPath(destination), reduce, next.head, [kept, `${next.line}\n`]), events };
+    return { ...createWriter(toPath(destination), reduce, next.head, [...lines, next.line], replica), events };
   } catch (error) {
     rmSync(marker);
     throw error;
   }
 }
 
-function createWriter(filename, reduce, start, initial) {
+function createWriter(filename, reduce, start, initial, replica) {
   const fd = openSync(filename, 'ax+', 0o600);
   let closed = false;
   let head = start;
   let bytes = 0;
+  let lost = false;
 
   function close() {
     if (closed) return;
@@ -146,11 +198,14 @@ function createWriter(filename, reduce, start, initial) {
   }
 
   const identity = onDisk(() => {
-    for (const part of initial) {
-      writeFileSync(fd, part);
-      bytes += Buffer.byteLength(part);
+    if (initial.length) {
+      const text = initial.join('\n') + '\n';
+      for (const line of initial) replica?.send(line);
+      writeFileSync(fd, text);
+      bytes = Buffer.byteLength(text);
     }
     fsyncSync(fd);
+    if (replica && !replica.settle()) throw new Error('Follower lost before the journal was copied');
     // Persist the new directory entry as well as syncing each subsequent write.
     syncDirectory(filename);
     return fstatSync(fd);
@@ -171,16 +226,19 @@ function createWriter(filename, reduce, start, initial) {
     onDisk(() => {
       checkFence();
       checkFile();
+      if (!lost) replica?.send(line); // Both copies are written at once; neither counts alone.
       writeFileSync(fd, line + '\n');
       fsyncSync(fd);
       checkFence();
       bytes += Buffer.byteLength(line) + 1;
+      if (replica && !lost) lost = !replica.settle();
     });
   }
 
   return {
     // Record this outside the journal; resuming needs it to detect lost history.
     position: () => ({ events: head.events, tip: head.tip }),
+    replica: () => (replica ? (lost ? 'lost' : 'ok') : 'none'),
     append(event) {
       requireOpen();
       const next = advance(head, event, reduce);

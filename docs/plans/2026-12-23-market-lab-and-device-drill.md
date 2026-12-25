@@ -15,10 +15,10 @@ Everything stays dependency-free Node `.mjs` with synthetic inputs.
 
 ## Known gaps
 
-- Fencing the old writer works only on one file system. Between machines, the operator must
-  confirm that it has stopped.
-- Events are acknowledged before a second machine has them. In the drill, losing the mini lost one
-  acknowledged event.
+- With `--follower`, an event is acknowledged only once a second machine has stored it, and taking
+  over that copy stops the old writer. Neither holds after the follower has been lost: the operator
+  must then confirm that the old writer has stopped.
+- A lost follower is not reconnected until the run is stopped and resumed.
 
 ## Tasks
 

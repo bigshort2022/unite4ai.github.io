@@ -636,11 +636,16 @@ supplied inputs because no supplier has confirmed it.
 its last acknowledged position in `FILE.ack` and the simulated supplier and chain effects in
 `FILE.outside`. `resume` needs both. It continues in a new file under a higher writer
 generation and looks up each outside effect before repeating it. On one file system the old
-writer is fenced automatically. **Across machines it is not:** confirm that the old writer has
-stopped before resuming a copy. The
+writer is fenced automatically.
+
+**Second machine.** `--follower COMMAND` starts `follow` on another machine, for example over SSH.
+An event is then acknowledged only after both machines have stored it, and resuming from the
+follower's copy stops the old writer. If the follower is lost, new orders stop and accepted ones
+finish, saved on one machine only. From then on, or without a follower, **confirm that the old
+writer has stopped before resuming a copy.** The
 [device drill](../../plans/2026-12-25-market-device-drill-results.md) recovered every process
-crash, but losing the writer's machine lost one acknowledged event: the lab does not yet wait for
-a second machine before acknowledging.
+crash and, with a follower, lost no acknowledged event when the writer was lost. The follower
+raised the median event from 5 to 10 ms; one event exceeded the 250 ms target.
 
 `--realtime` spends a real hour on the stress load and reports the slowest event and the
 furthest it fell behind.
