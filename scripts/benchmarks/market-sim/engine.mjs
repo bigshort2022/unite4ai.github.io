@@ -276,7 +276,8 @@ export function apply(s, e) {
       break;
     case 'load':
       // Batch only the read-only synthetic requests, never purchases or external effects.
-      for (let second = 0; second < 60; second++) {
+      // A real-time run records one second per event instead of a minute.
+      for (let second = 0; second < (e.seconds ?? 60); second++) {
         for (let i = 0; i < 10; i++) {
           const q = quote(s, grades[i % 2], chains[(i >> 1) % 2], `probe-${i}`);
           if (!q.reason) s.available++;

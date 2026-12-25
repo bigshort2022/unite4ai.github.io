@@ -12,7 +12,8 @@ const stops = ['acknowledgment', 'provider-acceptance', 'refund-broadcast'];
 
 const help = `Offline simulation only. Synthetic balances in micro-USDC, no keys or network.
   node scripts/benchmarks/market-sim.mjs [run|stress] [--inputs FILE] [--journal NEW_FILE [--stop-after POINT]]
-  node scripts/benchmarks/market-sim.mjs resume FILE --journal NEW_FILE [--outside FILE] [--stop-after POINT]
+  node scripts/benchmarks/market-sim.mjs stress --realtime [--inputs FILE] [--journal NEW_FILE]
+  node scripts/benchmarks/market-sim.mjs resume FILE --journal NEW_FILE [--outside FILE] [--stop-after POINT] [--realtime]
   node scripts/benchmarks/market-sim.mjs replay FILE
   node scripts/benchmarks/market-sim.mjs capacity --capital 1..2000 [--inputs FILE]
 run (default): delivery, late/extra payments, reversal and timeout with recovery.
@@ -20,6 +21,8 @@ stress: ten GPU leases, ten buckets and 36,000 quote probes over a virtual hour.
 capacity: most sales the limits allow in 30 days at that whole-USDC capital, under both
   loss-budget rules.
 Inputs default to market-sim/lab.json. Without --journal the private journal is temporary.
+--realtime spends a real hour on the stress load, one journaled event per second, and reports
+  the slowest event and the furthest it fell behind. Resume runs at full speed without it.
 --stop-after kills the process at ${stops.join(', ')}.
 A journal keeps FILE.ack (last acknowledged position) and FILE.outside (supplier and chain
 effects) beside it. Resume reads both; copy all three to resume on another machine, and only
@@ -29,14 +32,17 @@ after confirming that the old writer has stopped.`;
  * Drive one scenario. A resumed run repeats the same script: events already in the journal
  * are checked and skipped, and the first new one is written after them.
  */
-function simulate({ journal, outside, acknowledge, mode, inputs, stopAfter }) {
+function simulate({ journal, outside, acknowledge, first, stopAfter, realtime, timing }) {
+  const stress = first.mode === 'stress';
   let s = null;
   const recorded = journal.events ?? [];
   let next = 0;
   let live = recorded.length === 0;
   const write = event => {
+    const start = performance.now();
     s = journal.append(event);
     acknowledge(journal.position());
+    timing.slowestEventMs = Math.max(timing.slowestEventMs, performance.now() - start);
   };
   const send = (type, fields) => {
     const event = { type, ...fields };
@@ -58,8 +64,8 @@ function simulate({ journal, outside, acknowledge, mode, inputs, stopAfter }) {
     if (live) s = journal.recover();
     send('recovered', { after });
   };
-  send('init', { mode, inputs });
-  const stress = mode === 'stress';
+  const { type, ...init } = first;
+  send(type, init);
   for (let i = 0; i < (stress ? 10 : 1); i++) {
     send('reserve', { id: `gpu-${i}`, payer: `buyer-${i}`, chain: 'solana', provider: 'gpu' });
     send('reserve', { id: `storage-${i}`, payer: `buyer-${i}`, chain: 'base', provider: 'storage' });
@@ -98,6 +104,21 @@ function simulate({ journal, outside, acknowledge, mode, inputs, stopAfter }) {
     if (++refunds === 1) recover('refund-broadcast');
     send('confirmed', p);
   }
+  function load() {
+    let due = 0;
+    for (let second = 0; second < 3600; second += first.step) {
+      if (realtime && live) {
+        due ||= performance.now();
+        const wait = due - performance.now();
+        if (wait > 0) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, wait);
+      }
+      send('load', { seconds: first.step });
+      if (due) {
+        timing.maxLagMs = Math.max(timing.maxLagMs, performance.now() - due);
+        due += first.step * 1000;
+      }
+    }
+  }
   // Inclusion precedes expiry on both rails. Finality delays are illustrative.
   // Stress aligns both finality observations so all 20 leases start together.
   for (const [chain, now] of [['solana', stress ? 1259 : 75], ['base', 1259]]) {
@@ -122,7 +143,8 @@ function simulate({ journal, outside, acknowledge, mode, inputs, stopAfter }) {
   }
   if (stress) {
     for (const id of Object.keys(s.orders)) provision(id);
-    for (let minute = 0; minute < 60; minute++) send('load');
+    if (first.step) load();
+    else for (let minute = 0; minute < 60; minute++) send('load');
   } else {
     send('tick', { now: 3675 });
   }
@@ -142,7 +164,10 @@ function loadInputs(options) {
 }
 
 function run(mode, options, source) {
-  const start = source ? null : { mode, inputs: loadInputs(options) };
+  // The step is journaled, so a resumed run repeats the same events at any speed.
+  const start = source ? null
+    : { type: 'init', mode, inputs: loadInputs(options), ...(options.realtime && { step: 1 }) };
+  const timing = { slowestEventMs: 0, maxLagMs: 0 };
   const temp = options.journal ? null : mkdtempSync(join(tmpdir(), 'market-sim-'));
   const path = options.journal ?? join(temp, 'session.jsonl');
   let journal;
@@ -158,9 +183,9 @@ function run(mode, options, source) {
       renameSync(`${path}.ack.tmp`, `${path}.ack`);
     };
     acknowledge(journal.position());
-    const first = start ?? journal.events[0];
-    return simulate({ journal, outside, acknowledge, mode: first.mode, inputs: first.inputs,
-      stopAfter: options['stop-after'] });
+    const done = simulate({ journal, outside, acknowledge, first: start ?? journal.events[0],
+      stopAfter: options['stop-after'], realtime: options.realtime, timing });
+    return { ...done, timing: { slowestEventMs: Math.round(timing.slowestEventMs), maxLagMs: Math.round(timing.maxLagMs) } };
   } finally {
     journal?.close();
     if (temp) rmSync(temp, { recursive: true, force: true });
@@ -168,14 +193,14 @@ function run(mode, options, source) {
 }
 
 const allowed = {
-  run: ['inputs', 'journal', 'stop-after'], stress: ['inputs', 'journal', 'stop-after'],
-  resume: ['journal', 'outside', 'stop-after'], replay: [], capacity: ['capital', 'inputs'],
+  run: ['inputs', 'journal', 'stop-after'], stress: ['inputs', 'journal', 'stop-after', 'realtime'],
+  resume: ['journal', 'outside', 'stop-after', 'realtime'], replay: [], capacity: ['capital', 'inputs'],
 };
 
 function main() {
   const string = { type: 'string' };
   const { values, positionals } = parseArgs({ allowPositionals: true, options: {
-    help: { type: 'boolean' }, inputs: string, journal: string, outside: string, capital: string, 'stop-after': string,
+    help: { type: 'boolean' }, realtime: { type: 'boolean' }, inputs: string, journal: string, outside: string, capital: string, 'stop-after': string,
   } });
   if (values.help) return console.log(help);
   const [mode = 'run', path] = positionals;
@@ -190,11 +215,11 @@ function main() {
   process.exitCode = 1;
   if (mode === 'capacity') return console.log(JSON.stringify(capacity(loadInputs(values), Number(values.capital))));
   const start = performance.now();
-  const { state, root, events, bytes, generation } = mode === 'replay'
+  const { state, root, events, bytes, generation, timing } = mode === 'replay'
     ? replayJournal(path, apply)
     : run(mode, values, mode === 'resume' ? path : undefined);
   console.log(JSON.stringify({ ...report(state), root, events, generation, journalBytes: bytes,
-    local: { elapsedMs: Math.round(performance.now() - start), maxRssKiB: process.resourceUsage().maxRSS } }));
+    local: { elapsedMs: Math.round(performance.now() - start), maxRssKiB: process.resourceUsage().maxRSS, ...timing } }));
 }
 
 try {

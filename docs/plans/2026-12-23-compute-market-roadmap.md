@@ -19,7 +19,7 @@ at the first gate that shows it cannot work.
 | [Market design](../superpowers/specs/2026-12-10-compute-storage-market-design.md) | Revised after the [investigation](2026-12-15-compute-storage-market-investigation.md); awaiting owner review |
 | Offline simulator (`scripts/benchmarks/market-sim*`) | Merged in PR #109. Crash recovery and decision D1 added 2026-12-25 |
 | Full repository gate | Not green on Kali: validate, typecheck and build pass; `bun test` did not finish in 120 s |
-| Drill across the physical devices | Not run |
+| Drill across the physical devices | [Run 2026-12-25](2026-12-25-market-device-drill-results.md). Crash recovery passed; losing the writer's machine lost one acknowledged event |
 | Suppliers and buyers | [Research report](../2026-12-23-gpu-resale-supply-and-demand-report.md) from public sources; no supplier qualified, nobody contacted |
 | Legal, seed capital | Not started |
 

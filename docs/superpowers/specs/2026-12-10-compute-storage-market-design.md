@@ -592,6 +592,7 @@ node scripts/benchmarks/market-sim.mjs stress --journal load.jsonl
 node scripts/benchmarks/market-sim.mjs replay load.jsonl
 node scripts/benchmarks/market-sim.mjs run --journal a.jsonl --stop-after refund-broadcast
 node scripts/benchmarks/market-sim.mjs resume a.jsonl --journal b.jsonl
+node scripts/benchmarks/market-sim.mjs stress --realtime --journal hour.jsonl
 node scripts/benchmarks/market-sim.mjs capacity --capital 1000
 ```
 
@@ -636,7 +637,13 @@ its last acknowledged position in `FILE.ack` and the simulated supplier and chai
 `FILE.outside`. `resume` needs both. It continues in a new file under a higher writer
 generation and looks up each outside effect before repeating it. On one file system the old
 writer is fenced automatically. **Across machines it is not:** confirm that the old writer has
-stopped before resuming a copy. The lab has not been tested against real host loss.
+stopped before resuming a copy. The
+[device drill](../../plans/2026-12-25-market-device-drill-results.md) recovered every process
+crash, but losing the writer's machine lost one acknowledged event: the lab does not yet wait for
+a second machine before acknowledging.
+
+`--realtime` spends a real hour on the stress load and reports the slowest event and the
+furthest it fell behind.
 
 `capacity` reports the most sales the limits allow in 30 days under both loss-budget rules.
 It assumes constant capital and unlimited demand, so it is a ceiling, not a forecast. No approval can clear a latched

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { mkdtempSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -127,3 +128,27 @@ test('capacity matches the published storage figures under both loss rules', { t
   run(['capacity', '--capital', '1.5'], 2);
   run(['capacity', '--capital', '2001'], 2);
 });
+
+test('real-time load records about one event a second and resumes to the accelerated outcome',
+  { timeout: 120_000 }, async t => {
+    const path = join(folder(t), 'live.jsonl');
+    const child = spawn('node', [cli, 'stress', '--realtime', '--journal', path], { stdio: 'ignore' });
+    t.after(() => child.kill('SIGKILL'));
+    const seconds = () => {
+      try {
+        return readFileSync(path, 'utf8').split('"type":"load"').length - 1;
+      } catch {
+        return 0;
+      }
+    };
+    while (seconds() < 1) await new Promise(r => setTimeout(r, 20));
+    const start = performance.now();
+    while (seconds() < 4) await new Promise(r => setTimeout(r, 20));
+    assert.ok(performance.now() - start > 2000, 'three more events took under two seconds');
+    child.kill('SIGKILL');
+    await once(child, 'exit');
+    const r = run(['resume', path, '--journal', `${path}.next`]);
+    assert.deepEqual(outcome(r), outcome(run(['stress'])));
+    assert.ok(r.events > 3600);
+    run(['run', '--realtime'], 2);
+  });

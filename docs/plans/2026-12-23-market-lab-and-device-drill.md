@@ -17,9 +17,8 @@ Everything stays dependency-free Node `.mjs` with synthetic inputs.
 
 - Fencing the old writer works only on one file system. Between machines, the operator must
   confirm that it has stopped.
-- The stress run compresses an hour into under a second, so it says nothing about sustained
-  load, disk growth or thermal behaviour.
-- Nothing has run on the real machines yet.
+- Events are acknowledged before a second machine has them. In the drill, losing the mini lost one
+  acknowledged event.
 
 ## Tasks
 
@@ -84,26 +83,29 @@ refund right still hold the full cost.
 | Kali | Replays the final journal on x64; holds no keys and makes no decisions |
 | iPhone | Off for the whole drill, to prove nothing depends on it |
 
-- [ ] Check each host's identity first, using the existing SSH routes. Use a scratch
+Done 2026-12-25: [results](2026-12-25-market-device-drill-results.md). The iPhone was not confirmed
+off, though nothing contacts it.
+
+- [x] Check each host's identity first, using the existing SSH routes. Use a scratch
   directory and synthetic inputs only.
-- [ ] Copy the journal continuously from the mini to the M5, and record the last
+- [x] Copy the journal continuously from the mini to the M5, and record the last
   acknowledged position on both.
-- [ ] Stop the mini's process at each of the three points. Resume on the M5 only after
+- [x] Stop the mini's process at each of the three points. Resume on the M5 only after
   confirming the old writer has stopped. If that cannot be confirmed, do not resume.
-- [ ] Add a real-time mode (one virtual second per real second) and run the stress load for
+- [x] Add a real-time mode (one virtual second per real second) and run the stress load for
   one hour under normal use of the mini. Record peak memory, disk growth and the slowest
   journal write.
-- [ ] Replay the final journals on Kali and compare roots with the M5.
-- [ ] Record results in `docs/plans/YYYY-MM-DD-market-device-drill-results.md`, including
+- [x] Replay the final journals on Kali and compare roots with the M5.
+- [x] Record results in `docs/plans/YYYY-MM-DD-market-device-drill-results.md`, including
   failures and anything not measured.
 
 ## Done when
 
 - [ ] The simulator is on `main` and the hub gate passes on Node 24.
-- [ ] All three crash points recover on the M5 with zero lost acknowledgments and zero
+- [x] All three crash points recover on the M5 with zero lost acknowledgments and zero
   duplicate payments, refunds or allocations.
-- [ ] The M5 and Kali report identical roots for the same journal.
-- [ ] The one-hour run has recorded measurements.
+- [x] The M5 and Kali report identical roots for the same journal.
+- [x] The one-hour run has recorded measurements.
 
 ## What this will not prove
 
