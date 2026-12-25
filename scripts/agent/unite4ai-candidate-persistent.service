@@ -1,0 +1,15 @@
+[Unit]
+Description=Unite4AI loopback candidate website
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/unite4ai-candidate/runtime/bun %h/.local/share/unite4ai-candidate/app/candidate-server.mjs --port 14321 --static-dir %h/.local/share/unite4ai-candidate/site
+Restart=on-failure
+RestartSec=3s
+CPUQuota=25%
+MemoryMax=256M
+TasksMax=64
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

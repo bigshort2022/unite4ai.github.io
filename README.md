@@ -26,9 +26,32 @@ bun test             # all tests
 bun run sync:d1      # refresh the bundled Worker registry snapshot
 bun run eval -- --help   # run a benchmark against a local model
 bun run exchange -- --help   # scaffold exchange records (docs/exchange/agent-guide.md)
+bun apps/cli/src/index.ts review-pack --help  # pair complete transcripts locally
+bun apps/cli/src/index.ts review --help       # private blind review
 ```
 
 To check site search locally, build first and then run `bun run preview`. Pagefind's index is generated during the build, not by `bun run dev`.
+
+For a loopback-only candidate serving an existing build, run
+`bun scripts/agent/candidate-server.mjs --port 14321 --static-dir apps/web/dist`.
+`GET /healthz` checks that the built index can be read; it does not test evaluation
+workers or public connectivity. The candidate does not run evaluations or accept jobs.
+For the isolated Kali layout, `scripts/agent/unite4ai-candidate-persistent.service`
+defines a per-user systemd service with restart-on-failure and boot startup. Its
+paths refer to `~/.local/share/unite4ai-candidate`; starting at boot without a login
+also requires user lingering. The service remains loopback-only.
+The evaluator may call an independently managed inference server; limiting the CLI
+alone does not bound that server's CPU or memory. Do not run candidate evaluations
+until the complete workload is isolated and resource limits can be verified.
+
+On Linux, `scripts/agent/unite4aiworkload.slice` defines a shared systemd user
+resource ceiling: 50% of one CPU, 1 GiB memory, no swap and 128 tasks. Install
+the unit in the user's systemd configuration and reload the user manager before
+starting any workloads. Assign both an approved inference server and evaluator
+to this slice and verify their worker cgroups; the ceiling does not apply to an
+existing external model server or Docker daemon. It is not a website capacity
+guarantee or a claim that a model fits. See the
+[Kali investigation](docs/plans/2026-12-04-kali-workload-investigation.md).
 
 The chooser below the homepage hero links to the hands-on open model lesson, the data center policy guide (`/policy/data-centers`), and ways to contribute or meet the community. The same links are available with JavaScript disabled.
 
@@ -57,6 +80,12 @@ See [apps/api/README.md](apps/api/README.md). Deploy to Cloudflare Workers (free
 The static site's [registry feed](https://unite4ai.com/data/registry-index.json) builds with the registry pages from the same Astro content collections. It updates on site publication, not on Worker snapshot refresh, and may be cached. Start at [`/llms.txt`](https://unite4ai.com/llms.txt) for the public feed contracts.
 
 The [BFCL v1 setup comparison](https://unite4ai.com/evals/bfcl-multiple-50#setup-comparison) links the exact 4B and 27B runs and their evidence receipts. It compares two measured setups, not independent replications or a general model ranking.
+
+The [human preference workbench](https://unite4ai.com/evals/preferences/) keeps review sessions local and
+publishes only explicitly submitted aggregate records. Human preferences are subjective
+and separate from automated benchmark scores; no training or model calls are required
+to browse them. See [CONTRIBUTING.md](CONTRIBUTING.md#private-paired-review) for the
+consent, split and sandbox requirements.
 
 ## Submit content
 

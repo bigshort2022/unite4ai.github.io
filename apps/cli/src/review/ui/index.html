@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blind review workbench</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div><p class="eyebrow">LOCAL REVIEW — NOT PUBLISHED</p><h1>Blind comparison</h1><p>Compare each pair on its merits. Model identities stay hidden until you choose to reveal them.</p></div>
+    <div class="status"><span id="benchmark">Loading benchmark…</span><span id="reviewer"></span></div>
+  </header>
+  <main>
+    <noscript><p class="message error">JavaScript is required to use this local review workbench.</p></noscript>
+    <p id="error" class="message error" role="alert" hidden></p>
+    <p id="notice" class="message" role="status" aria-live="polite"></p>
+    <section id="review" aria-labelledby="review-heading" hidden>
+      <div class="section-heading"><div><p class="eyebrow">YOUR REVIEW</p><h2 id="review-heading">Compare responses</h2></div><p id="progress" aria-live="polite"></p></div>
+      <progress id="progress-bar" aria-label="Items reviewed" max="1" value="0"></progress>
+      <section class="prompt-card" aria-labelledby="prompt-heading"><h3 id="prompt-heading">Prompt</h3><div id="prompt"></div></section>
+      <div class="responses">
+        <section class="response-card" aria-labelledby="response-a-heading"><h3 id="response-a-heading">Response A</h3><div id="reply-a" class="content"></div></section>
+        <section class="response-card" aria-labelledby="response-b-heading"><h3 id="response-b-heading">Response B</h3><div id="reply-b" class="content"></div></section>
+      </div>
+      <fieldset class="vote-controls"><legend>Which response is better?</legend><div class="button-row">
+        <button type="button" data-choice="A" aria-pressed="false">A is better</button><button type="button" data-choice="B" aria-pressed="false">B is better</button><button type="button" data-choice="tie" aria-pressed="false">Tie</button><button type="button" data-choice="neither" aria-pressed="false">Neither</button><button type="button" data-choice="skip" aria-pressed="false">Skip</button><button type="button" id="undo">Undo vote</button>
+      </div><p id="current-choice"></p></fieldset>
+      <nav class="navigation" aria-label="Review navigation"><button type="button" id="previous">Previous</button><span id="position"></span><button type="button" id="next">Next</button></nav>
+    </section>
+    <section class="actions" aria-labelledby="actions-heading"><h2 id="actions-heading">Session actions</h2>
+      <div class="action"><h3>Reveal model identities</h3><p>Revealing identities may influence your remaining judgments. Exports state how many votes were cast, changed or undone afterwards.</p><button type="button" id="reveal">Reveal identities</button><p id="identities" aria-live="polite"></p></div>
+      <form id="export-form" class="action"><h3>Export review</h3><p>Aggregate exports contain anonymous per-prompt count clusters; in small reviews these may disclose individual outcomes. Training exports can include prompts and responses. Exports and public artifacts may not be retractable. Inspect each export before sharing.</p>
+        <p>Training export requires a separately pinned split manifest supplied with <code>--split-manifest</code> and <code>--split-manifest-sha256</code> on the CLI, with explicit train and held-out group assignments. Export fails closed without it. Checks cover only the supplied manifest, not unlisted data.</p>
+        <label class="check"><input id="consent-aggregate" type="checkbox"> I consent to exporting aggregate judgments.</label>
+        <label class="check"><input id="consent-training" type="checkbox"> I separately consent to exporting prompts and responses for training.</label>
+        <label for="rights">Rights and permission statement (required for training export)</label><textarea id="rights" rows="3" placeholder="Describe your rights and permission to export this material"></textarea>
+        <div class="button-row"><button type="submit" id="export-aggregate" value="aggregate">Download aggregate JSON</button><button type="submit" id="export-training" value="training">Download training JSON</button></div>
+      </form>
+      <div class="action danger"><h3>Delete session</h3><p>Permanently delete this local review session and its saved votes.</p><button type="button" id="delete-session">Delete session</button></div>
+    </section>
+  </main>
+</body>
+</html>

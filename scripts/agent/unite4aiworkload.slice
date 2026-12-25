@@ -1,0 +1,11 @@
+[Unit]
+Description=Unite4AI isolated inference and evaluation resource budget
+
+[Slice]
+CPUQuota=50%
+MemoryAccounting=yes
+MemoryHigh=768M
+MemoryMax=1G
+MemorySwapMax=0
+TasksAccounting=yes
+TasksMax=128

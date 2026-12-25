@@ -4,6 +4,8 @@ import { OPEN_LICENSE_SET, OPEN_WASHED } from '@unite4ai/schema';
 import { validateEvals } from './validate-evals.ts';
 import { readExchangeRecords } from './read-exchange.ts';
 import { validateExchange } from './exchange.ts';
+import { readPreferenceRecords } from './read-preferences.ts';
+import { validatePreferences } from './validate-preferences.ts';
 
 export interface ValidateResult {
   errors: string[];
@@ -142,6 +144,8 @@ export async function validateContent(contentRoot: string): Promise<ValidateResu
   });
 
   const catalog = await validateEvals(contentRoot, errors, warnings);
+  const preferenceRecords = await readPreferenceRecords(contentRoot);
+  errors.push(...preferenceRecords.errors, ...validatePreferences(preferenceRecords.records, catalog, new Date().toISOString().slice(0, 10)));
   const exchange = await readExchangeRecords(contentRoot);
   errors.push(...exchange.errors, ...validateExchange(exchange.records, catalog));
 

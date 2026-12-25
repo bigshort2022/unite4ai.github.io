@@ -202,6 +202,67 @@ const evalPublicUrl = evidenceUrl.refine((value) => {
   return !url.username && !url.password && !url.search && !url.hash;
 }, 'must not carry credentials, a query, or a fragment');
 
+const preferenceCountsSchema = z.strictObject({
+  wins: z.number().int().nonnegative(),
+  losses: z.number().int().nonnegative(),
+  ties: z.number().int().nonnegative(),
+  neither: z.number().int().nonnegative(),
+  skips: z.number().int().nonnegative(),
+});
+const preferenceSetupSchema = z.strictObject({
+  model: contentId,
+  run_sha256: sha256Hex,
+  runtime: z.enum(EVAL_RUNTIMES),
+  format: z.enum(EVAL_FORMATS),
+  quantization: line(100),
+});
+/** Public, subjective evidence; excludes prompts, replies, per-item identifiers and raw votes. */
+export const preferenceResultSchema = z.strictObject({
+  schema_version: z.literal(1),
+  benchmark: contentId,
+  benchmark_version: line(50),
+  prompt_version: line(50),
+  split: line(50),
+  cohort_sha256: sha256Hex,
+  setup_a: preferenceSetupSchema,
+  setup_b: preferenceSetupSchema,
+  reviewer: evalIdentity,
+  date: z.iso.date(),
+  protocol: z.strictObject({
+    version: line(50),
+    seed: z.number().int().nonnegative().max(0xffffffff),
+    /** Items voted on, changed or cleared after the reviewer saw the model identities; 0 means fully blind. */
+    changed_after_reveal: z.number().int().nonnegative(),
+  }),
+  counts: preferenceCountsSchema,
+  item_counts: z.array(preferenceCountsSchema).min(1).max(10000),
+  evidence_sha256: sha256Hex,
+}).superRefine((record, context) => {
+  if (record.setup_a.run_sha256 === record.setup_b.run_sha256) {
+    context.addIssue({ code: 'custom', path: ['setup_b', 'run_sha256'], message: 'must differ from setup A' });
+  }
+  const keys = ['wins', 'losses', 'ties', 'neither', 'skips'] as const;
+  for (let i = 0; i < record.item_counts.length; i++) {
+    const item = record.item_counts[i];
+    if (keys.every((key) => item[key] === 0)) {
+      context.addIssue({ code: 'custom', path: ['item_counts', i], message: 'must contain at least one outcome' });
+    }
+    if (i > 0) {
+      const previous = record.item_counts[i - 1];
+      const firstDifference = keys.find((key) => previous[key] !== item[key]);
+      if (firstDifference && previous[firstDifference] > item[firstDifference]) {
+        context.addIssue({ code: 'custom', path: ['item_counts', i], message: 'anonymous item counts must be sorted' });
+      }
+    }
+  }
+  for (const key of keys) {
+    if (record.item_counts.reduce((sum, item) => sum + item[key], 0) !== record.counts[key]) {
+      context.addIssue({ code: 'custom', path: ['counts', key], message: 'must equal anonymous item totals' });
+    }
+  }
+});
+export type PreferenceResult = z.infer<typeof preferenceResultSchema>;
+
 export const baselineSchema = z.strictObject({
   benchmark: contentId,
   benchmark_version: line(50, 'must be a quoted version string'),

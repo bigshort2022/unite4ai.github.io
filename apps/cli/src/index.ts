@@ -5,7 +5,11 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EVAL_USAGE, parseEvalArgs } from './eval/args.ts';
 import { runEval } from './eval/run.ts';
+import { createReviewPackCommand, REVIEW_PACK_USAGE } from './eval/review-pack-command.ts';
+import { sweepLeases } from './eval/sandbox-recovery.mjs';
+import { installRecoveryService, uninstallRecoveryService } from './eval/sandbox-service.mjs';
 import { exchangeHelp, isExchangeCommand, runExchange } from './exchange.ts';
+import { REVIEW_USAGE, runReviewCommand } from './review/server.ts';
 import { localStatus } from './status.ts';
 import { CLI, isHelp, reportError, UsageError } from './terminal.ts';
 
@@ -15,12 +19,15 @@ const WEB = join(ROOT, 'apps/web');
 const ROOT_HELP = `usage: ${CLI} [command] [args]
 
 No arguments: show local source counts and read-only next steps.
-commands[6]{command,summary}:
+commands[9]{command,summary}:
   validate,Check local content (same gate as CI)
   new-model <slug>,Scaffold a model card
   new-dataset <slug>,Scaffold a dataset card
   exchange <command>,Scaffold a new Exchange record
   eval <flags>,Run an evaluation (requires server authorization)
+  review <flags>,Review paired model responses privately
+  review-pack <flags>,Pair completed runs into a private review pack
+  sandbox-recovery <install|uninstall|sweep>,Manage durable sandbox cleanup
   sync,Regenerate the local API registry snapshot
 
 Examples:
@@ -136,6 +143,37 @@ Record-only eligibility is 1–10 additions. Automatic publication is disabled b
 No PR was opened or merged. Published findings/reviews are immutable; corrections use supersedes.`);
       break;
     }
+    case 'sandbox-recovery': {
+      helpScope = 'sandbox-recovery';
+      if (args.some(isHelp)) {
+        console.log('usage: unite4ai sandbox-recovery <install|uninstall|sweep>\nInstall the per-user macOS LaunchAgent or Linux systemd timer, remove it, or run one cleanup sweep. Linux requires a running user systemd manager.');
+        break;
+      }
+      if (args.length !== 1) throw new UsageError('choose install, uninstall or sweep');
+      if (args[0] === 'sweep') {
+        console.log(JSON.stringify(await sweepLeases()));
+      } else if (args[0] === 'install') {
+        console.log(JSON.stringify(await installRecoveryService()));
+      } else if (args[0] === 'uninstall') {
+        await uninstallRecoveryService();
+        console.log(JSON.stringify({ status: 'uninstalled' }));
+      } else throw new UsageError('choose install, uninstall or sweep');
+      break;
+    }
+    case 'review-pack': {
+      helpScope = 'review-pack';
+      if (args.some(isHelp)) { console.log(REVIEW_PACK_USAGE); break; }
+      const path = await createReviewPackCommand(args, ROOT);
+      console.log(JSON.stringify({ status: 'created', path }));
+      console.error('Private review pack created; it is not published.');
+      break;
+    }
+    case 'review': {
+      helpScope = 'review';
+      if (args.some(isHelp)) { console.log(REVIEW_USAGE); break; }
+      await runReviewCommand(args);
+      break;
+    }
     case 'eval': {
       helpScope = 'eval';
       if (args.some(isHelp)) {
@@ -145,6 +183,10 @@ No PR was opened or merged. Published findings/reviews are immutable; correction
       const options = parseEvalArgs(args, { root: ROOT, env: process.env });
       const outcome = await runEval({ ...options, log: (line) => console.error(line) });
       console.log(JSON.stringify({ status: 'complete', ...outcome }));
+      if (outcome.privateReport) {
+        console.error(`\nPrivate ${outcome.reportKind} report: ${outcome.resultPath}\nDo not submit this report or its transcript as public evidence.`);
+        break;
+      }
       const speed = outcome.speedResultPath === undefined ? '' : `\nSpeed result: ${outcome.speedResultPath}`;
       const tally = outcome.runs === 1
         ? `${outcome.correct}/${outcome.n} correct`
