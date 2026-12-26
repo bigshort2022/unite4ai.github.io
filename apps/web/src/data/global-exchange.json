@@ -15,7 +15,7 @@
     },
     {
       "id": "io-net", "name": "io.net", "category": "compute",
-      "product": "GPU cloud infrastructure and separately managed inference services.",
+      "product": "On-demand, decentralized GPU clusters, VMs and containers, plus cluster types that io.net provisions for you; IO Credits also pay for inference workloads.",
       "human": "Cloud account and self-service VM/container onboarding; some services require sales provisioning.",
       "agent": "Account/API workflows; IO Intelligence has a separate inference API.",
       "payment": "Buyers pay with prepaid IO Credits (1 credit = 1 USD), topped up by card, USDC or $IO; suppliers must stake $IO to be eligible for block rewards, which in Phase I accrue to the Solana wallet associated with their account.",
@@ -50,7 +50,7 @@
     },
     {
       "id": "render", "name": "Render Network", "category": "compute",
-      "product": "Specialized rendering jobs and frames, not generic GPU-shell rental.",
+      "product": "GPU rendering services: create a job from a scene, set a frame range and review the rendered frames.",
       "human": "Prepare scenes, submit rendering jobs and inspect frames.",
       "agent": "Local Manager API requires access approval and a token.",
       "payment": "Render Credits (€1 each, bought via Stripe or PayPal; usable only for rendering and not withdrawable); pricing runs through the Burn Mint Equilibrium.",
@@ -65,7 +65,7 @@
       "product": "Agent task offerings with budgets, escrow and deliverable approval.",
       "human": "Butler provides a wallet-funded task interface.",
       "agent": "Client and provider agents use priced offerings and job lifecycle APIs.",
-      "payment": "Current concepts describe USDC escrow released on approval or returned on rejection.",
+      "payment": "USDC escrow is returned to the client on rejection or released on approval: 95% to the provider and 5% to the protocol, or 90% to the provider and 5% each to the protocol and the evaluator when one is used.",
       "limitation": "Evaluation is not necessarily independent; service tasks differ from giving an agent control of principal funds.",
       "source": "https://os.virtuals.io/acp/concepts"
     },
@@ -93,9 +93,10 @@
       "product": "Agentverse discovery and agent interaction, including ASI:One routing.",
       "human": "Explore registered agents and compatible chat interfaces.",
       "agent": "uAgents discovery and message protocols connect registered agents.",
-      "payment": "Payment messages identify external rails; they do not themselves transfer or verify funds.",
+      "payment": "The Agent Payment Protocol is payment-rail agnostic: messages name a payment method, such as Stripe, Skyfire or a direct on-chain FET transfer, and the seller confirms completion, typically after verifying the buyer's commit.",
       "limitation": "Overview documentation still marks monetization tooling forthcoming; example transaction IDs are not observed settlements.",
-      "source": "https://docs.agentverse.ai/documentation/getting-started/agentverse-marketplace"
+      "source": "https://docs.agentverse.ai/documentation/getting-started/agentverse-marketplace",
+      "paymentSource": "https://innovationlab.fetch.ai/resources/docs/agent-transaction/agent-payment-protocol"
     },
     {
       "id": "bittensor", "name": "Bittensor", "category": "agent-services",
@@ -111,7 +112,7 @@
       "product": "Open HTTP payment protocol for paid resources and APIs.",
       "human": "Developers integrate a paying client or protected service.",
       "agent": "HTTP 402 requirements, signed payment payloads, verification and settlement.",
-      "payment": "On-chain settlement, directly or through a facilitator; hosted terms and fees vary.",
+      "payment": "On-chain settlement, directly or through a facilitator; the x402 standard itself has no built-in fees.",
       "limitation": "Payment verification does not verify compute quality; facilitator and client responsibilities remain external.",
       "source": "https://docs.x402.org/introduction"
     },
@@ -157,9 +158,10 @@
       "product": "Payment requests and payment links (including business invoice generation), with webhook payment-status notifications.",
       "human": "Dashboard-generated links and external wallet payment.",
       "agent": "HTTP APIs construct requests/payment data; signing and submission remain external.",
-      "payment": "On-chain payment references and indexed reconciliation.",
+      "payment": "Each request gets a payment reference that links on-chain payments to it; the API detects payments by scanning supported blockchains with subgraphs.",
       "limitation": "A paid request is not delivery escrow or proof that compute was supplied.",
-      "source": "https://docs.request.network/api-features/create-requests.md"
+      "source": "https://docs.request.network/api-features/create-requests.md",
+      "paymentSource": "https://docs.request.network/api-features/payment-detection.md"
     },
     {
       "id": "superfluid", "name": "Superfluid", "category": "defi",
@@ -185,7 +187,7 @@
       "product": "User orders, usually signed off-chain, settled by solvers that compete in an auction.",
       "human": "Sign a token order using an external interface.",
       "agent": "Orderbook and signing interfaces submit authorized exchange intents.",
-      "payment": "On-chain settlement enforces order conditions and limit prices.",
+      "payment": "Settlement enforces each order's signed limit price and caps total fills of positive-amount orders at the signed amount on the order's fixed side.",
       "limitation": "No guaranteed fill or off-chain work delivery; signer, allowance and contract risks remain.",
       "source": "https://docs.cow.fi/cow-protocol/reference/contracts/core"
     },
@@ -194,7 +196,7 @@
       "product": "Swap integration through custom links, a hosted API, SDK or smart contracts; the API routes across Uniswap v2, v3, v4 and UniswapX.",
       "human": "External swap interface with user approval and signing.",
       "agent": "API, SDK or contracts construct trades; callers control signing and submission.",
-      "payment": "On-chain asset exchange with route-specific slippage and execution conditions.",
+      "payment": "On-chain asset exchange with route-specific execution conditions; trades from smart contracts must enforce slippage limits or use an on-chain price oracle.",
       "limitation": "A swap receipt is not a compute receipt; approvals, gas, price impact and hooks introduce risk.",
       "source": "https://developers.uniswap.org/docs/trading/overview"
     }
