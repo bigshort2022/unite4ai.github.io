@@ -1,7 +1,7 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "items": [
         {
           "title": "Why Data Center Curtailment Must Be Built into SLAs",
@@ -46,7 +46,7 @@
       ]
     },
     "dcd": {
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "items": [
         {
           "title": "Maroc Telecom to merge Moov Africa and Celtiis in Benin",
@@ -91,7 +91,7 @@
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-25",
+      "asOf": "2026-12-26",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
