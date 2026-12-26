@@ -182,7 +182,7 @@
     },
     {
       "id": "cow", "name": "CoW Protocol", "category": "defi",
-      "product": "Signed off-chain user orders, bundled together and settled by solvers that compete in an auction.",
+      "product": "User orders, usually signed off-chain, settled by solvers that compete in an auction.",
       "human": "Sign a token order using an external interface.",
       "agent": "Orderbook and signing interfaces submit authorized exchange intents.",
       "payment": "On-chain settlement enforces order conditions and limit prices.",
