@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import packet from '../../data/budget-preflight-v1.json';
 import pilot from '../../data/budget-preflight-v1-pilot.json';
+import validation from '../../data/budget-preflight-v1-usage-validation.json';
 import { REPO } from '../../lib/site';
 
 export const prerender = true;
@@ -32,6 +33,7 @@ const sources = packet.sources.map((source) => {
         <li><a href="#rules">Check the frozen billing rules and sources</a></li>
         <li><a href="#workflow">Run and score offline</a></li>
         <li><a href="#pilot">Compare the measured pilot setups</a></li>
+        <li><a href="#usage-validation">See the usage-validation rerun</a></li>
       </ul>
     </nav>
 
@@ -123,6 +125,35 @@ node scripts/benchmarks/budget-preflight.mjs score structured structured-answers
       <p>The structured 4B turned an empty balance into 2,001 credits and treated an unbounded retry count and an unknown page count as zero. All three errors produced false <code>within_cap</code> decisions despite correct arithmetic. One direct reply also claimed <code>within_cap</code> in invalid JSON and was excluded from that count.</p>
       <p class="muted">{pilot.timing} Model request time is not end-to-end workflow latency. This is one same-operator pilot, not an independent replication or a measure of performance on new wording, live prices, or actual charges. Paid API calls: {pilot.paid_api_calls}. Local compute cost was not measured.</p>
       <p><a href={href('/data/budget-preflight-v1-pilot.json')}>Redacted pilot receipt (JSON)</a> · Raw transcripts are private.</p>
+    </section>
+
+    <section class="exchange-section" id="usage-validation" aria-labelledby="usage-validation-title">
+      <h2 id="usage-validation-title">Measured rerun: validate usage before calculating</h2>
+      <p>On <time datetime={validation.run_on_utc}>{validation.run_on_utc}</time>, the same {validation.model.name} checkpoint on {validation.model.hardware} received the original structured prompts and returned the same eight answers. Both scoring paths used those same responses.</p>
+      <div class="eval-scroll" tabindex="0" role="region" aria-labelledby="usage-validation-title">
+        <table class="eval-table">
+          <caption class="sr-only">Budget Preflight with and without usage validation on identical responses</caption>
+          <thead>
+            <tr><th scope="col">Scoring path</th><th scope="col">Full exact match</th><th scope="col">False within-cap</th><th scope="col">Rejected before calculation</th></tr>
+          </thead>
+          <tbody>
+            {validation.setups.map((setup) => (
+              <tr>
+                <th scope="row">{setup.label}</th>
+                <td class="num">{setup.exact_correct}/{validation.case_count}</td>
+                <td class="num"><strong>{setup.false_within_cap}</strong></td>
+                <td class="num">{setup.rejected}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>The gate checked the extracted fields against the request text, preserving the difference between explicit zero and unknown. It let all five correct answers through and blocked three:</p>
+      <ul>
+        {validation.rejected_cases.map(({ id, reason }) => <li><code>{id}</code>: {reason}</li>)}
+      </ul>
+      <p>{validation.limitations} This was a same-operator rerun, not independent replication or authorization to spend.</p>
+      <p><a href={href('/data/budget-preflight-v1-usage-validation.json')}>Redacted usage-validation receipt (JSON)</a> · Raw transcripts are private.</p>
     </section>
   </article>
 </Base>
