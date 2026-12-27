@@ -9,8 +9,8 @@
  * without a summary), so no build or test process outlives the gate.
  */
 import { spawn } from 'node:child_process';
-import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
-import { constants } from 'node:os';
+import { appendFileSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { constants, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
 // Bun (bun test runs this with bun) is fine; under Node, the repo's toolchain is Node 24.
@@ -155,7 +155,20 @@ const startedAt = Date.now();
 
 for (const step of steps) {
   const t0 = Date.now();
-  const r = await runStep(step, env, timeoutSeconds * 1000);
+  // Astro renames prerendered assets into test output directories. A separate
+  // /tmp mount cannot accept those renames (EXDEV).
+  let scratch;
+  if (step.name === 'hub-test' && statSync(tmpdir()).dev !== statSync(join(ROOT, 'apps/web')).dev) {
+    const cache = join(ROOT, '.agent');
+    mkdirSync(cache, { recursive: true });
+    scratch = mkdtempSync(join(cache, 'test-'));
+  }
+  let r;
+  try {
+    r = await runStep(step, scratch ? { ...env, TMPDIR: scratch } : env, timeoutSeconds * 1000);
+  } finally {
+    if (scratch) rmSync(scratch, { recursive: true, force: true });
+  }
   const output = `${r.stdout}${r.stderr}`;
   const spawnError = r.error ? `\n[verify] ${r.error.message} (cwd ${step.cwd})\n` : '';
   appendFileSync(log, `### ${step.name} (${step.cwd}) $ ${step.cmd}\n${output}${spawnError}\n`);
