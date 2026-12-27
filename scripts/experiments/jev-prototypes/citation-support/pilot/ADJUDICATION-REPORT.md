@@ -43,7 +43,9 @@ A crude keyword check ("are all key words of the claim in the evidence?") behave
 ## Recommended next steps
 
 1. **Fix the 25 flagged claims in PR #25** (17 rewordings, 8 better sources) before merging. Each row below records the referee's action.
-2. **Spot-check the other 33 claims.** Both AIs called them supported with no evidence gap noted, but they were never labeled. Given how strict the referee is, some will fail too.
+2. **Spot-check the other 33 claims.** They were never labeled. Both AIs called 24 of them supported and rated the other nine mixed or lacking context: `cow--payment-1`, `fetch-ai--payment-1` to `-3`, `io-net--product-1`, `olas--payment-3`, `render--product-1`, `uniswap--payment-2` and `x402--payment-3`. Given how strict the referee is, some will fail too.
+   - *Correction, 2026-12-25:* this step originally said both AIs called all 33 supported with no evidence gap noted. The saved results and collector notes show otherwise.
+   - *Follow-up, 2026-12-25:* an AI-assisted check against the live official pages found 22 backed, 10 not fully backed (the nine above except `olas--payment-3`, plus `request--payment-1` and `-2`) and one that omitted a fee split (`virtuals-acp--payment-1`). These are not referee labels and do not change the scores above.
 3. **Build option A:** a `quote` and `quoteUrl` per directory claim, highlight links on the page, and a non-blocking scheduled URL-and-quote check. This also covers follow-ups 3–5 and 17.
 4. **Research the 19 flagged claims** (🔎), starting with io.net earnings, Payman custody and Sablier.
 5. **Scope the scorecard work separately** (follow-ups 1–2, 6–13, 15–16). It is new product work, not part of this pilot.
