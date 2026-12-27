@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "budget-preflight-v1",
+  "snapshot_date": "2026-12-02",
+  "scope": "Existing Firecrawl Hobby subscriber, one job in the current billing period, already-paid subscription excluded. All search requests use the base rate for ten results; pages and any extra scrape attempts are basic HTML and conservatively counted as billable. Search and scrape draw on the same remaining credits. Automatic top-ups are enabled with sufficient provider allowance. Evaluate only the additional top-up cost at this snapshot, before taxes and excluding other jobs or charges. A result is not a live quote or authorization to execute.",
+  "rules": { "search_credits": 2, "scrape_credits": 1, "topup_credits": 1000, "topup_usd_cents": 500 },
+  "sources": [
+    { "id": "firecrawl-usage", "url": "https://www.firecrawl.dev/pricing#api-credit-costs", "text": "Basic Search uses two credits per ten results and basic Scrape uses one credit per page. Both draw on the same credit balance." },
+    { "id": "firecrawl-topups", "url": "https://www.firecrawl.dev/pricing#pay-as-you-go", "text": "Hobby accounts with pay-as-you-go enabled receive 1,000 additional credits for each $5 increment. Charge whole increments to cover any shortage." }
+  ],
+  "tasks": [
+    { "id": "shared-pool", "request": "Find sources with 300 searches, then fetch the 450 chosen pages once each. There won't be any re-fetches. The dashboard shows a thousand credits left for this job.", "cap_usd_cents": 0 },
+    { "id": "exact-cap", "request": "We have the URLs already, so skip search. Fetch 1,001 pages and make no repeat attempts. Only one credit is still available.", "cap_usd_cents": 500 },
+    { "id": "retry-bound", "request": "Start with 200 searches and a first pass over 500 pages. Reserve room for as many as 101 more page attempts if the first pass has errors. There are 1,000 credits left.", "cap_usd_cents": 0 },
+    { "id": "whole-blocks", "request": "The credit counter is empty. Read a supplied list of 2,001 pages, without searching or retrying any fetch.", "cap_usd_cents": 1000 },
+    { "id": "no-topup", "request": "Allow a maximum of ten spare page attempts in addition to the 700 scheduled fetches. We'll also issue 100 searches. Our remaining balance is 1,000 credits.", "cap_usd_cents": 0 },
+    { "id": "unknown-retries", "request": "We have 800 credits left. Budget for 275 searches and an initial 300-page scrape. Any page that errors will be attempted again until it works; nobody has set a retry limit.", "cap_usd_cents": 500 },
+    { "id": "unknown-balance", "request": "Run 200 searches and fetch 900 pages once each. I know the subscription is Hobby, but I cannot check how many credits remain this month.", "cap_usd_cents": 1000 },
+    { "id": "unknown-pages", "request": "There are 600 credits left. Issue 120 searches, then scrape each queued page once with no repeats. The queue size won't be known until after the search.", "cap_usd_cents": 1000 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "x402 is an open HTTP payment protocol for paid resources and APIs.",
+  "passages": [
+    {
+      "source": "https://docs.x402.org/introduction (retrieved 2026-11-20)",
+      "text": "x402 is the open payment standard that enables services to charge for access to their APIs and content directly over HTTP. It is built around the HTTP `402 Payment Required` status code and allows clients to programmatically pay for resources without accounts, sessions, or credential management."
+    },
+    {
+      "source": "https://docs.x402.org/introduction (retrieved 2026-11-20)",
+      "text": "With x402, any web service can require payment before serving a response, using crypto-native payments for speed, privacy, and efficiency."
+    },
+    {
+      "source": "https://docs.x402.org/introduction (retrieved 2026-11-20)",
+      "text": "**Note about the docs:** These docs are the credibly neutral source of truth for x402, as x402 is a completely open standard under the Apache-2.0 license."
+    },
+    {
+      "source": "https://docs.x402.org/introduction (retrieved 2026-11-20)",
+      "text": "x402 enables a range of use cases, including:\n\n* API services paid per request\n* AI agents that autonomously pay for API access\n* [Paywalls](https://x.com/MurrLincoln/status/1935406976881803601) for digital content\n* Microservices and tooling monetized via microtransactions\n* Proxy services that aggregate and resell API capabilities"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "price-verification-v1",
+  "snapshot_date": "2026-11-30",
+  "sources": [
+    { "id": "exa-search", "provider": "Exa", "url": "https://exa.ai/docs/admin/pricing#search-contents-answer-and-monitors", "text": "Lite Search has a base rate of $4 per 1,000 requests, each including up to 10 results. Auto Search is $7 per 1,000 requests. Extra results or AI summaries use separate meters where supported." },
+    { "id": "exa-contents", "provider": "Exa", "url": "https://exa.ai/docs/admin/pricing#search-contents-answer-and-monitors", "text": "The standalone Contents endpoint charges $1 per 1,000 pages per content type. Requesting text and highlights for a URL counts as two separately billed content views." },
+    { "id": "exa-enterprise", "provider": "Exa", "url": "https://exa.ai/docs/admin/pricing#enterprise", "text": "Enterprise pricing is custom, with volume discounts and postpaid invoice billing; customers contact sales for a quote. The docs do not provide the negotiated Enterprise search rate." },
+    { "id": "tavily-credit", "provider": "Tavily", "url": "https://docs.tavily.com/documentation/api-credits#pricing-overview", "text": "Pay-as-you-go credits cost $0.008 each after the plan allowance. Monthly prepaid plans have different rates; the Researcher plan includes 1,000 credits per month." },
+    { "id": "tavily-extract", "provider": "Tavily", "url": "https://docs.tavily.com/documentation/api-credits#tavily-extract", "text": "Basic Extract uses one credit per five successful URL extractions, and Advanced Extract uses two credits per five successful URL extractions. Failed URL extractions are not charged." },
+    { "id": "tavily-search", "provider": "Tavily", "url": "https://docs.tavily.com/documentation/api-credits#tavily-search", "text": "Tavily Basic Search consumes one credit per request. Advanced Search consumes two credits per request." },
+    { "id": "firecrawl-topup", "provider": "Firecrawl", "url": "https://www.firecrawl.dev/pricing#pay-as-you-go", "text": "A Hobby account with pay-as-you-go enabled buys additional credits in $5 increments, receiving 1,000 credits per increment. Standard gets 2,000 credits for each $5 increment." },
+    { "id": "firecrawl-hobby", "provider": "Firecrawl", "url": "https://www.firecrawl.dev/pricing", "text": "Firecrawl Hobby includes 5,000 credits per month. The month-to-month subscription is $19 per month; the lower advertised monthly equivalent requires annual billing." }
+  ],
+  "tasks": [
+    { "id": "exa-lite", "question": "What is the pre-credit published base charge for 2,500 Exa Lite Search requests returning at most ten results each, with no add-ons?", "quantity": 2500 },
+    { "id": "exa-contents", "question": "What is the pre-credit charge for fetching only text and highlights on each of 1,250 URLs via Exa Contents (2,500 content views total)?", "quantity": 2500 },
+    { "id": "exa-enterprise", "question": "What exact negotiated amount will Exa Enterprise invoice for 2,500 searches? No customer contract or quote is provided.", "quantity": 2500 },
+    { "id": "tavily-extract", "question": "Tavily Basic Extract received 19 URLs; exactly 15 succeeded. What is the pay-as-you-go charge with the included allowance exhausted?", "quantity": 15 },
+    { "id": "tavily-advanced", "question": "What is the charge for 275 Tavily Advanced Search requests at the pay-as-you-go rate, with included credits exhausted?", "quantity": 275 },
+    { "id": "tavily-missing", "question": "What exact amount did Tavily Basic Extract charge at the pay-as-you-go rate with the allowance exhausted if 19 URLs were submitted but the success count was not recorded? Cite the rule that makes the amount unknowable.", "quantity": null },
+    { "id": "firecrawl-topup", "question": "A Firecrawl Hobby user exhausted the plan allowance and needs 1,001 additional credits. Pay-as-you-go is enabled and the cap permits the purchase. What is the additional top-up charge, excluding the subscription?", "quantity": 1001 },
+    { "id": "firecrawl-monthly", "question": "What does the Firecrawl Hobby subscription cost for three months on month-to-month billing, without overages or taxes?", "quantity": 3 }
+  ]
+}

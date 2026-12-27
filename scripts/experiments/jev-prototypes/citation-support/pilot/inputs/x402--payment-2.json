@@ -1,0 +1,21 @@
+{
+  "claim": "x402 payments are settled directly or through a facilitator.",
+  "passages": [
+    {
+      "source": "https://docs.x402.org/introduction (retrieved 2026-11-20)",
+      "text": "4. The server verifies and settles the payment independently, or by leveraging an x402 facilitator's /verify and /settle endpoints."
+    },
+    {
+      "source": "https://docs.x402.org/core-concepts/facilitator.md (retrieved 2026-11-20)",
+      "text": "The facilitator is an optional but recommended service that simplifies the process of verifying and settling payments between clients (buyers) and servers (sellers)."
+    },
+    {
+      "source": "https://docs.x402.org/core-concepts/facilitator.md (retrieved 2026-11-20)",
+      "text": "8. `Resource server` either settles the payment by interacting with a blockchain directly, or by POSTing the `Payment Payload` and `Payment Details` to the `/settle` endpoint of the `facilitator server`."
+    },
+    {
+      "source": "https://docs.x402.org/core-concepts/facilitator.md (retrieved 2026-11-20)",
+      "text": "**If you are a merchant settling payments directly (without a facilitator), you must implement equivalent duplicate detection yourself.** See the [Exact SVM Scheme Specification](https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_svm.md) for the full specification."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "call-mario",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "preinstall": "node scripts/node-version.mjs",
+    "test": "node --test \"test/**/*.unit.ts\"",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "media": "node scripts/make-synthetic-media.ts",
+    "journey": "node test/journey/capture.journey.ts",
+    "journey:booking": "node test/journey/booking.journey.ts",
+    "journey:mario": "node test/journey/mario.journey.ts",
+    "stripe:acceptance": "node scripts/stripe-acceptance.ts"
+  },
+  "dependencies": {
+    "@astrojs/vercel": "^12.0.2",
+    "astro": "^7.2.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^24.0.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "^6.0.3"
+  }
+}

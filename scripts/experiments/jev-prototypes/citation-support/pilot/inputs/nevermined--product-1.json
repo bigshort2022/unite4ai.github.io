@@ -1,0 +1,21 @@
+{
+  "claim": "Nevermined provides API monetization, payment plans and external paid-service discovery.",
+  "passages": [
+    {
+      "source": "https://nevermined.ai/docs/products/catalog/overview.md (retrieved 2026-11-20)",
+      "text": "The **Nevermined Catalog** is a curated directory of external AI services your agents can pay for — browsable by a human at [nevermined.app/catalog](https://nevermined.app/catalog/), and readable by an agent through a public feed. Every listed service prices each request on the wire, so your agent can **find** a capability it needs and **pay** for it in the same motion, without a signup, an API key, or a subscription at the provider."
+    },
+    {
+      "source": "https://nevermined.ai/docs/products/catalog/overview.md (retrieved 2026-11-20)",
+      "text": "The Catalog lists services you **buy from**. If instead you want your own API to *get paid* by callers, that's the seller side — see the **[Payments Facilitator](https://nevermined.ai/docs/products/payments-facilitator/overview.md)**. You can be on both sides at once, and you can even **[add your own AI service](https://nevermined.ai/docs/products/catalog/publish-ai-service.md)** to the Catalog so other buyers discover it."
+    },
+    {
+      "source": "https://nevermined.ai/docs/products/payments-facilitator/overview.md (retrieved 2026-11-20)",
+      "text": "The Nevermined Payments Facilitator is an **enforcement and settlement engine** for HTTP-native agent payments. It lets any API, agent, MCP tool, or protected resource get paid without running on-chain infrastructure — and it speaks **two sibling payment protocols that settle against the same Nevermined Payment Plans**:"
+    },
+    {
+      "source": "https://nevermined.ai/docs/products/catalog/overview.md (retrieved 2026-11-20)",
+      "text": "Services that authenticate with a long-lived API key and bill you monthly aren't in the listed set — there's no per-call price on the wire for the Router to pay. The Catalog only surfaces what an autonomous agent can actually buy."
+    }
+  ]
+}

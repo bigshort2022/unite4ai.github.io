@@ -1,0 +1,21 @@
+{
+  "claim": "Golem Network offers negotiated resource execution with documented GPU inference workloads.",
+  "passages": [
+    {
+      "source": "https://docs.golem.network/docs/golem/payments (retrieved 2026-11-20)",
+      "text": "The basic premise of the Golem Network is as follows:\n\n- Providers make some resources available to potential requestors for a price,\n- Requestors rent those resources and pay the providers in exchange."
+    },
+    {
+      "source": "https://docs.golem.network/docs/golem/payments (retrieved 2026-11-20)",
+      "text": "The providers and requestors decide on the usage of mid-agreement payments through a simple negotiation process. In this process, they also select mutually acceptable values of two intervals - the minimal time between consecutive keep-alive debit notes and the minimal separation between subsequent payable debit notes."
+    },
+    {
+      "source": "https://docs.golem.network/docs/creators/javascript/tutorials/AI-on-golem-network (retrieved 2026-11-20)",
+      "text": "In this tutorial, we will show you how to use the `ollama` `qwen2` model on the Golem Network. If you want to experiment with another model, we'll also guide you on how to create an image with your desired ollama model. Additionally, we'll explain the critical elements of the requestor script so you can tailor it to your specific needs."
+    },
+    {
+      "source": "https://docs.golem.network/docs/creators/javascript/tutorials/AI-on-golem-network (retrieved 2026-11-20)",
+      "text": "Requesting tasks on the Golem Network requires GLM tokens. This example is configured to run on GPU Providers, available on the Polygon `mainnet`, where you need actual GLM tokens. However, there's an option to run examples on a test network, where you can use test GLM (explained further in this tutorial). The last section also covers updating the script to use CPU providers or the testnet."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "Sablier provides prefunded Lockup schedules and open-ended Flow debt accrual.",
+  "passages": [
+    {
+      "source": "https://docs.sablier.com/concepts/lockup/overview (retrieved 2026-11-20)",
+      "text": "Lockup is a token distribution protocol that refers to the requirement that the creator of a stream must lock up a\ncertain amount of tokens in a smart contract. A Lockup stream, therefore, is characterized by the start time, end time,\namount of tokens to be distributed and a [stream shape ](/concepts/lockup/stream-shapes)."
+    },
+    {
+      "source": "https://docs.sablier.com/concepts/lockup/overview (retrieved 2026-11-20)",
+      "text": "This distribution model is especially useful for use cases like vesting and airdrops. If you are looking to create an\nindefinite stream of tokens, please refer to our [Flow ](/concepts/flow/overview) protocol."
+    },
+    {
+      "source": "https://docs.sablier.com/concepts/flow/overview (retrieved 2026-11-20)",
+      "text": "Flow is a debt tracking protocol that tracks tokens owed between two parties, enabling open-ended token distribution. A\nFlow stream is characterized by its rate per second (rps)."
+    },
+    {
+      "source": "https://docs.sablier.com/concepts/flow/overview (retrieved 2026-11-20)",
+      "text": "Key traits:\n\n- No end time: the stream has a start time but no fixed end time.\n- Funds become withdrawable continuously at a fixed rate per second.\n- Stream must be topped up periodically to maintain solvency, [debt is otherwise accumulated ](/concepts/flow/overview#total-debt).\n- Useful for recurring payments like salaries, grants, or subscriptions."
+    }
+  ]
+}

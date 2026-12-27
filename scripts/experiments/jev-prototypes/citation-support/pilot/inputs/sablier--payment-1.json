@@ -1,0 +1,21 @@
+{
+  "claim": "Sablier payments use contract-held tokens.",
+  "passages": [
+    {
+      "source": "https://docs.sablier.com/concepts/lockup/overview (retrieved 2026-11-20)",
+      "text": "Lockup is a token distribution protocol that refers to the requirement that the creator of a stream must lock up a\ncertain amount of tokens in a smart contract. A Lockup stream, therefore, is characterized by the start time, end time,\namount of tokens to be distributed and a [stream shape ](/concepts/lockup/stream-shapes)."
+    },
+    {
+      "source": "https://docs.sablier.com/concepts/lockup/overview (retrieved 2026-11-20)",
+      "text": "1. Alice deposits the 3000 DAI in Lockup before Apr 1, setting the end time to May 1.\n2. Bob's allocation of the DAI deposit increases every second beginning Apr 1.\n3. On Apr 10, Bob will have earned approximately 1000 DAI. He can send a transaction to Lockup to withdraw the tokens.\n4. If at any point during April Alice wishes to get back her tokens, she can cancel the stream and recover what has not\n   vested yet."
+    },
+    {
+      "source": "https://docs.sablier.com/concepts/flow/overview (retrieved 2026-11-20)",
+      "text": "Stream balance is the token balance of a stream. It increases when funds are deposited into a stream, and decreases when\nthe sender refunds from it or when a withdrawal happens."
+    },
+    {
+      "source": "https://docs.sablier.com/concepts/flow/overview (retrieved 2026-11-20)",
+      "text": "1. **Flexible deposit:** A stream can be funded with any amount, at any time, by anyone, in full or in parts.\n2. **Flexible start time:** A stream can be created with a start time in past, present or in future.\n3. **Flexible end time:** A stream can be created without specifying any end time so that it can run indefinitely.\n4. **Pause:** A stream can be paused by the sender and can later be restarted without losing track of previously accrued\n   debt.\n5. **Refund:** Unstreamed amount can be refunded back to the sender at any time.\n6. **Void:** Voiding a stream implies it cannot be restarted anymore. Voiding an insolvent stream forfeits the uncovered\n   debt. Either party can void a stream at any time.\n7. **Withdraw:** it is publicly callable as long as `to` is set to the recipient. However, a stream’s recipient is\n   allowed to withdraw funds to any address."
+    }
+  ]
+}

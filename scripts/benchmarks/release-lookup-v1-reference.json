@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "release-lookup-v1",
+  "collected_on_utc": "2026-11-29",
+  "repositories": {
+    "jqlang/jq": {
+      "source": "https://api.github.com/repos/jqlang/jq/releases?per_page=12",
+      "releases": [
+        { "id": 342331441, "tag_name": "jq-1.8.2", "published_at": "2026-06-20T14:11:27Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.8.2", "draft": false, "prerelease": false },
+        { "id": 229086848, "tag_name": "jq-1.8.1", "published_at": "2025-07-01T11:50:06Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.8.1", "draft": false, "prerelease": false },
+        { "id": 222262711, "tag_name": "jq-1.8.0", "published_at": "2025-06-01T06:05:01Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.8.0", "draft": false, "prerelease": false },
+        { "id": 133804159, "tag_name": "jq-1.7.1", "published_at": "2023-12-13T19:56:17Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.7.1", "draft": false, "prerelease": false },
+        { "id": 120201151, "tag_name": "jq-1.7", "published_at": "2023-09-06T22:54:12Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.7", "draft": false, "prerelease": false },
+        { "id": 118848514, "tag_name": "jq-1.7rc2", "published_at": "2023-08-27T18:10:22Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.7rc2", "draft": false, "prerelease": true },
+        { "id": 114428721, "tag_name": "jq-1.7rc1", "published_at": "2023-07-31T23:04:03Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.7rc1", "draft": false, "prerelease": true },
+        { "id": 13660432, "tag_name": "jq-1.6", "published_at": "2018-11-02T01:54:23Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.6", "draft": false, "prerelease": false },
+        { "id": 1678243, "tag_name": "jq-1.5", "published_at": "2015-08-16T06:39:17Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.5", "draft": false, "prerelease": false },
+        { "id": 1588909, "tag_name": "jq-1.5rc2", "published_at": "2015-07-27T04:14:01Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.5rc2", "draft": false, "prerelease": true },
+        { "id": 818290, "tag_name": "jq-1.5rc1", "published_at": "2015-01-01T02:54:01Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.5rc1", "draft": false, "prerelease": true },
+        { "id": 1645115, "tag_name": "jq-1.4", "published_at": "2015-08-08T05:00:03Z", "html_url": "https://github.com/jqlang/jq/releases/tag/jq-1.4", "draft": false, "prerelease": false }
+      ]
+    },
+    "BurntSushi/ripgrep": {
+      "source": "https://api.github.com/repos/BurntSushi/ripgrep/releases?per_page=12",
+      "releases": [
+        { "id": 454810829, "tag_name": "16.0.0", "published_at": "2026-11-22T22:59:48Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/16.0.0", "draft": false, "prerelease": false },
+        { "id": 354558678, "tag_name": "15.2.0", "published_at": "2026-07-15T16:26:10Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/15.2.0", "draft": false, "prerelease": false },
+        { "id": 256335897, "tag_name": "15.1.0", "published_at": "2025-10-22T13:00:26Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/15.1.0", "draft": false, "prerelease": false },
+        { "id": 254873528, "tag_name": "15.0.0", "published_at": "2025-10-16T03:17:57Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/15.0.0", "draft": false, "prerelease": false },
+        { "id": 174041155, "tag_name": "14.1.1", "published_at": "2024-09-09T02:28:54Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/14.1.1", "draft": false, "prerelease": false },
+        { "id": 136072530, "tag_name": "14.1.0", "published_at": "2024-01-06T19:41:59Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/14.1.0", "draft": false, "prerelease": false },
+        { "id": 131812562, "tag_name": "14.0.3", "published_at": "2023-11-28T21:22:28Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/14.0.3", "draft": false, "prerelease": false },
+        { "id": 131664700, "tag_name": "14.0.2", "published_at": "2023-11-28T02:45:02Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/14.0.2", "draft": false, "prerelease": false },
+        { "id": 131478628, "tag_name": "14.0.1", "published_at": "2023-11-26T22:36:29Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/14.0.1", "draft": false, "prerelease": false },
+        { "id": 131474978, "tag_name": "14.0.0", "published_at": "2023-11-26T19:28:03Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/14.0.0", "draft": false, "prerelease": false },
+        { "id": 44518686, "tag_name": "13.0.0", "published_at": "2021-06-12T12:27:16Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/13.0.0", "draft": false, "prerelease": false },
+        { "id": 27032399, "tag_name": "12.1.1", "published_at": "2020-05-29T13:27:54Z", "html_url": "https://github.com/BurntSushi/ripgrep/releases/tag/12.1.1", "draft": false, "prerelease": false }
+      ]
+    },
+    "cli/cli": {
+      "source": "https://api.github.com/repos/cli/cli/releases?per_page=12",
+      "releases": [
+        { "id": 458733665, "tag_name": "v2.106.0", "published_at": "2026-11-25T22:48:46Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.106.0", "draft": false, "prerelease": false },
+        { "id": 449359903, "tag_name": "v2.105.0", "published_at": "2026-11-18T00:18:35Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.105.0", "draft": false, "prerelease": false },
+        { "id": 443387629, "tag_name": "v2.104.0", "published_at": "2026-11-12T19:03:51Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.104.0", "draft": false, "prerelease": false },
+        { "id": 424663522, "tag_name": "v2.103.3", "published_at": "2026-10-26T19:20:08Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.103.3", "draft": false, "prerelease": false },
+        { "id": 422277825, "tag_name": "v2.103.2", "published_at": "2026-10-23T20:24:12Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.103.2", "draft": false, "prerelease": false },
+        { "id": 422063866, "tag_name": "v2.103.1", "published_at": "2026-10-23T16:24:01Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.103.1", "draft": false, "prerelease": false },
+        { "id": 419735650, "tag_name": "v2.103.0", "published_at": "2026-10-21T15:33:31Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.103.0", "draft": false, "prerelease": false },
+        { "id": 418794335, "tag_name": "v2.102.1", "published_at": "2026-10-20T19:35:51Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.102.1", "draft": false, "prerelease": false },
+        { "id": 399674740, "tag_name": "v2.102.0", "published_at": "2026-09-30T02:40:02Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.102.0", "draft": false, "prerelease": false },
+        { "id": 389212818, "tag_name": "v2.101.0", "published_at": "2026-09-15T14:24:34Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.101.0", "draft": false, "prerelease": false },
+        { "id": 382143096, "tag_name": "v2.100.0", "published_at": "2026-09-03T15:43:20Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.100.0", "draft": false, "prerelease": false },
+        { "id": 380799874, "tag_name": "v2.99.0", "published_at": "2026-09-01T20:25:04Z", "html_url": "https://github.com/cli/cli/releases/tag/v2.99.0", "draft": false, "prerelease": false }
+      ]
+    },
+    "denoland/deno": {
+      "source": "https://api.github.com/repos/denoland/deno/releases?per_page=12",
+      "releases": [
+        { "id": 419563720, "tag_name": "v2.9.8", "published_at": "2026-10-21T15:28:53Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.9.8", "draft": false, "prerelease": false },
+        { "id": 390117055, "tag_name": "v2.9.7", "published_at": "2026-09-17T09:04:55Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.9.7", "draft": false, "prerelease": false },
+        { "id": 377977747, "tag_name": "v2.9.6", "published_at": "2026-08-27T17:29:30Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.9.6", "draft": false, "prerelease": false },
+        { "id": 366221590, "tag_name": "v2.9.5", "published_at": "2026-08-06T15:05:43Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.9.5", "draft": false, "prerelease": false },
+        { "id": 358785528, "tag_name": "v2.9.4", "published_at": "2026-07-23T16:59:31Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.9.4", "draft": false, "prerelease": false },
+        { "id": 354502824, "tag_name": "v2.9.3", "published_at": "2026-07-15T15:35:06Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.9.3", "draft": false, "prerelease": false },
+        { "id": 350916208, "tag_name": "v2.9.2", "published_at": "2026-07-08T14:36:21Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.9.2", "draft": false, "prerelease": false },
+        { "id": 347524162, "tag_name": "v2.9.1", "published_at": "2026-07-01T16:31:16Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.9.1", "draft": false, "prerelease": false },
+        { "id": 344734675, "tag_name": "v2.9.0", "published_at": "2026-06-25T15:00:40Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.9.0", "draft": false, "prerelease": false },
+        { "id": 337969255, "tag_name": "v2.8.3", "published_at": "2026-06-11T15:57:47Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.8.3", "draft": false, "prerelease": false },
+        { "id": 333704777, "tag_name": "v2.8.2", "published_at": "2026-06-03T13:41:42Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.8.2", "draft": false, "prerelease": false },
+        { "id": 330136018, "tag_name": "v2.8.1", "published_at": "2026-05-27T12:56:27Z", "html_url": "https://github.com/denoland/deno/releases/tag/v2.8.1", "draft": false, "prerelease": false }
+      ]
+    }
+  }
+}

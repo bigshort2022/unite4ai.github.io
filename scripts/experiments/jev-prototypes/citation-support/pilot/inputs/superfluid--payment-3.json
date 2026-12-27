@@ -1,0 +1,21 @@
+{
+  "claim": "Superfluid has liquidation mechanics.",
+  "passages": [
+    {
+      "source": "https://docs.superfluid.org/docs/concepts/overview/money-streaming (retrieved 2026-11-20)",
+      "text": "Sentinels are external actors who monitor Constant Flow Agreements (Money Streaming), close streams of critical accounts, and earn buffer deposits."
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/protocol/advanced-topics/solvency/liquidations-and-toga (retrieved 2026-11-20)",
+      "text": "The sender's balance is now zero, and the permissions on the stream now allow anyone to close it. Until the stream is actually closed, funds are paid to the receiver's wallet using the sender's initial `buffer`."
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/protocol/advanced-topics/solvency/liquidations-and-toga (retrieved 2026-11-20)",
+      "text": "Every time a stream is closed while Critical during the Patrician Period, the remaining amount of the `buffer` balance of the closed stream is taken and added to the PICs stake as a reward.\n\nEvery time a stream is closed while Critical during the Plebs Period, the remaining buffer is rewarded to the Pleb.\n\nEvery time a stream is closed while Insolvent, the PIC is slashed, and the Pirate is rewarded with the full buffer amount."
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/protocol/advanced-topics/solvency/liquidations-and-toga (retrieved 2026-11-20)",
+      "text": "When the stream is eventually closed, the `deficit` is taken from the PICs stake as a slashing fee. This slashing fee is then burned, to offset the tokens created by the insolvent stream. Additionally, a reward equal in amount to the `buffer` amount before its consumption is issued to the account closing the stream, whom we call a ***Pirate.***. This reward is also detracted from the PICs stake."
+    }
+  ]
+}

@@ -2,9 +2,10 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { axBuildChecks } from './scripts/check-ax-build.mjs';
 
 // ─────────────────────────────────────────────────────────────
-// EDIT THESE TWO LINES ONLY.
+// To change the deployment URL, update SITE and BASE below.
 //
 // Option A — project page  https://<user>.github.io/unite4ai
 //   site: 'https://<user>.github.io',  base: '/unite4ai'
@@ -22,7 +23,7 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: 'ignore',
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap(), axBuildChecks()],
   build: { format: 'directory' },
   markdown: {
     shikiConfig: {
@@ -37,7 +38,7 @@ export default defineConfig({
   // cache only serves manual builds that override just the evaluation or profile data.
   ...(process.env.U4AI_EXCHANGE_DIR
     ? { cacheDir: `${process.env.U4AI_EXCHANGE_DIR}/.astro-cache` }
-    : (process.env.U4AI_EVALS_DIR || process.env.U4AI_PROFILES_DIR) ? { cacheDir: './node_modules/.astro-fixtures' } : {}),
+    : (process.env.U4AI_EVALS_DIR || process.env.U4AI_PREFERENCES_DIR || process.env.U4AI_PROFILES_DIR) ? { cacheDir: './node_modules/.astro-fixtures' } : {}),
   vite: {
     ssr: { noExternal: ['@unite4ai/core', '@unite4ai/schema'] },
     optimizeDeps: { include: ['@unite4ai/core', '@unite4ai/schema'] },

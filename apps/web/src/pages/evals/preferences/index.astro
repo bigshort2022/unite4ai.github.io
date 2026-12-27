@@ -1,0 +1,82 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { loadPreferences } from '../../../lib/preferences';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (path: string) => `${base}${path}` || '/';
+const entries = await loadPreferences();
+const benchmarks = [...new Set(entries.map(({data}) => data.benchmark))].sort();
+const percentage = (n: number) => `${(n * 100).toFixed(1)}%`;
+---
+<Base title="Human preference evaluations" description="Self-reported human comparisons of open model responses.">
+  <section class="wrap section preference-workbench">
+    <p class="eyebrow">Evaluation / Human evidence</p>
+    <h1>Human preference <span class="grad-text">comparisons</span></h1>
+    <p class="lede">Reviewers compare model responses to the same prompts with the model names hidden. A reviewer can reveal the names; each row says how many votes were cast, changed or undone after that. Preferences are subjective and self-reported; they do not establish correctness or verify reviewer independence.</p>
+    <p><a href={href('/evals')}>← Automated evaluations</a> · <a href={href('/data/preferences.json')}>Public data (JSON)</a></p>
+    {entries.length === 0 ? (
+      <section class="empty" aria-labelledby="preferences-empty">
+        <h2 id="preferences-empty">No preference comparisons yet</h2>
+        <p>Published aggregate comparisons will appear here. Prompts, responses and raw votes remain private unless their owners explicitly share them.</p>
+      </section>
+    ) : (
+      <>
+        <section class="preference-summary" aria-label="Published evidence overview">
+          <div><span>Published records</span><strong>{entries.length}</strong><small>Self-reported reviews</small></div>
+          <div><span>Benchmarks</span><strong>{benchmarks.length}</strong><small>Versions shown in each row</small></div>
+        </section>
+        <div class="preference-controls">
+          <label for="preference-benchmark">Benchmark</label>
+          <select id="preference-benchmark" data-preference-filter>
+            <option value="">All benchmarks</option>
+            {benchmarks.map((id) => <option value={id}>{id}</option>)}
+          </select>
+        </div>
+        <div class="eval-scroll" tabindex="0" role="region" aria-label="Human preference comparison table">
+          <table class="eval-table preference-table">
+            <caption>Human preference comparisons by benchmark and setup. Counts are not independent replications.</caption>
+            <thead><tr><th scope="col">Benchmark / cohort</th><th scope="col">Model A</th><th scope="col">Model B</th><th scope="col">A preference</th><th scope="col">Outcomes</th><th scope="col">Evidence</th></tr></thead>
+            <tbody>
+              {entries.map(({id,data,summary}) => (
+                <tr data-preference-row data-benchmark={data.benchmark}>
+                  <td><a href={href(`/evals/${data.benchmark}`)}>{data.benchmark}</a><br/><small>v{data.benchmark_version} · {data.split} · prompt {data.prompt_version}</small></td>
+                  <td><a href={href(`/registry/models/${data.setup_a.model}`)}>{data.setup_a.model}</a><br/><small>{data.setup_a.runtime} · {data.setup_a.quantization}</small></td>
+                  <td><a href={href(`/registry/models/${data.setup_b.model}`)}>{data.setup_b.model}</a><br/><small>{data.setup_b.runtime} · {data.setup_b.quantization}</small></td>
+                  <td>{summary.win_rate === null ? 'Not measured' : percentage(summary.win_rate)}<br/><small>{summary.interval ? `95% interval ${percentage(summary.interval[0])}–${percentage(summary.interval[1])}` : 'No decided outcomes'} · n={summary.denominator}</small></td>
+                  <td><small>{data.counts.wins} A · {data.counts.losses} B · {data.counts.ties} ties<br/>{data.counts.neither} neither · {data.counts.skips} skipped<br/>{data.protocol.changed_after_reveal === 0 ? 'All votes blind' : `${data.protocol.changed_after_reveal} not blind (after reveal)`}</small></td>
+                  <td><small>Self-reported: {data.reviewer}<br/>{data.date} · {id}<br/>Evidence {data.evidence_sha256.slice(0,12)}…</small></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="empty" hidden data-preference-none>No preference comparisons match this benchmark.</p>
+        <p class="preference-note">Win rate is (A wins + half of ties) divided by A wins, B wins and ties. Neither and skipped responses are excluded from that denominator. Intervals resample anonymous prompt clusters, not reviewer identities; small samples can be misleading.</p>
+      </>
+    )}
+  </section>
+  <script>
+    const filter = document.querySelector<HTMLSelectElement>('[data-preference-filter]');
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-preference-row]')];
+    const none = document.querySelector<HTMLElement>('[data-preference-none]');
+    filter?.addEventListener('change', () => {
+      let visible = 0;
+      for (const row of rows) {
+        row.hidden = filter.value !== '' && row.dataset.benchmark !== filter.value;
+        if (!row.hidden) visible++;
+      }
+      if (none) none.hidden = visible !== 0;
+    });
+  </script>
+  <style>
+    .preference-workbench { min-height: 60vh; }
+    .preference-summary { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0; }
+    .preference-summary > div { flex: 1 1 12rem; display: grid; gap: .2rem; padding: 1rem 1.2rem; background: var(--u-bg-elev); border: 1px solid var(--u-border); border-radius: var(--u-radius-sm); }
+    .preference-summary span, .preference-summary small, .preference-note { color: var(--u-text-dim); }
+    .preference-summary strong { font-size: 1.5rem; }
+    .preference-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: 1.5rem 0; }
+    .preference-table caption { text-align: left; padding: 0 0 .8rem; color: var(--u-text-dim); }
+    .preference-table small { color: var(--u-text-dim); }
+    .preference-note { max-width: 76ch; margin-top: 1rem; font-size: .9rem; }
+  </style>
+</Base>

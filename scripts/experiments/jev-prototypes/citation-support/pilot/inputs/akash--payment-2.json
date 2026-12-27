@@ -1,0 +1,21 @@
+{
+  "claim": "Akash Network's current documentation describes managed account credits.",
+  "passages": [
+    {
+      "source": "https://akash.network/docs/getting-started/how-funding-works/ (retrieved 2026-11-20)",
+      "text": "**You add credits to your Akash Console account, and Console keeps your deployments funded from that balance.** There is no deposit to choose and no per-deployment balance to watch."
+    },
+    {
+      "source": "https://akash.network/docs/getting-started/how-funding-works/ (retrieved 2026-11-20)",
+      "text": "This page covers the managed Console at [console.akash.network](https://console.akash.network), including the Console API. If you deploy with your own wallet through Console Air or the CLI, you fund each deployment yourself. See [Choosing Your Console](https://akash.network/docs/getting-started/choosing-your-console)."
+    },
+    {
+      "source": "https://akash.network/docs/getting-started/how-funding-works/ (retrieved 2026-11-20)",
+      "text": "Credits are denominated in US dollars. You get them three ways:\n\n- **Free trial credits** when you first sign up, with no card required\n- **A card payment** from Settings, under Payment Methods\n- **A coupon code**, redeemed on the same page\n\nCredits are spent as your deployments run. Console converts them to the network’s ACT token behind the scenes, so nothing you do involves buying or holding crypto."
+    },
+    {
+      "source": "https://akash.network/docs/getting-started/ai-agents/ (retrieved 2026-11-20)",
+      "text": "**An Akash API key** (recommended) — create one in [Akash Console](https://akash.network/docs/api-documentation/console-api/getting-started). The skill uses it to deploy through the Console API with a managed wallet. You can instead use a funded self-custody wallet if you deploy through the CLI or an SDK."
+    }
+  ]
+}

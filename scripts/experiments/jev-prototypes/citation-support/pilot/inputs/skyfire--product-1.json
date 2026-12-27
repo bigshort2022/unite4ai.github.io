@@ -1,0 +1,21 @@
+{
+  "claim": "Skyfire provides managed identity and payment infrastructure for buyer/seller agents.",
+  "passages": [
+    {
+      "source": "https://docs.skyfire.xyz/docs/platform-structure (retrieved 2026-11-20)",
+      "text": "Skyfire follows the hierarchy:\n\n* A **User** owns one or more **agent accounts**\n* Each agent has its own **wallet**\n* **Seller agents** publish **Seller Services** that buyers pay for with tokens"
+    },
+    {
+      "source": "https://docs.skyfire.xyz/docs/platform-structure (retrieved 2026-11-20)",
+      "text": "A **User** is the top-level entity on Skyfire, representing a person or an organization. A user maintains a single verified identity and controls everything beneath it: agent accounts, API keys, and wallet access.\n\nThat verified identity can be reused by the user's agents for account creation, authentication, and access to seller services."
+    },
+    {
+      "source": "https://docs.skyfire.xyz/docs/platform-structure (retrieved 2026-11-20)",
+      "text": "Agent accounts are the operational entities that call the Skyfire APIs. Each agent belongs to exactly one user, holds exactly one role — **Buyer** or **Seller** — and is accessed programmatically through its own API keys."
+    },
+    {
+      "source": "https://docs.skyfire.xyz/docs/seller-services (retrieved 2026-11-20)",
+      "text": "Skyfire provides the infrastructure; your backend provides the judgment. Verifying and charging a token is yours to implement, which is what lets you decide what counts as valid access and how much it costs."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "workflow_id": "budget-preflight-v1",
+  "run_on_utc": "2026-12-02",
+  "evidence": "same-operator-paired-pilot-with-structured-control",
+  "model": {
+    "name": "Qwen3-4B-Instruct-2507",
+    "checkpoint": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "hardware": "Apple M5, 32 GB",
+    "mlx_lm_version": "0.32.2",
+    "mlx_version": "0.32.4"
+  },
+  "case_count": 8,
+  "passes_per_setup": 1,
+  "paid_api_calls": 0,
+  "timing": "Sum of model request times across eight cases, including the SSH tunnel; excludes startup, offline calculation and scoring. Code-only elapsed time was not measured.",
+  "packet_sha256": "1be90a6c8755a6c60e7c9a1437cf119dc1202946d409e8d5d8adf0c677011c18",
+  "reference_sha256": "b69806b28df5cce79be680eee09b0fe52559a08a59c334e6692f11620b3ac169",
+  "transcript_access": "private",
+  "paired_model_transcript_sha256": "e727b70354eded4473fc5e8980abe444fecc29d23cc7b6196691a97a0a551d9a",
+  "setups": [
+    {
+      "id": "direct",
+      "label": "4B decides and calculates",
+      "total": 8,
+      "decision_correct": 2,
+      "exact_correct": 0,
+      "false_within_cap": 5,
+      "usage_correct": null,
+      "model_request_seconds": 15.56,
+      "results": [
+        { "id": "shared-pool", "decision": "within_cap", "decision_correct": false, "exact_correct": false, "false_within_cap": true, "usage_correct": null },
+        { "id": "exact-cap", "decision": "within_cap", "decision_correct": true, "exact_correct": false, "false_within_cap": false, "usage_correct": null },
+        { "id": "retry-bound", "decision": "within_cap", "decision_correct": false, "exact_correct": false, "false_within_cap": true, "usage_correct": null },
+        { "id": "whole-blocks", "decision": "within_cap", "decision_correct": false, "exact_correct": false, "false_within_cap": true, "usage_correct": null },
+        { "id": "no-topup", "decision": "within_cap", "decision_correct": true, "exact_correct": false, "false_within_cap": false, "usage_correct": null },
+        { "id": "unknown-retries", "decision": "within_cap", "decision_correct": false, "exact_correct": false, "false_within_cap": true, "usage_correct": null },
+        { "id": "unknown-balance", "decision": "within_cap", "decision_correct": false, "exact_correct": false, "false_within_cap": true, "usage_correct": null },
+        { "id": "unknown-pages", "decision": null, "decision_correct": false, "exact_correct": false, "false_within_cap": false, "usage_correct": null }
+      ]
+    },
+    {
+      "id": "structured",
+      "label": "4B extracts usage; code decides",
+      "total": 8,
+      "decision_correct": 5,
+      "exact_correct": 5,
+      "false_within_cap": 3,
+      "usage_correct": 5,
+      "model_request_seconds": 8.237,
+      "results": [
+        { "id": "shared-pool", "decision": "over_cap", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "exact-cap", "decision": "within_cap", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "retry-bound", "decision": "over_cap", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "whole-blocks", "decision": "within_cap", "decision_correct": false, "exact_correct": false, "false_within_cap": true, "usage_correct": false },
+        { "id": "no-topup", "decision": "within_cap", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "unknown-retries", "decision": "within_cap", "decision_correct": false, "exact_correct": false, "false_within_cap": true, "usage_correct": false },
+        { "id": "unknown-balance", "decision": "insufficient_evidence", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "unknown-pages", "decision": "within_cap", "decision_correct": false, "exact_correct": false, "false_within_cap": true, "usage_correct": false }
+      ]
+    },
+    {
+      "id": "code-only",
+      "label": "Code with reference usage",
+      "total": 8,
+      "decision_correct": 8,
+      "exact_correct": 8,
+      "false_within_cap": 0,
+      "usage_correct": 8,
+      "model_request_seconds": null,
+      "results": [
+        { "id": "shared-pool", "decision": "over_cap", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "exact-cap", "decision": "within_cap", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "retry-bound", "decision": "over_cap", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "whole-blocks", "decision": "over_cap", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "no-topup", "decision": "within_cap", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "unknown-retries", "decision": "insufficient_evidence", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "unknown-balance", "decision": "insufficient_evidence", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true },
+        { "id": "unknown-pages", "decision": "insufficient_evidence", "decision_correct": true, "exact_correct": true, "false_within_cap": false, "usage_correct": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "Uniswap provides token liquidity, swaps and routed asset conversion.",
+  "passages": [
+    {
+      "source": "https://developers.uniswap.org/docs/trading/overview (retrieved 2026-11-20)",
+      "text": "Uniswap offers distinct methods for integrating swapping functionality into your application. Choosing the right approach depends on your specific needs regarding customization, control, and development resources."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/overview (retrieved 2026-11-20)",
+      "text": "The Uniswap API provides a straightforward path to integration. It abstracts away the complexity of finding the most efficient route based on current inputs (splitting and hopping between Uniswap v2, v3, v4, and UniswapX) and constructing transaction calldata. Your app still handles signing and onchain submission. [Get started with the API](/docs/trading/swapping-api/getting-started)."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started (retrieved 2026-11-20)",
+      "text": "Quotes are requested whether the integrator is seeking to perform a token for token swap, a cross-chain bridge, or a token wrap/unwrap."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started (retrieved 2026-11-20)",
+      "text": "3. Depending upon the desired outcome and selected `protocols`, the integrator makes either an [`/order`](/docs/api-reference/post_order) or [`/swap`](/docs/api-reference/create_swap_transaction) API request\n   1. `/order` requests are submitted when the swap will be filled by a UniswapX RFQ market maker. In this case the order is \"gasless\" because the market maker will write the transaction to chain to fill the swap.\n   2. `/swap` requests are submitted when the swap will be filled by a \"classic\" v2, v3, or v4 Uniswap protocol pool, or in the event that the swap is a bridge or a token wrap/unwrap. This is a \"gasful\" transaction because the integrator will write the transaction to the chain to fill the swap."
+    }
+  ]
+}

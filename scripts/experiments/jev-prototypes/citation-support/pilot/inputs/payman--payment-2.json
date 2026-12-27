@@ -1,0 +1,17 @@
+{
+  "claim": "Payman AI's current product describes existing banking rails.",
+  "passages": [
+    {
+      "source": "https://paymanai.com/ (retrieved 2026-11-20)",
+      "text": "We deploy AI that executes real banking transactions - payments, transfers, account analysis - in text chat, on your existing rails. Full visibility, configurable controls, complete audit trails."
+    },
+    {
+      "source": "https://paymanai.com/ (retrieved 2026-11-20)",
+      "text": "### Does it replace our core banking system?\n\nNo. Payman runs on the institution's existing rails and integrates with existing core banking systems and digital banking platforms rather than replacing them."
+    },
+    {
+      "source": "https://paymanai.com/ (retrieved 2026-11-20)",
+      "text": "Your cores and platforms\n\n↔\n\nPayman governed agent layer\n\n↔\n\nAnything that moves money"
+    }
+  ]
+}

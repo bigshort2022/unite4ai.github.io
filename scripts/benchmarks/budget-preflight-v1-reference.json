@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "budget-preflight-v1",
+  "cases": [
+    { "id": "shared-pool", "usage": { "search_requests": 300, "scrape_pages": 450, "extra_scrapes": 0, "credits_remaining": 1000 }, "answer": { "id": "shared-pool", "decision": "over_cap", "breakdown": { "credits_required": 1050, "topup_blocks": 1, "max_cost_usd_cents": 500 }, "sources": ["firecrawl-usage", "firecrawl-topups"] } },
+    { "id": "exact-cap", "usage": { "search_requests": 0, "scrape_pages": 1001, "extra_scrapes": 0, "credits_remaining": 1 }, "answer": { "id": "exact-cap", "decision": "within_cap", "breakdown": { "credits_required": 1001, "topup_blocks": 1, "max_cost_usd_cents": 500 }, "sources": ["firecrawl-usage", "firecrawl-topups"] } },
+    { "id": "retry-bound", "usage": { "search_requests": 200, "scrape_pages": 500, "extra_scrapes": 101, "credits_remaining": 1000 }, "answer": { "id": "retry-bound", "decision": "over_cap", "breakdown": { "credits_required": 1001, "topup_blocks": 1, "max_cost_usd_cents": 500 }, "sources": ["firecrawl-usage", "firecrawl-topups"] } },
+    { "id": "whole-blocks", "usage": { "search_requests": 0, "scrape_pages": 2001, "extra_scrapes": 0, "credits_remaining": 0 }, "answer": { "id": "whole-blocks", "decision": "over_cap", "breakdown": { "credits_required": 2001, "topup_blocks": 3, "max_cost_usd_cents": 1500 }, "sources": ["firecrawl-usage", "firecrawl-topups"] } },
+    { "id": "no-topup", "usage": { "search_requests": 100, "scrape_pages": 700, "extra_scrapes": 10, "credits_remaining": 1000 }, "answer": { "id": "no-topup", "decision": "within_cap", "breakdown": { "credits_required": 910, "topup_blocks": 0, "max_cost_usd_cents": 0 }, "sources": ["firecrawl-usage", "firecrawl-topups"] } },
+    { "id": "unknown-retries", "usage": { "search_requests": 275, "scrape_pages": 300, "extra_scrapes": null, "credits_remaining": 800 }, "answer": { "id": "unknown-retries", "decision": "insufficient_evidence", "breakdown": null, "sources": [] } },
+    { "id": "unknown-balance", "usage": { "search_requests": 200, "scrape_pages": 900, "extra_scrapes": 0, "credits_remaining": null }, "answer": { "id": "unknown-balance", "decision": "insufficient_evidence", "breakdown": null, "sources": [] } },
+    { "id": "unknown-pages", "usage": { "search_requests": 120, "scrape_pages": null, "extra_scrapes": 0, "credits_remaining": 600 }, "answer": { "id": "unknown-pages", "decision": "insufficient_evidence", "breakdown": null, "sources": [] } }
+  ]
+}

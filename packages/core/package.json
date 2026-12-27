@@ -5,9 +5,13 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./eval-cost": "./src/eval-cost.ts",
     "./evals": "./src/evals.ts",
     "./exchange": "./src/exchange.ts",
     "./read-exchange": "./src/read-exchange.ts",
+    "./preferences": "./src/preferences.ts",
+    "./validate-preferences": "./src/validate-preferences.ts",
+    "./repeat": "./src/repeat.ts",
     "./profile-rubrics": "./src/profile-rubrics.ts",
     "./profile-scores": "./src/profile-scores.ts",
     "./profiles": "./src/profiles.ts",

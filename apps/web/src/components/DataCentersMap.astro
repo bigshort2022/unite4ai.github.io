@@ -1,0 +1,95 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const snapshotUrl = `${base}/data/data-centers-map.json`;
+---
+
+<section class="coverage-map" data-centers-map data-snapshot={snapshotUrl} aria-labelledby="data-centers-map-heading">
+  <h2 id="data-centers-map-heading">Worldwide map</h2>
+  <p>
+    Approximate areas with OpenStreetMap objects tagged <code>telecom=data_center</code> worldwide.
+    Locations are rounded to 0.1° and merged. A marker represents a mapped area, not a facility;
+    cluster numbers count mapped areas. Coverage is uneven and is not a census.
+  </p>
+  <p>
+    <a href={snapshotUrl}>Download the dated coverage snapshot (JSON)</a> ·
+    <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+    · Data: <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
+  </p>
+  <button type="button" data-load-map hidden>Load interactive map</button>
+  <p data-map-consent hidden>Loading the interactive map requests visible tiles from OpenStreetMap.</p>
+  <noscript><p>JavaScript is required for the interactive map. The coverage snapshot is available above.</p></noscript>
+  <p data-map-status role="status"></p>
+  <div data-map-panel hidden>
+    <p id="data-centers-map-help" class="help">
+      Drag or use the arrow keys to pan. Use +/− to zoom, scroll while the map has focus, or pinch.
+      Press Home to reset the view.
+    </p>
+    <div class="controls" role="group" aria-label="Map navigation">
+      <button type="button" data-map-action="out" aria-label="Zoom out">−</button>
+      <button type="button" data-map-action="in" aria-label="Zoom in">+</button>
+      <button type="button" data-map-action="reset">Reset view</button>
+    </div>
+    <div class="viewport" data-map-viewport tabindex="0" role="region" aria-label="Data center map"
+      aria-describedby="data-centers-map-help data-centers-map-view">
+      <div class="tiles" data-map-tiles aria-hidden="true"></div>
+      <canvas data-map-markers aria-hidden="true"></canvas>
+      <a class="tile-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+    </div>
+    <p id="data-centers-map-view" class="help" data-map-view></p>
+    <p class="help" data-map-tile-status role="status"></p>
+  </div>
+</section>
+
+<script>
+  import { connectDataCentersMap } from '../lib/data-centers-map';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-centers-map]')) {
+    connectDataCentersMap(root);
+  }
+</script>
+
+<style>
+  .coverage-map button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding-inline: .75rem;
+    color: var(--u-text);
+    background: var(--u-bg-elev);
+    border: 1px solid var(--u-border-bright);
+    border-radius: var(--u-radius-sm);
+    cursor: pointer;
+  }
+  .coverage-map button:disabled { opacity: .6; cursor: default; }
+  .coverage-map [hidden] { display: none; }
+  [data-map-status]:empty,
+  [data-map-tile-status]:empty { display: none; }
+  .controls { display: flex; gap: .5rem; margin-block: .75rem; }
+  .help { color: var(--u-text-dim); font-size: .9rem; }
+  .viewport {
+    position: relative;
+    overflow: hidden;
+    height: clamp(18rem, 64vw, 32rem);
+    border: 1px solid var(--u-border-bright);
+    border-radius: var(--u-radius-sm);
+    background: #e6ebee;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .viewport:active { cursor: grabbing; }
+  .viewport:focus-visible,
+  .coverage-map a:focus-visible,
+  .coverage-map button:focus-visible { outline: 2px solid var(--u-blue); outline-offset: 2px; }
+  .tiles, canvas { position: absolute; inset: 0; pointer-events: none; }
+  canvas { width: 100%; height: 100%; }
+  .tiles :global(img) { position: absolute; max-width: none; }
+  .tile-credit {
+    position: absolute;
+    inset: auto 0 0 auto;
+    padding: .2rem .4rem;
+    background: white;
+    color: #15374e;
+    font-size: .75rem;
+    cursor: pointer;
+  }
+</style>

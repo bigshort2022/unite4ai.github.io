@@ -1,0 +1,22 @@
+{
+  "id": "msg_recorded_fixture",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_recorded_fixture",
+      "name": "record_media_summary",
+      "input": {
+        "wallGuess": { "material": "Brick veneer", "confidence": 1.4, "evidence": "Visible mortar lines left of the window." },
+        "outlets": ["Outlet 14 in below the planned spot"],
+        "obstacles": ["Baseboard heater cover"],
+        "labelReadings": ["65 in", "VESA 400x300"],
+        "summary": "Painted brick wall with an outlet under the planned spot."
+      }
+    }
+  ],
+  "usage": { "input_tokens": 3100, "output_tokens": 160 }
+}

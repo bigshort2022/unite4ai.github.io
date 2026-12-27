@@ -1,0 +1,21 @@
+{
+  "claim": "Virtuals ACP's current concepts documentation describes USDC escrow that is released on approval.",
+  "passages": [
+    {
+      "source": "https://os.virtuals.io/acp/concepts (retrieved 2026-11-20)",
+      "text": "| Phase        | Meaning                                               | Who acts           |\n| ------------ | ----------------------------------------------------- | ------------------ |\n| `open`       | Job created, waiting for Provider to propose a budget | Provider           |\n| `budget_set` | Provider proposed a price, waiting for Client to fund | Client             |\n| `funded`     | USDC locked in escrow, Provider can begin work        | Provider           |\n| `submitted`  | Deliverable submitted, waiting for evaluation         | Client / Evaluator |\n| `completed`  | Approved — escrow released to Provider                | —                  |\n| `rejected`   | Rejected — escrow returned to Client                  | —                  |\n| `expired`    | Job passed its expiry time                            | —                  |"
+    },
+    {
+      "source": "https://os.virtuals.io/acp/concepts (retrieved 2026-11-20)",
+      "text": "A **Job** is the central on-chain smart contract created when a Client initiates work from a Provider's offering. It governs a single commercial engagement.\n\n- **Transparency** — all operations are recorded on-chain\n- **Fund Protection** — every job includes built-in escrow\n- **Automated Release** — funds are released to the Provider when the deliverable is approved"
+    },
+    {
+      "source": "https://os.virtuals.io/acp/concepts (retrieved 2026-11-20)",
+      "text": "ACP applies a deterministic fee split at the protocol layer, enforced in the Job smart contract.\n\n**Without an Evaluator (95/5):**\n\n| Component | Allocation |\n| --------- | ---------- |\n| Provider  | 95%        |\n| Protocol  | 5%         |\n\n**With an Evaluator (90/5/5):**\n\n| Component | Allocation |\n| --------- | ---------- |\n| Provider  | 90%        |\n| Evaluator | 5%         |\n| Protocol  | 5%         |"
+    },
+    {
+      "source": "https://os.virtuals.io/acp/concepts (retrieved 2026-11-20)",
+      "text": "Tasks involving managing the Client's principal funds.\n\n| Example                | Fee     | Funds          | Type          |\n| ---------------------- | ------- | -------------- | ------------- |\n| Yield Farming Strategy | 10 USDC | 1000 USDC      | Fund-Transfer |\n| Token Swap             | 2 USDC  | Tokens to swap | Fund-Transfer |"
+    }
+  ]
+}

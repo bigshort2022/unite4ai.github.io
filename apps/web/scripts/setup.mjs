@@ -4,17 +4,17 @@
  *
  *   node scripts/setup.mjs <github-username> [repo-name] [custom-domain]
  *
- * Replaces every placeholder across the project, names the repository in src/lib/site.ts,
- * and rewrites astro.config.mjs with the correct `site` and `base` for your chosen hosting shape:
+ * Names the repository in src/lib/site.ts and rewrites astro.config.mjs with the correct
+ * `site` and `base` for your chosen hosting shape:
  *
  *   node scripts/setup.mjs beejal                     → https://beejal.github.io/unite4ai
  *   node scripts/setup.mjs beejal beejal.github.io    → https://beejal.github.io
  *   node scripts/setup.mjs beejal unite4ai unite4ai.org → https://unite4ai.org
  */
-import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
-import { join, extname } from 'node:path';
+import { readFile, rm, writeFile } from 'node:fs/promises';
 
-const [user, repoArg, domain] = process.argv.slice(2);
+const [user, repoArg, domainArg] = process.argv.slice(2);
+const domain = domainArg?.replace(/^https?:\/\//, '');
 
 if (!user) {
   console.error(`
@@ -34,32 +34,20 @@ Examples:
 }
 
 const repo = repoArg || 'unite4ai';
-const isUserPage = /\.github\.io$/i.test(repo);
-const site = domain ? `https://${domain.replace(/^https?:\/\//, '')}` : `https://${user}.github.io`;
-const base = domain || isUserPage ? '/' : `/${repo}`;
-
-const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.astro']);
-const TEXT_EXT = new Set(['.astro', '.ts', '.js', '.mjs', '.md', '.mdx', '.yml', '.yaml', '.json', '.css', '.html', '.txt']);
-
-let changed = 0;
-
-async function walk(dir) {
-  for (const name of await readdir(dir)) {
-    if (SKIP_DIRS.has(name)) continue;
-    const p = join(dir, name);
-    const s = await stat(p);
-    if (s.isDirectory()) { await walk(p); continue; }
-    if (!TEXT_EXT.has(extname(name))) continue;
-
-    const before = await readFile(p, 'utf8');
-    const after = before
-      .replaceAll('unite4ai/unite4ai.github.io', `${user}/${repo}`)
-      .replaceAll('unite4ai', user);
-    if (after !== before) { await writeFile(p, after); changed++; }
+// These land inside quoted literals in two source files, so only name characters are allowed.
+for (const [label, value, pattern] of [
+  ['github-username', user, /^[A-Za-z0-9-]+$/],
+  ['repo-name', repo, /^[A-Za-z0-9._-]+$/],
+  ['custom-domain', domain, /^[A-Za-z0-9.-]+$/],
+]) {
+  if (value !== undefined && !pattern.test(value)) {
+    console.error(`Invalid ${label}: ${JSON.stringify(value)}`);
+    process.exit(1);
   }
 }
-
-await walk(process.cwd());
+const isUserPage = /\.github\.io$/i.test(repo);
+const site = domain ? `https://${domain}` : `https://${user}.github.io`;
+const base = domain || isUserPage ? '/' : `/${repo}`;
 
 // Rewrite the two config constants precisely.
 const cfgPath = 'astro.config.mjs';
@@ -76,9 +64,12 @@ const siteSource = await readFile(sitePath, 'utf8');
 if (!slug.test(siteSource)) throw new Error(`${sitePath}: no REPO_SLUG constant to rewrite`);
 await writeFile(sitePath, siteSource.replace(slug, `const REPO_SLUG = '${user}/${repo}';`));
 
-// A custom domain needs a CNAME file in the published output.
+// A custom domain needs a CNAME file in the published output; without one, the upstream
+// project's CNAME must not ship with the fork.
 if (domain) {
-  await writeFile('public/CNAME', `${domain.replace(/^https?:\/\//, '')}\n`);
+  await writeFile('public/CNAME', `${domain}\n`);
+} else {
+  await rm('public/CNAME', { force: true });
 }
 
 const url = base === '/' ? site : `${site}${base}`;
@@ -88,10 +79,10 @@ console.log(`
   GitHub repo   ${user}/${repo}
   Live URL      ${url}
   astro base    ${base}
-  Files updated ${changed}${domain ? `\n  CNAME         public/CNAME written for ${domain}` : ''}
+  ${domain ? `CNAME         public/CNAME written for ${domain}` : 'CNAME         public/CNAME removed (no custom domain)'}
 
-Next:
-  npm install
-  npm run dev      → preview at http://localhost:4321${base === '/' ? '' : base}
+Next (from the repository root):
+  bun install
+  bun run dev      → preview at http://localhost:4321${base === '/' ? '' : base}
   git add -A && git commit -m "Configure Unite4AI site" && git push
 `);

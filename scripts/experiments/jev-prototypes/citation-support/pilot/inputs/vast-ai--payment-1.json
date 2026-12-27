@@ -1,0 +1,21 @@
+{
+  "claim": "Vast.ai uses prepaid account credits.",
+  "passages": [
+    {
+      "source": "https://docs.vast.ai/guides/reference/billing (retrieved 2026-11-20)",
+      "text": "Vast requires pre-payment of credits for GPU rentals. Once credits are purchased, they appear in your account balance.\n\nWe accept credit card payments through Stripe and crypto payments through BitPay and Crypto.com. Use the add credit button to purchase credits one-time. Use the autobilling feature to have the system automatically top up your account using a saved credit card when it runs low."
+    },
+    {
+      "source": "https://docs.vast.ai/guides/reference/billing (retrieved 2026-11-20)",
+      "text": "Once your credits reach \\$0.00, your instances, storage volumes, and data **will be scheduled for deletion** unless you add credits to make your balance positive again."
+    },
+    {
+      "source": "https://docs.vast.ai/guides/reference/billing (retrieved 2026-11-20)",
+      "text": "To protect accounts with established usage history, **the system allows a short grace period where your balance may go negative before deletion occurs** -- the length of this buffer is calculated based on your account's average daily spend. Accounts with higher historical spend receive a proportionally larger buffer."
+    },
+    {
+      "source": "https://docs.vast.ai/guides/reference/billing (retrieved 2026-11-20)",
+      "text": "Your credit card will be periodically and automatically charged to cover any negative balance."
+    }
+  ]
+}

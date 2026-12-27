@@ -1,0 +1,21 @@
+{
+  "claim": "Skyfire has documented charge/settlement windows.",
+  "passages": [
+    {
+      "source": "https://docs.skyfire.xyz/docs/payments-settlement (retrieved 2026-11-20)",
+      "text": "Tokens expire between **10 seconds and 24 hours** after creation (set via `expiresAt`). To support long-running operations, Skyfire allows a token that was validated before expiry to be **charged for up to 24 hours after it expires**.\n\nThis grace period applies only to tokens that were accepted and validated before expiry. Sellers should never accept an already-expired token from a buyer, but may complete charges after expiry for work that began while the token was valid."
+    },
+    {
+      "source": "https://docs.skyfire.xyz/docs/payments-settlement (retrieved 2026-11-20)",
+      "text": "* After a token's charge window closes (expiry + the 24-hour grace period), full settlement occurs within a **3-hour window**. So, settlement can take up to **\\~51 hours** total.\n* Charges settle **sooner** once the cumulative charges on a token exceed **$1.00**: past that threshold, they settle within the 3-hour window rather than waiting for the grace period to close."
+    },
+    {
+      "source": "https://docs.skyfire.xyz/docs/seller-services (retrieved 2026-11-20)",
+      "text": "* You can charge for up to 24 hours after a token expires, provided you validated it before expiry."
+    },
+    {
+      "source": "https://docs.skyfire.xyz/docs/payments-settlement (retrieved 2026-11-20)",
+      "text": "Deactivating an account does **not** void tokens that were already issued. Any `pay` or `kya-pay` token created **before** an account was deactivated remains **chargeable by the seller until it expires, plus the standard 24-hour grace period** — as it would if the account were still active. The buyer's payment obligation for those outstanding tokens stands, and Skyfire settles them normally."
+    }
+  ]
+}

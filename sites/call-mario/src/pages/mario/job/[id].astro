@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+export const prerender = false;
+const { id } = Astro.params;
+---
+<Base title="Job brief · Call Mario">
+  <main data-job={id}>
+    <nav aria-label="Mario"><a href="/mario/inbox">Jobs</a><a href="/mario/setup">Setup</a></nav>
+    <h1>Job brief</h1>
+    <p id="brief-status" aria-live="polite">Loading.</p>
+    <div id="brief" hidden>
+      <p id="advisory"><em></em></p>
+      <section aria-labelledby="h-when"><h2 id="h-when">When and where</h2><div id="when"></div></section>
+      <section aria-labelledby="h-pay"><h2 id="h-pay">Payment</h2><div id="payment"></div></section>
+      <section aria-labelledby="h-answers"><h2 id="h-answers">Customer answers</h2><div id="answers"></div></section>
+      <section aria-labelledby="h-media"><h2 id="h-media">Photos and video</h2><div id="gallery"></div><div id="summary"></div></section>
+      <section aria-labelledby="h-wall"><h2 id="h-wall">Wall (advisory)</h2><div id="wall"></div></section>
+      <section aria-labelledby="h-diff"><h2 id="h-diff">Difficulty (advisory)</h2><div id="difficulty"></div></section>
+      <section aria-labelledby="h-tools"><h2 id="h-tools">Tools</h2><ul id="tools"></ul></section>
+      <section aria-labelledby="h-flags"><h2 id="h-flags">Tick before you accept</h2><div id="flags"></div></section>
+      <section aria-labelledby="h-road"><h2 id="h-road">Roadmap</h2><ol id="roadmap"></ol></section>
+      <section id="actions" aria-labelledby="h-act"><h2 id="h-act">Your answer</h2>
+        <button type="button" id="accept">Accept</button>
+        <button type="button" id="decline">Decline</button>
+        <p id="action-note" aria-live="polite"></p>
+      </section>
+      <section id="finish" hidden aria-labelledby="h-fin"><h2 id="h-fin">Finish the job</h2>
+        <label class="button">Add a completion photo <input type="file" id="completion-file" accept="image/jpeg" /></label>
+        <p id="completion-count"></p>
+        <button type="button" id="complete" disabled>Mark complete and get paid</button>
+        <p id="finish-note" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+  <script>
+    import '../../../client/mario-job.ts';
+  </script>
+</Base>

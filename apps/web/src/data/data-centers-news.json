@@ -1,0 +1,123 @@
+{
+  "sources": {
+    "dck": {
+      "asOf": "2026-12-26",
+      "items": [
+        {
+          "title": "Why Data Center Curtailment Must Be Built into SLAs",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/why-data-center-curtailment-must-be-built-into-slas",
+          "date": "2026-12-22T23:26:45.000Z"
+        },
+        {
+          "title": "5 Data Center Networking Trends to Watch in 2027",
+          "url": "https://www.datacenterknowledge.com/networking/5-data-center-networking-trends-to-watch-in-2027",
+          "date": "2026-12-21T18:53:30.000Z"
+        },
+        {
+          "title": "US Chip Controls Reshape Southeast Asia’s Data Centers",
+          "url": "https://www.datacenterknowledge.com/data-center-site-selection/us-chip-controls-reshape-southeast-asia-s-data-centers",
+          "date": "2026-12-21T17:34:25.000Z"
+        },
+        {
+          "title": "If the Government Orders an AI Stop, Who Executes It?",
+          "url": "https://www.datacenterknowledge.com/regulations/if-the-government-orders-an-ai-stop-who-executes-it-",
+          "date": "2026-12-21T16:58:00.000Z"
+        },
+        {
+          "title": "Orbital AI Still Depends on Earth Networks",
+          "url": "https://www.datacenterknowledge.com/edge-data-centers/orbital-ai-still-depends-on-earth-networks",
+          "date": "2026-12-21T16:40:50.000Z"
+        },
+        {
+          "title": "Data Center Power Planning: 5 Trends for 2027",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/data-center-power-planning-5-trends-for-2027",
+          "date": "2026-12-18T10:00:00.000Z"
+        },
+        {
+          "title": "Planned EU Data Centers Could Add Belgium-Sized Emissions",
+          "url": "https://www.datacenterknowledge.com/sustainability/planned-eu-data-centers-could-add-belgium-sized-emissions",
+          "date": "2026-12-17T10:00:00.000Z"
+        },
+        {
+          "title": "Europe’s Six-Year Grid Wait Pushes Data Centers Toward On-Site Power",
+          "url": "https://www.datacenterknowledge.com/energy-power-supply/europe-s-six-year-grid-wait-pushes-data-centers-toward-on-site-power",
+          "date": "2026-12-16T10:00:00.000Z"
+        }
+      ]
+    },
+    "dcd": {
+      "asOf": "2026-12-26",
+      "items": [
+        {
+          "title": "Maroc Telecom to merge Moov Africa and Celtiis in Benin",
+          "url": "https://www.datacenterdynamics.com/en/news/maroc-telecom-to-merge-moov-africa-and-celtiis-in-benin/",
+          "date": "2026-12-24T15:17:12.000Z"
+        },
+        {
+          "title": "Megaport in talks to supply $140m worth of AI infrastructure through Latitude.sh",
+          "url": "https://www.datacenterdynamics.com/en/news/megaport-in-talks-to-supply-140m-worth-of-ai-infrastructure-through-latitudesh/",
+          "date": "2026-12-24T10:57:00.000Z"
+        },
+        {
+          "title": "Megaspeed to face criminal charges in Singapore - report",
+          "url": "https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report/",
+          "date": "2026-12-24T10:51:00.000Z"
+        },
+        {
+          "title": "Kioxia studying cosmic radiation fault tolerance firmware for SSDs in low Earth orbit",
+          "url": "https://www.datacenterdynamics.com/en/news/kioxia-studying-cosmic-radiation-fault-tolerance-firmware-for-ssds-in-low-earth-orbit/",
+          "date": "2026-12-24T10:47:00.000Z"
+        },
+        {
+          "title": "Out now: The End of Year Supplement 2026",
+          "url": "https://www.datacenterdynamics.com/en/news/out-now-the-end-of-year-supplement-2026/",
+          "date": "2026-12-24T10:41:00.000Z"
+        },
+        {
+          "title": "New sovereign cloud launched by Thales in Germany",
+          "url": "https://www.datacenterdynamics.com/en/news/new-sovereign-cloud-launched-by-thales-in-germany/",
+          "date": "2026-12-23T15:16:40.000Z"
+        },
+        {
+          "title": "Humain signs deals for AI data center power infrastructure",
+          "url": "https://www.datacenterdynamics.com/en/news/humain-signs-deals-for-ai-data-center-power-infrastructure/",
+          "date": "2026-12-23T15:06:54.000Z"
+        },
+        {
+          "title": "FCC needs more time to review Verizon's copper retirement plans",
+          "url": "https://www.datacenterdynamics.com/en/news/fcc-needs-more-time-to-review-verizons-copper-retirement-plans/",
+          "date": "2026-12-23T14:53:51.000Z"
+        }
+      ]
+    },
+    "federal-register": {
+      "asOf": "2026-12-26",
+      "items": [
+        {
+          "title": "Accelerating Federal Permitting of Data Center Infrastructure",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-28/pdf/2025-14212.pdf",
+          "date": "2025-07-28",
+          "type": "Executive order"
+        },
+        {
+          "title": "NTIA Listening Session on Bolstering Data Center Growth, Resilience and Security",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-17/pdf/2025-11170.pdf",
+          "date": "2025-06-17",
+          "type": "Notice"
+        },
+        {
+          "title": "Expansion of Validated End User Authorization: Data Center Validated End User Authorization",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-10-02/pdf/2024-22587.pdf",
+          "date": "2024-10-02",
+          "type": "Final rule"
+        },
+        {
+          "title": "Request for Comments on Bolstering Data Center Growth, Resilience, and Security",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-04/pdf/2024-19524.pdf",
+          "date": "2024-09-04",
+          "type": "Notice"
+        }
+      ]
+    }
+  }
+}

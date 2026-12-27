@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import DataCentersMap from '../../components/DataCentersMap.astro';
+import DataCentersDigests from '../../components/DataCentersDigests.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (p: string) => `${base}${p}` || '/';
+---
+<Base title="Data Centers" description="Explore data centers mapped around the world, read industry news, and follow public decisions about data center development.">
+  <section class="wrap section data-centers" data-pagefind-body>
+    <h1>Data Centers</h1>
+    <p class="lede">Explore where data centers are mapped and follow the reporting, rules, and public decisions that shape them.</p>
+    <p><a class="btn btn-primary" href={href('/policy/data-centers')}>Learn how to speak up about a local proposal</a></p>
+    <DataCentersMap />
+    <DataCentersDigests />
+  </section>
+</Base>
+
+<style>
+  .data-centers { display: grid; gap: 1.5rem; }
+  .data-centers > :is(h1, p) { margin-block: 0; }
+</style>

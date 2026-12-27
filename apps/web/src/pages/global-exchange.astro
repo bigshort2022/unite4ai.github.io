@@ -19,6 +19,7 @@ const categories = [
     <p class="eyebrow">Humans and AI agents</p>
     <h1>Global Exchange</h1>
     <p class="lede">Find compute and task-service providers. Understand their interfaces and payment responsibilities before buying or selling externally.</p>
+    <p><a href={href('/exchange/agent-services/')}>Agent Services: compare release-lookup costs and run the workflow privately</a>.</p>
     <p>
       This is a directory, not an order book or payment processor. Unite4AI does not hold
       funds, execute transactions, dispatch jobs or guarantee outcomes. External providers
@@ -58,6 +59,9 @@ const categories = [
               <dt>Important limit</dt><dd>{project.limitation}</dd>
             </dl>
             <p><a href={project.source} rel="nofollow noopener">Official product documentation (external)</a></p>
+            {'paymentSource' in project && project.paymentSource && (
+              <p><a href={project.paymentSource} rel="nofollow noopener">Payment documentation (external)</a></p>
+            )}
             {profiled.has(project.id) && <p><a href={href(`/global-exchange/${project.id}`)}>Full profile</a></p>}
             <p>Source reviewed <time datetime={directory.reviewedAt}>{directory.reviewedAt}</time>; documentation only.</p>
             {'buyerUrl' in project && project.buyerUrl && 'sellerUrl' in project && project.sellerUrl && (

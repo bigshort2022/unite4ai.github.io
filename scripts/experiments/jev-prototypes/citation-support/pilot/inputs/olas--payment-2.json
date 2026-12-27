@@ -1,0 +1,21 @@
+{
+  "claim": "Olas Mech Marketplace offers prepaid payment options.",
+  "passages": [
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "**Option 1: Prepaid balance (for NATIVE, OLAS_TOKEN, USDC_TOKEN mechs)**\n\nYou can deposit funds to your prepaid balance and use `--use-prepaid` flag when making requests:\n\n- For NATIVE payment mechs:\n\n  ```\n  mechx deposit native <amount> --chain-config <network_name>\n  ```\n\n- For OLAS_TOKEN payment mechs:\n\n  ```\n  mechx deposit token <amount> --chain-config <network_name> --token-type olas\n  ```\n\n- For USDC_TOKEN payment mechs:\n\n  ```\n  mechx deposit token <amount> --chain-config <network_name> --token-type usdc\n  ```\n\n**Note:** The `--token-type` parameter is required and must be explicitly specified (olas or usdc).\n\nIn all cases above, `<amount>` must be at least the mech's price (as given by maxDeliveryRate)."
+    },
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "**Option 2: Per-request payment (for NATIVE, OLAS_TOKEN, USDC_TOKEN mechs)**\n\nThe client handles per-request payment automatically when you don't use `--use-prepaid`:\n- NATIVE mechs: Native tokens sent with transaction\n- OLAS_TOKEN mechs: OLAS tokens approved and transferred\n- USDC_TOKEN mechs: USDC tokens approved and transferred"
+    },
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "- **Native Payment**: Chains supporting `deposit native` command for prepaid native token deposits."
+    },
+    {
+      "source": "https://stack.olas.network/mech-client/ (retrieved 2026-11-20)",
+      "text": "When you send a request, the Mech Client automatically detects the mech's payment type and handles the appropriate payment flow. You don't need to specify the payment type - the mech's smart contract declares it.\n\n**Understanding Payment Types:**\n\nThere are **5 payment types** that mechs can use:\n\n| Payment Type       | Description                        | How to Pay                                                     |\n| ------------------ | ---------------------------------- | -------------------------------------------------------------- |\n| **NATIVE**         | Per-request native token           | Client sends native tokens (xDAI, ETH, MATIC) with transaction |\n| **OLAS_TOKEN**     | Per-request OLAS token             | Client approves and transfers OLAS tokens                      |\n| **USDC_TOKEN**     | Per-request USDC token             | Client approves and transfers USDC tokens                      |\n| **NATIVE_NVM**     | NVM subscription with native token | Purchase subscription first, then unlimited requests           |\n| **TOKEN_NVM_USDC** | NVM subscription with USDC token   | Purchase subscription first, then unlimited requests           |"
+    }
+  ]
+}
