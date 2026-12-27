@@ -58,6 +58,10 @@ test('discovery feed and directory distinguish compute markets from adjacent rai
         httpsUrl(project.paymentSource);
         assert.notEqual(project.paymentSource, project.source, `${project.id}: payment source adds a distinct page`);
       }
+      if (project.limitationSource !== undefined) {
+        httpsUrl(project.limitationSource);
+        assert.notEqual(project.limitationSource, project.source, `${project.id}: limitation source adds a distinct page`);
+      }
       if (project.category === 'compute') {
         httpsUrl(project.buyerUrl);
         httpsUrl(project.sellerUrl);
@@ -82,6 +86,11 @@ test('discovery feed and directory distinguish compute markets from adjacent rai
         assert.ok(card.includes(`href="${project.paymentSource}"`), `${project.id}: payment documentation`);
       } else {
         assert.doesNotMatch(card, /Payment documentation \(external\)/, `${project.id}: no payment link without a source`);
+      }
+      if (project.limitationSource !== undefined) {
+        assert.ok(card.includes(`href="${project.limitationSource}"`), `${project.id}: limit documentation`);
+      } else {
+        assert.doesNotMatch(card, /Limit documentation \(external\)/, `${project.id}: no limit link without a source`);
       }
       if (project.category === 'compute') {
         assert.ok(card.includes(`href="${project.buyerUrl}"`), `${project.id}: buyer handoff`);
