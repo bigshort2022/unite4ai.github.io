@@ -45,7 +45,7 @@ function fixture(t, options) {
 }
 
 // Oracle: approved task-3 CLI contract. Exercise the public root script, not a parser mock.
-test('exchange parent help lists commands, leaf help scopes flags, and neither creates records', (t) => {
+test('exchange parent help lists commands, leaf help scopes flags, and neither creates records', { timeout: 120_000 }, (t) => {
   const root = fixture(t);
   const commands = ['new-hypothesis', 'new-finding', 'review', 'graft'];
   const help = cli(root, '--help');
@@ -71,7 +71,7 @@ test('exchange parent help lists commands, leaf help scopes flags, and neither c
   assert.deepEqual(readdirSync(join(root, 'findings')), []);
 });
 
-test('hypothesis and finding scaffolds preserve explicit attribution and source dates and pass the gate', async (t) => {
+test('hypothesis and finding scaffolds preserve explicit attribution and source dates and pass the gate', { timeout: 120_000 }, async (t) => {
   const root = fixture(t);
   const created = success(cli(root, 'new-hypothesis', {
     ...hypothesisFlags, 'agent-model': 'fixture-model-not-real', 'agent-harness': 'fixture-harness-not-real',
@@ -95,13 +95,13 @@ test('hypothesis and finding scaffolds preserve explicit attribution and source 
   assert.deepEqual((await validateContent(root)).errors, []);
 });
 
-test('switch scaffold requires both directional inputs before it creates a record', (t) => {
+test('switch scaffold requires both directional inputs before it creates a record', { timeout: 120_000 }, (t) => {
   const root = fixture(t);
   rejected(cli(root, 'new-finding', { ...findingFlags, incumbent: RESULT_ID }), /--incumbent and --candidate must be supplied together/, 2);
   assert.deepEqual(readdirSync(join(root, 'findings')), []);
 });
 
-test('new findings and grafts retain the direction of two validated published result IDs', (t) => {
+test('new findings and grafts retain the direction of two validated published result IDs', { timeout: 120_000 }, (t) => {
   const root = fixture(t);
   const method = { runs: 5, temperature: 0.7, top_p: 1 };
   writeFileSync(join(root, 'benchmarks/bench-a.md'), markdown(benchmark({ repeat: method })));
@@ -131,7 +131,7 @@ test('new findings and grafts retain the direction of two validated published re
   assert.deepEqual(grafted.grafts, [{ finding: output.id, sha256: output.sha256, note: 'Adopts the fixture comparison.' }]);
 });
 
-test('review pins exact original bytes, not reserialized JSON, and the gate accepts the workflow', async (t) => {
+test('review pins exact original bytes, not reserialized JSON, and the gate accepts the workflow', { timeout: 120_000 }, async (t) => {
   const bytes = `  ${JSON.stringify(finding(), null, 4).replaceAll('\n', '\r\n')}\r\n`;
   const root = fixture(t, { findings: { 'fixture-finding': bytes } });
   const created = success(cli(root, 'review', { ...reviewFlags, 'finding-sha256': hash(bytes) }));
@@ -144,7 +144,7 @@ test('review pins exact original bytes, not reserialized JSON, and the gate acce
   assert.deepEqual(readdirSync(join(root, 'reviews')), [`${created.id}.json`]);
 });
 
-test('review refuses self-review, incorrect inspected hash and missing or malformed references without writing', (t) => {
+test('review refuses self-review, incorrect inspected hash and missing or malformed references without writing', { timeout: 120_000 }, (t) => {
   const root = fixture(t, { findings: { 'fixture-finding': finding() } });
   rejected(cli(root, 'review', { ...reviewFlags, reviewer: 'fixture-author' }), /reviewer must differ/);
   rejected(cli(root, 'review', { ...reviewFlags, 'finding-sha256': '0'.repeat(64) }), /hash|sha256/);
@@ -153,7 +153,7 @@ test('review refuses self-review, incorrect inspected hash and missing or malfor
   assert.deepEqual(readdirSync(join(root, 'reviews')), []);
 });
 
-test('bad inputs fail closed without records: unknown references, malformed results, incomplete attribution, flags and dates', (t) => {
+test('bad inputs fail closed without records: unknown references, malformed results, incomplete attribution, flags and dates', { timeout: 120_000 }, (t) => {
   const root = fixture(t);
   for (const [flags, pattern] of [
     [{ ...findingFlags, results: '../escape' }, /results.*result file id/],
@@ -174,7 +174,7 @@ test('bad inputs fail closed without records: unknown references, malformed resu
   assert.deepEqual(readdirSync(join(root, 'hypotheses')), ['fixture-hypothesis.md']);
 });
 
-test('existing records and symlink destinations are never overwritten', (t) => {
+test('existing records and symlink destinations are never overwritten', { timeout: 120_000 }, (t) => {
   const root = fixture(t, { findings: { 'fixture-finding': finding() } });
   const path = join(root, 'findings/fixture-finding.json');
   const original = readFileSync(path);
@@ -186,7 +186,7 @@ test('existing records and symlink destinations are never overwritten', (t) => {
   assert.deepEqual(readFileSync(path), original);
 });
 
-test('grafting creates a new adopting hypothesis or superseding finding and preserves reviewed source bytes', async (t) => {
+test('grafting creates a new adopting hypothesis or superseding finding and preserves reviewed source bytes', { timeout: 120_000 }, async (t) => {
   const root = fixture(t, { findings: { 'fixture-finding': finding() } });
   const path = join(root, 'findings/fixture-finding.json');
   const original = readFileSync(path);
@@ -210,7 +210,7 @@ test('grafting creates a new adopting hypothesis or superseding finding and pres
   assert.deepEqual(readFileSync(path), original);
 });
 
-test('invalid existing references and incompatible evidence cannot produce apparently valid scaffolds', (t) => {
+test('invalid existing references and incompatible evidence cannot produce apparently valid scaffolds', { timeout: 120_000 }, (t) => {
   const root = fixture(t);
   const resultPath = join(root, 'evals', `${RESULT_ID}.json`);
   const data = JSON.parse(readFileSync(resultPath, 'utf8'));

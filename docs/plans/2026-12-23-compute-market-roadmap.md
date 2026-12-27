@@ -18,7 +18,7 @@ at the first gate that shows it cannot work.
 |---|---|
 | [Market design](../superpowers/specs/2026-12-10-compute-storage-market-design.md) | Revised after the [investigation](2026-12-15-compute-storage-market-investigation.md); awaiting owner review |
 | Offline simulator (`scripts/benchmarks/market-sim*`) | Merged in PR #109. Crash recovery and decision D1 added 2026-12-25 |
-| Full repository gate | Not green on Kali: validate, typecheck and build pass; `bun test` did not finish in 120 s |
+| Full repository gate | Passed on Kali 2026-12-25 in 345 s (Node 24.24.0, Bun 1.4.0) |
 | Drill across the physical devices | [Run 2026-12-25](2026-12-25-market-device-drill-results.md). Crash recovery passed. With a second machine confirming each event, losing the writer lost none |
 | Suppliers and buyers | [Research report](../2026-12-23-gpu-resale-supply-and-demand-report.md) from public sources; no supplier qualified, nobody contacted |
 | Legal, seed capital | Not started |
@@ -27,7 +27,7 @@ at the first gate that shows it cannot work.
 
 | # | Plan | Result | Needs |
 |---|---|---|---|
-| 1 | [Lab and device drill](2026-12-23-market-lab-and-device-drill.md) | Simulator merged; a crash on one machine recovered on another | Owner approval to implement |
+| 1 | [Lab and device drill](2026-12-23-market-lab-and-device-drill.md) | Simulator merged; a crash on one machine recovered on another | Done 2026-12-25 |
 | 2 | [Phase 0 gates](2026-12-23-market-phase-0-gates.md) | Go or no-go on supply, demand, law and capital | Owner decisions, qualified counsel |
 | 3 | [Phase 1a testnet](2026-12-23-market-phase-1a-testnet.md) | GPU and storage orders end to end with test USDC | 1 and 2 passed |
 | 4 | [Phase 1b GPU pilot](2026-12-23-market-phase-1b-gpu-pilot.md) | First real GPU-hour under fund limits | 3 passed, separate launch approval |
