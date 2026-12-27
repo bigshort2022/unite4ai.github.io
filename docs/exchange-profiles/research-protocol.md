@@ -21,7 +21,8 @@ with the directory source page; replace every `searched` list with the pages act
   (registry first, then official "about"/terms); registered jurisdiction; governing law clause
   in the terms of service; licenses held (regulator registers only); restricted jurisdictions
   stated in terms; sanctions screening and KYC statements. Levels: own docs/terms = `stated`,
-  registries/regulators = `reported`.
+  registries/regulators = `reported`. A marketing line is not a KYC statement: use the terms or
+  documentation of the service that would do the check.
 - **Usage & Market:** average weekly active users, transaction/trading volume, number of
   traders/buyers — only where the operator, an official dashboard or a named aggregator
   publishes them, with exact unit and window. Token symbol from the operator's own docs
@@ -33,7 +34,9 @@ with the directory source page; replace every `searched` list with the pages act
   price pages only. Fee components: platform fee, take rate, payment processor, facilitator,
   network gas, withdrawal, minimum charge — basis, amount, currency, who pays, scope. A fee that
   exists but whose amount is unpublished is recorded with `amount: null`, evidence that the fee
-  exists, and `searched` listing the pages checked for its amount. Record network gas as
+  exists, and `searched` listing the pages checked for its amount. When buyers or sellers choose
+  between alternatives (such as one facilitator of several), give each fee its `option` name;
+  options are never added together. Record network gas as
   the operator states it: only gas stated as a fixed USD amount counts in the cost score; other
   gas and minimum charges are shown but excluded.
 - **Security & Risk:** one outcome per rubric criterion with evidence. For risk criteria `fail`
@@ -52,8 +55,11 @@ section list and evidence-id block, the literal-sourcing rule, and "report gaps;
 
 ## 3. Deterministic checks
 `bun run validate` (schema and cross-references) and `bun run profile:verify <id>` (every
-quote still on its page). Fix or remove failing evidence; JavaScript-rendered pages may need a
-manual confirmation note for the review. Certificate and header evidence is re-confirmed by
+quote still on its page). It reads PDFs with `pdftotext` and script-built pages with a local
+Chrome or Chromium (`CHROME_PATH` overrides the location). `MISSING` means the whole page was
+read and the quote is gone: fix or remove that evidence and every value that depends on it.
+`UNREAD` means the page could not be read, for example because it was blocked; confirm those
+by hand and note it for the review. Certificate and header evidence is re-confirmed by
 rerunning `bun run profile:passive <official-url>`, not by `profile:verify`.
 
 ## 4. Independent literal review

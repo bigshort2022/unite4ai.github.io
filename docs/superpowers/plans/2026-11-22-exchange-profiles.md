@@ -1487,7 +1487,7 @@ Expected: final JSON `{"status":"pass",...}`. Open a PR "Add exchange profile re
 
 - [ ] **Step 1: Make Kali reachable (owner, then agent)**
 
-As of 2026-11-22, `nc -z kali.tailbc2bfe.ts.net 22` was closed. The owner runs this on kali: `sudo tailscale file get /tmp && sudo bash /tmp/kali-bootstrap.sh`. The agent then follows the `ssh-host-control` skill: check the port, compare the host-key fingerprint with the one shown on kali's screen, pin it, and run the identity check (expect `kali`, `kali`, `Linux x86_64`). Then the tool preflight:
+The owner sets up access to the machine. The agent then follows the `ssh-host-control` skill: check the port, compare the host-key fingerprint with the one shown on kali's screen, pin it, and run the identity check (expect `kali`, `kali`, `Linux x86_64`). Then the tool preflight:
 
 ```bash
 ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 kali 'for t in testssl.sh nmap nuclei; do printf "%s: " $t; command -v $t || echo missing; done'

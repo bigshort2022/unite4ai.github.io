@@ -13,6 +13,14 @@ test('a published profile without a reviewer is rejected', () => {
   assert.equal(exchangeProfileSchema.safeParse(p).success, false);
 });
 
+test('a published profile reviewed before its research date is rejected; a draft may keep the old review', () => {
+  const p = profile();
+  p.meta.researchedAt = '2026-12-01';
+  assert.equal(exchangeProfileSchema.safeParse(p).success, false);
+  p.meta.status = 'draft';
+  assert.equal(exchangeProfileSchema.safeParse(p).success, true);
+});
+
 test('a missing value must say where it was searched for, never be zero or blank', () => {
   const p = profile();
   p.identity.headquarters = { value: null, level: 'not-published', searched: [] };

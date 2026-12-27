@@ -2,7 +2,7 @@
 
 Approved choices by the owner on 2026-11-22. Builds on the Global Exchange directory
 (`2026-11-19-global-exchange-pages-design.md`), the citation-support pilot findings
-(`experiment/jev-citation-pilot`, `ADJUDICATION-REPORT.md`) and the Observed Markets design
+(`scripts/experiments/jev-prototypes/citation-support/pilot/ADJUDICATION-REPORT.md`) and the Observed Markets design
 (`2026-11-20-observed-markets-design.md`), which this document amends.
 
 ## Objective
@@ -111,6 +111,9 @@ in other currencies, or with unknown amounts, make the score not computable rath
 converted or guessed. Network gas is shown separately and excluded unless the operator
 states it as a fixed USD amount, in which case it counts like any other fixed USD fee.
 Minimum charges are shown but excluded: they are thresholds, not per-transaction fees.
+Fees that belong to alternatives name an `option`. Each option is totalled with the shared
+fees and never with another option; when the totals differ, the score is not computable. A
+zero total is also not computable, because it cannot be told apart from fees nobody found.
 
 Every score is shown with its rubric version, per-criterion outcomes with evidence links,
 coverage, and the statement: "A rubric score, not a judgement of the company's conduct."
@@ -123,7 +126,7 @@ the number, never instead of it.
 
 ## Active testing from Kali (in-scope only)
 
-The owner's Kali Linux machine (`kali`, reached only from m5 over Tailscale) may run
+The owner's Kali Linux machine (`kali`) may run
 automated security tests against a project **only** when all of these hold:
 
 1. The project runs a published bug-bounty or vulnerability-disclosure programme, and its
@@ -142,7 +145,7 @@ automated security tests against a project **only** when all of these hold:
    (never above 10 requests per second) and sends any identification header the programme
    requires.
 
-Scan output never enters the public repository or site. It is stored privately on m5 with
+Scan output never enters the public repository or site. It is stored privately with
 owner-only permissions. Findings are triaged by the owner and reported **only** through the
 programme, under its disclosure rules. A profile may cite a finding only after the programme
 publishes it, and then only as evidence for the `incident-handling` criterion. Scans
@@ -150,9 +153,8 @@ therefore never raise or lower a score directly.
 
 Many programmes, especially smart-contract programmes, forbid automated testing or limit
 it to contracts or test networks. Some or all of the 20 projects may be ineligible; that
-outcome is recorded rather than worked around. Prerequisite: Kali's SSH bootstrap
-(`ssh-host-control` skill) is complete and its identity is verified. As of 2026-11-22, port 22
-on `kali` was closed.
+outcome is recorded rather than worked around. Prerequisite: the owner has set up access to
+the machine and its identity is verified.
 
 ## Price modelling
 

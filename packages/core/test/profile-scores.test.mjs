@@ -52,6 +52,31 @@ test('no published fee at all is not computable rather than free', () => {
   assert.equal(transactionCostScore(p).score, null);
 });
 
+const facilitator = (option, amount) => ({ kind: 'facilitator', basis: 'percent', amount, appliesTo: 'seller', option, scope: option, evidence: ['e1'] });
+
+test('alternative options are never added together; different totals withhold the score', () => {
+  const p = profile();
+  p.costComponents = [p.costComponents[0], facilitator('A', '5'), facilitator('B', '10')]; // 4% shared
+  const c = transactionCostScore(p);
+  assert.equal(c.score, null);
+  assert.match(c.notComputable.join(' '), /A 9%, B 14%/);
+});
+
+test('options with the same total are scored once', () => {
+  const p = profile();
+  p.costComponents = [p.costComponents[0], facilitator('A', '1'), facilitator('B', '1')];
+  assert.equal(transactionCostScore(p).costPercent, 5);
+});
+
+test('a zero total is withheld rather than graded A', () => {
+  const p = profile();
+  p.costComponents = [{ ...p.costComponents[0], amount: '0' }];
+  const c = transactionCostScore(p);
+  assert.equal(c.score, null);
+  assert.equal(c.grade, null);
+  assert.match(c.notComputable.join(' '), /only zero fees/);
+});
+
 test('costs above the cap floor the score at zero', () => {
   const p = profile();
   p.costComponents = [{ kind: 'take-rate', basis: 'percent', amount: '35', appliesTo: 'seller', scope: 'x', evidence: ['e1'] }];

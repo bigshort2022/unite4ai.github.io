@@ -557,6 +557,9 @@ export const profileQuoteSchema = z.strictObject({
   evidence: z.array(profileEvidenceId).min(1),
 });
 
+/** Names the alternative (such as one facilitator of several) a fee belongs to; omitted when every buyer or seller pays it. */
+const profileCostOption = exchangeText(60, true).optional();
+
 export const profileCostSchema = z.union([
   z.strictObject({
     kind: z.enum(PROFILE_COST_KINDS),
@@ -564,6 +567,7 @@ export const profileCostSchema = z.union([
     amount: profileDecimal,
     currency: profileCurrency.optional(),
     appliesTo: z.enum(['buyer', 'seller']),
+    option: profileCostOption,
     scope: exchangeText(200, true),
     evidence: z.array(profileEvidenceId).min(1),
   }).refine((c) => c.basis === 'percent' || c.currency !== undefined, 'fixed and per-unit costs need a currency'),
@@ -571,6 +575,7 @@ export const profileCostSchema = z.union([
     kind: z.enum(PROFILE_COST_KINDS),
     amount: z.null(),
     appliesTo: z.enum(['buyer', 'seller']),
+    option: profileCostOption,
     scope: exchangeText(200, true),
     searched: z.array(httpsUrl).min(1),
     // Evidence that the fee exists; `searched` lists where its amount was looked for.
@@ -603,7 +608,9 @@ export const exchangeProfileSchema = z.strictObject({
     reviewedBy: exchangeIdentity.optional(),
     reviewedAt: exchangeDate.optional(),
   }).refine((m) => m.status === 'draft' || (m.reviewedBy !== undefined && m.reviewedAt !== undefined),
-    'a published profile needs reviewedBy and reviewedAt'),
+    'a published profile needs reviewedBy and reviewedAt')
+    .refine((m) => m.status === 'draft' || m.reviewedAt === undefined || m.reviewedAt >= m.researchedAt,
+      'a published profile must be reviewed on or after researchedAt'),
   identity: z.strictObject({
     officialUrl: profileFactSchema, operatingEntity: profileFactSchema, headquarters: profileFactSchema, formedOn: profileFactSchema,
   }),
