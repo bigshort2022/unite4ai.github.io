@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="upper" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fda8ce"/><stop offset=".5" stop-color="#b077ec"/><stop offset="1" stop-color="#6648db"/></linearGradient>
+    <linearGradient id="middle" x1=".12" y1=".2" x2="1" y2=".7"><stop stop-color="#83d4ff"/><stop offset=".56" stop-color="#348dff"/><stop offset="1" stop-color="#4335a2"/></linearGradient>
+    <linearGradient id="pink" x1="0" y1="1" x2=".9" y2=".1"><stop stop-color="#e6a4db"/><stop offset=".62" stop-color="#a577f4"/><stop offset="1" stop-color="#674adf"/></linearGradient>
+    <g id="half">
+      <path fill="url(#upper)" d="M31 16Q51 28 75 26C86 25 96 26 107 39C90 35 80 44 85 53C97 73 117 75 108 107L75 111C74 89 32 90 36 59Q38 38 31 16Z"/>
+      <path fill="url(#middle)" fill-rule="evenodd" d="M117 112Q93 111 86 91C81 74 61 69 51 81Q42 92 27 95C4 99 2 121 18 132Q32 141 38 154C45 168 62 175 81 169C97 163 98 135 120 142L120 126ZM42 112C51 97 65 98 68 111C68 124 53 124 42 112Z"/>
+      <path fill="url(#pink)" d="M118 143Q107 144 98 164C85 192 60 162 47 183C33 205 64 231 87 211C99 201 106 218 118 221C111 187 124 172 118 143Z"/>
+      <path fill="#4f52b9" fill-opacity=".82" d="M76 76C93 80 100 105 106 109Q84 104 76 76Z"/>
+      <path fill="#653eaf" d="M120 88C120 105 108 114 111 129Q114 146 120 154Z"/>
+      <path fill="#e497db" d="M90 11C94 16 100 15 103 25C89 24 84 17 90 11Z"/>
+    </g>
+  </defs>
+  <use href="#half"/><use href="#half" transform="translate(240) scale(-1 1)"/>
+</svg>
