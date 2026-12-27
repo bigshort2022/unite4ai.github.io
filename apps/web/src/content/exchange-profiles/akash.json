@@ -160,23 +160,12 @@
       "statistic": "min",
       "amount": "2.56",
       "currency": "USD",
-      "per": "GPU-hour (on-demand)",
+      "per": "hr",
       "sampledAt": "2026-12-26",
-      "level": "reported",
+      "level": "stated",
       "evidence": [
-        "e67"
-      ]
-    },
-    {
-      "workload": "gpu-hour-h100-80gb",
-      "statistic": "median",
-      "amount": "2.56",
-      "currency": "USD",
-      "per": "GPU-hour (on-demand)",
-      "sampledAt": "2026-12-26",
-      "level": "reported",
-      "evidence": [
-        "e67"
+        "e67",
+        "e68"
       ]
     }
   ],
@@ -308,21 +297,21 @@
     {
       "id": "e2",
       "url": "https://www.sec.gov/Archives/edgar/data/1734871/000173487118000003/xslFormDX01/primary_doc.xml",
-      "retrievedAt": "2026-11-22",
+      "retrievedAt": "2026-12-26",
       "quote": "Name of Issuer Overclock Labs, Inc. Jurisdiction of Incorporation/Organization DELAWARE",
       "kind": "regulator"
     },
     {
       "id": "e3",
       "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001734871&owner=include&count=40",
-      "retrievedAt": "2026-11-22",
+      "retrievedAt": "2026-12-26",
       "quote": "0001734871 (see all company filings) State location: CA | State of Inc.: DE | Fiscal Year End: 1231",
       "kind": "regulator"
     },
     {
       "id": "e5",
       "url": "https://www.sec.gov/Archives/edgar/data/1734871/000173487118000003/xslFormDX01/primary_doc.xml",
-      "retrievedAt": "2026-11-22",
+      "retrievedAt": "2026-12-26",
       "quote": "Year of Incorporation/Organization Over Five Years Ago X Within Last Five Years (Specify Year) 2015",
       "kind": "regulator"
     },
@@ -398,9 +387,16 @@
     },
     {
       "id": "e67",
-      "url": "https://console-api.akash.network/v1/gpu-prices",
+      "url": "https://stats.akash.network/",
       "retrievedAt": "2026-12-26",
-      "quote": "{\"vendor\":\"nvidia\",\"model\":\"h100\",\"ram\":\"80Gi\",\"interface\":\"SXM5\",\"availability\":{\"total\":56,\"available\":8},\"providerAvailability\":{\"total\":3,\"available\":3},\"price\":{\"currency\":\"USD\",\"min\":2.56,\"max\":3.16,\"avg\":2.76,\"weightedAverage\":2.73,\"med\":2.56}",
+      "quote": "Model VRAM Available Min/hr Avg/hr Max/hr",
+      "kind": "official-docs"
+    },
+    {
+      "id": "e68",
+      "url": "https://stats.akash.network/",
+      "retrievedAt": "2026-12-26",
+      "quote": "h100 80GB 7 / 56 $2.56 $2.73 $3.16",
       "kind": "official-docs"
     },
     {

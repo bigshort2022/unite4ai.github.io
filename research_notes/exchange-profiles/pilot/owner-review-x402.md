@@ -2,7 +2,7 @@
 
 # Owner review: x402
 
-Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md for what changed. The changed values have not had the independent literal review. Accept, edit or mark each row not-published.
+Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md for what changed. All values had the independent literal review on 2026-12-26; its open questions are in literal-review-2026-12-26.md. Accept, edit or mark each row not-published.
 
 ## Identity
 

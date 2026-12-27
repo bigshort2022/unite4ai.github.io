@@ -2,7 +2,7 @@
 
 # Owner review: akash
 
-Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md for what changed. The changed values have not had the independent literal review. Accept, edit or mark each row not-published.
+Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md for what changed. All values had the independent literal review on 2026-12-26; its open questions are in literal-review-2026-12-26.md. Accept, edit or mark each row not-published.
 
 ## Identity
 
@@ -44,8 +44,7 @@ Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md
 
 | Workload | Statistic | Amount | Date | Level | Evidence |
 |---|---|---|---|---|---|
-| gpu-hour-h100-80gb | min | 2.56 USD per GPU-hour (on-demand) | 2026-12-26 | reported | [e67](https://console-api.akash.network/v1/gpu-prices#:~:text=%7B%22vendor%22%3A%22nvidia%22%2C%22model%22%3A%22h100%22%2C%22ram%22%3A%2280Gi%22%2C%22interface%22%3A%22SXM5%22%2C%22availability%22%3A%7B%22total%22%3A56%2C%22available%22%3A8%7D%2C%22providerAvailability%22%3A%7B%22total%22%3A3%2C%22available%22%3A3%7D%2C%22price%22%3A%7B%22currency%22%3A%22USD%22%2C%22min%22%3A2.56%2C%22max%22%3A3.16%2C%22avg%22%3A2.76%2C%22weightedAverage%22%3A2.73%2C%22med%22%3A2.56%7D) “{"vendor":"nvidia","model":"h100","ram":"80Gi","interface":"SXM5","availability":{"total":56,"available":8},"providerAvailability":{"total":3,"available":3},"price":{"currency":"USD","min":2.56,"max":3.16,"avg":2.76,"weightedAverage":2.73,"med":2.56}” |
-| gpu-hour-h100-80gb | median | 2.56 USD per GPU-hour (on-demand) | 2026-12-26 | reported | [e67](https://console-api.akash.network/v1/gpu-prices#:~:text=%7B%22vendor%22%3A%22nvidia%22%2C%22model%22%3A%22h100%22%2C%22ram%22%3A%2280Gi%22%2C%22interface%22%3A%22SXM5%22%2C%22availability%22%3A%7B%22total%22%3A56%2C%22available%22%3A8%7D%2C%22providerAvailability%22%3A%7B%22total%22%3A3%2C%22available%22%3A3%7D%2C%22price%22%3A%7B%22currency%22%3A%22USD%22%2C%22min%22%3A2.56%2C%22max%22%3A3.16%2C%22avg%22%3A2.76%2C%22weightedAverage%22%3A2.73%2C%22med%22%3A2.56%7D) “{"vendor":"nvidia","model":"h100","ram":"80Gi","interface":"SXM5","availability":{"total":56,"available":8},"providerAvailability":{"total":3,"available":3},"price":{"currency":"USD","min":2.56,"max":3.16,"avg":2.76,"weightedAverage":2.73,"med":2.56}” |
+| gpu-hour-h100-80gb | min | 2.56 USD per hr | 2026-12-26 | stated | [e67](https://stats.akash.network/#:~:text=Model%20VRAM%20Available%20Min%2Fhr%20Avg%2Fhr%20Max%2Fhr) “Model VRAM Available Min/hr Avg/hr Max/hr”<br>[e68](https://stats.akash.network/#:~:text=h100%2080GB%207%20%2F%2056%20%242.56%20%242.73%20%243.16) “h100 80GB 7 / 56 $2.56 $2.73 $3.16” |
 
 ## Cost components
 

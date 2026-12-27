@@ -2,7 +2,7 @@
 
 # Owner review: olas
 
-Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md for what changed. The changed values have not had the independent literal review. Accept, edit or mark each row not-published.
+Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md for what changed. All values had the independent literal review on 2026-12-26; its open questions are in literal-review-2026-12-26.md. Accept, edit or mark each row not-published.
 
 ## Identity
 
@@ -86,4 +86,4 @@ None published.
 | Public regulatory action on record | 10 | unknown |  |
 | Conflicting payment or refund terms in official docs | 10 | present | [e112](https://stack.olas.network/mech-client/#:~:text=maxDeliveryRate%20on%20the%20Mech%20contract%20is%20the%20most%20it%20can) “maxDeliveryRate on the Mech contract is the most it can charge per request, and what your deposit must cover”<br>[e113](https://raw.githubusercontent.com/valory-xyz/autonolas-marketplace/main/docs/Vulnerabilities_marketplace.md#:~:text=The%20two%20can%20therefore%20diverge%20%E2%80%94%20a%20settlement%20above%20the) “The two can therefore diverge — a settlement above the published maxDeliveryRate, on a mech that still advertises the lower figure.”<br>[e114](https://raw.githubusercontent.com/valory-xyz/autonolas-marketplace/main/docs/Vulnerabilities_marketplace.md#:~:text=maxDeliveryRate%20cannot%20be%20relied%20on%20off%2Dchain%20as%20an%20upper%20bound) “maxDeliveryRate cannot be relied on off-chain as an upper bound on what a mech will charge” |
 | A single operator controls a critical component | 10 | unknown |  |
-| No published terms of service | 10 | absent | [e110](https://olas.network/disclaimer#:~:text=This%20Disclaimer%20%26%20Privacy%20Policy%20shall%20be%20governed%20by%20and) “This Disclaimer & Privacy Policy shall be governed by and construed in accordance with the substantive laws of Switzerland” |
+| No published terms of service | 10 | absent | [e111](https://olas.network/disclaimer#:~:text=By%20accessing%20and%20using%20the%20Site%2C%20you%20represent%20and%20warrant) “By accessing and using the Site, you represent and warrant” |

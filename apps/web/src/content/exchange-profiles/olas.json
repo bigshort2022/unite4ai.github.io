@@ -352,7 +352,7 @@
       "criterion": "no-terms-of-service",
       "outcome": "pass",
       "evidence": [
-        "e110"
+        "e111"
       ]
     }
   ],
@@ -523,6 +523,13 @@
       "url": "https://olas.network/disclaimer",
       "retrievedAt": "2026-12-26",
       "quote": "This Disclaimer & Privacy Policy shall be governed by and construed in accordance with the substantive laws of Switzerland",
+      "kind": "terms"
+    },
+    {
+      "id": "e111",
+      "url": "https://olas.network/disclaimer",
+      "retrievedAt": "2026-12-26",
+      "quote": "By accessing and using the Site, you represent and warrant",
       "kind": "terms"
     },
     {
