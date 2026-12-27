@@ -59,6 +59,9 @@ const categories = [
             {'paymentSource' in project && project.paymentSource && (
               <p><a href={project.paymentSource} rel="nofollow noopener">Payment documentation (external)</a></p>
             )}
+            {'limitationSource' in project && project.limitationSource && (
+              <p><a href={project.limitationSource} rel="nofollow noopener">Limit documentation (external)</a></p>
+            )}
             <p>Source reviewed <time datetime={directory.reviewedAt}>{directory.reviewedAt}</time>; documentation only.</p>
             {'buyerUrl' in project && project.buyerUrl && 'sellerUrl' in project && project.sellerUrl && (
               <ul>
