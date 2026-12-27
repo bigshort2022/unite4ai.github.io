@@ -31,5 +31,5 @@
     { "id": "unknown-retries", "fields": ["extra_scrapes"], "raw_decision": "within_cap", "reason": "The request supplied no retry limit; the model reported zero extra attempts." },
     { "id": "unknown-pages", "fields": ["scrape_pages"], "raw_decision": "within_cap", "reason": "The request left the page count unknown; the model reported zero pages." }
   ],
-  "limitations": "One rerun on eight fixed requests with hand-written whole-clause patterns. Rejected outputs produced no decision and scored incorrect. No evidence of performance on unfamiliar wording, real usage or actual spending."
+  "limitations": "One rerun on eight fixed requests with hand-written whole-clause patterns. The validator code is not published, so its rejections cannot be reproduced from the public repository. Rejected outputs produced no decision and scored incorrect. No evidence of performance on unfamiliar wording, real usage or actual spending."
 }
