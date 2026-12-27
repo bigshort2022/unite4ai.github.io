@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { quotePresent, highlightUrl, evaluatePassive } from '../src/profile-checks.ts';
+import { checkQuote, quotePresent, highlightUrl, evaluatePassive } from '../src/profile-checks.ts';
 
 test('a quote matches across HTML tags, entities, markdown emphasis and line wraps', () => {
   const html = '<p>You add <strong>credits</strong> to your&nbsp;account,\n and Console keeps them.</p>';
@@ -69,6 +69,25 @@ test('missing observations stay unknown; absent security.txt is unknown, not a f
 
 test('HSTS without another baseline header fails the header check', () => {
   assert.equal(evaluatePassive(observation({ headers: { 'strict-transport-security': 'max-age=1' } }), now)['security-headers'], 'fail');
+});
+
+test('HSTS switched off with max-age=0 fails the header check', () => {
+  for (const hsts of ['max-age=0', 'max-age="0"; includeSubDomains', 'includeSubDomains']) {
+    assert.equal(evaluatePassive(observation({ headers: { 'strict-transport-security': hsts, 'x-content-type-options': 'nosniff' } }), now)['security-headers'], 'fail', hsts);
+  }
+});
+
+const look = (body, complete) => async () => ({ body, type: 'text/plain', complete });
+
+test('a quote is missing only after a complete reading; a partly read page is unread', async () => {
+  assert.deepEqual(await checkQuote('Fees are 2%.', [look('Loading', false), look('Fees are 3%.', true)]), { status: 'missing' });
+  assert.equal((await checkQuote('Fees are 2%.', [look('Loading', false)])).status, 'unread');
+  assert.deepEqual(await checkQuote('Fees are 2%.', [look('Loading', false), async () => 'http 403']), { status: 'unread', reason: 'http 403' });
+});
+
+test('a quote found by a later reading is found, and reading then stops', async () => {
+  const never = async () => { throw new Error('not needed'); };
+  assert.deepEqual(await checkQuote('Fees are 2%.', [async () => 'http 403', look('Fees are 2%.', false), never]), { status: 'found' });
 });
 
 test('an unparseable certificate expiry is unknown; a trailing dot in the host still matches', () => {

@@ -75,6 +75,12 @@ export interface ReplyEnd {
   maxTokens: number;
 }
 
+/** Whether the reply stopped at the token limit instead of ending by itself. */
+export function isCutOff(end: ReplyEnd): boolean {
+  return end.finishReason === 'length'
+    || (end.completionTokens !== null && end.completionTokens >= end.maxTokens);
+}
+
 /**
  * The verdict on one reply. A reply is cut off when the server reports the finish reason
  * "length" or a token count that reaches the limit, and is then wrong whatever numbers it
@@ -82,9 +88,7 @@ export interface ReplyEnd {
  * reply that comes with neither signal, so it never reaches this rule.
  */
 export function judge(reply: string, expected: number, end: ReplyEnd): { correct: boolean; extracted: string | null } {
-  const cutOff = end.finishReason === 'length'
-    || (end.completionTokens !== null && end.completionTokens >= end.maxTokens);
-  if (cutOff) return { correct: false, extracted: null };
+  if (isCutOff(end)) return { correct: false, extracted: null };
   const answer = extractAnswer(reply);
   return { correct: isCorrect(reply, expected), extracted: answer === null ? null : String(answer) };
 }

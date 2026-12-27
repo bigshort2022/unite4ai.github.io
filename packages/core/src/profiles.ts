@@ -2,6 +2,7 @@ import { lstat, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { CONTENT_ID, PROFILE_MAX_BYTES, exchangeProfileSchema, type ExchangeProfile } from '@unite4ai/schema';
 import { REFERENCE_WORKLOADS, RISK_CRITERIA, SECURITY_CRITERIA } from './profile-rubrics.ts';
+import { countsInCost } from './profile-scores.ts';
 
 export interface ProfileEntry { id: string; data: ExchangeProfile }
 
@@ -73,6 +74,15 @@ export function validateProfiles(profiles: ProfileEntry[], directoryIds: Readonl
     for (const e of p.evidence) {
       if (evidenceKinds.has(e.id)) errors.push(`${file}: evidence ${e.id} appears more than once`);
       evidenceKinds.set(e.id, e.kind);
+      if (e.retrievedAt > p.meta.researchedAt) errors.push(`${file}: evidence ${e.id} was retrieved after researchedAt; update researchedAt and review again`);
+    }
+    // Two fees of one kind for one side are either alternatives or a mistake; adding them would overstate the cost.
+    const fees = new Map<string, (string | undefined)[]>();
+    for (const c of p.costComponents.filter(countsInCost)) {
+      const key = `${c.kind} (${c.appliesTo})`;
+      const seen = fees.get(key) ?? [];
+      if (seen.length > 0 && (c.option === undefined || seen.includes(undefined) || seen.includes(c.option))) errors.push(`${file}: more than one ${key} fee; give each alternative its own option`);
+      fees.set(key, [...seen, c.option]);
     }
     const citesKind = (ids: string[], kind: string) => ids.some((e) => evidenceKinds.get(e) === kind);
     const cited = new Set(citedEvidence(p));

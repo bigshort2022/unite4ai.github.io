@@ -1,0 +1,21 @@
+{
+  "claim": "Vast.ai is a GPU rental marketplace with instance and serverless worker options.",
+  "passages": [
+    {
+      "source": "https://docs.vast.ai/guides/pricing (retrieved 2026-11-20)",
+      "text": "Vast.ai is a **marketplace**, not a fixed-price provider. Hosts set their own rates and compete for your business, so prices vary with supply, demand, GPU model, location, and host reliability. You pay by the second for compute and continuously for storage."
+    },
+    {
+      "source": "https://docs.vast.ai/guides/pricing (retrieved 2026-11-20)",
+      "text": "| Model | Priority | Best for | How you save |\n| - | - | - | - |\n| [On-demand](https://docs.vast.ai/guides/instances/choosing/instance-types.md) | High | Production, time-sensitive jobs, guaranteed uptime | Shop the marketplace for the best host price |\n| [Reserved](https://docs.vast.ai/guides/instances/choosing/reserved-instances.md) | High | Long-running projects with predictable usage | Up to 50% off by pre-paying |\n| [Interruptible](https://docs.vast.ai/guides/instances/choosing/instance-types.md) | Low (bidded) | Fault-tolerant or checkpointed workloads | Often 50%+ cheaper than on-demand; may be paused when outbid |\n| [Serverless](https://docs.vast.ai/guides/serverless/pricing.md) | Managed | Bursty inference, variable demand | Autoscaler recruits the best price-performance workers |"
+    },
+    {
+      "source": "https://docs.vast.ai/guides/pricing (retrieved 2026-11-20)",
+      "text": "All four models rent the same underlying marketplace capacity, the difference is *how* you pay for it and *what guarantees* come with each."
+    },
+    {
+      "source": "https://docs.vast.ai/guides/pricing (retrieved 2026-11-20)",
+      "text": "Serverless adds no surcharge on top of these, you pay the underlying worker costs directly. Workers that are inactive or still being recruited are only billed for storage and bandwidth, not compute. See [Billing for workers](https://docs.vast.ai/guides/serverless/pricing.md#billing-for-workers) for the full state table."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "Uniswap provides on-chain asset exchange.",
+  "passages": [
+    {
+      "source": "https://developers.uniswap.org/docs/trading/overview (retrieved 2026-11-20)",
+      "text": "If your goal is to **perform swaps from an onchain contract**, for example, as part of an arbitrage bot, a vault strategy, or a DeFi protocol that needs to swap tokens during its operations, you interact with the `Universal Router` or the `PoolManager` directly. [Get started with smart contracts](/docs/protocols/v4/guides/swapping/swapping).\n\nThe Universal Router is the recommended entry point. It uses a command-encoding pattern where you pack a sequence of actions (swap, settle input tokens, take output tokens) into byte arrays and execute them in a single transaction."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/overview (retrieved 2026-11-20)",
+      "text": "No. The [Trading API](/docs/trading/swapping-api/getting-started) handles routing, quoting, and transaction construction, and returns encoded transaction data. Your application handles wallet signing and onchain submission through your own signer or RPC provider."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/overview (retrieved 2026-11-20)",
+      "text": "The SDK provides utility classes for constructing pool keys, computing quotes, and encoding swap parameters, but it does **not** execute trades."
+    },
+    {
+      "source": "https://developers.uniswap.org/docs/trading/swapping-api/getting-started (retrieved 2026-11-20)",
+      "text": "3. Depending upon the desired outcome and selected `protocols`, the integrator makes either an [`/order`](/docs/api-reference/post_order) or [`/swap`](/docs/api-reference/create_swap_transaction) API request\n   1. `/order` requests are submitted when the swap will be filled by a UniswapX RFQ market maker. In this case the order is \"gasless\" because the market maker will write the transaction to chain to fill the swap.\n   2. `/swap` requests are submitted when the swap will be filled by a \"classic\" v2, v3, or v4 Uniswap protocol pool, or in the event that the swap is a bridge or a token wrap/unwrap. This is a \"gasful\" transaction because the integrator will write the transaction to the chain to fill the swap."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "Superfluid uses time-accruing balance accounting.",
+  "passages": [
+    {
+      "source": "https://docs.superfluid.org/docs/concepts/overview/money-streaming (retrieved 2026-11-20)",
+      "text": "- **Static Balance**: Initial balance at the latest CRUD timestamp\n- **Real-Time Balance**: Netflow Rate * Seconds since the latest CRUD timestamp\n- **Current Balance**: Static Balance + Real-Time Balance"
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/concepts/overview/money-streaming (retrieved 2026-11-20)",
+      "text": "When a stream is modified, the following are updated in the Superfluid contracts:\n\n1. New Netflow rate\n2. New CRUD timestamp\n3. New Static Balance: set to the Current Balance at the CRUD timestamp\n4. Real-Time Balance reset to zero\n\nThe Real-Time Balance then adjusts by-the-second at the netflow rate."
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/concepts/overview/money-streaming (retrieved 2026-11-20)",
+      "text": "**NOTE**: Creating a stream is a one-time action. The balance is dynamically calculated and does not require continuous transactions."
+    },
+    {
+      "source": "https://docs.superfluid.org/docs/concepts/overview/money-streaming (retrieved 2026-11-20)",
+      "text": "Transferring, wrapping, or unwrapping Super Tokens, being lump-sum actions, only affect the Static Balance and not the Real-Time Balance."
+    }
+  ]
+}

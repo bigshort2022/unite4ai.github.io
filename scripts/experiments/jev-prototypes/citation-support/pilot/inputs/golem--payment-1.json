@@ -1,0 +1,21 @@
+{
+  "claim": "Golem Network payments are made in GLM.",
+  "passages": [
+    {
+      "source": "https://docs.golem.network/docs/golem/payments (retrieved 2026-11-20)",
+      "text": "The payments are made with Golem Network's native ERC-20 token, [GLM](https://etherscan.io/token/0x7DD9c5Cba05E151C895FDe1CF355C9A1D5DA6429), using either the Ethereum Mainnet directly or, preferably, one of the [Layer 2 solutions](/docs/golem/payments/layer-2-payments)."
+    },
+    {
+      "source": "https://docs.golem.network/docs/providers/provider-faq (retrieved 2026-11-20)",
+      "text": "Pricing is based on Thread utilization. If you set your rate at 0.1 GLM per CPU/h and a requestor uses four threads, it would cost them 0.4 GLM to use those threads for one hour."
+    },
+    {
+      "source": "https://docs.golem.network/docs/providers/provider-faq (retrieved 2026-11-20)",
+      "text": "- **GLM**: The actual tradeable token with real-world value.\n- **tGLM**: A test token used for experimenting with the Golem network. It has no monetary value."
+    },
+    {
+      "source": "https://docs.golem.network/docs/creators/javascript/tutorials/AI-on-golem-network (retrieved 2026-11-20)",
+      "text": "Requesting tasks on the Golem Network requires GLM tokens. This example is configured to run on GPU Providers, available on the Polygon `mainnet`, where you need actual GLM tokens. However, there's an option to run examples on a test network, where you can use test GLM (explained further in this tutorial). The last section also covers updating the script to use CPU providers or the testnet."
+    }
+  ]
+}

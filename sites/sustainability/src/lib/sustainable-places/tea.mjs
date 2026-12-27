@@ -75,8 +75,9 @@ export function calculateTea(input) {
     salvageValue,
   );
   const irr = solveIrr(initialInvestment, annualNetCashFlow, horizonYears, salvageValue);
-  const paybackYears = annualNetCashFlow > 0
-    ? Math.min(horizonYears, initialInvestment / annualNetCashFlow)
+  const rawPaybackYears = annualNetCashFlow > 0 ? initialInvestment / annualNetCashFlow : null;
+  const paybackYears = rawPaybackYears !== null && rawPaybackYears <= horizonYears
+    ? rawPaybackYears
     : null;
   const totalUndiscountedReturn = annualNetCashFlow * horizonYears + salvageValue - initialInvestment;
   const roiPercent = initialInvestment > 0
@@ -94,6 +95,8 @@ export function calculateTea(input) {
     annualNetCashFlow: round(annualNetCashFlow, 0),
     npv: round(npv, 2),
     irrPercent: irr === null ? null : round(irr * 100, 1),
+    irrAboveRange: irr === null && initialInvestment > 0 && annualNetCashFlow >= 0
+      && projectNpv(10, initialInvestment, annualNetCashFlow, horizonYears, salvageValue) > 0,
     paybackYears: paybackYears === null ? null : round(paybackYears, 2),
     roiPercent: roiPercent === null ? null : round(roiPercent, 1),
     levelizedCostPerMWh: levelizedCostPerMWh === null

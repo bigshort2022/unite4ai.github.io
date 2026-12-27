@@ -1,0 +1,398 @@
+[
+  {
+    "inputId": "akash--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Core-concepts passages say escrow funds the deployment 'in ACT' and 'Your escrow pays the provider per block (~6 seconds) in ACT', with a lease defined as the provider agreement; the AKT circuit-breaker note is an alternative top-up, not a restriction on the described ACT funding."
+  },
+  {
+    "inputId": "akash--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'You add credits to your Akash Console account, and Console keeps your deployments funded from that balance' plus the USD-denominated credit sources describe managed account credits; the managed-Console scope is already in the claim."
+  },
+  {
+    "inputId": "akash--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Passages describe 'a decentralized marketplace connecting people who need compute resources with data centers', providers who 'bid competitively', SDL specifying 'What container image to run', and CPU and GPU resource units."
+  },
+  {
+    "inputId": "ap2--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The Credential Provider is 'the source of Payment Credentials' and the Merchant Payment Processor is 'responsible for processing payments', with the Merchant initiating payment with the MPP or receiving pushed funds."
+  },
+  {
+    "inputId": "ap2--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'AP2 operates as a security feature within a Commerce Protocol' while payment processing is assigned to the separate 'Merchant Payment Processor' role."
+  },
+  {
+    "inputId": "ap2--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "AP2 'provides a protocol to secure Agent-performed payment transactions', 'Mandates are the core means that AP2 uses to authorize agents', and mandates/receipts 'can be used as evidence at the time of dispute'."
+  },
+  {
+    "inputId": "bittensor--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Emissions are described as the chain that 'continuously emits TAO to subnets, and within each subnet to its participants, in proportion to measured value' via Yuma Consensus, i.e. a chain reward mechanism rather than a customer paying for a task."
+  },
+  {
+    "inputId": "bittensor--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Staking is described as 'Staking TAO into a subnet swaps it to that subnet's alpha at the pool price' and earning dividends/stake weight, a validator-weight and dividend mechanism rather than a customer task payment."
+  },
+  {
+    "inputId": "bittensor--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'A subnet is an independent incentive market' whose miners 'produce whatever the subnet's mechanism demands (inference, storage, predictions, ...)'."
+  },
+  {
+    "inputId": "cow--payment-1",
+    "relation": "mixed",
+    "qualification": true,
+    "rationale": "Settlement verifies signature, expiry, prior fill and limit price, but the docs state order appData is 'Not enforced by the smart contract outside of signature verification' and that a zero sellAmount/buyAmount order 'could be executed an arbitrary amount of times', limiting which order conditions are enforced."
+  },
+  {
+    "inputId": "cow--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'A trade MUST be executed at the limit price or better as specified in the order' and settlement verifies 'The current prices are equal to or better than what is specified in the order'."
+  },
+  {
+    "inputId": "cow--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'User orders are signed off-chain and sent to the protocol. Solvers compete in an auction to settle the orders', with solvers determining clearing prices; the allow-list/bond rule does not contradict 'competitive solvers'."
+  },
+  {
+    "inputId": "fetch-ai--payment-1",
+    "relation": "insufficient-context",
+    "qualification": false,
+    "rationale": "No passages were supplied."
+  },
+  {
+    "inputId": "fetch-ai--payment-2",
+    "relation": "insufficient-context",
+    "qualification": false,
+    "rationale": "No passages were supplied."
+  },
+  {
+    "inputId": "fetch-ai--payment-3",
+    "relation": "insufficient-context",
+    "qualification": false,
+    "rationale": "No passages were supplied."
+  },
+  {
+    "inputId": "fetch-ai--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The Agentverse Marketplace helps users 'search, filter, and interact with Agents', and registered agents are indexed so ASI:One 'routes it to the most relevant Agent function'."
+  },
+  {
+    "inputId": "golem--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'The payments are made with Golem Network's native ERC-20 token, GLM', with pricing quoted in GLM per CPU/h."
+  },
+  {
+    "inputId": "golem--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The provider can 'issue a single invoice based on the registered usages' and 'issues payable debit notes periodically throughout the agreement'."
+  },
+  {
+    "inputId": "golem--payment-3",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'the requestor also has to bear the cost of the blockchain's transaction fees', which 'still constitute a substantial portion of the value of the payment'."
+  },
+  {
+    "inputId": "golem--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Providers and requestors negotiate agreement terms ('a simple negotiation process'), and a tutorial runs the 'ollama qwen2 model' configured 'to run on GPU Providers'."
+  },
+  {
+    "inputId": "io-net--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'IO Cloud compute is paid with IO Credits' and IO Credits 'are prepaid credits you can use to pay for compute deployments on io.net Cloud'."
+  },
+  {
+    "inputId": "io-net--payment-2",
+    "relation": "mixed",
+    "qualification": true,
+    "rationale": "Docs say suppliers 'must stake a specific amount of $IO' to 'receive block rewards' and 'must stake to your device to make it eligible for block rewards', which documents supplier rewards under an explicit staking eligibility condition, but never states the rewards are paid in IO Coin."
+  },
+  {
+    "inputId": "io-net--payment-3",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "IO Credits are 'prepaid credits ... equivalent to 1 USD' for buyers' compute, whereas suppliers 'must stake ... $IO' and accrue 'Block Rewards' to their Solana wallet, describing distinct buyer and supplier mechanisms."
+  },
+  {
+    "inputId": "io-net--product-1",
+    "relation": "mixed",
+    "qualification": false,
+    "rationale": "GPU cloud is supported ('deployment and management of on-demand, decentralized GPU clusters'), but the only managed offering is clusters 'Provisioned for You' and inference appears only as 'deploy compute or inference workloads', not a separately managed inference service."
+  },
+  {
+    "inputId": "nevermined--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Catalog services are paid with credits or wallet rails, while 'Buying a Nevermined payment plan from an agent ... is a different path: enroll a card' and 'A card Delegation cannot pay a Catalog service'."
+  },
+  {
+    "inputId": "nevermined--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The Catalog is 'a curated directory of external AI services your agents can pay for', the Payments Facilitator 'lets any API ... get paid', and settlement is 'against the same Nevermined Payment Plans'."
+  },
+  {
+    "inputId": "olas--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The chain table shows Native, NVM, OLAS and USDC payment availability varying by chain (e.g. USDC not on Gnosis, USDG on Robinhood)."
+  },
+  {
+    "inputId": "olas--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'Option 1: Prepaid balance (for NATIVE, OLAS_TOKEN, USDC_TOKEN mechs)' lets users 'deposit funds to your prepaid balance and use --use-prepaid'."
+  },
+  {
+    "inputId": "olas--payment-3",
+    "relation": "mixed",
+    "qualification": true,
+    "rationale": "NVM subscriptions are offered ('Purchase a subscription upfront for unlimited requests'), but only on 'Chains supporting subscription purchase ... (Gnosis, Base only)', a chain restriction the claim omits."
+  },
+  {
+    "inputId": "olas--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Requests are delivered by Mechs via the Mech Marketplace, tool listings include prediction/optimization tools, and '1722-openai-gpt-4: Performs a request to OpenAI's GPT-4 model'."
+  },
+  {
+    "inputId": "payman--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'Custody Never ours — the regulated entity holds funds, license, and KYC'."
+  },
+  {
+    "inputId": "payman--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'Payman runs on the institution's existing rails' and executes transactions 'on your existing rails'."
+  },
+  {
+    "inputId": "payman--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Payman builds 'AI agents that carry out real banking transactions, such as payments' for 'banks and credit unions' under 'policies, approvals and audit trails the institution controls'."
+  },
+  {
+    "inputId": "render--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'Buy Render Credits with Stripe or PayPal', 'One Render Credit costs €1', and bandwidth is priced in credits."
+  },
+  {
+    "inputId": "render--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'The Render Network offers ... pricing for GPU rendering services through the Burn Mint Equilibrium'."
+  },
+  {
+    "inputId": "render--product-1",
+    "relation": "mixed",
+    "qualification": false,
+    "rationale": "Passages support rendering jobs with frame ranges ('click Create Job ... set a short frame range') and 'Purchased credits can only be used for rendering', but nothing explicitly states that generic GPU-shell rental is not offered."
+  },
+  {
+    "inputId": "request--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The API generates a 'unique payment reference' that 'links on-chain payment transactions to your request'."
+  },
+  {
+    "inputId": "request--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'The API continuously monitors supported blockchains using subgraphs that scan for transactions containing payment references', 'Built on blockchain indexing infrastructure', and handles 'payment detection/reconciliation'."
+  },
+  {
+    "inputId": "request--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The API lets you 'Create Requests', offers 'No-code payment links' with 'Business invoice generation', and 'handles payment link creation ... payment detection/reconciliation'."
+  },
+  {
+    "inputId": "sablier--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Lockup requires the creator to 'lock up a certain amount of tokens in a smart contract', and Flow withdrawals come from the 'Stream balance', which is 'the token balance of a stream'."
+  },
+  {
+    "inputId": "sablier--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Lockup withdrawals follow the vesting schedule, Flow funds 'become withdrawable continuously' and 'must be topped up', and the withdrawable amount equals 'Covered debt ... covered by the stream balance'."
+  },
+  {
+    "inputId": "sablier--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Lockup requires tokens locked up front with start/end times, and 'Flow is a debt tracking protocol ... enabling open-ended token distribution' with 'No end time'."
+  },
+  {
+    "inputId": "singularitynet--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "SingularityNET uses 'a multi-party escrow contract and atomic unidirectional channels for payments', with the app depositing 'ASI (FET) tokens in to channel' before 'Now you can make a call'."
+  },
+  {
+    "inputId": "singularitynet--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The Marketplace 'lists the available AI services and helps you to interact with those services', separate from the 'fully decentralized registry of AI services currently available on the Blockchain'."
+  },
+  {
+    "inputId": "skyfire--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'Every agent account comes with a wallet managed by Skyfire' and 'Skyfire settles the funds from the buyer's wallet to the seller's wallet'."
+  },
+  {
+    "inputId": "skyfire--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Tokens can be 'charged for up to 24 hours after it expires' and 'full settlement occurs within a 3-hour window', up to '~51 hours total'."
+  },
+  {
+    "inputId": "skyfire--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "A user 'maintains a single verified identity' reused by agents, and each Buyer or Seller agent has its own Skyfire wallet and token-based payments; 'Skyfire provides the infrastructure'."
+  },
+  {
+    "inputId": "superfluid--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'Real-Time Balance: Netflow Rate * Seconds since the latest CRUD timestamp' and 'Current Balance: Static Balance + Real-Time Balance'."
+  },
+  {
+    "inputId": "superfluid--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'Buffer deposits are taken when opening a stream, serving as a reserve in case of a critical balance'."
+  },
+  {
+    "inputId": "superfluid--payment-3",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Sentinels 'close streams of critical accounts, and earn buffer deposits', and closing while Insolvent slashes the PIC and rewards the Pirate."
+  },
+  {
+    "inputId": "superfluid--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'Money Streaming is a process where tokens are continuously transferred from a sender to a receiver at a defined per-second rate', with balances 'dynamically calculated'."
+  },
+  {
+    "inputId": "uniswap--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "To swap 'from an onchain contract' you use the Universal Router to 'swap, settle input tokens, take output tokens ... in a single transaction', and '/swap' fills via Uniswap v2/v3/v4 pools onchain."
+  },
+  {
+    "inputId": "uniswap--payment-2",
+    "relation": "insufficient-context",
+    "qualification": false,
+    "rationale": "Passages say you 'must enforce slippage limits via amountOutMinimum' and describe routing across v2/v3/v4/UniswapX, but nothing states that slippage differs by route."
+  },
+  {
+    "inputId": "uniswap--payment-3",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'/order' requests fill via a 'UniswapX RFQ market maker' (gasless) while '/swap' fills via classic pools (gasful), UniswapX has 'a per-chain minimum quotable size', and v4 hooks can 'enforce conditions'."
+  },
+  {
+    "inputId": "uniswap--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The API finds 'the most efficient route ... splitting and hopping between Uniswap v2, v3, v4, and UniswapX' for 'a token for token swap, a cross-chain bridge, or a token wrap/unwrap', with swaps 'filled by a classic v2, v3, or v4 Uniswap protocol pool'."
+  },
+  {
+    "inputId": "vast-ai--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'Vast requires pre-payment of credits for GPU rentals. Once credits are purchased, they appear in your account balance'."
+  },
+  {
+    "inputId": "vast-ai--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'There are separate prices and charges for: Active rental (GPU) ... Storage costs ... Bandwidth costs'."
+  },
+  {
+    "inputId": "vast-ai--payment-3",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'Vast.ai only supports payouts through: Wise, PayPal, Stripe', with 'Direct bank transfers, ACH payments, wire transfers, and SWIFT payments ... not available'."
+  },
+  {
+    "inputId": "vast-ai--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'Vast.ai is a marketplace' where hosts compete, offering On-demand, Reserved and Interruptible instances plus 'Serverless' where an 'Autoscaler recruits ... workers'."
+  },
+  {
+    "inputId": "virtuals-acp--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The phase table shows 'funded: USDC locked in escrow' and 'completed: Approved — escrow released to Provider'."
+  },
+  {
+    "inputId": "virtuals-acp--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The phase table shows 'funded: USDC locked in escrow' and 'rejected: Rejected — escrow returned to Client'."
+  },
+  {
+    "inputId": "virtuals-acp--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "Offerings list price and deliverable, Providers propose a budget ('budget_set'), 'every job includes built-in escrow', and funds release 'when the deliverable is approved'."
+  },
+  {
+    "inputId": "x402--payment-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "The facilitator 'Settles payments on the blockchain on behalf of servers', or the server 'settles the payment by interacting with a blockchain directly'."
+  },
+  {
+    "inputId": "x402--payment-2",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'The server verifies and settles the payment independently, or by leveraging an x402 facilitator's /verify and /settle endpoints'."
+  },
+  {
+    "inputId": "x402--payment-3",
+    "relation": "mixed",
+    "qualification": false,
+    "rationale": "Facilitator options differ ('There is no single facilitator deployment model', and the public facilitator 'is intended for development and testnet workflows'), but no passage says hosted fees vary; it says only that 'x402 as a standard has 0 fees built in'."
+  },
+  {
+    "inputId": "x402--product-1",
+    "relation": "supports",
+    "qualification": false,
+    "rationale": "'x402 is the open payment standard that enables services to charge for access to their APIs and content directly over HTTP', built around '402 Payment Required'."
+  }
+]

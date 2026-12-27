@@ -1,0 +1,109 @@
+[
+  {
+    "id": "direct-support",
+    "provenance": "Synthetic fixture authored for this prototype; neither the claim nor passage describes a verified real service.",
+    "input": {
+      "claim": "The example directory lists providers by category.",
+      "passages": [
+        {
+          "source": "Synthetic directory specification, section Categories",
+          "text": "The example directory lists providers by category. Categories organize the listings for browsing."
+        }
+      ],
+      "quote": "lists providers by category"
+    },
+    "expected": {
+      "relation": "supports",
+      "qualification": false,
+      "rationale": "Author-specified demonstration label: the text directly repeats the claim without a restriction. Literal overlap is not independent real-world verification."
+    }
+  },
+  {
+    "id": "explicit-contradiction",
+    "provenance": "Synthetic fixture authored for this prototype; the policy and claim are invented, not statements about this repository or a real provider.",
+    "input": {
+      "claim": "The example directory processes payments for providers.",
+      "passages": [
+        {
+          "source": "Synthetic directory specification, section Payment boundary",
+          "text": "The example directory does not process payments for providers. It displays provider links."
+        }
+      ],
+      "quote": "processes payments for providers"
+    },
+    "expected": {
+      "relation": "contradicts",
+      "qualification": false,
+      "rationale": "Author-specified demonstration label: explicit denial is a contradiction, not an omitted eligibility or scope condition. The supplied quote is absent."
+    }
+  },
+  {
+    "id": "omitted-qualification",
+    "provenance": "Synthetic fixture authored for this prototype; the eligibility policy and broad claim are invented.",
+    "input": {
+      "claim": "Users can submit provider listings to the example directory.",
+      "passages": [
+        {
+          "source": "Synthetic submission policy, section Eligibility",
+          "text": "Users can submit provider listings to the example directory only if they have a verified contributor account."
+        }
+      ],
+      "quote": "only if they have a verified contributor account"
+    },
+    "expected": {
+      "relation": "mixed",
+      "qualification": true,
+      "rationale": "Author-specified demonstration label: a narrower version is positively supported, but the claim omits an explicit eligibility restriction. This is partial support, not merely missing context."
+    }
+  },
+  {
+    "id": "absent-evidence",
+    "provenance": "Synthetic fixture authored for this prototype; the claimed transaction is invented and deliberately has no source evidence.",
+    "input": {
+      "claim": "The example provider delivered the buyer's purchase.",
+      "passages": [],
+      "quote": "delivered the buyer's purchase"
+    },
+    "expected": {
+      "relation": "insufficient-context",
+      "qualification": false,
+      "rationale": "Author-specified demonstration label: no evidence is supplied. No explicit qualification can be found; false does not imply support or successful delivery."
+    }
+  },
+  {
+    "id": "irrelevant-evidence",
+    "provenance": "Synthetic fixture authored for this prototype; both the directory claim and typography guidance are invented.",
+    "input": {
+      "claim": "The example directory lists providers by category.",
+      "passages": [
+        {
+          "source": "Synthetic style guide, section Typography",
+          "text": "Headings use sentence case and body paragraphs use the default font."
+        }
+      ]
+    },
+    "expected": {
+      "relation": "not-addressed",
+      "qualification": false,
+      "rationale": "Author-specified demonstration label: evidence exists but addresses an unrelated subject, unlike an empty evidence set."
+    }
+  },
+  {
+    "id": "capability-not-delivery",
+    "provenance": "Synthetic fixture authored for this prototype; the payment documentation and transaction claim are invented.",
+    "input": {
+      "claim": "The example provider delivered the buyer's purchase.",
+      "passages": [
+        {
+          "source": "Synthetic provider manual, section Checkout capability",
+          "text": "The example provider describes a checkout interface for purchases. The manual contains no transaction records or delivery receipts."
+        }
+      ]
+    },
+    "expected": {
+      "relation": "insufficient-context",
+      "qualification": false,
+      "rationale": "Author-specified demonstration label: relevant capability documentation cannot establish an actual delivery. This is missing proof, not positive partial support for delivery."
+    }
+  }
+]

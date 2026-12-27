@@ -1,0 +1,16 @@
+---
+interface Props {
+  id: string;
+  current: 'photos' | 'preview' | 'checklist' | 'book';
+}
+const { id, current } = Astro.props;
+const steps = [
+  ['photos', 'Photos', `/job/${id}`],
+  ['preview', 'Preview', `/job/${id}/preview`],
+  ['checklist', 'Checklist', `/job/${id}/checklist`],
+  ['book', 'Book', `/job/${id}/book`],
+] as const;
+---
+<nav aria-label="Steps">
+  {steps.map(([key, label, href]) => <a href={href} aria-current={key === current ? 'step' : undefined}>{label}</a>)}
+</nav>

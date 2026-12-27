@@ -1,0 +1,231 @@
+[
+  {
+    "inputId": "akash--product-1",
+    "project": "akash",
+    "field": "product",
+    "directoryText": "Containerized CPU/GPU infrastructure from independent providers.",
+    "claim": "Akash Network provides containerized CPU/GPU infrastructure from independent providers.",
+    "urls": [
+      {"url": "https://akash.network/docs/getting-started/core-concepts/", "status": "fetched", "note": "Reader returned text/markdown via content negotiation."},
+      {"url": "https://akash.network/docs/getting-started/ai-agents/", "status": "fetched", "note": "No passage used for this claim."},
+      {"url": "https://akash.network/docs/providers/operations/provider-audit/", "status": "fetched", "note": "No passage used for this claim."}
+    ],
+    "notes": "Docs describe providers as 'data centers'; no fetched text uses the word 'independent'. Passages are verbatim reader markdown (bold markers and list dashes retained)."
+  },
+  {
+    "inputId": "akash--payment-1",
+    "project": "akash",
+    "field": "payment",
+    "directoryText": "Current documentation describes ACT-funded leases and managed account credits.",
+    "claim": "Akash Network's current documentation describes ACT-funded leases.",
+    "urls": [
+      {"url": "https://akash.network/docs/getting-started/core-concepts/", "status": "fetched"},
+      {"url": "https://akash.network/docs/getting-started/how-funding-works/", "status": "fetched", "note": "Additional same-domain page linked from core-concepts."},
+      {"url": "https://akash.network/docs/getting-started/ai-agents/", "status": "fetched", "note": "No passage used for this claim."},
+      {"url": "https://akash.network/docs/providers/operations/provider-audit/", "status": "fetched", "note": "Also says tenant wallet is funded with AKT (gas) and ACT (deployment escrow); not included due to 4-passage cap."}
+    ],
+    "notes": "Docs describe escrow funded in ACT, with AKT as fallback 'when the circuit breaker is in effect'; included. Reader markdown escapes '~' as '\\~'."
+  },
+  {
+    "inputId": "akash--payment-2",
+    "project": "akash",
+    "field": "payment",
+    "directoryText": "Current documentation describes ACT-funded leases and managed account credits.",
+    "claim": "Akash Network's current documentation describes managed account credits.",
+    "urls": [
+      {"url": "https://akash.network/docs/getting-started/how-funding-works/", "status": "fetched", "note": "Additional same-domain page linked from core-concepts."},
+      {"url": "https://akash.network/docs/getting-started/ai-agents/", "status": "fetched"},
+      {"url": "https://akash.network/docs/getting-started/core-concepts/", "status": "fetched", "note": "Escrow section also mentions Console credits; used in payment-1."}
+    ],
+    "notes": "Includes the qualifier that self-custody wallet users (Console Air/CLI/SDK) fund deployments themselves."
+  },
+  {
+    "inputId": "io-net--product-1",
+    "project": "io-net",
+    "field": "product",
+    "directoryText": "GPU cloud infrastructure and separately managed inference services.",
+    "claim": "io.net offers GPU cloud infrastructure and separately managed inference services.",
+    "urls": [
+      {"url": "https://io.net/docs/guides/clouds/start-using-io-cloud", "status": "fetched", "note": "Reader used markdown alternate https://io.net/docs/guides/clouds/start-using-io-cloud.md."},
+      {"url": "https://io.net/docs/guides/payment/io-credits", "status": "fetched", "note": "Reader used markdown alternate https://io.net/docs/guides/payment/io-credits.md."},
+      {"url": "https://io.net/docs/guides/workers/device-onboarding", "status": "fetched", "note": "No passage used for this claim."}
+    ],
+    "notes": "Evidence gap: no IO Intelligence/inference-service page was among listed URLs or fetched (extra-page cap spent on staking page and docs index); inference appears only as a passing mention on io-credits. 'Managed Services' passage refers to provisioned cluster types (sales-gated), not inference."
+  },
+  {
+    "inputId": "io-net--payment-1",
+    "project": "io-net",
+    "field": "payment",
+    "directoryText": "Buyer IO Credits and documented IO Coin supplier earnings are different mechanisms.",
+    "claim": "io.net buyers pay with IO Credits.",
+    "urls": [
+      {"url": "https://io.net/docs/guides/payment/io-credits", "status": "fetched", "note": "Reader used markdown alternate (.md)."},
+      {"url": "https://io.net/docs/guides/clouds/start-using-io-cloud", "status": "fetched", "note": "Reader used markdown alternate (.md)."}
+    ],
+    "notes": "Top-up methods differ across pages: io-credits lists USDC or card (Spherepay/Stripe); start-using-io-cloud lists Solana wallet with $IO Coin or USDC, or credit cards. Both included. Reader escapes '$' as '\\$'."
+  },
+  {
+    "inputId": "io-net--payment-2",
+    "project": "io-net",
+    "field": "payment",
+    "directoryText": "Buyer IO Credits and documented IO Coin supplier earnings are different mechanisms.",
+    "claim": "io.net documents IO Coin supplier earnings.",
+    "urls": [
+      {"url": "https://io.net/docs/guides/workers/device-onboarding", "status": "fetched", "note": "Reader used markdown alternate (.md)."},
+      {"url": "https://io.net/docs/guides/staking/io-staking.md", "status": "fetched", "note": "Additional same-domain page linked from device-onboarding."},
+      {"url": "https://io.net/docs/llms.txt", "status": "fetched", "note": "Docs index linked from every io.net page; used only for discovery (found rewards-wallets/earnings-rewards pages), not fetched further due to 2-extra-page cap; no passage taken."}
+    ],
+    "notes": "Evidence gap: fetched pages document $IO staking requirements, block rewards and slashing, but none explicitly states supplier earnings are paid in IO Coin. Dedicated worker earnings pages (workers/rewards-wallets.md, workers/earnings-rewards.md) were not fetched."
+  },
+  {
+    "inputId": "io-net--payment-3",
+    "project": "io-net",
+    "field": "payment",
+    "directoryText": "Buyer IO Credits and documented IO Coin supplier earnings are different mechanisms.",
+    "claim": "io.net buyer IO Credits and IO Coin supplier earnings are different mechanisms.",
+    "urls": [
+      {"url": "https://io.net/docs/guides/payment/io-credits", "status": "fetched", "note": "Reader used markdown alternate (.md)."},
+      {"url": "https://io.net/docs/guides/clouds/start-using-io-cloud", "status": "fetched", "note": "Reader used markdown alternate (.md)."},
+      {"url": "https://io.net/docs/guides/staking/io-staking.md", "status": "fetched", "note": "Additional same-domain page linked from device-onboarding."}
+    ],
+    "notes": "No fetched text directly compares the two mechanisms; passages show each separately, plus the start-using-io-cloud text that buyers can top up credits with $IO Coin (a link between them)."
+  },
+  {
+    "inputId": "golem--product-1",
+    "project": "golem",
+    "field": "product",
+    "directoryText": "Negotiated resource execution with documented GPU inference workloads.",
+    "claim": "Golem Network offers negotiated resource execution with documented GPU inference workloads.",
+    "urls": [
+      {"url": "https://docs.golem.network/docs/golem/payments", "status": "fetched"},
+      {"url": "https://docs.golem.network/docs/creators/javascript/tutorials/AI-on-golem-network", "status": "fetched", "note": "Reader output truncated after line 300 of 477; all passages taken from the shown portion."},
+      {"url": "https://docs.golem.network/docs/providers/provider-faq", "status": "fetched", "note": "Provider-selection FAQ relevant but omitted due to 4-passage cap."}
+    ],
+    "notes": "GPU inference evidence is a single tutorial (ollama qwen2 on GPU providers, Polygon mainnet only; no GPU providers on testnet)."
+  },
+  {
+    "inputId": "golem--payment-1",
+    "project": "golem",
+    "field": "payment",
+    "directoryText": "GLM usage invoices and debit notes, plus blockchain transaction fees.",
+    "claim": "Golem Network payments are made in GLM.",
+    "urls": [
+      {"url": "https://docs.golem.network/docs/golem/payments", "status": "fetched"},
+      {"url": "https://docs.golem.network/docs/providers/provider-faq", "status": "fetched"},
+      {"url": "https://docs.golem.network/docs/creators/javascript/tutorials/AI-on-golem-network", "status": "fetched", "note": "Reader output truncated after line 300 of 477."}
+    ],
+    "notes": "Includes tGLM test-token qualifier."
+  },
+  {
+    "inputId": "golem--payment-2",
+    "project": "golem",
+    "field": "payment",
+    "directoryText": "GLM usage invoices and debit notes, plus blockchain transaction fees.",
+    "claim": "Golem Network bills usage through invoices and debit notes.",
+    "urls": [
+      {"url": "https://docs.golem.network/docs/golem/payments", "status": "fetched"}
+    ],
+    "notes": "Keep-alive debit notes do not themselves trigger payment; payable debit notes apply only under negotiated mid-agreement payments. Both included."
+  },
+  {
+    "inputId": "golem--payment-3",
+    "project": "golem",
+    "field": "payment",
+    "directoryText": "GLM usage invoices and debit notes, plus blockchain transaction fees.",
+    "claim": "Golem Network payments incur blockchain transaction fees.",
+    "urls": [
+      {"url": "https://docs.golem.network/docs/golem/payments", "status": "fetched"},
+      {"url": "https://docs.golem.network/docs/creators/javascript/tutorials/AI-on-golem-network", "status": "fetched", "note": "Reader output truncated after line 300 of 477."},
+      {"url": "https://docs.golem.network/docs/providers/provider-faq", "status": "fetched"}
+    ],
+    "notes": "Tutorial passage ends with a colon (command block omitted) because it introduces a shell command."
+  },
+  {
+    "inputId": "vast-ai--product-1",
+    "project": "vast-ai",
+    "field": "product",
+    "directoryText": "GPU rental marketplace with instance and serverless worker options.",
+    "claim": "Vast.ai is a GPU rental marketplace with instance and serverless worker options.",
+    "urls": [
+      {"url": "https://docs.vast.ai/guides/pricing", "status": "fetched", "note": "Reader used markdown alternate (.md)."},
+      {"url": "https://docs.vast.ai/guides/reference/billing", "status": "fetched", "note": "Reader used markdown alternate (.md); mentions serverless worker charges, not included due to cap."},
+      {"url": "https://docs.vast.ai/host/verification-stages", "status": "fetched", "note": "No passage used for this claim."}
+    ],
+    "notes": "One passage is a verbatim markdown table (rental models incl. interruptible 'may be paused when outbid')."
+  },
+  {
+    "inputId": "vast-ai--payment-1",
+    "project": "vast-ai",
+    "field": "payment",
+    "directoryText": "Prepaid account credits; compute, storage and bandwidth billed separately; centralized host payout processors.",
+    "claim": "Vast.ai uses prepaid account credits.",
+    "urls": [
+      {"url": "https://docs.vast.ai/guides/reference/billing", "status": "fetched", "note": "Reader used markdown alternate (.md)."}
+    ],
+    "notes": "Qualifying text included: negative-balance grace period and automatic card charges to cover negative balances. Reader escapes '$' as '\\$'."
+  },
+  {
+    "inputId": "vast-ai--payment-2",
+    "project": "vast-ai",
+    "field": "payment",
+    "directoryText": "Prepaid account credits; compute, storage and bandwidth billed separately; centralized host payout processors.",
+    "claim": "Vast.ai bills compute, storage and bandwidth separately.",
+    "urls": [
+      {"url": "https://docs.vast.ai/guides/reference/billing", "status": "fetched", "note": "Reader used markdown alternate (.md)."},
+      {"url": "https://docs.vast.ai/guides/pricing", "status": "fetched", "note": "Reader used markdown alternate (.md)."}
+    ],
+    "notes": "Source text contains a double space in 'Active rental (GPU)  (in \\$/hr)' and the typo 'You may be see'; kept verbatim."
+  },
+  {
+    "inputId": "vast-ai--payment-3",
+    "project": "vast-ai",
+    "field": "payment",
+    "directoryText": "Prepaid account credits; compute, storage and bandwidth billed separately; centralized host payout processors.",
+    "claim": "Vast.ai pays hosts through centralized payout processors.",
+    "urls": [
+      {"url": "https://docs.vast.ai/host/verification-stages", "status": "fetched", "note": "No payout text on this page."},
+      {"url": "https://docs.vast.ai/llms.txt", "status": "fetched", "note": "Docs index linked from every docs.vast.ai page; used only to locate the Host Payouts page; no passage taken."},
+      {"url": "https://docs.vast.ai/host/payment.md", "status": "fetched", "note": "Additional same-domain page reached via the linked docs index (two hops from the listed URLs)."}
+    ],
+    "notes": "Listed URLs contain no payout text; evidence comes solely from the Host Payouts page found via llms.txt. Docs name Wise, PayPal, Stripe; the word 'centralized' is not used."
+  },
+  {
+    "inputId": "render--product-1",
+    "project": "render",
+    "field": "product",
+    "directoryText": "Specialized rendering jobs and frames, not generic GPU-shell rental.",
+    "claim": "Render Network offers specialized rendering jobs and frames, not generic GPU-shell rental.",
+    "urls": [
+      {"url": "https://know.rendernetwork.com/docs/get-started/quickstart.md", "status": "fetched"},
+      {"url": "https://rendernetwork.com/pricing", "status": "fetched"},
+      {"url": "https://know.rendernetwork.com/docs/web-app/render-credits.md", "status": "fetched", "note": "Additional same-domain page linked from quickstart."},
+      {"url": "https://know.rendernetwork.com/general-render-network/what-role-am-i/how-to-get-started-1", "status": "fetched", "note": "Node-operator onboarding (interest form, hardware); no passage used."}
+    ],
+    "notes": "Evidence gap: no fetched text explicitly states that generic GPU-shell rental is unavailable; passages only show a render-job/frame workflow and rendering-only credits."
+  },
+  {
+    "inputId": "render--payment-1",
+    "project": "render",
+    "field": "payment",
+    "directoryText": "Render Credits and network burn/mint economics; consult current task and transfer pricing.",
+    "claim": "Render Network uses Render Credits.",
+    "urls": [
+      {"url": "https://know.rendernetwork.com/docs/web-app/render-credits.md", "status": "fetched", "note": "Additional same-domain page linked from quickstart."},
+      {"url": "https://rendernetwork.com/pricing", "status": "fetched", "note": "Tier prices are quoted in EUR per 400 OBh; bandwidth in credits."},
+      {"url": "https://know.rendernetwork.com/docs/get-started/quickstart.md", "status": "fetched"}
+    ],
+    "notes": "The directory clause 'consult current task and transfer pricing' is advisory and was not turned into a claim."
+  },
+  {
+    "inputId": "render--payment-2",
+    "project": "render",
+    "field": "payment",
+    "directoryText": "Render Credits and network burn/mint economics; consult current task and transfer pricing.",
+    "claim": "Render Network uses burn/mint economics.",
+    "urls": [
+      {"url": "https://rendernetwork.com/pricing", "status": "fetched"},
+      {"url": "https://know.rendernetwork.com/docs/web-app/render-credits.md", "status": "fetched", "note": "Additional same-domain page linked from quickstart."}
+    ],
+    "notes": "Evidence gap: only the pricing page names the 'Burn Mint Equilibrium'; no fetched page explains burn/mint mechanics. Second passage (fixed EUR credit price) is context, not mechanism."
+  }
+]

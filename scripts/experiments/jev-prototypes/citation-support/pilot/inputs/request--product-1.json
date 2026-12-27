@@ -1,0 +1,21 @@
+{
+  "claim": "Request Network provides payment requests, invoicing links and reconciliation.",
+  "passages": [
+    {
+      "source": "https://docs.request.network/api-features/create-requests.md (retrieved 2026-11-20)",
+      "text": "Request creation forms the foundation of Request Network operations, enabling structured payment collection through invoice generation and payment request workflows."
+    },
+    {
+      "source": "https://docs.request.network/api-features/create-requests.md (retrieved 2026-11-20)",
+      "text": "At its core, the Request Network API empowers you to:\n\n* **Create Requests:** Define payment requests with information such as payee, payer (optional), amount, currency, and recurrence (optional).\n* **Facilitate Payments:** Return transaction calldata, ready to be signed by end-users and sent to the blockchain for secure and transparent value transfer.\n* **Deliver Webhook Notifications:** Receive instant updates on payment status changes, enabling your application to react dynamically to completed transactions."
+    },
+    {
+      "source": "https://docs.request.network/api-features/create-requests.md (retrieved 2026-11-20)",
+      "text": "> [card] [No-code payment links](https://docs.request.network/use-cases/no-code-payment-links.md)\n>\n> Business invoice generation via the Dashboard\n\n> [card] [Programmatic payment links](https://docs.request.network/use-cases/programmatic-payment-links.md)\n>\n> Payment collection at checkout via the API"
+    },
+    {
+      "source": "https://docs.request.network/llms.txt (retrieved 2026-11-20)",
+      "text": "Request Network is an API, Dashboard, and hosted Secure Payment Page for accepting crypto and stablecoin payments across EVM chains (Ethereum, Arbitrum, Optimism, Base, Polygon, BSC) and Tron. It handles payment link creation, cross-chain routing, payment detection/reconciliation, payouts, and compliance screening so you don't have to build blockchain payment infrastructure yourself."
+    }
+  ]
+}

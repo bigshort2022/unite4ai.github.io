@@ -120,7 +120,7 @@ const factRows = (section: Record<string, any>) => Object.entries(section).map((
   <section class="wrap section" aria-labelledby="costs">
     <h2 id="costs">Transaction cost components</h2>
     <ul>{profile.costComponents.map((c) => (
-      <li>{c.kind} ({c.appliesTo}, {c.scope}): {c.amount === null ? 'amount not published' : c.basis === 'percent' ? `${c.amount}%` : `${c.amount} ${c.currency}${c.basis === 'per-unit' ? ' per unit' : ''}`}
+      <li>{c.kind} ({c.appliesTo}{c.option && `, option: ${c.option}`}, {c.scope}): {c.amount === null ? 'amount not published' : c.basis === 'percent' ? `${c.amount}%` : `${c.amount} ${c.currency}${c.basis === 'per-unit' ? ' per unit' : ''}`}
         {c.evidence.map((id) => <> <a href={link(id)} rel="nofollow noopener">[{id}]</a></>)}</li>
     ))}</ul>
   </section>

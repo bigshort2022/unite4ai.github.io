@@ -1,4 +1,4 @@
-import type { D1Database } from '@cloudflare/workers-types';
+import type { D1Database, R2Bucket } from '@cloudflare/workers-types';
 import { opennessScore } from '@unite4ai/core';
 import type { ModelData, DatasetData } from '@unite4ai/schema';
 import snapshot from './generated/registry-snapshot.json';
@@ -6,19 +6,6 @@ import snapshot from './generated/registry-snapshot.json';
 export interface Env {
   DB?: D1Database;
   ARTIFACTS?: R2Bucket;
-}
-
-interface R2Bucket {
-  get(key: string): Promise<R2ObjectBody | null>;
-  put(key: string, value: ReadableStream | ArrayBuffer | string): Promise<R2Object>;
-}
-
-interface R2ObjectBody {
-  arrayBuffer(): Promise<ArrayBuffer>;
-}
-
-interface R2Object {
-  key: string;
 }
 
 export interface RegistryModelRow {
@@ -114,7 +101,7 @@ export async function listModels(
   let models: RegistryModelRow[];
 
   if (db) {
-    const { results } = await db.prepare('SELECT * FROM models ORDER BY updated DESC').all();
+    const { results } = await db.prepare('SELECT * FROM models ORDER BY updated DESC, id').all();
     models = (results ?? []).map((r) => rowToModel(r as Record<string, unknown>));
   } else {
     models = snapshot.models as RegistryModelRow[];
@@ -138,7 +125,7 @@ export async function listDatasets(
   let datasets: RegistryDatasetRow[];
 
   if (db) {
-    const { results } = await db.prepare('SELECT * FROM datasets ORDER BY updated DESC').all();
+    const { results } = await db.prepare('SELECT * FROM datasets ORDER BY updated DESC, id').all();
     datasets = (results ?? []).map((r) => rowToDataset(r as Record<string, unknown>));
   } else {
     datasets = snapshot.datasets as RegistryDatasetRow[];
@@ -184,33 +171,27 @@ function filterDatasets(datasets: RegistryDatasetRow[], params: { q?: string; do
   return out;
 }
 
-export function searchRegistry(models: RegistryModelRow[], datasets: RegistryDatasetRow[], q: string) {
-  const query = q.toLowerCase();
-  return {
-    models: models.filter((m) =>
-      m.name.toLowerCase().includes(query) || m.summary.toLowerCase().includes(query),
-    ),
-    datasets: datasets.filter((d) =>
-      d.name.toLowerCase().includes(query) || d.summary.toLowerCase().includes(query),
-    ),
-  };
-}
-
-export function verifySha256Metadata(body: { url?: string; sha256?: string; bytes?: number }) {
-  if (!body.url || !body.sha256) {
+/** `body` is whatever JSON the caller sent. The command is for pasting into a shell, so the URL is single-quoted. */
+export function verifySha256Metadata(body: unknown) {
+  const { url, sha256, bytes } = (body !== null && typeof body === 'object' ? body : {}) as Record<string, unknown>;
+  if (typeof url !== 'string' || typeof sha256 !== 'string' || !url || !sha256) {
     return { error: 'url and sha256 required', status: 400 as const };
   }
-  if (!/^[a-f0-9]{64}$/.test(body.sha256)) {
+  if (!/^[a-f0-9]{64}$/.test(sha256)) {
     return { error: 'sha256 must be 64-char hex', status: 400 as const };
+  }
+  const parsed = !/[\u0000-\u001f\u007f]/.test(url) && URL.canParse(url) ? new URL(url) : null;
+  if (!parsed || (parsed.protocol !== 'https:' && parsed.protocol !== 'http:')) {
+    return { error: 'url must be an http(s) URL', status: 400 as const };
   }
   return {
     status: 200 as const,
     payload: {
-      url: body.url,
-      expected_sha256: body.sha256,
-      verify_command: `curl -L -o artifact.bin "${body.url}" && sha256sum artifact.bin`,
+      url: parsed.href,
+      expected_sha256: sha256,
+      verify_command: `curl --globoff -L -o artifact.bin '${parsed.href.replace(/'/g, `'\\''`)}' && sha256sum artifact.bin`,
       note: 'Compare output to expected_sha256. Use the Stack verify panel for browser-side checks.',
-      size_bytes: body.bytes ?? null,
+      size_bytes: typeof bytes === 'number' && Number.isSafeInteger(bytes) && bytes >= 0 ? bytes : null,
     },
   };
 }

@@ -1,0 +1,32 @@
+name: Call Mario
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'sites/call-mario/**'
+      - '.github/workflows/call-mario.yml'
+      - 'scripts/agent/verify.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  mario:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sites/call-mario
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: sites/call-mario/package-lock.json
+
+      - run: npm ci
+      - run: npm test
+      - run: npx astro check
+      - run: npm run build

@@ -1,0 +1,21 @@
+{
+  "claim": "Golem Network bills usage through invoices and debit notes.",
+  "passages": [
+    {
+      "source": "https://docs.golem.network/docs/golem/payments (retrieved 2026-11-20)",
+      "text": "Currently, the only payment scheme supported in Golem is \"pay as you go\", otherwise known as payment for the usage of resources.\n\nThe costs of an activity are based on a pre-agreed set of coefficients that specify the price the requestor is required to pay for the time the activity is running, the processor time used, and for starting any activity in the first place.\n\nMore importantly though, in this payment scheme, the requestor is only required to pay for the resources that the provider has used. To that end, the provider keeps track of that usage and only afterward they can ask the requestor to pay. There are no subscription plans or up-front payments for future usage."
+    },
+    {
+      "source": "https://docs.golem.network/docs/golem/payments (retrieved 2026-11-20)",
+      "text": "The simplest way to achieve payments for the resources used within the scope of a single agreement is for the provider agent to wait until the agreement is terminated (for whatever reason) and issue a single invoice based on the registered usages and the agreed-upon coefficients that translate the usage into the final cost.\n\nThe requestor agent then accepts such an invoice and pays the accumulated cost with a single transaction."
+    },
+    {
+      "source": "https://docs.golem.network/docs/golem/payments (retrieved 2026-11-20)",
+      "text": "To partially address this problem, very early on, we introduced a keep-alive mechanism where providers periodically issue debit notes to requestors in relatively short intervals. Those debit notes don't immediately trigger payments but they still carry the accumulated cost information."
+    },
+    {
+      "source": "https://docs.golem.network/docs/golem/payments (retrieved 2026-11-20)",
+      "text": "With the mid-agreement payments mechanism agreed on and the intervals negotiated, the provider issues payable debit notes periodically throughout the agreement and the requestor processes the payments as those debit notes come in."
+    }
+  ]
+}

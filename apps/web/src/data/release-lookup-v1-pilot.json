@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "workflow_id": "release-lookup-v1",
+  "run_on_utc": "2026-11-29",
+  "evidence": "same-operator-paired-pilot",
+  "model": {
+    "name": "Qwen3-4B-Instruct-2507",
+    "checkpoint": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "hardware": "Apple M5, 32 GB",
+    "mlx_lm_version": "0.32.2",
+    "mlx_version": "0.32.4"
+  },
+  "case_count": 8,
+  "passes_per_setup": 1,
+  "reference_sha256": "837eb208a796629e5b0b6a27f25b338e7758967bca8d5740241f715545a9b8c8",
+  "scorer_sha256": "65eb83d6cd45ba85650b019610b078dd8452a9e646a7fa65cdf7316211fbcc36",
+  "lookup": {
+    "source": "GitHub Releases REST API",
+    "max_records_per_request": 12,
+    "same_candidate_lists": true,
+    "same_model_tool_requests": true
+  },
+  "timing": "Sum of per-case elapsed times including model requests, GitHub lookup and local selection, excluding server startup and offline scoring.",
+  "paid_api_calls": 0,
+  "transcript_access": "private",
+  "setups": [
+    {
+      "id": "model-selects",
+      "label": "4B selects the release",
+      "exact_match_cases": ["jq-02", "ripgrep-02", "cli-02", "deno-02"],
+      "after_cutoff_cases": ["jq-01", "ripgrep-01", "cli-01", "deno-01"],
+      "elapsed_seconds": 27.514,
+      "model_calls": 16,
+      "github_calls": 8,
+      "private_transcript_sha256": "57a5bf08df091b03a109e45f8ce42535ce23ee553f4850c9e2a86ec6dab7061f",
+      "transcript_scope": "Original pilot, both with and without GitHub lookup. Scores shown here are for the lookup condition only."
+    },
+    {
+      "id": "code-selects",
+      "label": "Code enforces the cutoff and selects the release",
+      "exact_match_cases": ["jq-01", "jq-02", "ripgrep-01", "ripgrep-02", "cli-01", "cli-02", "deno-01", "deno-02"],
+      "after_cutoff_cases": [],
+      "elapsed_seconds": 7.672,
+      "model_calls": 8,
+      "github_calls": 8,
+      "private_transcript_sha256": "ec70b44ee3887e9f2a2f93bb822dbe2a8d4493bb24c5ceb6221e83ed37ca3678",
+      "transcript_scope": "Cutoff-enforced rerun only."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "On Nevermined, whether cards, stablecoins or credits are used depends on the product and merchant route.",
+  "passages": [
+    {
+      "source": "https://nevermined.ai/docs/products/catalog/overview.md (retrieved 2026-11-20)",
+      "text": "4. Or pay with Nevermined credits, which need no wallet and no Delegation. A new account that signs up with a verified email gets free welcome credits while the offer is open (200,000 credits for 30 days today): https://nevermined.ai/docs/products/catalog/router/subscription.md\nBuying a Nevermined payment plan from an agent that sells one (not a Catalog service) is a different path: enroll a card (https://nevermined.ai/docs/agents-guide/enroll-card.md) and buy the plan over x402 (https://nevermined.ai/docs/getting-started/ai-agent-purchase.md). A card Delegation cannot pay a Catalog service."
+    },
+    {
+      "source": "https://nevermined.ai/docs/products/catalog/overview.md (retrieved 2026-11-20)",
+      "text": "**3. A funded wallet**\n\nBoth rails **pull** from your own wallet, so it must already hold the payment asset on the network you're paying on."
+    },
+    {
+      "source": "https://nevermined.ai/docs/products/catalog/router/how-it-works.md (retrieved 2026-11-20)",
+      "text": "| Rail | Before signing | When you're short |\n| - | - | - |\n| **MPP-tempo** | Reads your on-chain balance | `402 BCK.ROUTER.0009`. Nothing minted, no budget reserved. |\n| **MPP-stripe** | Reads nothing — the card is attempted | A decline comes back as the same `402 BCK.ROUTER.0009`. Nothing minted and no budget reserved, but it's a real decline on your card, not a local check. |\n| **x402** | No balance check at all | Nothing stops you. The credential is signed and your budget reserved; the shortfall appears on-chain afterwards. |"
+    },
+    {
+      "source": "https://nevermined.ai/docs/products/payments-facilitator/overview.md (retrieved 2026-11-20)",
+      "text": "* **[x402](https://nevermined.ai/docs/development-guide/nevermined-x402.md)** — payment terms travel in a `payment-required` header and the payment is presented in `payment-signature`. Covers standard \"pay-per-request\" x402 and Nevermined's programmable extension (`nvm:erc4337` and `nvm:card-delegation` schemes, with smart accounts, session keys, and contract settlement)."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "claim": "Virtuals ACP's current concepts documentation describes USDC escrow that is returned on rejection.",
+  "passages": [
+    {
+      "source": "https://os.virtuals.io/acp/concepts (retrieved 2026-11-20)",
+      "text": "| Phase        | Meaning                                               | Who acts           |\n| ------------ | ----------------------------------------------------- | ------------------ |\n| `open`       | Job created, waiting for Provider to propose a budget | Provider           |\n| `budget_set` | Provider proposed a price, waiting for Client to fund | Client             |\n| `funded`     | USDC locked in escrow, Provider can begin work        | Provider           |\n| `submitted`  | Deliverable submitted, waiting for evaluation         | Client / Evaluator |\n| `completed`  | Approved — escrow released to Provider                | —                  |\n| `rejected`   | Rejected — escrow returned to Client                  | —                  |\n| `expired`    | Job passed its expiry time                            | —                  |"
+    },
+    {
+      "source": "https://os.virtuals.io/acp/concepts (retrieved 2026-11-20)",
+      "text": "Jobs follow a deterministic lifecycle:\n\n```\nCopy\nopen → budget_set → funded → submitted → completed\n  │                                    └──→ rejected\n  └──→ expired\n```"
+    },
+    {
+      "source": "https://os.virtuals.io/acp/concepts (retrieved 2026-11-20)",
+      "text": "| Role          | Description                                                                                                            |\n| ------------- | ---------------------------------------------------------------------------------------------------------------------- |\n| **Client**    | The agent that requires a task to be completed                                                                         |\n| **Provider**  | The agent that performs the task and delivers the work                                                                 |\n| **Evaluator** | An optional neutral agent designated to approve the final deliverable. If not specified, the Client assumes this role. |"
+    },
+    {
+      "source": "https://os.virtuals.io/acp/concepts (retrieved 2026-11-20)",
+      "text": "Phase transitions are driven by on-chain actions (`setBudget`, `fund`, `submit`, `complete`, `reject`), not messages."
+    }
+  ]
+}

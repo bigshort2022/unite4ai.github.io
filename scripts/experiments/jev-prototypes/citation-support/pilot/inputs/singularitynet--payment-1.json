@@ -1,0 +1,21 @@
+{
+  "claim": "SingularityNET documents token-funded Multi-Party Escrow channels that authorize service calls.",
+  "passages": [
+    {
+      "source": "https://dev.singularitynet.io/docs/products/AIMarketplace/ (retrieved 2026-11-20)",
+      "text": "Firstly, we made the conscious choice to minimize our dependence on our current Blockchain, Ethereum. Both conceptual and practical issues motivated this decision. Conceptually, we desire to be Blockchain-agnostic and, if necessary, will consider building our own consensus algorithm based on reputation. The speed, reliability, and costs of Ethereum Blockchain interactions dictate that any scalable system built on top of it must minimize gas costs and the delays introduced by block-mining time. These decisions are reflected in our use of tools to abstract away all Blockchain interactions (the daemon, CLI, and SDK) and in our use of a multi-party escrow contract and atomic unidirectional channels for payments."
+    },
+    {
+      "source": "https://dev.singularitynet.io/docs/products/AIMarketplace/ (retrieved 2026-11-20)",
+      "text": "Developers can charge for the usage of their services using the native ASI (FET) token."
+    },
+    {
+      "source": "https://dev.singularitynet.io/docs/products/AIMarketplace/payment-methods/ (retrieved 2026-11-20)",
+      "text": "1. Go to the [Marketplace portal](http://beta.singularitynet.io)\n2. Pay for service through your Paypal account\n3. If you dont have a wallet , the application will create a wallet and a channel for you. The application will then deposit the equivalent ASI (FET) tokens in to channel.\n4. Now you can make a call now - The Dapp components hide all the complexity on making these calls."
+    },
+    {
+      "source": "https://dev.singularitynet.io/docs/products/AIMarketplace/payment-methods/ (retrieved 2026-11-20)",
+      "text": "If you have used up the free calls of the service. You will see menu as below."
+    }
+  ]
+}

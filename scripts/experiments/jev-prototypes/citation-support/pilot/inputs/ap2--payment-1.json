@@ -1,0 +1,21 @@
+{
+  "claim": "In Google AP2, external credentials and processors move money.",
+  "passages": [
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "- **Credential Provider (CP):** The Credential Provider is the source of\n  Payment Credentials for the purchase. They are responsible for verifying\n  that this Agent is authorized to access this Payment Credential, and scoping\n  the Payment Credential appropriately."
+    },
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "- **Merchant Payment Processor (MPP):** The Merchant Payment Processor role is\n  responsible for processing payments for purchases. They are responsible for\n  verifying that the Payment Credential shared by the Credential Provider has\n  been authorized to pay for this Checkout instance."
+    },
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "The payment credential and a Checkout Mandate are then provided to the Merchant.\nThe The Merchant verifies the Checkout with what it created, and initiates\npayment with the Merchant Payment Processor if a Merchant-initiated charge.\n\nIn the case that the payment method pushes funds to the Merchant, the Merchant\nwill instead receive confirmation of funds sent, and confirm the receipt of\nthose funds."
+    },
+    {
+      "source": "https://ap2-protocol.org/ap2/specification/ (retrieved 2026-11-20)",
+      "text": "AP2 is agnostic to the particular payment instrument used. New Payment\nInstruments are supported by defining a unique `type` in the Payment Instrument\nJSON object. If necessary, additional properties MAY be defined for that\nspecific `type`."
+    }
+  ]
+}

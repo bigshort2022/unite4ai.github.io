@@ -1,0 +1,21 @@
+{
+  "claim": "Payman AI provides governed banking and payment agents for financial institutions.",
+  "passages": [
+    {
+      "source": "https://paymanai.com/ (retrieved 2026-11-20)",
+      "text": "### What is Payman AI?\n\nPayman AI builds [agentic banking](/agentic-banking) for banks and credit unions: AI agents that carry out real banking transactions, such as payments, transfers and account analysis, in text chat inside the institution's own systems, under policies, approvals and audit trails the institution controls."
+    },
+    {
+      "source": "https://paymanai.com/ (retrieved 2026-11-20)",
+      "text": "### Who is it for?\n\nBanks and credit unions, their customers and members, and their staff."
+    },
+    {
+      "source": "https://paymanai.com/ (retrieved 2026-11-20)",
+      "text": "### Is it safe for banks and credit unions?\n\nYes, when built with the right controls. The agent acts only when an authenticated customer or member asks. An immutable policy engine checks every action before it reaches the core, every step is recorded in a complete audit trail, and the institution holds the kill switch."
+    },
+    {
+      "source": "https://paymanai.com/ (retrieved 2026-11-20)",
+      "text": "Your cores and platforms\n\n↔\n\nPayman governed agent layer\n\n↔\n\nAnything that moves money"
+    }
+  ]
+}

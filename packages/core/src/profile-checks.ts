@@ -36,6 +36,26 @@ export function quotePresent(body: string, contentType: string, quote: string): 
   return needle.length > 0 && normalize(pageText(body, contentType)).includes(needle);
 }
 
+/** One reading of an evidence page. `complete` means all its text was read, so an absent quote is really absent. */
+export interface PageLook { body: string; type: string; complete: boolean }
+export interface QuoteCheck { status: 'found' | 'missing' | 'unread'; reason?: string }
+
+/**
+ * Tries each reading in order until the quote is found. A look that cannot read the page returns
+ * the reason. `missing` needs a complete reading; otherwise the result is `unread`, never `missing`.
+ */
+export async function checkQuote(quote: string, looks: (() => Promise<PageLook | string>)[]): Promise<QuoteCheck> {
+  let complete = false;
+  let reason = 'page text could not be read in full';
+  for (const look of looks) {
+    const page = await look();
+    if (typeof page === 'string') { reason = page; continue; }
+    if (quotePresent(page.body, page.type, quote)) return { status: 'found' };
+    complete ||= page.complete;
+  }
+  return complete ? { status: 'missing' } : { status: 'unread', reason };
+}
+
 /** A link that opens the page and highlights the start of the quote (Chrome, Edge, Safari). */
 export function highlightUrl(url: string, quote: string): string {
   const start = quote.replace(/\s+/g, ' ').trim().split(' ').slice(0, 10).join(' ');
@@ -59,6 +79,11 @@ function hostMatches(host: string, san: string): boolean {
   return host === name;
 }
 
+/** `max-age=0` tells browsers to forget the policy, so it does not count. */
+function hstsEnabled(header: string | undefined): boolean {
+  return Number(/(?:^|;)\s*max-age\s*=\s*"?(\d+)/i.exec(header ?? '')?.[1] ?? 0) > 0;
+}
+
 /** Evaluates passive observations for three security criteria. Only collected evidence produces pass or fail. */
 export function evaluatePassive(o: PassiveObservation, now: Date): Record<'https-certificate' | 'security-headers' | 'security-contact', PassiveOutcome> {
   const host = new URL(o.url).hostname.toLowerCase().replace(/\.$/, '');
@@ -67,7 +92,7 @@ export function evaluatePassive(o: PassiveObservation, now: Date): Record<'https
     : o.tls.authorized && expires > now.valueOf() && o.tls.subjectAltNames.some((s) => hostMatches(host, s)) ? 'pass' : 'fail';
   const h = o.headers;
   const headers: PassiveOutcome = h === null ? 'unknown'
-    : h['strict-transport-security'] && (h['content-security-policy'] || h['x-content-type-options']) ? 'pass' : 'fail';
+    : hstsEnabled(h['strict-transport-security']) && (h['content-security-policy'] || h['x-content-type-options']) ? 'pass' : 'fail';
   // A missing security.txt does not prove there is no disclosure policy; researchers decide that from the docs.
   const contact: PassiveOutcome = o.securityTxt === true ? 'pass' : 'unknown';
   return { 'https-certificate': certificate, 'security-headers': headers, 'security-contact': contact };

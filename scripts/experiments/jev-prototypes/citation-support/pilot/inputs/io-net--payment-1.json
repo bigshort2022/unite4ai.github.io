@@ -1,0 +1,21 @@
+{
+  "claim": "io.net buyers pay with IO Credits.",
+  "passages": [
+    {
+      "source": "https://io.net/docs/guides/payment/io-credits (retrieved 2026-11-20)",
+      "text": "**IO Credits** are prepaid credits you can use to pay for compute deployments on io.net Cloud, including Ray Clusters, VMs, Kubernetes, and Baremetal. **Each IO Credit is equivalent to 1 USD**, this allows pricing to be simple and consistent."
+    },
+    {
+      "source": "https://io.net/docs/guides/clouds/start-using-io-cloud (retrieved 2026-11-20)",
+      "text": "IO Cloud compute is paid with IO Credits. You can top up your credits in two convenient ways:\n\n* **Solana:** This cryptocurrency option enables fast, secure transactions. You can configure a Solana wallet either during account creation or through your Account Settings. Once configured, you can fund your wallet and top up your credits with \\$IO Coin or USDC.\n* **Credit Cards:** We accept all major credit cards, providing a straightforward payment solution."
+    },
+    {
+      "source": "https://io.net/docs/guides/payment/io-credits (retrieved 2026-11-20)",
+      "text": "Choose a payment method: **USDC** or **USD (Credit/Debit Card)**."
+    },
+    {
+      "source": "https://io.net/docs/guides/payment/io-credits (retrieved 2026-11-20)",
+      "text": "You will be prompted to top up or use another payment method. Your deployment will pause temporarily and may fail if not resolved in time."
+    }
+  ]
+}

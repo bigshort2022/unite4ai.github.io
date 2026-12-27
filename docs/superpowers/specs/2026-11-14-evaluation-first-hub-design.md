@@ -161,3 +161,31 @@ The runner, model cards for local LLMs, a side-by-side compare page, any API rou
 - **Self-reported numbers can be wrong or gamed.** Mitigation is structural: reproduce command, evidence hash, and reproduction count on every row. Piece 2 makes reproducing a one-command job.
 - **The model registry is nearly empty.** Leaderboards need model cards; piece 2 adds cards for the models it evaluates, with licence facts checked against each model's source.
 - **Repo growth.** At 16 KB per result, 10,000 results are ≤ 160 MB of JSON in the repo and well under that in the built feed. Past that, results move to a second public repository consumed at build time; still free.
+
+## Human preference evidence amendment
+
+Human comparisons are a separate, explicitly subjective evidence class; they
+do not change the deterministic scoring rules or existing leaderboards. The
+public site remains static and contains only explicitly published, validated
+aggregate records of at most 16 KiB, with no raw prompts, replies, votes,
+credentials or private paths. It distinguishes automated, human-reviewed and
+model-judged evidence and labels self-reported identities and uncertainty.
+
+Private review occurs in a short-lived, loopback-only local workbench. Two
+completed runs may be paired only when their benchmark, version, item cohort,
+split, prompt version and reconstructed prompt hashes match. Responses are
+shown blind in persisted randomized order. A reviewer can select A, B, tie,
+neither or skip; revisions do not double-count. Items voted on, changed or
+cleared after identities are revealed are counted in the published record.
+Raw content and annotations
+stay local until an explicit, separately consented export.
+
+Preference reports show counts for all outcomes. The win-rate denominator
+includes wins, losses and ties; a tie contributes half a win. Neither and
+skip are reported but excluded. An empty denominator has no estimate. Any
+interval resamples prompt clusters, not individual votes. Evaluation holdouts
+must remain separate from training and tuning; evidence hashes do not prove
+the correctness of unpublished material or the independence of reviewers.
+
+The six evaluation tracks and the reviewed implementation and privacy
+criteria are described in `docs/superpowers/plans/2026-11-28-open-model-preference-evaluation.md`.

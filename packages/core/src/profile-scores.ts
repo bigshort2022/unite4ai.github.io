@@ -58,29 +58,48 @@ export interface CostScore {
   notComputable: string[];
 }
 
-/** Higher means cheaper. Compare only within a directory category. */
+type CostComponent = ExchangeProfile['costComponents'][number];
+
+/** Whether a fee enters the cost score. Gas counts only as a fixed USD amount; other gas varies or is priced in another asset. */
+export function countsInCost(c: CostComponent): boolean {
+  if (c.kind === 'network-gas') return c.amount !== null && c.basis === 'fixed' && c.currency === 'USD';
+  return c.kind !== 'minimum-charge';
+}
+
+/**
+ * Higher means cheaper. Compare only within a directory category. Fees that name an `option`
+ * are alternatives: each option is totalled with the shared fees, never with another option.
+ */
 export function transactionCostScore(p: ExchangeProfile): CostScore {
   const excluded: string[] = [];
   const notComputable: string[] = [];
-  let percent = 0;
+  let shared = 0;
+  const options = new Map<string, number>();
   let fees = 0;
   for (const c of p.costComponents) {
-    // Gas counts only as a fixed USD amount; any other gas is priced in another asset or varies per transaction.
-    const fixedUsdGas = c.kind === 'network-gas' && c.amount !== null && c.basis === 'fixed' && c.currency === 'USD';
-    if (c.kind === 'minimum-charge' || (c.kind === 'network-gas' && !fixedUsdGas)) {
+    if (!countsInCost(c)) {
       excluded.push(c.kind);
       continue;
     }
     fees += 1;
+    let percent = 0;
     if (c.amount === null) notComputable.push(`${c.kind} (${c.appliesTo}): amount not published`);
-    else if (c.basis === 'percent') percent += Number(c.amount);
-    else if (c.basis === 'fixed' && c.currency === 'USD') percent += (Number(c.amount) / REFERENCE_USD) * 100;
+    else if (c.basis === 'percent') percent = Number(c.amount);
+    else if (c.basis === 'fixed' && c.currency === 'USD') percent = (Number(c.amount) / REFERENCE_USD) * 100;
     else notComputable.push(`${c.kind} (${c.appliesTo}): ${c.basis} fee in ${c.currency}`);
+    if (c.option === undefined) shared += percent;
+    else options.set(c.option, (options.get(c.option) ?? 0) + percent);
   }
-  if (fees === 0) notComputable.push('no fee components published');
-  if (notComputable.length > 0) return { rubricVersion: RUBRIC_VERSION, score: null, grade: null, costPercent: null, excluded, notComputable };
   // Basis points keep the arithmetic exact: 100 * (1 - 9.3 / 20) is 53.4999… in floating point.
-  const costBp = Math.round(percent * 100);
+  const totals = options.size === 0 ? [['', Math.round(shared * 100)] as const]
+    : [...options].map(([name, percent]) => [name, Math.round((shared + percent) * 100)] as const);
+  const costBp = totals[0][1];
+  if (fees === 0) notComputable.push('no fee components published');
+  else if (notComputable.length === 0) {
+    if (totals.some(([, bp]) => bp !== costBp)) notComputable.push(`options cost different amounts: ${totals.map(([name, bp]) => `${name} ${bp / 100}%`).join(', ')}`);
+    else if (costBp === 0) notComputable.push('only zero fees published; a zero total does not show that no other fee applies');
+  }
+  if (notComputable.length > 0) return { rubricVersion: RUBRIC_VERSION, score: null, grade: null, costPercent: null, excluded, notComputable };
   const capBp = COST_CAP_PERCENT * 100;
   const costPercent = costBp / 100;
   const score = Math.round((100 * (capBp - Math.min(costBp, capBp))) / capBp);

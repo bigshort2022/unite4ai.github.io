@@ -1,0 +1,34 @@
+---
+import Base from '../../../layouts/Base.astro';
+import JobNav from '../../../layouts/JobNav.astro';
+import { SIZE_CHIPS_IN } from '../../../lib/capture/geometry.ts';
+export const prerender = false;
+const { id } = Astro.params;
+---
+<Base title="Preview · Call Mario">
+  <main data-job={id}>
+    <JobNav id={id!} current="preview" />
+    <h1>Preview your TV</h1>
+    <p id="step" role="status" data-testid="step">Loading your wall photo…</p>
+    <div id="stage" hidden>
+      <svg id="wall" aria-label="Wall photo with TV preview" style="width:100%;height:auto;touch-action:none"></svg>
+    </div>
+    <div id="controls" hidden>
+      <div role="group" aria-label="TV size" class="chips">
+        {SIZE_CHIPS_IN.map((n) => <button type="button" data-size={n}>{n} in</button>)}
+      </div>
+      <p data-testid="dims" id="dims"></p>
+      <p data-testid="height" id="height"></p>
+      <p data-testid="bracket" id="bracket"></p>
+      <p data-testid="estimate" id="estimate"></p>
+      <button type="button" id="floor">Mark the floor line</button>
+      <button type="button" id="retap">Redo the sheet taps</button>
+      <button type="button" id="save">Save placement</button>
+    </div>
+    <p id="error" role="alert"></p>
+    <section id="status" aria-live="polite"></section>
+  </main>
+  <script>
+    import '../../../client/preview.ts';
+  </script>
+</Base>

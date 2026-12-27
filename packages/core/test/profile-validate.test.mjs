@@ -46,6 +46,21 @@ test('evidence cited by a fee with an unpublished amount must exist', () => {
   assert.match(validateProfiles([entry(p)], ids).join('\n'), /cites evidence e77/);
 });
 
+test('repeated fees for one side need distinct options', () => {
+  const p = profile();
+  p.costComponents.push({ ...p.costComponents[0], amount: '6' });
+  assert.match(validateProfiles([entry(p)], ids).join('\n'), /more than one take-rate \(buyer\) fee/);
+  p.costComponents[0].option = 'Card';
+  p.costComponents.at(-1).option = 'Wallet';
+  assert.deepEqual(validateProfiles([entry(p)], ids), []);
+});
+
+test('evidence retrieved after the research date is rejected, so a refresh needs a new review', () => {
+  const p = profile();
+  p.evidence[0].retrievedAt = '2026-12-01';
+  assert.match(validateProfiles([entry(p)], ids).join('\n'), /e1 was retrieved after researchedAt/);
+});
+
 test('criteria must belong to the right rubric and appear once', () => {
   const p = profile();
   p.securityChecks.push({ criterion: 'custodial-funds', outcome: 'pass', evidence: ['e1'] });
