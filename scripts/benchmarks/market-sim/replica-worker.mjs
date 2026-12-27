@@ -31,10 +31,13 @@ createInterface({ input: child.stdout }).on('line', (reply) => {
 
 parentPort.on('message', (line) => {
   if (line === null) {
-    try {
-      process.kill(-child.pid, 'SIGKILL');
-    } catch {
-      // Already gone.
+    parentPort.close();
+    if (child.pid && child.exitCode === null && child.signalCode === null) {
+      try {
+        process.kill(-child.pid, 'SIGKILL');
+      } catch (error) {
+        if (error.code !== 'ESRCH') throw error;
+      }
     }
     return;
   }

@@ -2,14 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
+import { setTimeout as delay } from 'node:timers/promises';
 import { mkdtempSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { apply, report } from './engine.mjs';
+import { replayJournal, resumeJournal } from './journal.mjs';
 
 const cli = fileURLToPath(new URL('../market-sim.mjs', import.meta.url));
-function run(args, status = 0) {
-  const r = spawnSync('node', [cli, ...args], { encoding: 'utf8', timeout: 120_000 });
+function run(args, status = 0, timeout = 120_000) {
+  const r = spawnSync('node', [cli, ...args], { encoding: 'utf8', timeout });
   assert.equal(r.status, status, `${r.error ?? ''} ${r.stderr} ${r.stdout}`);
   // A follower shares stderr, so its own error may come first.
   return JSON.parse((status ? r.stderr : r.stdout).trim().split('\n').at(-1));
@@ -130,27 +133,96 @@ test('capacity matches the published storage figures under both loss rules', { t
   run(['capacity', '--capital', '2001'], 2);
 });
 
-test('real-time load records about one event a second and resumes to the accelerated outcome',
-  { timeout: 120_000 }, async t => {
-    const path = join(folder(t), 'live.jsonl');
-    const child = spawn('node', [cli, 'stress', '--realtime', '--journal', path], { stdio: 'ignore' });
-    t.after(() => child.kill('SIGKILL'));
-    const seconds = () => {
-      try {
-        return readFileSync(path, 'utf8').split('"type":"load"').length - 1;
-      } catch {
-        return 0;
+// Opt in to the storage benchmark with U4AI_DURABLE_STRESS=1. The normal gate
+// checks pacing, recovery, fencing and the same full hour of accounting separately.
+const durableStress = process.env.U4AI_DURABLE_STRESS === '1';
+const liveOptions = { timeout: durableStress ? 600_000 : 120_000 };
+
+async function liveWriter(args, source, check) {
+  const child = spawn('node', [cli, ...args, '--realtime'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  let errors = '';
+  child.stderr.on('data', chunk => { errors += chunk; });
+  // Register before polling: a failed startup must not leave us waiting for a load.
+  let spawnError;
+  const closed = once(child, 'close').catch(error => { spawnError = error; });
+  const waitForLoad = async count => {
+    const deadline = performance.now() + 30_000;
+    let checked = 0;
+    while (performance.now() < deadline) {
+      if (spawnError) throw spawnError;
+      if (child.exitCode !== null || child.signalCode !== null) {
+        throw new Error(`Writer exited before load ${count}: ${errors}`);
       }
-    };
-    while (seconds() < 1) await new Promise(r => setTimeout(r, 20));
-    const start = performance.now();
-    while (seconds() < 4) await new Promise(r => setTimeout(r, 20));
-    assert.ok(performance.now() - start > 2000, 'three more events took under two seconds');
-    child.kill('SIGKILL');
-    await once(child, 'exit');
-    const r = run(['resume', path, '--journal', `${path}.next`]);
-    assert.deepEqual(outcome(r), outcome(run(['stress'])));
+      try {
+        const ack = JSON.parse(readFileSync(`${source}.ack`, 'utf8'));
+        if (ack.events > checked) {
+          // Count only complete lines covered by the acknowledgment.
+          const text = readFileSync(source, 'utf8');
+          let loads = 0;
+          for (const line of text.slice(0, text.lastIndexOf('\n')).split('\n')) {
+            if (!line.includes('"type":"load"')) continue;
+            if (++loads === count && JSON.parse(line).n <= ack.events) return;
+          }
+          checked = ack.events;
+        }
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+      }
+      await delay(20);
+    }
+    throw new Error(`Timed out waiting for load ${count}: ${errors}`);
+  };
+  try {
+    await check(waitForLoad, child, closed);
+    return errors;
+  } finally {
+    if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
+    await closed;
+  }
+}
+
+// A full CLI resume persists another ~3,600 events. In the fast path, verify
+// a real takeover and two additional durable seconds, then finish in memory.
+async function resumeLoad(source, outsidePath) {
+  const next = `${source}.next`;
+  const args = ['resume', source, '--journal', next, '--outside', outsidePath];
+  if (durableStress) {
+    const r = run(args, 0, 450_000);
     assert.ok(r.events > 3600);
+    return outcome(r);
+  }
+  const before = readFileSync(source, 'utf8').split('"type":"load"').length - 1;
+  await liveWriter(args, next, waitForLoad => waitForLoad(before + 2));
+  const ack = JSON.parse(readFileSync(`${next}.ack`, 'utf8'));
+  const sealed = `${next}.sealed`;
+  const writer = resumeJournal(next, sealed, apply, ack);
+  try {
+    writer.finish();
+  } finally {
+    writer.close();
+  }
+  const { state, generation } = replayJournal(sealed, apply);
+  assert.equal(generation, 3);
+  const loads = writer.events.filter(event => event.type === 'load');
+  assert.ok(loads.length >= before + 2);
+  assert.ok(loads.every(event => event.seconds === 1));
+  assert.equal(state.quotes, loads.length * 10);
+  assert.ok(state.recoveries.includes('crash'));
+  for (let i = loads.length; i < 3600; i++) apply(state, { type: 'load', seconds: 1 });
+  for (let day = 0; day < 37; day++) apply(state, { type: 'day' });
+  return outcome(report(state));
+}
+
+test('real-time load records about one event a second and resumes to the accelerated outcome',
+  liveOptions, async t => {
+    const path = join(folder(t), 'live.jsonl');
+    await liveWriter(['stress', '--journal', path], path, async waitForLoad => {
+      await waitForLoad(1);
+      const start = performance.now();
+      await waitForLoad(4);
+      assert.ok(performance.now() - start > 2000, 'three more events took under two seconds');
+    });
+    assert.deepEqual(await resumeLoad(path, `${path}.outside`), outcome(run(['stress'])));
     run(['run', '--realtime'], 2);
   });
 
@@ -178,26 +250,31 @@ test('every acknowledged event survives losing the writer and its files', { time
   }
 });
 
-test('the old writer stops when its follower copy is taken over', { timeout: 120_000 }, async t => {
+test('the old writer stops when its follower copy is taken over', liveOptions, async t => {
   const dir = folder(t);
   const [a, b] = [join(dir, 'a'), join(dir, 'b')];
-  const child = spawn('node', [cli, 'stress', '--realtime', '--journal', a, '--follower', follow(b)]);
-  t.after(() => child.kill('SIGKILL'));
-  let errors = '';
-  child.stderr.on('data', chunk => { errors += chunk; });
-  const loaded = () => {
+  let resumed;
+  const errors = await liveWriter(['stress', '--journal', a, '--follower', follow(b)], b, async (waitForLoad, child, closed) => {
+    await waitForLoad(1);
+    resumed = await resumeLoad(b, `${a}.outside`);
+    const timer = setTimeout(() => child.kill('SIGKILL'), 15_000);
     try {
-      return readFileSync(b, 'utf8').includes('"type":"load"');
-    } catch {
-      return false;
+      assert.equal((await closed)[0], 1);
+    } finally {
+      clearTimeout(timer);
     }
-  };
-  const exit = once(child, 'exit');
-  while (!loaded()) await new Promise(r => setTimeout(r, 20));
-  const r = run(['resume', b, '--journal', `${b}2`, '--outside', `${a}.outside`]);
-  assert.equal((await exit)[0], 1);
+  });
   assert.match(errors, /fenced/i);
-  assert.deepEqual(outcome(r), outcome(run(['stress'])));
+  assert.deepEqual(resumed, outcome(run(['stress'])));
+});
+
+test('an early follower loss explains why provider acceptance was unreachable', { timeout: 120_000 }, t => {
+  const path = join(folder(t), 'lost.jsonl');
+  const result = run(['run', '--journal', path, '--follower', failing(1, 'exit'), '--stop-after', 'provider-acceptance'], 1);
+  assert.match(result.error, /without reaching provider-acceptance/);
+  assert.equal(result.replicaLoss.reason, 'disconnected');
+  assert.equal(result.replicaLoss.line, 2);
+  assert.equal(readFileSync(`${path}.outside`, 'utf8'), '');
 });
 
 test('a lost or silent follower stops new orders while accepted ones finish', { timeout: 120_000 }, () => {
@@ -205,6 +282,9 @@ test('a lost or silent follower stops new orders while accepted ones finish', { 
     // Line 1 opens the run and lines 2 to 4 are orders; the fourth order is never confirmed.
     const r = run(['stress', '--follower', failing(4, then)]);
     assert.equal(r.replicaLost, true);
+    assert.equal(r.local.replicaLoss.reason, then === 'exit' ? 'disconnected' : 'timeout');
+    assert.equal(r.local.replicaLoss.line, 5);
+    assert.ok(r.local.replicaLoss.waitMs >= 0);
     assert.equal(r.delivered, 3);
     assert.equal(r.purchases, 4);
     assert.equal(r.rejected.replica, 16);

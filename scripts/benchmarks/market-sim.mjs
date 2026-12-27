@@ -206,9 +206,9 @@ function run(mode, options, source) {
   const timing = { eventMs: [], maxLagMs: 0 };
   const temp = options.journal ? null : mkdtempSync(join(tmpdir(), 'market-sim-'));
   const path = options.journal ?? join(temp, 'session.jsonl');
-  let journal;
+  let journal, replica;
   try {
-    const replica = options.follower && connectReplica(options.follower);
+    replica = options.follower && connectReplica(options.follower);
     // Open this first, so a missing record cannot leave the source fenced.
     const outside = openOutside(options.outside ?? `${source ?? path}.outside`, Boolean(source));
     journal = source
@@ -221,7 +221,10 @@ function run(mode, options, source) {
     const sorted = timing.eventMs.sort((a, b) => a - b);
     const at = fraction => Math.round(sorted[Math.floor((sorted.length - 1) * fraction)] * 10) / 10;
     return { ...done, timing: { medianEventMs: at(0.5), p99EventMs: at(0.99), slowestEventMs: at(1),
-      maxLagMs: Math.round(timing.maxLagMs) } };
+      maxLagMs: Math.round(timing.maxLagMs), replicaLoss: replica?.loss() } };
+  } catch (error) {
+    if (replica?.loss()) error.replicaLoss = replica.loss();
+    throw error;
   } finally {
     journal?.close();
     if (temp) rmSync(temp, { recursive: true, force: true });
@@ -269,5 +272,6 @@ try {
   await main();
   process.exitCode = 0;
 } catch (err) {
-  console.error(JSON.stringify({ error: err instanceof SyntaxError ? 'Invalid lab JSON' : err.message }));
+  console.error(JSON.stringify({ error: err instanceof SyntaxError ? 'Invalid lab JSON' : err.message,
+    replicaLoss: err.replicaLoss }));
 }
