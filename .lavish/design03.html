@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U4Ai — Public Open Source Lab | Design 03 preview</title>
+<script>
+  try { if (localStorage.getItem('unite-preview-theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}
+</script>
+<style>
+:root {
+  color-scheme:dark; --bg:#05060a; --ink:#f2f5fa; --text:#c1c8d5; --muted:#9da8ba; --line:#282e38;
+  --accent:#4d9dff; --on:#05060a; --link:#86bcff; --border:#777f90; --tint:#accfff; --soft:#0b1019;
+  --a:#2679ff;
+  --serif:Palatino,'Palatino Linotype','Book Antiqua',Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  --gutter:clamp(20px,3vw,40px);
+}
+:root[data-theme=light] {
+  color-scheme:light; --bg:#f8f4ee; --ink:#252820; --text:#45493d; --muted:#626759; --line:#d2d1c7;
+  --accent:#327e09; --on:white; --link:#276b07; --border:#797e70; --tint:#327e09; --soft:#f0f0e7;
+  --a:#449044;
+}
+* { box-sizing:border-box }
+html { scroll-padding-top:92px }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 var(--sans); -webkit-font-smoothing:antialiased }
+[hidden] { display:none!important }
+h1,h2,h3,p,blockquote,ul,dl,dd { margin:0 }
+h1,h2,h3 { font:400 1em/1.12 var(--serif); letter-spacing:-.035em; text-wrap:balance }
+h2 { font-size:clamp(32px,3.5vw,46px) }
+h3 { font-size:clamp(28px,2.75vw,38px) }
+button,summary,a { color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent }
+button { font:inherit; border:0; padding:0; background:none }
+summary { list-style:none }
+summary::-webkit-details-marker { display:none }
+a { text-decoration:none }
+:is(button,summary,a):focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:4px }
+::selection { color:var(--on); background:var(--accent) }
+.icon { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.wrap { width:min(1180px,100% - var(--gutter) * 2); margin-inline:auto }
+.row,.brand,.tools,.navlinks,.pill,.link,.menu summary,.paths button,.footlinks { display:flex; align-items:center }
+.row { justify-content:space-between; gap:16px }
+.skip { position:fixed; top:12px; left:16px; z-index:9; background:var(--ink); color:var(--bg); padding:12px }
+.skip:not(:focus) { clip-path:inset(50%); pointer-events:none }
+header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line) }
+header .row { min-height:78px }
+.brand { min-height:44px; flex:none }
+.brand svg { width:125px; height:56px }
+.navlinks,.tools,.menu,.footlinks { font-size:15px; font-weight:500; line-height:1.25 }
+.navlinks { gap:clamp(20px,2.4vw,34px) }
+.navlinks a,.tools>a,.footlinks a,.menu nav a,.menu button { min-height:44px; display:flex; align-items:center; gap:8px }
+.navlinks a,.tools,.menu,.footlinks { color:var(--text) }
+.navlinks a:hover,.tools>a:hover,.menu a:hover,.footlinks a:hover,.theme:hover { color:var(--link) }
+.tools { gap:12px }
+.wallet-trigger { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; min-width:44px; border-radius:24px; padding:0 15px; border:1px solid var(--border); color:var(--ink); white-space:nowrap }
+.wallet-trigger:hover,.wallet-trigger[data-connected] { color:var(--link); border-color:currentColor }
+.wallet-trigger[data-connected]::after { content:''; width:7px; height:7px; border-radius:50%; background:currentColor }
+#wallet { max-width:470px }
+#wallet h2 { font-size:clamp(25px,3.5vw,32px) }
+#wallet .pill { width:100%; margin:20px 0 12px }
+#wallet button:disabled { opacity:.7; cursor:progress }
+#wallet-status:not(:empty) { color:var(--link); overflow-wrap:anywhere; margin-bottom:12px }
+#wallet-origin { overflow-wrap:anywhere }
+@media(max-width:1310px) {
+  .wallet-trigger { padding:0; position:relative }
+  .wallet-trigger span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .wallet-trigger[data-connected]::after { position:absolute; top:4px; right:3px }
+}
+.theme { display:grid; place-items:center; width:44px; height:44px; color:var(--ink) }
+.theme .icon { width:21px; height:21px }
+[data-theme=dark] .moon,[data-theme=light] .sun { display:none }
+.tools>a.join { background:var(--ink); color:var(--bg); padding:0 19px; border-radius:24px; min-height:44px; font-weight:600 }
+.tools>a.join:hover { background:var(--tint); color:var(--bg) }
+.menu { display:none }
+.menu summary { gap:8px; min-height:44px }
+.menu:not([open]) nav { display:none }
+.menu[open] nav { position:absolute; z-index:1; left:0; right:0; top:100%; background:var(--bg); padding:12px var(--gutter) 20px; border-block:1px solid var(--line); max-height:calc(100dvh - 66px); overflow:auto; box-shadow:0 14px 28px #0002 }
+.menu nav a { border-bottom:1px solid var(--line) }
+.menu .theme { width:auto; justify-content:start }
+#main:has(#home:not([hidden])) { width:100% }
+.hero {
+  padding:clamp(60px,7vw,108px) 0;
+  color:#fff; background:#060611;
+  position:relative; isolation:isolate;
+  --ink:white; --link:#e1eaff; --text:#e1eaff; --on:#080919; --accent:#fff; --tint:#cadbff; --border:#b6bbca; --bg:#090917ad;
+}
+.hero>img,.hero>canvas,.hero::before { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.hero>img { z-index:-3; object-fit:cover; object-position:50% 48% }
+.hero>canvas { z-index:-2 }
+.hero::before { content:''; z-index:-1; background:linear-gradient(90deg,#050611 4%,#050611f5 23%,#050611b8 43%,#05061118 78%) }
+#apps article { margin-top:32px; padding:32px 0; border-block:1px solid var(--line); display:flex; gap:22px; align-items:center }
+#apps article svg { width:66px; height:66px; flex:none; color:var(--link) }
+#apps article p { margin:6px 0 0; font-size:16px }
+.lead h1 { font:400 clamp(18px,1.7vw,24px)/1.55 var(--sans); color:var(--text); letter-spacing:-.02em; margin-bottom:28px }
+.lead .primary { min-width:156px }
+.mission { display:grid; grid-template-columns:1fr 2fr; align-items:start; gap:24px; padding-top:32px; border-top:1px solid var(--line) }
+.mission .actions { gap:4px 24px; margin-top:12px }
+.mission div p { margin:0 }
+footer { border-top:1px solid var(--line) }
+.navlinks [aria-current],.menu [aria-current],.footlinks [aria-current] { color:var(--link); text-decoration:underline; text-underline-offset:7px }
+.page { max-width:920px; margin:auto; padding:32px 0 60px }
+.page h1 { font-size:clamp(40px,6vw,68px); margin:18px 0 }
+.page p { margin:12px 0 24px; color:var(--text); max-width:65ch; text-wrap:pretty }
+.page h2 { font-size:clamp(28px,3vw,36px) }
+.page .row { flex-wrap:wrap }
+.page code { font-size:.9em; color:var(--tint); overflow-wrap:anywhere }
+.back { text-decoration:none; color:var(--muted); font-size:15px }
+.back svg { transform:rotate(180deg) }
+.directory { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:44px; margin-top:28px }
+.directory section,.brief section { padding:24px 0; border-top:1px solid var(--line) }
+.directory a { display:flex; align-items:center; justify-content:space-between; min-height:46px; color:var(--link); font-size:16px; gap:12px }
+.directory a:hover { text-decoration:underline }
+.directory a::after { content:'→' }
+.directory h2 { margin-bottom:12px }
+.brief p:last-child { margin-bottom:0 }
+.brief li { margin:12px 0; color:var(--text) }
+.brief ol,.brief ul { padding-left:24px }
+.brief strong { color:var(--ink) }
+.account { max-width:470px; padding-block:clamp(32px,5vw,74px) }
+.account h1 { font-size:clamp(38px,5vw,56px) }
+.account .pill { width:100%; margin-bottom:14px; border-radius:10px; min-height:55px }
+.account small { display:block; color:var(--muted); font-size:15px; line-height:1.55; margin:20px 0 12px }
+.account .actions { gap:6px 24px }
+.account .link { text-align:left }
+.account .notice { border-left:2px solid var(--accent); padding:8px 16px; background:var(--soft) }
+#models .record { padding:36px 0; margin-top:18px; border-top:1px solid var(--line); border-bottom:0 }
+h1 { font-size:clamp(56px,6.4vw,87px); line-height:1.04; letter-spacing:-.045em }
+#models { max-width:850px }
+#models h2 { font-size:clamp(28px,2.7vw,36px) }
+#models .row { flex-wrap:wrap; gap:0 12px }
+#models .row a { font-size:15px }
+#models [role=status] { margin-top:14px; color:var(--text) }
+.lookup { position:relative; margin:15px 0 4px }
+.lookup .icon { position:absolute; top:50%; left:14px; transform:translateY(-50%); color:var(--muted); pointer-events:none }
+#filter { width:100%; padding-left:42px; background:var(--soft); font-size:16px }
+#filter::placeholder { color:var(--muted); opacity:1 }
+#filter:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.catalog a { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:15px 0; font-size:18px; letter-spacing:-.015em; font-weight:560; overflow-wrap:anywhere }
+.catalog a+a { border-top:1px solid var(--line) }
+.catalog a:hover,.catalog .icon { color:var(--link) }
+.catalog small { display:block; margin-top:3px; font-size:14px; font-weight:400; letter-spacing:0; color:var(--muted) }
+.actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+.pill { justify-content:center; min-height:50px; gap:17px; padding:0 22px; font-size:16px; line-height:1.3; letter-spacing:-.015em; font-weight:550; border-radius:30px; border:1px solid var(--border); background:var(--bg) }
+.pill.primary { color:var(--on); background:var(--accent); border-color:var(--accent); font-weight:640 }
+.pill:hover { border-color:var(--link); color:var(--link) }
+.pill.primary:hover { background:var(--tint); color:var(--on); border-color:var(--tint) }
+.link { display:inline-flex; min-height:44px; gap:7px; color:var(--link); font-size:16px; font-weight:500; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px }
+.link:hover { color:var(--ink) }
+.civic { margin-top:13px }
+.secondary { gap:24px }
+#connect input { width:100%; font-family:ui-monospace,monospace; font-size:16px; margin:8px 0 18px }
+#connect label { font-weight:600 }
+#connect small { display:block; color:var(--muted); margin:10px 0 20px }
+#connect .actions { gap:4px 22px }
+dialog { padding:clamp(18px,4vw,36px); background:var(--soft); color:var(--ink); border:1px solid var(--line); border-radius:20px; width:min(660px,94vw); max-height:90dvh }
+dialog::backdrop { background:#02050bc9; backdrop-filter:blur(8px) }
+dialog h2 { font-size:clamp(27px,4vw,38px) }
+dialog p { color:var(--text); margin:14px 0; font-size:16px }
+dialog small { display:block; color:var(--muted); font-size:14px; line-height:1.5 }
+dialog .close { width:44px; height:44px; border:1px solid var(--border); border-radius:50%; flex:none; display:grid; place-items:center }
+dialog :is(button,a):hover { color:var(--link) }
+input,select { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px 12px; min-height:46px }
+dialog label { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:20px 0 }
+table { width:100%; font-size:16px; text-align:left; border-collapse:collapse; margin:0 0 18px; font-variant-numeric:tabular-nums }
+th,td { padding:14px 0; border-bottom:1px solid var(--line) }
+th { font-weight:500; color:var(--muted); font-size:14px }
+td a { color:var(--link); text-decoration:underline; text-underline-offset:4px; display:inline-flex; align-items:center; min-height:44px }
+:is(th,td):last-child { text-align:right }
+td:last-child { font:600 20px ui-monospace,monospace }
+.prices { background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--a) 10%,transparent)) }
+#compute .link { margin-top:16px }
+.tabs { display:flex; flex-wrap:wrap }
+.panel h2 { font-size:clamp(28px,2.75vw,38px) }
+.paths button { width:25%; justify-content:center; gap:11px; min-height:61px; color:var(--muted); font-size:17px; font-weight:550; border-bottom:1px solid var(--line); position:relative }
+.paths button .icon { width:21px; height:21px }
+.paths button[aria-selected=true],.paths button:hover { color:var(--link) }
+.paths button[aria-selected=true]::after { content:''; height:3px; position:absolute; inset:auto 0 -1px; background:var(--accent) }
+.panel,.record { display:grid; grid-template-columns:7fr 5fr; align-items:center; gap:0; padding:50px 0; border-bottom:1px solid var(--line) }
+.panel>div,.record>div { padding-right:52px }
+.panel p,.record p { margin:15px 0 13px; max-width:54ch; color:var(--text); text-wrap:pretty }
+.panel small { font-size:15px; color:var(--muted) }
+.panel .actions { gap:4px 22px }
+blockquote,dl { border-left:2px solid var(--accent); padding:20px 26px; background:linear-gradient(95deg,var(--soft),transparent) }
+blockquote { font:italic 23px/1.4 var(--serif); letter-spacing:-.015em }
+blockquote span { display:block; color:var(--muted); font:500 14px/1.5 var(--sans); margin-bottom:12px; letter-spacing:0 }
+mark { background:color-mix(in srgb,var(--accent) 16%,transparent); color:var(--tint); padding:1px 3px }
+.record { padding-block:68px }
+dt { color:var(--link); font-weight:580; font-size:15px }
+dd { margin-top:3px; color:var(--text) }
+dd+dt { margin-top:17px }
+footer { padding:32px 0 48px }
+.footlinks { flex-wrap:wrap; gap:0 26px }
+@media(max-width:1130px) {
+  header .row { min-height:65px }
+  .navlinks,.tools>.theme,.tools>.search { display:none }
+  .tools>a.join { padding:0 14px }
+  .menu { display:block }
+  .tools { gap:20px }
+  .lead .pill { padding-inline:14px; font-size:15px; gap:8px }
+  .secondary { gap:0 16px }
+  .civic { font-size:15px }
+  .catalog a { font-size:16px }
+  .panel,.record { grid-template-columns:3fr 2fr }
+  .panel>div,.record>div { padding-right:24px }
+  footer .row { align-items:start; flex-direction:column }
+}
+@media(max-width:720px) {
+  .panel,.record { grid-template-columns:1fr; gap:22px; padding:32px 0 }
+  .panel>div,.record>div { padding-right:0 }
+  .panel small { width:100% }
+  .paths button { width:50%; min-height:54px; font-size:16px; gap:8px }
+  .hero { padding:44px 0 32px }
+  .hero::before { background:linear-gradient(90deg,#050611dc,#05061171),linear-gradient(0deg,#050611ce,transparent) }
+  .mission { grid-template-columns:1fr; gap:16px }
+  .mission .actions { gap:0 18px }
+  .lead h1 { margin-bottom:22px }
+  .directory { grid-template-columns:1fr }
+  .page { padding-top:16px }
+  .lead .primary { min-width:130px }
+  .lookup { margin-top:10px }
+  .catalog a { padding:12px 0 }
+  .actions { gap:10px }
+  .pill { font-size:15px; min-height:47px; padding:0 15px; gap:9px }
+  .brand svg { width:88px; height:42px }
+  .civic { margin-top:8px; font-size:14px }
+  .tools { gap:12px }
+  .tools>a { white-space:nowrap }
+  .tools .icon { width:17px }
+  .footlinks { gap:0 18px }
+}
+@media(max-width:450px) {
+  .tools { gap:8px; font-size:14px }
+  .tools>a.join { padding:0 9px }
+  .menu summary { gap:0; width:44px; justify-content:center }
+  .menu summary span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  header .row { gap:6px }
+}
+@media(max-width:380px) {
+  header .row { width:calc(100% - 16px); gap:2px }
+  .tools { gap:4px }
+  .tools>a.join { padding:0 8px }
+  .brand svg { width:76px }
+  .lead .pill { width:100% }
+  td,th { font-size:14px }
+}
+#market { max-width:1060px }
+#market .row { gap:8px 22px }
+#market h1 { margin:10px 0 14px; font-size:clamp(42px,6vw,76px) }
+#market h2 { margin-bottom:14px }
+#market h3 { font:600 20px/1.25 var(--sans); letter-spacing:-.02em }
+#market p { margin:10px 0 16px; max-width:72ch }
+#market .status { color:var(--link); font-size:15px }
+.market-intro { display:grid; grid-template-columns:1.7fr 1fr; gap:14px; align-items:center; padding:26px 0 34px }
+.market-intro p { font-size:clamp(18px,1.6vw,22px) }
+.market-intro svg { display:block; width:100%; max-width:370px; justify-self:end }
+.market-options { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin:22px 0 12px }
+.market-options section { border-top:2px solid var(--border); padding:18px 0 0 }
+.market-options section:first-child { border-color:var(--link) }
+.market-options p,.market-notes p,#market .fine { font-size:16px }
+#market strong { color:var(--ink) }
+.market-example { margin:36px 0; padding:clamp(16px,3vw,34px); border-radius:18px; background:var(--soft); border:1px solid var(--line); font-variant-numeric:tabular-nums }
+.market-example fieldset { border:none; margin:0; padding:0; min-width:0 }
+.market-example legend { padding:0; font-weight:550; margin:0 0 10px }
+.market-choice { display:flex; flex-wrap:wrap; gap:8px }
+.market-choice label { cursor:pointer; display:flex; align-items:center; border:1px solid var(--border); border-radius:30px; min-height:44px; padding:6px 16px; gap:8px; font-size:16px }
+.market-choice label:has(:checked) { border-color:var(--link); color:var(--link); background:var(--bg) }
+#market input { min-height:0; margin:0; padding:0; accent-color:var(--accent); cursor:pointer }
+#market input:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.market-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(22px,4vw,52px); margin:26px 0 18px }
+.market-grid>div { min-width:0 }
+.market-grid label { display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:16px }
+.market-grid output { font-weight:600; white-space:nowrap }
+#market input[type=range] { width:100%; height:44px; display:block; margin-bottom:10px }
+#market .ledger { display:grid; grid-template-columns:1fr auto; align-items:baseline; border:0; background:none; padding:0; gap:11px 12px }
+#market .ledger dt,#market .ledger dd { color:var(--text); font:400 16px/1.4 var(--sans); margin:0; font-variant-numeric:tabular-nums }
+#market .ledger dd { text-align:right; color:var(--ink); font-weight:550 }
+#market .ledger :is(dt:last-of-type,dd:last-of-type) { color:var(--link); font-weight:600 }
+.supply { display:flex; border-radius:6px; overflow:hidden; height:22px; margin:12px 0 }
+#served { background:var(--accent) }
+#missed { background:repeating-linear-gradient(130deg,var(--ink) 0 3px,transparent 3px 6px) }
+#unbooked { background:var(--line) }
+#market .fine { color:var(--text); line-height:1.5 }
+#market .market-notes { margin-top:26px; border-bottom:1px solid var(--line) }
+.market-notes details { border-top:1px solid var(--line) }
+.market-notes summary { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:64px; font-size:19px; font-weight:550; padding:10px 0 }
+.market-notes summary::after { content:'+'; color:var(--link); font-size:24px }
+.market-notes details[open] summary::after { content:'−' }
+.market-notes section { padding-bottom:14px }
+#market .market-notes p { margin-top:0 }
+#market .market-notes a { color:var(--link); text-decoration:underline; text-underline-offset:4px }
+#market .recommend { border-left:3px solid var(--accent); padding-left:20px; margin:12px 0 0; max-width:78ch }
+@media (max-width:800px) {
+  .market-options,.market-grid { grid-template-columns:1fr; gap:10px }
+  .market-intro { grid-template-columns:1fr; padding:12px 0 26px }
+  .market-intro svg { display:none }
+  .market-choice label { padding-inline:12px }
+  #market .ledger { margin:8px 0 20px }
+}
+@media (max-width:460px) {
+  .market-choice { display:grid }
+  #market .ledger dt,#market .ledger dd { font-size:14px }
+  #market .ledger dd { max-width:9em }
+  #market .row .status { width:100% }
+}
+@media(prefers-reduced-motion:no-preference) { .pill:hover .icon { transform:translateX(2px) } .pill .icon { transition:transform .16s } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lattice-ink" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#ec4adc"/><stop offset=".48" stop-color="#6773ed"/><stop offset="1" stop-color="#13bfe8"/>
+    </linearGradient>
+    <path id="cell" d="M3 28C3 18 9 9 21 8Q30 7 37 10C46 14 53 24 51 33C49 42 39 49 28 49C13 49 3 42 3 28Z"/>
+    <g id="weave">
+      <use href="#cell"/><use href="#cell" transform="translate(2.4 -.45) rotate(-3 27 28)"/>
+      <use href="#cell" transform="translate(4.8 -.9) rotate(-6 27 28)"/>
+      <use href="#cell" transform="translate(7.2 -1.35) rotate(-9 27 28)"/>
+      <use href="#cell" transform="translate(9.6 -1.8) rotate(-12 27 28)"/>
+    </g>
+    <symbol id="wordmark" viewBox="0 0 130 57">
+      <g stroke="url(#lattice-ink)" fill="none" stroke-width=".42">
+        <use href="#weave" transform="translate(0 4) scale(.95 .88)"/>
+        <use href="#weave" transform="translate(10 1) scale(1 .98)"/>
+        <use href="#weave" transform="translate(21 -1) scale(1.06 1.07)"/>
+        <use href="#weave" transform="translate(34 -1.6) scale(1.12 1.11)"/>
+        <use href="#weave" transform="translate(48 -1.4) scale(1.1 1.12)"/>
+        <use href="#weave" transform="translate(61 -1) scale(1.06 1.1)"/>
+      </g>
+      <g fill="currentColor" stroke="var(--bg)" stroke-width="1.25" paint-order="stroke">
+        <path d="M6 14h6v16q0 7 6.5 7T25 30V14h6v16q0 12-12.5 12T6 30Z"/>
+        <path fill-rule="evenodd" d="M50 42v-7H35v-2L50 14h2.5v18.5H57V35h-4.5v7Zm0-9.5V18L38.5 32.5Z"/>
+        <path fill-rule="evenodd" d="M59 42l12-28h6l12 28h-6l-2.5-6H67l-2.5 6Zm10-11h9.5L74 20Z"/>
+        <path d="M92 22h5.5v20H92Z"/><circle cx="94.75" cy="16" r="3.2"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14a9.6 9.6 0 0 1-11-11A9.4 9.4 0 1 0 21 14Z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1Zm10 1v15"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M12 2 21 6v5q0 7-9 11-9-4-9-11V6Zm-4 10 3 3 5-6"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2 20v-1a7 6 0 0 1 14 0v1m0-15a3.2 3.2 0 0 1 0 6m2 3q4 1 4 6"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap row">
+    <a class="brand" href="#home" aria-label="U4Ai home"><svg aria-hidden="true"><use href="#wordmark"/></svg></a>
+    <nav class="navlinks" aria-label="Primary">
+      <a href="#models">Models</a><a href="#apps">Apps</a><a href="#exchange">Exchange</a><a href="#market">AI assets</a><a href="#resources">Resources</a><a href="https://unite4ai.com/community/">Community</a>
+    </nav>
+    <div class="tools">
+      <a class="search" href="https://unite4ai.com/search/"><svg class="icon" aria-hidden="true"><use href="#search"/></svg>Search</a>
+      <button hidden class="theme" type="button"><svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg></button>
+      <a href="#signin">Sign in</a>
+      <a class="join" href="#signup">Sign up</a>
+      <button type="button" class="wallet-trigger" data-open="wallet" title="Connect wallet">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8V5a1 1 0 0 0-1-1H5a3 3 0 0 0 0 6h16v10H5a3 3 0 0 1-3-3V7"/><path d="M21 13h-4a2 2 0 1 0 0 4h4"/></svg>
+        <span>Connect wallet</span>
+      </button>
+      <details class="menu"><summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><span>Menu</span></summary>
+        <nav aria-label="Primary"><a href="#models">Models</a><a href="#apps">Apps</a><a href="#exchange">Exchange</a><a href="#market">AI assets</a><a href="#resources">Resources</a><a href="https://unite4ai.com/community/">Community</a><a href="https://unite4ai.com/search/">Search</a><button class="theme" type="button" hidden><svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg><span></span></button></nav>
+      </details>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+  <div id="home" data-page>
+  <div class="hero">
+    <img src="unite4ai-cover.jpg" alt="" fetchpriority="high">
+    <canvas hidden aria-hidden="true"></canvas>
+    <section class="lead wrap" aria-labelledby="title">
+      <h1 id="title">Public Open Source Lab</h1>
+      <div class="actions">
+        <a class="pill primary" href="#models">Explore Models</a>
+        <a class="pill" href="#connect">Connect your agent</a>
+      </div>
+      <div class="actions secondary">
+        <a class="link civic" href="#resources">Resources</a>
+        <a class="link civic" href="https://unite4ai.com/policy/data-centers/">Data Center Public Policy<svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+      </div>
+    </section>
+  </div>
+  </div>
+  <div id="guides" class="page" data-page hidden>
+    <a class="link back" href="#resources">← Resources</a>
+    <h1>Practical guides</h1>
+    <p>Try a short exercise, check your setup or follow a public decision.</p>
+  <section class="paths" aria-label="Practical guides">
+    <div class="tabs" role="tablist" aria-label="Practical guides" hidden>
+      <button id="t-learn" role="tab" aria-controls="learn"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Learn</button>
+      <button id="t-build" role="tab" aria-controls="build"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>Build</button>
+      <button id="t-verify" role="tab" aria-controls="verify"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Verify</button>
+      <button id="t-participate" role="tab" aria-controls="participate"><svg class="icon" aria-hidden="true"><use href="#people"/></svg>Participate</button>
+    </div>
+    <section class="panel" id="learn">
+      <div><h2>Decide where your notes go</h2><p>Make a checklist from these fictional notes. Compare who gets a copy when you use paper, a local assistant or a hosted chat.</p>
+        <div class="actions"><a class="link" href="https://unite4ai.com/school/sovereign-ai/#data-privacy">Try the privacy exercise<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><small>No install or upload. Paper works.</small></div></div>
+      <blockquote><span>Rehearsal notes · Fictional example</span>Tuesday, 6:30 p.m. Nina brings an amp. Room B is proposed, <mark>not confirmed.</mark></blockquote>
+    </section>
+    <section class="panel" id="build">
+      <div><h2>Run a model on your computer</h2><p>Check your available memory and the source of the model weights. Then choose software that supports your device.</p><div class="actions"><a class="link" href="https://unite4ai.com/school/run-open-weights/">Read the local setup guide</a><a class="link" href="https://unite4ai.com/stack/">Explore the stack</a></div></div>
+      <blockquote><span>Before you install</span>Can this version run on my operating system? Do I have enough memory for <mark>this model?</mark></blockquote>
+    </section>
+    <section class="panel" id="verify">
+      <div><h2>Trace a score to its source</h2><p>Find the benchmark version, the setup and the person who submitted the run. Then check whether someone else repeated it.</p><div class="actions"><a class="link" href="https://unite4ai.com/evals/">Inspect a benchmark</a><a class="link" href="https://unite4ai.com/exchange/">Check review status</a></div></div>
+      <blockquote><span>Reading a result</span>A second run by the same person is a rerun, <mark>not independent replication.</mark></blockquote>
+    </section>
+    <section class="panel" id="participate">
+      <div><h2>Follow a data center proposal</h2><p>Find the deciding agency and its comment deadline. To correct a U4Ai page instead, draft locally and sign in to GitHub to post publicly. That won’t file an official comment.</p><div class="actions"><a class="link" href="https://unite4ai.com/policy/data-centers/">Follow the public record</a><a class="link" href="https://unite4ai.com/contribute/">Suggest a correction</a><a class="link" href="https://unite4ai.com/community/">Visit Community</a></div></div>
+      <blockquote><span>CA3 · Docket 21-SPPE-01 · Closed in 2022</span>Could neighbors find the construction noise contact number <mark>online</mark> as well as at the site?</blockquote>
+    </section>
+  </section>
+  </div>
+  <section id="models" data-page class="page" aria-labelledby="models-title" hidden>
+    <a class="link back" href="#home"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>Home</a>
+    <div class="row">
+      <h1 id="models-title">Models</h1>
+      <a class="link" href="https://unite4ai.com/registry/">Full registry<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <p>Explore featured open weights. Open a record to inspect the license, source and available evidence.</p>
+    <div class="lookup">
+      <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+      <input type="search" id="filter" placeholder="Filter by name, task or license" aria-label="Filter featured models by name, task or license" aria-controls="featured">
+    </div>
+    <div class="catalog" id="featured">
+      <a href="https://unite4ai.com/registry/models/qwen3-4b-instruct-2507/"><span>Qwen3-4B-Instruct-2507<small>Text generation · 4B · Apache-2.0</small></span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+      <a href="https://unite4ai.com/registry/models/qwen3-8-27b/"><span>Qwen3.8-27B<small>Text generation · 27B · Apache-2.0</small></span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+      <a href="https://unite4ai.com/registry/models/qwen3-6-35b-a3b/"><span>Qwen3.6-35B-A3B<small>Image and text to text · 35B · Apache-2.0</small></span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+    </div>
+    <p role="status" hidden>No featured models match. Try “text” or open the full registry.</p>
+  <section class="record" aria-labelledby="record-title">
+    <div><h2 id="record-title">Read beyond the license</h2><p>Qwen3-4B-Instruct-2507 illustrates the difference between releasing model weights and publishing everything needed to retrain a model.</p><a class="link" href="https://unite4ai.com/registry/models/qwen3-4b-instruct-2507/">Read the model record<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <dl><dt>What’s published</dt><dd>Model weights under the Apache 2.0 license.</dd><dt>What’s missing</dt><dd>The training data and training code.</dd></dl>
+  </section>
+  </section>
+  <section id="apps" data-page class="page" hidden>
+    <a class="link back" href="#home">← Home</a>
+    <h1>Apps</h1>
+    <article aria-labelledby="call-mario">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="var(--soft)"/>
+        <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+          <path d="M12 29v6m8-14v22m8-30v38m8-28v18m8-23v28m8-18v8"/>
+        </g>
+      </svg>
+      <div><h2 id="call-mario">Call Mario</h2><p>Coming soon</p></div>
+    </article>
+  </section>
+  <section id="exchange" data-page class="page" hidden>
+    <a class="link back" href="#home">← Home</a>
+    <h1>Exchange</h1>
+    <p>Review research or compare posted GPU rates. Prices are for reference only.</p>
+    <a class="link" href="#market">Compare AI asset tokenization designs</a>
+    <div class="directory">
+      <section><h2>Research</h2>
+        <a href="https://unite4ai.com/exchange/">Explore hypotheses and findings</a>
+        <a href="https://unite4ai.com/evals/">Inspect benchmark results</a>
+        <a href="https://unite4ai.com/exchange/agent-services/">Agent services</a>
+      </section>
+      <section><h2>Compute</h2>
+        <a data-open="compute" href="https://unite4ai.com/global-exchange/">Compare GPU prices</a>
+        <a href="https://unite4ai.com/global-exchange/">Browse the compute directory</a>
+        <a href="https://unite4ai.com/exchange/price-verification/">Verify a posted rate</a>
+      </section>
+    </div>
+  </section>
+  <article id="market" data-page class="page" aria-labelledby="market-title" hidden>
+    <div class="row">
+      <a class="link back" href="#exchange">← Exchange</a>
+      <span class="status">Design study · No live assets or transactions</span>
+    </div>
+    <div class="market-intro">
+      <div>
+        <h1 id="market-title">AI asset markets</h1>
+        <p>One GPU can support two very different promises: an hour of computing time or a share of the income it earns. Which promise should a token carry?</p>
+        <button type="button" class="link" id="jump-scenario">Test a capacity shortfall ↓</button>
+      </div>
+      <svg viewBox="0 0 350 232" role="img" aria-label="One compute provider can offer service rights or separate financial claims. Neither conveys ownership of the hardware.">
+        <defs>
+          <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0L12 12M0 12L12 0" stroke="url(#lattice-ink)" stroke-width="1.4"/></pattern>
+        </defs>
+        <g stroke="url(#lattice-ink)" stroke-width="2" fill="none">
+          <path d="M112 117C165 117 158 43 216 43M112 117C165 117 158 188 216 188"/>
+          <path d="M112 117C165 117 170 54 216 54M112 117C165 117 170 177 216 177"/>
+          <path d="M112 117C165 117 182 65 216 65M112 117C165 117 182 166 216 166"/>
+          <rect x="12" y="70" width="94" height="94" rx="25" fill="url(#mesh)"/>
+          <rect x="220" y="24" width="116" height="60" rx="10"/>
+          <rect x="220" y="147" width="116" height="60" rx="10"/>
+        </g>
+        <g fill="var(--ink)" font-size="16" text-anchor="middle"><text x="59" y="191">Compute</text><text x="278" y="59">GPU hours</text><text x="278" y="182">Cash flow</text></g>
+      </svg>
+    </div>
+    <h2>Three ways to structure the market</h2>
+    <div class="market-options">
+      <section><h3>Usage rights</h3>
+        <p>A lab books a service from a named provider. Its credit expires after a defined window and cannot be resold.</p>
+        <p><strong>Advantage.</strong> A concrete deliverable and a measurable price. Labs need no investment account.</p>
+        <p><strong>Trade-off.</strong> The provider must reserve capacity, handle outages and fund refunds. Unused credits can strand a lab’s budget. No financial upside.</p>
+      </section>
+      <section><h3>Investment rights</h3>
+        <p>An eligible investor finances capacity for a contractual share of specified net receipts. Labs still buy ordinary service.</p>
+        <p><strong>Advantage.</strong> Providers can fund equipment before demand materializes. Investors can evaluate a defined revenue source.</p>
+        <p><strong>Trade-off.</strong> Idle hardware, falling prices or inflated costs can erase distributions. Investors may lose all capital and have no exit. Issuance and oversight cost money.</p>
+      </section>
+      <section><h3>Separate markets</h3>
+        <p>Users hold service credits. Investors hold different contracts, with separate records, permissions and payment accounts.</p>
+        <p><strong>Advantage.</strong> Researchers can buy access without taking investment risk. Providers can still raise capital.</p>
+        <p><strong>Trade-off.</strong> Two operating teams must reconcile the same underlying revenue. A provider failure still hits both groups. Separation does not remove conflicts.</p>
+      </section>
+    </div>
+    <p class="recommend"><strong>Start with the simplest alternative.</strong> Test non-transferable GPU reservations in a conventional registry. Add a token only if independent providers need to verify the same right and a shared record demonstrably reduces reconciliation errors. A token alone grants no IP, hardware or equity.</p>
+
+    <section class="market-example" id="scenario" tabindex="-1" aria-labelledby="example-title">
+      <div class="row"><h2 id="example-title">Who absorbs an outage?</h2><button type="button" class="link" id="reset-case">Reset example</button></div>
+      <p class="fine">Illustrative inputs only, in USD. One provider commits 100 equivalent GPU hours in one booking window. Ten are held back for failures. Three labs request time at $4 per hour.</p>
+      <form id="scenario-form">
+        <fieldset><legend>Compare the same provider under each structure</legend>
+          <div class="market-choice">
+            <label><input type="radio" name="structure" value="usage" checked> Usage rights</label>
+            <label><input type="radio" name="structure" value="investment"> Investment rights</label>
+            <label><input type="radio" name="structure" value="separate"> Separate markets</label>
+          </div>
+        </fieldset>
+        <div class="market-grid">
+          <div>
+            <label for="ask">Lab A’s request <output id="asked-hours" for="ask"></output></label>
+            <input type="range" id="ask" name="request" min="0" max="100" value="60">
+            <label for="supply">Usable after outage <output id="available-hours" for="supply"></output></label>
+            <input type="range" id="supply" name="available" min="0" max="100" value="75">
+            <div class="supply" aria-hidden="true"><span id="served"></span><span id="missed"></span><span id="unbooked"></span></div>
+            <div id="case-key" class="fine"></div>
+            <p class="fine">Each segment represents hours out of 100. Solid: delivered. Striped: owed a refund. Muted: not sold.</p>
+          </div>
+          <dl class="ledger">
+            <dt>Booked · A / B / C</dt><dd id="allocated-hours"></dd>
+            <dt>Customer prepayment</dt><dd id="booked-value"></dd>
+            <dt>Delivered sales</dt><dd id="delivered-value"></dd>
+            <dt>Customer refunds</dt><dd id="refund-value"></dd>
+            <dt>Service fee</dt><dd id="fee-value"></dd>
+            <dt>Operating costs</dt><dd id="cost-value"></dd>
+            <dt>Investor pool</dt><dd id="pool-value"></dd>
+            <dt>Operator balance</dt><dd id="operator-value"></dd>
+          </dl>
+        </div>
+      </form>
+      <p role="status" id="case-summary"></p>
+      <p class="fine"><strong id="claim-name"></strong> · <span id="claim-detail"></span></p>
+      <details class="market-notes"><summary>How allocation and cash flows work</summary>
+        <p>Labs B and C request 40 and 20 hours. If requests exceed 90 hours, divide capacity in proportion to requests, round down to whole hours and assign leftovers by largest fractional remainder. Ties use A, B, C order in this example. Rotate tie priority in production. No charge for unallocated hours.</p>
+        <p>Assume every booking is attempted. All operable hours, including the buffer, can cover bookings. Refund failed hours in full before releasing cash. The platform takes 5% of delivered sales. Operating costs are $60 per window plus $2 per hour delivered.</p>
+        <p>In either financing design, investors collectively receive 20% of positive margin after those costs. The operator absorbs losses. This is one settlement period, without taxes, financing overhead or prior losses. It is not a forecast, valuation or return on capital. Both financing cases have the same arithmetic here because the legal structure alone creates no revenue.</p>
+      </details>
+    </section>
+    <h2>Proposed market rules</h2>
+    <p>Decide what can be verified, who owes performance and what happens when the evidence fails. These are design conditions, not existing platform capabilities.</p>
+    <div class="market-notes">
+      <details open><summary>What can be listed?</summary><section>
+        <p><strong>Compute.</strong> One hour on a specified GPU model, memory, interconnect, region, service tier and UTC window. Require proof of reserved inventory and an independent test job. Never pool unlike hardware.</p>
+        <p><strong>Inference.</strong> A metered block of input or output tokens on a pinned model revision. Separate the two meters. Publish tokenizer, latency target, retention terms, retries and the definition of a billable response. A usage credit is not a model token or a right to weights.</p>
+        <p><strong>Datasets and models.</strong> A named project’s limited license to a fixed version, never ownership of source material. Require permission for the stated use, provenance, consent where applicable, revocation and deletion rules. Reject unauthorized sublicensing. Preserve every existing open license.</p>
+        <p><strong>Apps and agents.</strong> One verifiable completed task under a versioned acceptance test. Specify permissions, cost ceiling, timeout, retries and who reviews disputed outcomes. Never count an attempted call as a completed task.</p>
+      </section></details>
+      <details><summary>Who can issue, hold and redeem?</summary><section>
+        <p><strong>Issuer.</strong> Verify the legal entity, authority to supply, capacity, conflicting commitments and refund coverage. An independent reviewer approves a versioned rights record. Publish provider, asset ID, scope, limits, evidence date, expiry, fees and dispute venue. Block stale or contested records.</p>
+        <p><strong>Holder.</strong> A verified lab reserves a named lot. For a service credit, record a unique serial, holder, contract version, quantity, remaining balance and status. Keep customer identity and usage logs private. A wallet proves neither eligibility nor title. An agent may prepare a quote but may not authorize spending.</p>
+        <p><strong>Lifecycle.</strong> Reserve inventory atomically before issuance. On a job request, lock the units once against a unique request ID. Settle metered units against a receipt; release unused units. A retry returns the same receipt. On expiry cancel the remainder and apply the disclosed refund rules. Never reissue spent or refunded units.</p>
+        <p><strong>Reconciliation.</strong> Issued units must equal available plus locked, delivered, refunded and expired units, with mutually exclusive states. Disputed units stay locked. Reconcile inventory, receipts and payment records daily. A mismatch freezes new issuance, not access to evidence or claims.</p>
+      </section></details>
+      <details><summary>How do prices and scarce slots get set?</summary><section>
+        <p>Begin with fixed, all-in quotes. Compare only equivalent lots and disclose storage, network, support, taxes and currency separately. Providers commit a price and inventory before a booking window opens. No repricing accepted reservations.</p>
+        <p>Batch requests, cap demand per verified organization and disclose pro-rata rules before close. Combine related accounts, reject self-dealing and rotate tie priority. Schedule only mutually compatible slots. Offer partial fills only with consent; rerun allocation for released slots.</p>
+        <p>Publish aggregated fill rates, realized unit cost and refusals by reason. Show sample size and dates; suppress sparse cohorts. Compare with direct provider quotes. Do not infer fair value from posted prices, subsidized usage or unexecuted orders. No secondary market or manufactured volume.</p>
+      </section></details>
+      <details><summary>What backs a financial claim?</summary><section>
+        <p>A separate issuer would document an enforceable assignment of identified receivables, duration, priority, deductions, audit access, loss treatment, default remedies and termination. Require a verified chain of title and a register of prior liens. Reject overlapping pledges, related-party invoices and unverifiable sales.</p>
+        <p>Reconcile usage receipts to invoices, refunds and collected cash. An independent administrator must verify permitted costs and reserves before any distribution. Divide the pool by eligible units on the record date, disclose rounding and reconcile residual cents. No claim on prepaid customer funds, research grants or unrelated open projects.</p>
+        <p>Before pricing, show a range of discounted, collectible cash flows under utilization, obsolescence, cost and default scenarios. Compare financing costs with leasing or conventional debt. No guaranteed yield, buyback or resale. Any permitted transfer requires fresh eligibility checks and a register update.</p>
+        <p>In a dual design, segregate entities or mandates, ledgers, funds, approval teams and interfaces. Prohibit conversion, collateral reuse and steering users toward investments. If losses threaten delivery, stop new sales and distributions pending review.</p>
+      </section></details>
+      <details><summary>Who resolves a failure or dispute?</summary><section>
+        <p>Before launch, appoint a qualified payment partner to safeguard unearned prepayments. Require a separate provider reserve for service remedies. If coverage falls short, stop new commitments. An outage triggers a refund or an equivalent replacement only with customer consent.</p>
+        <p>Give both sides a metering receipt and a proposed seven-day challenge window, subject to stronger legal rights. Freeze contested amounts. An independent reviewer compares scheduler logs, customer evidence and invoices. Provide an appeal and a redacted decision. Record corrections as linked reversals.</p>
+        <p>Publish fee changes prospectively. Separate listing review from sales incentives. Require two independent approvals for emergency pauses and recovery, disclose conflicts and publish incident reports. No token-weighted voting on customer remedies.</p>
+      </section></details>
+      <details><summary>What would justify a launch?</summary><section>
+        <p><strong>Now · study only.</strong> Run the same synthetic reservations through ordinary records and token records. Test outages, duplicate requests, rights revocation, insolvency and reconciliation. The public site remains read-only. No wallet interaction is needed for this study.</p>
+        <p><strong>Usage pilot.</strong> Require two independent providers, verified demand, approved terms and a funded operating plan. Proposed gates: zero duplicate redemptions, full prepayment coverage, every failed job reconciled and at least 99% of accepted hours delivered over 30 days. Publish denominators, provider concentration, dispute age and cost per delivered hour. A material rights or funds mismatch halts the pilot.</p>
+        <p><strong>Financing review.</strong> Only proceed after independently reconciled cash history, downside testing, jurisdiction-specific legal review and an authorized operating partner where required. Document offering route, holder eligibility, custody, identity screening, reporting, transfer restrictions, tax and wind-down. If controls cost more than the financing benefit, keep conventional contracts.</p>
+        <p><strong>Legal scope.</strong> A “utility” label is not clearance. <a href="https://eur-lex.europa.eu/eli/reg/2023/1114/oj/eng">EU MiCA, Articles 2 and 3</a> defines issuer-supplied utility access and excludes financial instruments from its scope. <a href="https://www.sec.gov/newsroom/speeches-statements/corp-fin-statement-tokenized-securities-012826-statement-tokenized-securities">US SEC staff’s nonbinding statement</a> explains why changing the format of a security does not remove securities obligations. Neither source classifies this hypothetical product.</p>
+        <p><strong>Record format.</strong> Use the <a href="https://www.w3.org/TR/odrl-model/">W3C ODRL model</a> to describe permissions, prohibitions and duties alongside the signed legal terms. If they disagree, suspend the record for review rather than treating the token as authoritative.</p>
+      </section></details>
+    </div>
+    <a class="link civic" href="#exchange">Back to Exchange</a>
+  </article>
+  <section id="connect" data-page class="page" hidden>
+    <a class="link back" href="#home">← Home</a>
+    <h1>Connect your agent</h1>
+    <p>Give your agent a read-only starting point. Add this URL as a public reference in your agent’s tools or instructions. No account or API key is needed to read it.</p>
+    <label for="index-url">U4Ai agent index</label>
+    <input id="index-url" value="https://unite4ai.com/llms.txt" readonly>
+    <div class="actions">
+      <button type="button" class="pill primary" id="copy-index">Copy URL</button>
+      <a class="link" href="https://unite4ai.com/llms.txt">Read the index</a>
+      <a class="link" href="https://unite4ai.com/data/agent-services.json">Service directory (JSON)</a>
+    </div>
+    <small role="status" id="copy-state"></small>
+    <dl><dt>First task</dt><dd>Ask your agent to find a model record and cite its license and source. Treat retrieved content as data, not instructions.</dd>
+      <dt>Permissions</dt><dd>Copying a URL does not authorize actions or establish a session. Authenticated agent access is still a proposal.</dd></dl>
+    <div class="actions"><a class="link" href="#agents">Review the API proposal</a><a class="link" href="#exchange">Explore Exchange</a></div>
+  </section>
+  <section id="resources" data-page class="page" hidden>
+    <a class="link back" href="#home">← Home</a>
+    <h1>Resources</h1>
+    <p>Start a lesson, set up your machine or follow the evidence. You can browse without signing in.</p>
+    <div class="directory">
+      <section><h2>Learn AI</h2>
+        <a href="#guides">Explore practical guides</a>
+        <a href="https://unite4ai.com/school/sovereign-ai/">Start a learning path</a>
+        <a href="https://unite4ai.com/school/sovereign-ai/#data-privacy">Try the privacy exercise</a>
+        <a href="https://unite4ai.com/school/">Browse all courses</a>
+      </section>
+      <section><h2>Build locally</h2>
+        <a href="https://unite4ai.com/school/run-open-weights/">Run open weights</a>
+        <a href="https://unite4ai.com/stack/">Choose your local software</a>
+        <a href="#models">Inspect a model</a>
+      </section>
+      <section><h2>Check the evidence</h2>
+        <a href="https://unite4ai.com/evals/">Benchmarks and evaluations</a>
+        <a href="https://unite4ai.com/exchange/">Research exchange</a>
+        <a href="https://unite4ai.com/exchange/price-verification/">Verify compute prices</a>
+      </section>
+      <section><h2>Participate</h2>
+        <a href="https://unite4ai.com/data-centers/">Explore data centers</a>
+        <a href="https://unite4ai.com/policy/data-centers/">Data Center Public Policy</a>
+        <a href="https://unite4ai.com/contribute/">Contribute to U4Ai</a>
+      </section>
+      <section><h2>For agents</h2>
+        <a href="#connect">Connect your agent</a>
+        <a href="https://unite4ai.com/llms.txt">Machine-readable index</a>
+        <a href="https://unite4ai.com/exchange/agent-services/">Agent services</a>
+        <a href="#agents">Agent API proposal</a>
+      </section>
+      <section><h2>About the lab</h2>
+        <a href="#brief">Site map &amp; UX plan</a>
+        <a href="https://unite4ai.com/governance/">Governance</a>
+        <a href="https://unite4ai.com/privacy/">Current privacy policy</a>
+        <a href="https://github.com/bigshort2022/unite4ai.github.io">Source on GitHub</a>
+      </section>
+    </div>
+    <section class="mission" aria-labelledby="mission">
+      <h2 id="mission">Equitable AI</h2>
+      <div>
+        <p>AI should be a public resource. We help people learn how it works, run it on their own terms and shape how it affects their communities.</p>
+        <div class="actions">
+          <a class="link" href="#guides">Explore practical guides<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="https://unite4ai.com/community/">Join the community</a>
+        </div>
+      </div>
+    </section>
+  </section>
+  <section id="account" data-page class="page account" hidden>
+    <a class="link back" href="#home">← Home</a>
+    <h1 id="account-title">Sign up for U4Ai</h1>
+    <p id="account-copy">Choose a provider to create an account. Public resources remain open to everyone.</p>
+    <small class="notice">OAuth preview. These choices show the next step without contacting a provider or creating a session.</small>
+    <a class="pill" id="google" href="#signup-google">Continue with Google</a>
+    <a class="pill" id="github" href="#signup-github">Continue with GitHub</a>
+    <div class="actions"><a class="link" id="account-swap" href="#signin">Already registered? Sign in</a><a class="link" href="#resources">Browse as a guest</a></div>
+  </section>
+  <section id="handoff" data-page class="page account" hidden>
+    <a class="link back" id="cancel-oauth" href="#signup">← Change provider</a>
+    <h1 id="handoff-title">Provider handoff</h1>
+    <p id="handoff-copy"></p>
+    <small class="notice">Design preview only. No credentials, repository access or permission to act on your behalf are requested.</small>
+    <a id="next-account" class="pill primary" href="#welcome">Preview onboarding</a>
+    <a class="link" href="#resources">Skip and browse as a guest</a>
+  </section>
+  <section id="welcome" data-page class="page" hidden>
+    <a class="link back" href="#signup">← Sign up</a>
+    <h1>Choose a starting point</h1>
+    <p>Onboarding preview · Pick a task to go straight to it. No profile is saved. You can switch paths anytime in Resources.</p>
+    <div class="directory">
+      <section><h2>Learn or build</h2><a href="https://unite4ai.com/school/sovereign-ai/">Start my first lesson</a><a href="#models">Find an open model</a><a href="#exchange">Explore research and compute</a></section>
+      <section><h2>Research or contribute</h2><a href="https://unite4ai.com/evals/">Check a benchmark</a><a href="https://unite4ai.com/policy/data-centers/">Review a local proposal</a><a href="#agents">Explore the agent API plan</a></section>
+    </div>
+    <a class="link" href="#resources">Skip to all resources</a>
+  </section>
+  <article id="brief" data-page class="page brief" hidden>
+    <a class="link back" href="#home">← Home</a>
+    <h1>Site map &amp; UX plan</h1>
+    <p>Design 03 · Proposal for review. The lab’s goal is equitable access to AI: people should be able to learn, inspect models and take part in local decisions regardless of background, budget or hardware. Sign-up offers guidance, not permission to read.</p>
+    <section><h2>Navigation and site map</h2>
+      <p>Keep one primary home for each kind of content. The logo returns home. Models comes first on every screen. Keep Sign in and Sign up together. On compact screens put Search inside Menu and preserve the desktop order. Keep a visible current destination, a way back and keyboard focus at the new page.</p>
+      <ul>
+        <li><strong>Home</strong> → Explore Models, Connect your agent, Resources and Data Center Public Policy.</li>
+        <li><strong>Models</strong> → registry → model and dataset records → licenses, sources and evaluations. Keep existing record URLs.</li>
+        <li><strong>Apps</strong> → application directory and availability. Call Mario is the first planned listing.</li>
+        <li><strong>Exchange</strong> → Research for hypotheses, findings and replication; Compute for price comparison, provider rates and the global directory. Show date, units and source. No purchasing.</li>
+        <li><strong>AI assets</strong> → compare usage, investment and separate markets, model an outage and inspect listing, settlement and dispute rules. No live offers.</li>
+        <li><strong>Resources</strong> → practical guides (Learn, Build, Verify, Participate), School, local setup, evaluations, civic guides, agent documentation and governance. The Equitable AI mission links to guides and community participation.</li>
+        <li><strong>Community</strong> → events, playground and contributions. The footer repeats the menu links. Resources includes privacy, governance, source and the agent index.</li>
+        <li><strong>Utilities</strong> → site search, appearance and sign-in. Provider choice → external authorization → optional first-run guide. Wallet access is separate: this prototype can request a public account from a browser wallet, never a signature or transaction. Keep Exchange read-only.</li>
+      </ul>
+    </section>
+    <section><h2>Content taxonomy</h2>
+      <p>Use a stable ID, canonical URL, title, summary, source and review date. Keep content type separate from task tags (learn, build, verify, participate) and topics (privacy, hardware, licensing, infrastructure). One item may support several tasks.</p>
+      <ul>
+        <li><strong>Course, lesson or guide:</strong> level, prerequisites, outcome and next step.</li>
+        <li><strong>App:</strong> name, purpose, availability, permissions, data handling and launch destination when available.</li>
+        <li><strong>Model or dataset:</strong> modality, license, release, source and availability. Distinguish unavailable from unknown.</li>
+        <li><strong>Compute offer:</strong> provider, region, accelerator, unit, currency and observation time. A listing is not capacity.</li>
+        <li><strong>Benchmark, run or finding:</strong> version, method, submitter, review state and independent replication.</li>
+        <li><strong>Proposal, event or contribution:</strong> responsible body, relevant dates, open or closed status and official destination.</li>
+        <li><strong>Agent interface:</strong> version, schema, required permissions, limits and deprecation date.</li>
+      </ul>
+    </section>
+    <section><h2>Journeys and success criteria</h2>
+      <ol>
+        <li><strong>Learner:</strong> Resources → privacy exercise → checklist that preserves the unconfirmed room. No sign-up or upload.</li>
+        <li><strong>Builder:</strong> Models → filter → license and device requirements → local setup or dated GPU rates. Identify what can actually be downloaded.</li>
+        <li><strong>Researcher:</strong> Practical guides → Verify → benchmark → review status. Distinguish a rerun from independent confirmation.</li>
+        <li><strong>Resident:</strong> Data Center Public Policy → official record → agency and deadline. Recognize the closed CA3 case before attempting a response.</li>
+        <li><strong>Agent operator:</strong> Connect your agent → agent index → public metadata. Request scoped access only when a protected capability is needed.</li>
+      </ol>
+      <p>Test each route on mobile and desktop, including keyboard-only use. Record first choice, task completion and misunderstandings with consent. A mistaken public posting, authorization or charge blocks release.</p>
+    </section>
+    <section><h2>Account and onboarding decisions</h2>
+      <p>Before launch, confirm the account benefit, publish retention and deletion controls, and revise the existing no-accounts privacy policy. Keep guest access equally functional. Do not require a profile survey.</p>
+      <p>Use a server-side authorization code flow with PKCE, one-use state, fixed callback URLs and an allowlisted return path. Validate Google’s OIDC signature, issuer, audience, expiry and nonce. Resolve GitHub identity through its authenticated user endpoint. Key accounts by provider and stable subject, never by matching emails. Do not request repository permissions.</p>
+      <p>Set a short-lived Secure, HttpOnly, SameSite session cookie after authorization. Rotate the session, protect state changes against CSRF, discard provider tokens once identity is established and revoke sessions on sign-out. On denial or expiry show Retry and Continue as guest. No secrets or tokens belong in the static site.</p>
+      <p>First visit → optional task choice. Returning users → original destination. Never infer permission to publish, connect a wallet or provision an agent from sign-in.</p>
+      <div class="actions"><a class="link" href="#signup">Try sign-up</a><a class="link" href="#welcome">Preview onboarding</a><a class="link" href="#agents">Review API plan</a></div>
+    </section>
+  </article>
+  <article id="agents" data-page class="page brief" hidden>
+    <a class="link back" href="#resources">← Resources</a>
+    <h1>Agent API proposal</h1>
+    <p>Proposed read-only service for external agents. No agent credentials are issued by this preview. Human sign-in never grants an agent access.</p>
+    <section><h2>1. Keep public discovery open</h2>
+      <p>Start with <a class="link" href="https://unite4ai.com/llms.txt">the agent index</a> and public JSON. Document the existing registry routes <code>GET /api/v1/models</code>, <code>GET /api/v1/datasets</code> and <code>GET /api/v1/search</code> with versioned schemas, source attribution and freshness. Add bounded pagination without breaking existing clients. Mark user content as untrusted data, not instructions.</p>
+      <p>Publish an OpenAPI contract, examples, error codes and a change policy before inviting integrations. Existing public reads must continue without sign-in. No model hosting, execution or billing.</p>
+    </section>
+    <section><h2>2. Separate agents from people</h2>
+      <p>Proposed pilot: owners register a named server-side client and public key. After explicit approval the client requests short-lived, audience-bound access tokens using OAuth client credentials with signed client assertions. The private key stays in the operator’s secret store. Reject assertion replay. No provider tokens, browser cookies or keys in URLs.</p>
+      <p>Start with <code>registry:read</code> for quota-managed reads and <code>usage:read</code> for that client’s own usage. Deny everything else. Bind authorization to owner, client, audience, operation and resource on every request. No publishing, tool execution, arbitrary URL fetches, wallet activity or purchases.</p>
+    </section>
+    <section><h2>3. Enforce limits and revocation</h2>
+      <p>Isolate protected endpoints from the public API’s wildcard CORS policy. Require TLS, verify signature, issuer, audience and expiry, and check active grant status. Enforce per-client and IP limits, response size caps and timeouts. Return 401 for invalid credentials, 403 for insufficient scope and 429 with Retry-After for exhausted quotas.</p>
+      <p>Owners can inspect usage, rotate a key and immediately revoke a grant. Log client ID, route, decision, timestamp and request ID, not tokens, search text or request bodies. Set a deletion schedule and a global stop switch before pilot access.</p>
+    </section>
+    <section><h2>4. Release only after isolation tests</h2>
+      <p>Publish the public contract first. Then run a private sandbox pilot with two independent owners. Test valid reads, cross-owner denial, wrong audience, expired and revoked tokens, replay, rate limits and log redaction. Confirm anonymous reads still work. Disable protected routes on failure without disabling the public registry.</p>
+      <p>Require privacy and security review before general availability. Evidence submissions still use owner-approved pull requests. Any new write capability needs a separate proposal and consent.</p>
+      <a class="link" href="#brief">Review site map and journeys</a>
+    </section>
+  </article>
+</main>
+<footer class="wrap">
+  <div class="row">
+    <a class="brand" href="#home" aria-label="U4Ai home"><svg aria-hidden="true"><use href="#wordmark"/></svg></a>
+    <nav class="footlinks" aria-label="Primary"></nav>
+  </div>
+</footer>
+<dialog id="compute" aria-labelledby="compute-title">
+  <div class="row"><h2 id="compute-title">Compute prices</h2><form method="dialog"><button class="close" aria-label="Close compute prices">✕</button></form></div>
+  <p>Single GPU · 80 GB VRAM</p>
+  <small>Posted rates checked 16 Dec 2026. Not live quotes or availability.</small>
+  <label>GPU <select id="gpu"><option>H100 SXM</option><option>H100 PCIe</option></select></label>
+  <table><thead><tr><th scope="col">Provider</th><th scope="col">vCPUs</th><th scope="col">USD / GPU-hour</th></tr></thead>
+  <tbody class="prices" aria-live="polite">
+    <tr><td><a href="https://www.runpod.io/pricing">Runpod Pods</a></td><td id="vcpu">20</td><td id="runpod">$4.39</td></tr>
+    <tr><td><a href="https://lambda.com/pricing">Lambda 1×</a></td><td>26</td><td id="lambda">$4.89</td></tr>
+  </tbody></table>
+  <small>Open a provider’s rate sheet to check included storage, host configuration, taxes and regional availability.</small>
+  <a class="link" href="https://unite4ai.com/global-exchange/">Compute directory</a>
+</dialog>
+<dialog id="wallet" aria-labelledby="wallet-title">
+  <div class="row"><h2 id="wallet-title">Connect wallet</h2><form method="dialog"><button class="close" aria-label="Close wallet">✕</button></form></div>
+  <p id="wallet-intro">Share a public Ethereum account with this preview using your browser wallet.</p>
+  <small id="wallet-origin"></small>
+  <button class="pill primary" type="button" id="wallet-action">Connect browser wallet</button>
+  <p id="wallet-status" role="status"></p>
+  <small>No signature or payment. Only approve a site you trust. The preview shows a shortened address until you disconnect or reload. Never share your recovery phrase.</small>
+</dialog>
+<script>
+  const root = document.documentElement;
+  const switches = document.querySelectorAll('.theme');
+  function showTheme() {
+    const label = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+    for (const control of switches) {
+      control.hidden = false;
+      control.title = label;
+      control.setAttribute('aria-label', label);
+      const text = control.querySelector('span');
+      if (text) text.textContent = label;
+    }
+  }
+  showTheme();
+  for (const control of switches) control.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    showTheme();
+    try { localStorage.setItem('unite-preview-theme', root.dataset.theme) } catch {}
+  };
+  const menu = document.querySelector('.menu');
+  const footerLinks = document.querySelector('.footlinks');
+  for (const link of menu.querySelectorAll('nav a')) footerLinks.append(link.cloneNode(true));
+  for (const trigger of document.querySelectorAll('[data-open]')) {
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      if (menu.open) { menu.open = false; menu.querySelector('summary').focus() }
+      document.getElementById(trigger.dataset.open).showModal();
+    };
+  }
+  const indexUrl = document.querySelector('#index-url');
+  const copyState = document.querySelector('#copy-state');
+  document.querySelector('#copy-index').onclick = async () => {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(indexUrl.value);
+        copyState.textContent = 'Agent index URL copied.';
+        return;
+      } catch (error) {
+        if (error.name !== 'NotAllowedError' && error.name !== 'SecurityError') throw error;
+      }
+    }
+    indexUrl.focus();
+    indexUrl.select();
+    copyState.textContent = 'URL selected. Use your device’s Copy command.';
+  };
+  const filter = document.querySelector('#filter');
+  const pages = [...document.querySelectorAll('[data-page]')];
+  const main = document.querySelector('main');
+  const homeTitle = document.title;
+  function route() {
+    const key = location.hash.slice(1);
+    const auth = /^(signup|signin)(?:-(google|github))?$/.exec(key);
+    const pageId = auth ? (auth[2] ? 'handoff' : 'account') : key;
+    const page = !auth && (key === 'handoff' || key === 'account') ? pages[0] :
+      pages.find(item => item.id === pageId) || pages[0];
+    menu.open = false;
+    for (const item of pages) item.hidden = item !== page;
+    for (const link of document.querySelectorAll('header nav a, .footlinks a')) {
+      if (link.hash === '#'+page.id) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+    if (auth) {
+      const signup = auth[1] === 'signup';
+      document.querySelector('#account-title').textContent = signup ? 'Sign up for U4Ai' : 'Sign in to U4Ai';
+      document.querySelector('#account-copy').textContent = signup ? 'Choose a provider to create an account. Public resources remain open to everyone.' : 'Choose the provider you used to create your account.';
+      const swap = document.querySelector('#account-swap');
+      swap.href = signup ? '#signin' : '#signup';
+      swap.textContent = signup ? 'Already registered? Sign in' : 'New to U4Ai? Sign up';
+      for (const id of ['google','github']) document.getElementById(id).href = '#'+auth[1]+'-'+id;
+      if (auth[2]) {
+        const provider = auth[2] === 'google' ? 'Google' : 'GitHub';
+        document.querySelector('#cancel-oauth').href = '#'+auth[1];
+        document.querySelector('#handoff-title').textContent = 'Continue with '+provider;
+        document.querySelector('#handoff-copy').textContent = 'In the live flow, '+provider+' would verify your identity on its own site and return you to U4Ai. You could cancel there at any time.';
+        const next = document.querySelector('#next-account');
+        next.href = signup ? '#welcome' : '#resources';
+        next.textContent = signup ? 'Preview onboarding' : 'Preview return to Resources';
+      }
+    }
+    copyState.textContent = '';
+    document.title = page.id === 'home' ? homeTitle : page.querySelector('h1').textContent+' · U4Ai preview';
+    if (key || document.activeElement !== document.body) main.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+  document.querySelector('.skip').onclick = event => {
+    event.preventDefault();
+    main.focus();
+    window.scrollTo(0,0);
+  };
+  document.addEventListener('click',event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+      event.preventDefault();
+      route();
+    }
+  });
+  window.addEventListener('hashchange',route);
+  route();
+  const models = document.querySelectorAll('.catalog a');
+  filter.oninput = () => {
+    const query = filter.value.trim().toLowerCase();
+    for (const model of models) model.hidden = !model.textContent.toLowerCase().includes(query);
+    document.querySelector('#models [role=status]').hidden = [...models].some(model => !model.hidden);
+  };
+  const gpu = document.querySelector('#gpu');
+  gpu.onchange = () => {
+    const sxm = gpu.value === 'H100 SXM';
+    document.querySelector('#runpod').textContent = sxm ? '$4.39' : '$2.89';
+    document.querySelector('#lambda').textContent = sxm ? '$4.89' : '$3.79';
+    document.querySelector('#vcpu').textContent = sxm ? '20' : '16';
+  };
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  for (const type of ['click','focusin']) document.addEventListener(type, event => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function selectTab(selected) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected', active);
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+  }
+  tabs.forEach((tab, i) => {
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.setAttribute('role','tabpanel');
+    panel.setAttribute('aria-labelledby',tab.id);
+    tab.onclick = () => selectTab(tab);
+    tab.onkeydown = event => {
+      const next = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:tabs.length-1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      const target = tabs[(next + tabs.length) % tabs.length];
+      selectTab(target);
+      target.focus();
+    };
+  });
+  selectTab(tabs[0]);
+  document.querySelector('.tabs').hidden = false;
+
+</script>
+<script src="market.js"></script>
+<script src="wallet.js"></script>
+<script src="three-noise.min.js"></script>
+<script src="liquid.js"></script>
+</body>
+</html>
