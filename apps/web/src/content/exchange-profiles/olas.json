@@ -133,14 +133,14 @@
       ]
     },
     "marketCapUsd": {
-      "value": 9715571,
+      "value": 9746000,
       "level": "reported",
       "evidence": [
         "e32"
       ]
     },
     "tokenPriceUsd": {
-      "value": 0.031712,
+      "value": 0.031812,
       "level": "reported",
       "evidence": [
         "e31"
@@ -403,14 +403,14 @@
       "id": "e31",
       "url": "https://coinmarketcap.com/currencies/autonolas/",
       "retrievedAt": "2026-12-26",
-      "quote": "The live Autonolas price today is $0.031712 USD with a 24-hour trading volume of $73,909.34 USD",
+      "quote": "The live Autonolas price today is $0.031812 USD with a 24-hour trading volume of $64,490.89 USD",
       "kind": "aggregator"
     },
     {
       "id": "e32",
       "url": "https://coinmarketcap.com/currencies/autonolas/",
       "retrievedAt": "2026-12-26",
-      "quote": "The current CoinMarketCap ranking is #819, with a live market cap of $9,715,571 USD.",
+      "quote": "The current CoinMarketCap ranking is #821, with a live market cap of $9,746,000 USD.",
       "kind": "aggregator"
     },
     {

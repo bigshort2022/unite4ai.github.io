@@ -2,7 +2,7 @@
 
 # Owner review: akash
 
-Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md for what changed. All values had the independent literal review on 2026-12-26; its open questions are in literal-review-2026-12-26.md. Accept, edit or mark each row not-published.
+Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md for what changed. All values had the independent literal review on 2026-12-26; the owner's rulings on it are in literal-review-2026-12-26.md. Accept, edit or mark each row not-published.
 
 ## Identity
 
@@ -29,8 +29,8 @@ Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md
 | Field | Value | Level | Evidence |
 |---|---|---|---|
 | tokenSymbol | AKT | stated | [e30](https://akash.network/token/#:~:text=The%20Akash%20Network%20Token%20(AKT)%20acts%20as%20the%20programmatic%20clearing) “The Akash Network Token (AKT) acts as the programmatic clearing mechanism that drives the network's decentralized cloud economics.” |
-| marketCapUsd | 108126742 | reported | [e32](https://coinmarketcap.com/currencies/akash-network/#:~:text=The%20current%20CoinMarketCap%20ranking%20is%20%23142%2C%20with%20a%20live%20market) “The current CoinMarketCap ranking is #142, with a live market cap of $108,126,742 USD.” |
-| tokenPriceUsd | 0.358906 | reported | [e31](https://coinmarketcap.com/currencies/akash-network/#:~:text=The%20live%20Akash%20Network%20price%20today%20is%20%240.358906%20USD%20with) “The live Akash Network price today is $0.358906 USD with a 24-hour trading volume of $1,442,009 USD” |
+| marketCapUsd | 109374628 | reported | [e32](https://coinmarketcap.com/currencies/akash-network/#:~:text=The%20current%20CoinMarketCap%20ranking%20is%20%23143%2C%20with%20a%20live%20market) “The current CoinMarketCap ranking is #143, with a live market cap of $109,374,628 USD.” |
+| tokenPriceUsd | 0.363039 | reported | [e31](https://coinmarketcap.com/currencies/akash-network/#:~:text=The%20live%20Akash%20Network%20price%20today%20is%20%240.363039%20USD%20with) “The live Akash Network price today is $0.363039 USD with a 24-hour trading volume of $1,377,965 USD” |
 
 ## Usage
 

@@ -106,14 +106,14 @@
       ]
     },
     "marketCapUsd": {
-      "value": 108126742,
+      "value": 109374628,
       "level": "reported",
       "evidence": [
         "e32"
       ]
     },
     "tokenPriceUsd": {
-      "value": 0.358906,
+      "value": 0.363039,
       "level": "reported",
       "evidence": [
         "e31"
@@ -375,14 +375,14 @@
       "id": "e31",
       "url": "https://coinmarketcap.com/currencies/akash-network/",
       "retrievedAt": "2026-12-26",
-      "quote": "The live Akash Network price today is $0.358906 USD with a 24-hour trading volume of $1,442,009 USD",
+      "quote": "The live Akash Network price today is $0.363039 USD with a 24-hour trading volume of $1,377,965 USD",
       "kind": "aggregator"
     },
     {
       "id": "e32",
       "url": "https://coinmarketcap.com/currencies/akash-network/",
       "retrievedAt": "2026-12-26",
-      "quote": "The current CoinMarketCap ranking is #142, with a live market cap of $108,126,742 USD.",
+      "quote": "The current CoinMarketCap ranking is #143, with a live market cap of $109,374,628 USD.",
       "kind": "aggregator"
     },
     {

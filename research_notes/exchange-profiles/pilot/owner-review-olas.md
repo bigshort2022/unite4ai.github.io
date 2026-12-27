@@ -2,7 +2,7 @@
 
 # Owner review: olas
 
-Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md for what changed. All values had the independent literal review on 2026-12-26; its open questions are in literal-review-2026-12-26.md. Accept, edit or mark each row not-published.
+Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md for what changed. All values had the independent literal review on 2026-12-26; the owner's rulings on it are in literal-review-2026-12-26.md. Accept, edit or mark each row not-published.
 
 ## Identity
 
@@ -29,8 +29,8 @@ Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md
 | Field | Value | Level | Evidence |
 |---|---|---|---|
 | tokenSymbol | OLAS | stated | [e30](https://olas.network/olas-token#:~:text=OLAS%20token%20provides%20access%20to%20the%20core%20functions%20of%20the) “OLAS token provides access to the core functions of the network.” |
-| marketCapUsd | 9715571 | reported | [e32](https://coinmarketcap.com/currencies/autonolas/#:~:text=The%20current%20CoinMarketCap%20ranking%20is%20%23819%2C%20with%20a%20live%20market) “The current CoinMarketCap ranking is #819, with a live market cap of $9,715,571 USD.” |
-| tokenPriceUsd | 0.031712 | reported | [e31](https://coinmarketcap.com/currencies/autonolas/#:~:text=The%20live%20Autonolas%20price%20today%20is%20%240.031712%20USD%20with%20a) “The live Autonolas price today is $0.031712 USD with a 24-hour trading volume of $73,909.34 USD” |
+| marketCapUsd | 9746000 | reported | [e32](https://coinmarketcap.com/currencies/autonolas/#:~:text=The%20current%20CoinMarketCap%20ranking%20is%20%23821%2C%20with%20a%20live%20market) “The current CoinMarketCap ranking is #821, with a live market cap of $9,746,000 USD.” |
+| tokenPriceUsd | 0.031812 | reported | [e31](https://coinmarketcap.com/currencies/autonolas/#:~:text=The%20live%20Autonolas%20price%20today%20is%20%240.031812%20USD%20with%20a) “The live Autonolas price today is $0.031812 USD with a 24-hour trading volume of $64,490.89 USD” |
 
 ## Usage
 

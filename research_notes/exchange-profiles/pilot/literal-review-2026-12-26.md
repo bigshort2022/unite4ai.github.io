@@ -22,23 +22,21 @@ and the evidence URLs. They were not shown the refresh notes or the November rev
 
 | Profile | Value | Reviewer said | Why it stands |
 |---|---|---|---|
-| akash, olas | Token price, market cap | Quotes no longer on the page | Live figures moved after they were read on 2026-12-26. Capture again when publishing |
+| akash, olas | Token price, market cap | Quotes no longer on the page | Live figures move. Captured again later on 2026-12-26, after this review |
 | akash | `usage.volume` | The dashboard feed publishes spend | Raw integers without a labelled unit; the schema also needs a window the source does not state |
 | olas | `usage.volume` | An all-time turnover is published | The schema needs a window start; the November review reached the same result |
 | x402 | `usage.volume`, `usage.traders` | x402scan publishes 30-day totals | The page shows only rounded figures (1.66M USD, 39.8K buyers) and no dates; the exact volume is unlabelled in the page source |
 | olas | `security-headers` | The site root redirects, and the quoted headers are on the page it leads to | `profile:passive` follows the redirect and reproduces the quotes from the official URL |
 
-## For the owner to decide
+## Owner rulings (2026-12-26)
 
-The November and December reviewers read these differently, so nothing was changed.
+The November and December reviewers read these differently. The owner's rulings keep the current values.
 
-1. **akash `headquarters`** (not published): SEC pages give 530 Brannan Street, San Francisco as the
-   business address and principal place of business, in a filing from 2018. Does that count as headquarters?
-2. **akash and x402 `bug-bounty`** (unknown): both publish a private vulnerability-reporting route, and
-   x402 says "A bug bounty program is coming soon." Is a reporting route a "vulnerability disclosure
-   programme", or only the security contact already scored separately?
-3. **x402 `sanctionsScreening`** (not published): the docs say Coinbase's CDP Facilitator runs "KYT/OFAC
-   checks on every transaction". Should one optional facilitator's screening appear on x402's profile?
+1. **akash `headquarters`** stays not published: a 2018 SEC filing's principal place of business does
+   not count as headquarters.
+2. **akash and x402 `bug-bounty`** stays unknown: a private vulnerability-reporting route is a security
+   contact, not a disclosure programme.
+3. **x402 `sanctionsScreening`** stays not published: checks run by one optional facilitator are left out.
 
 Also reported, without a verdict: Akash's privacy page says the website is "operated by the
 Decentralized Cloud Foundation", while its terms name Overclock Labs, Inc.

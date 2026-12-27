@@ -20,6 +20,7 @@ test('published profiles render with scores and evidence; drafts never render', 
     writeFileSync(join(fixtures, 'exchange-profiles', 'akash.json'), JSON.stringify(akash));
     const vast = profile({ meta: { ...profile().meta, directoryId: 'vast-ai' } });
     vast.priceQuotes = [{ ...vast.priceQuotes[0], amount: '2.10', sampleSize: 30 }];
+    vast.costComponents = [];
     writeFileSync(join(fixtures, 'exchange-profiles', 'vast-ai.json'), JSON.stringify(vast));
     const draft = profile({ meta: { ...profile().meta, directoryId: 'golem', status: 'draft' } });
     draft.priceQuotes = [{ ...draft.priceQuotes[0], amount: '9.99' }];
@@ -59,6 +60,9 @@ test('published profiles render with scores and evidence; drafts never render', 
     assert.match(page, /2026-11-22\. Drafted by fixture-model/);
     assert.ok(page.includes('href="https://fixture.example/e2#:~:text='), 'facts link to highlighted evidence');
     assert.equal(existsSync(join(out, 'global-exchange', 'golem', 'index.html')), false, 'drafts are not rendered');
+
+    const noFees = readFileSync(join(out, 'global-exchange', 'vast-ai', 'index.html'), 'utf8');
+    assert.match(noFees, /<h2 id="costs">[^<]*<\/h2>\s*<p>Not published\.<\/p>/, 'a profile without fees says so');
 
     const directory = readFileSync(join(out, 'global-exchange', 'index.html'), 'utf8');
     const akashCard = directory.match(/data-project-id="akash"[\s\S]*?<\/article>/)[0];
