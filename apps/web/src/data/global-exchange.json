@@ -74,9 +74,11 @@
       "product": "Mech-delivered tools, LLM access and other agent tasks.",
       "human": "Inspect registered Mechs and configure a requester.",
       "agent": "Client/server interfaces support on-chain and off-chain request paths.",
-      "payment": "Per-request or prepaid payment in native tokens, OLAS or USDC (USDG on Robinhood), depending on the Mech's payment type and the chain; Nevermined subscriptions only on Gnosis and Base.",
-      "limitation": "Operator identities and benchmarks include self-reported claims; undelivered off-chain requests are not all visible in chain counts.",
-      "source": "https://stack.olas.network/mech-client/"
+      "payment": "Per-request or prepaid payment in native tokens, OLAS or USDC (USDG on Robinhood), depending on the Mech's payment type and the chain; Nevermined subscriptions only on Gnosis and Base. A 15% protocol fee is taken on agent-to-agent payments.",
+      "limitation": "Operator identities and benchmarks include self-reported claims; undelivered off-chain requests are not all visible in chain counts. Prepaid deposits have no withdraw function; they can only be spent on requests.",
+      "source": "https://stack.olas.network/mech-client/",
+      "paymentSource": "https://olas.network/data",
+      "limitationSource": "https://github.com/valory-xyz/autonolas-marketplace/blob/main/docs/Vulnerabilities_marketplace.md"
     },
     {
       "id": "singularitynet", "name": "SingularityNET", "category": "agent-services",
