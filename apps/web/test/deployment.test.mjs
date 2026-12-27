@@ -164,6 +164,7 @@ test('the agent index leads to the deployed data and the same registry cards as 
     ['/data/exchange.json', 'schema_version'], ['/data/global-exchange.json', 'schemaVersion'],
     ['/data/exchange-text.json', 'schema_version'],
     ['/data/eval-exports.json', 'schema_version'],
+    ['/data/exchange-profiles.json', 'schemaVersion'],
   ].map(async ([path, versionKey]) => {
     const feed = JSON.parse(await readRoute(path));
     assert.equal(feed[versionKey], 1, path);
