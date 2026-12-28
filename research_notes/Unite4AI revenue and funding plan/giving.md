@@ -1,0 +1,34 @@
+# Unite4AI: individual giving and institutional funding
+
+## Which mechanisms can fund open work without selling access or influence?
+
+### Takeaway
+[INFERENCE] Pilot voluntary recurring gifts for routine upkeep and pursue a foundation grant for independent replication. Use matching and crowdfunding as occasional campaigns, not recurring revenue. Consider public procurement only for mature, reused software; treat a third-party endowment as a long-term option. None of these precedents is a Unite4AI revenue forecast.
+
+### Cited Findings
+
+| Mechanism | Operator, dated evidence and scope |
+|---|---|
+| 1. Voluntary recurring gifts | The **Wikimedia Foundation** reached **1 million monthly donors** in FY2024–25. Monthly and annual gifts together contributed **23% of US$184.5m** in fundraising revenue (non-GAAP; excludes endowment gifts and future commitments). The share is not monthly-only and does not imply a conversion rate. [Foundation fundraising report, Key Statistics and Recurring donations](https://meta.wikimedia.org/wiki/Fundraising/2024-25_Report#Key_Statistics) |
+| 2. Conditional matching challenge | On **22 Aug 2018**, the **Bill & Melinda Gates Foundation** added **50%** to donations to **DonorsChoose** classroom projects. Over **40,000** individual donors participated; **US$4.2m** was donated to projects that day. This is the combined total, not the foundation's payment, platform income or evidence of incremental lift. [DonorsChoose results](https://blog.donorschoose.org/articles/the-gates-foundation-teams-with-donorschoose-org-supporters-to-raise-4-2-million-for-classrooms-all-in-one-day) |
+| 3. Project crowdfunding | On **25 Jun 2016**, **Krita** reported a **€34,594.37** Kickstarter transfer into its bank account for open software development. Its report also describes commissioned rewards and stretch goals. This is a bank transfer, not surplus after fulfillment or recurring income. [Krita post-campaign report](https://krita.org/en/posts/2016/post-kickstarter-news/) |
+| 4. Foundation grant | **2i2c** announced on **19 Nov 2020** that the **Chan Zuckerberg Initiative** provided **about US$1.4m over three years** in core support for Jupyter research and education capacity and infrastructure, not an annual amount or evaluation-only grant. [Grantee announcement](https://2i2c.org/blog/czi-core-support/) Closer subject precedent: in **2023**, Mozilla funded work on **EleutherAI’s LM Evaluation Harness**. **US$50,000 was the per-project ceiling**, not a disclosed individual payment. [Mozilla awardee profile](https://www.mozillafoundation.org/en/blog/evaluation-harness-is-setting-the-benchmark-for-auditing-large-language-models/) · [Mozilla cohort terms](https://www.mozillafoundation.org/en/blog/auditing-ai-announcing-the-2023-mozilla-technology-fund-cohort/) |
+| 5. Public maintenance commission (earned contract, not a donation) | **Sovereign Tech Agency** lists **€475,000 for Reproducible Builds across 2025–27**, an investment allocation, not proof of cash collected. Its fund requires a binding service agreement, established open technology with downstream users, proposed work **above €50,000**, and no duplicate public financing of that work. It reports six months on average to start. [Project allocation](https://www.sovereign.tech/tech/reproducible-builds-2025) · [Fund conditions and contracting](https://www.sovereign.tech/programs/fund) |
+| 6. Independent endowment distributions | On **13 Apr 2023**, the **Wikimedia Endowment** announced its first grants drawing on investment income, including **US$1m for Wikidata** and **US$250,000 for Kiwix**. The fund began in 2016; it approved a third round in FY2024–25. These are designated awards, not a guaranteed yield or spendable principal. [First awards and structure](https://wikimediafoundation.org/news/2023/04/13/first-grants-announced-from-the-wikimedia-endowment/) · [Subsequent rounds](https://meta.wikimedia.org/wiki/Fundraising/2024-25_Report#The_Wikimedia_Endowment) |
+
+### Inferences
+
+[INFERENCE] Proposed designs below. Keep lessons, software, data, methods and results public. Use an eligible recipient and external payment processor; no donor tracking on learning pages. Disclose material funders and conflicts. Reject control over model inclusion, methods, rankings, release timing or publication, including negative findings.
+
+| # | Payer and funding unit | Unite4AI pilot and control |
+|---|---|---|
+| 1 | Individual learner or practitioner; cancellable gift per month | Offer a plain support link after free tutorials to fund routine corrections and dependency updates. No perks or login. Budget from settled receipts net of fees and attrition, not annualized sign-ups. |
+| 2 | Independent benefactor; incremental payment per eligible donated dollar | Secure a written capped 1:1 match for a defined translation drive before launch. Publish dates, cap and eligibility; count only the settled match as additional money, not underlying donations again. |
+| 3 | Community backers; pledge per time-limited, threshold-funded release | Cost an offline evaluation teaching kit with reusable examples and an independent rerun. Publish the goal, deadline, release scope and refund rules. Include fees and maintenance; avoid physical rewards, paid voting or scope-expanding stretch goals. |
+| 4 | Philanthropic foundation; fixed-term award budget | Seek maintainer and independent reviewer time for a versioned open evaluation protocol, local rerun scripts and public discrepancy reports. Include allowable overhead, ring-fence restricted funds and plan for nonrenewal. |
+| 5 | Public agency; invoice per accepted maintenance milestone | After external projects depend on the tooling, offer compatibility fixes and reproducibility checks for an open results-file validator. Define acceptance by passing public fixtures, not model performance. Avoid double-funded work and payroll commitments before signature. |
+| 6 | Independent charitable steward funded by major or estate gifts; annual approved distribution | Only after a durable donor base exists, ask an external foundation to administer a designated fund for dataset preservation and format migrations. Unite4AI takes no custody or investment role. Budget only authorized distributions, never estate intentions or principal. |
+
+### Gaps
+- No Unite4AI donor conversion, retention, cost, charitable status, grant eligibility, independently documented downstream adoption or willing steward is established by these examples. Confirm recipient authority, local fundraising and tax rules, and payment terms before soliciting or promising receipts.
+- Do not add these precedents together. A matched gift can also be a recurring payment; a distribution from a dedicated endowment may arrive as a grant. Classify each receipt once by its underlying source and keep contracted work separate from contributions.
