@@ -22,7 +22,8 @@ with the directory source page; replace every `searched` list with the pages act
   in the terms of service; licenses held (regulator registers only); restricted jurisdictions
   stated in terms; sanctions screening and KYC statements. Levels: own docs/terms = `stated`,
   registries/regulators = `reported`. A marketing line is not a KYC statement: use the terms or
-  documentation of the service that would do the check.
+  documentation of the service that would do the check. An old filing's principal place of business
+  is not a headquarters statement. Leave out checks run only by an optional third-party service.
 - **Usage & Market:** average weekly active users, transaction/trading volume, number of
   traders/buyers — only where the operator, an official dashboard or a named aggregator
   publishes them, with exact unit and window. Token symbol from the operator's own docs
@@ -46,7 +47,8 @@ with the directory source page; replace every `searched` list with the pages act
   `bun run profile:passive <official-url>`; record its certificate/header/security.txt results
   as evidence kind `certificate`. Audits and bounties from official pages or the
   auditor's site; incidents from the operator's post-mortems or regulator sources; regulatory
-  action from regulator sites only. Use `unknown` when evidence is not found. Active testing
+  action from regulator sites only. A private vulnerability-reporting route is a `security-contact`,
+  not a `bug-bounty` programme. Use `unknown` when evidence is not found. Active testing
   happens only under plan Task 10 and is currently deferred because no programme checked so
   far explicitly permits automated testing (`research_notes/exchange-profiles/scan-eligibility.md`).
 
