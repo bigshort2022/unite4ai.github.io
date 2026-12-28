@@ -29,8 +29,8 @@ Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md
 | Field | Value | Level | Evidence |
 |---|---|---|---|
 | tokenSymbol | AKT | stated | [e30](https://akash.network/token/#:~:text=The%20Akash%20Network%20Token%20(AKT)%20acts%20as%20the%20programmatic%20clearing) “The Akash Network Token (AKT) acts as the programmatic clearing mechanism that drives the network's decentralized cloud economics.” |
-| marketCapUsd | 109374628 | reported | [e32](https://coinmarketcap.com/currencies/akash-network/#:~:text=The%20current%20CoinMarketCap%20ranking%20is%20%23143%2C%20with%20a%20live%20market) “The current CoinMarketCap ranking is #143, with a live market cap of $109,374,628 USD.” |
-| tokenPriceUsd | 0.363039 | reported | [e31](https://coinmarketcap.com/currencies/akash-network/#:~:text=The%20live%20Akash%20Network%20price%20today%20is%20%240.363039%20USD%20with) “The live Akash Network price today is $0.363039 USD with a 24-hour trading volume of $1,377,965 USD” |
+| marketCapUsd | 104626320 | reported | [e32](https://coinmarketcap.com/currencies/akash-network/#:~:text=The%20current%20CoinMarketCap%20ranking%20is%20%23143%2C%20with%20a%20live%20market) “The current CoinMarketCap ranking is #143, with a live market cap of $104,626,320 USD.” |
+| tokenPriceUsd | 0.347244 | reported | [e31](https://coinmarketcap.com/currencies/akash-network/#:~:text=The%20live%20Akash%20Network%20price%20today%20is%20%240.347244%20USD%20with) “The live Akash Network price today is $0.347244 USD with a 24-hour trading volume of $2,715,944 USD” |
 
 ## Usage
 
@@ -44,7 +44,7 @@ Draft refreshed 2026-12-26 by claude-opus-5-6 via omp. See refresh-2026-12-26.md
 
 | Workload | Statistic | Amount | Date | Level | Evidence |
 |---|---|---|---|---|---|
-| gpu-hour-h100-80gb | min | 2.56 USD per hr | 2026-12-26 | stated | [e67](https://stats.akash.network/#:~:text=Model%20VRAM%20Available%20Min%2Fhr%20Avg%2Fhr%20Max%2Fhr) “Model VRAM Available Min/hr Avg/hr Max/hr”<br>[e68](https://stats.akash.network/#:~:text=h100%2080GB%207%20%2F%2056%20%242.56%20%242.73%20%243.16) “h100 80GB 7 / 56 $2.56 $2.73 $3.16” |
+| gpu-hour-h100-80gb | min | 2.56 USD per hr | 2026-12-27 | stated | [e67](https://stats.akash.network/#:~:text=Model%20VRAM%20Available%20Min%2Fhr%20Avg%2Fhr%20Max%2Fhr) “Model VRAM Available Min/hr Avg/hr Max/hr”<br>[e68](https://stats.akash.network/#:~:text=h100%2080GB%205%20%2F%2056%20%242.56%20%242.73%20%243.16) “h100 80GB 5 / 56 $2.56 $2.73 $3.16” |
 
 ## Cost components
 

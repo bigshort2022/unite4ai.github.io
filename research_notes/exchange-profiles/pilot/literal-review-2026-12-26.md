@@ -22,7 +22,7 @@ and the evidence URLs. They were not shown the refresh notes or the November rev
 
 | Profile | Value | Reviewer said | Why it stands |
 |---|---|---|---|
-| akash, olas | Token price, market cap | Quotes no longer on the page | Live figures move. Captured again later on 2026-12-26, after this review |
+| akash, olas | Token price, market cap | Quotes no longer on the page | Live figures move. Captured again on 2026-12-27, after this review |
 | akash | `usage.volume` | The dashboard feed publishes spend | Raw integers without a labelled unit; the schema also needs a window the source does not state |
 | olas | `usage.volume` | An all-time turnover is published | The schema needs a window start; the November review reached the same result |
 | x402 | `usage.volume`, `usage.traders` | x402scan publishes 30-day totals | The page shows only rounded figures (1.66M USD, 39.8K buyers) and no dates; the exact volume is unlabelled in the page source |

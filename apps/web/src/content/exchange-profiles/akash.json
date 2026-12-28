@@ -2,7 +2,7 @@
   "meta": {
     "schemaVersion": 1,
     "directoryId": "akash",
-    "researchedAt": "2026-12-26",
+    "researchedAt": "2026-12-27",
     "author": "bigshort2022",
     "status": "draft",
     "agent": {
@@ -106,14 +106,14 @@
       ]
     },
     "marketCapUsd": {
-      "value": 109374628,
+      "value": 104626320,
       "level": "reported",
       "evidence": [
         "e32"
       ]
     },
     "tokenPriceUsd": {
-      "value": 0.363039,
+      "value": 0.347244,
       "level": "reported",
       "evidence": [
         "e31"
@@ -161,7 +161,7 @@
       "amount": "2.56",
       "currency": "USD",
       "per": "hr",
-      "sampledAt": "2026-12-26",
+      "sampledAt": "2026-12-27",
       "level": "stated",
       "evidence": [
         "e67",
@@ -374,29 +374,29 @@
     {
       "id": "e31",
       "url": "https://coinmarketcap.com/currencies/akash-network/",
-      "retrievedAt": "2026-12-26",
-      "quote": "The live Akash Network price today is $0.363039 USD with a 24-hour trading volume of $1,377,965 USD",
+      "retrievedAt": "2026-12-27",
+      "quote": "The live Akash Network price today is $0.347244 USD with a 24-hour trading volume of $2,715,944 USD",
       "kind": "aggregator"
     },
     {
       "id": "e32",
       "url": "https://coinmarketcap.com/currencies/akash-network/",
-      "retrievedAt": "2026-12-26",
-      "quote": "The current CoinMarketCap ranking is #143, with a live market cap of $109,374,628 USD.",
+      "retrievedAt": "2026-12-27",
+      "quote": "The current CoinMarketCap ranking is #143, with a live market cap of $104,626,320 USD.",
       "kind": "aggregator"
     },
     {
       "id": "e67",
       "url": "https://stats.akash.network/",
-      "retrievedAt": "2026-12-26",
+      "retrievedAt": "2026-12-27",
       "quote": "Model VRAM Available Min/hr Avg/hr Max/hr",
       "kind": "official-docs"
     },
     {
       "id": "e68",
       "url": "https://stats.akash.network/",
-      "retrievedAt": "2026-12-26",
-      "quote": "h100 80GB 7 / 56 $2.56 $2.73 $3.16",
+      "retrievedAt": "2026-12-27",
+      "quote": "h100 80GB 5 / 56 $2.56 $2.73 $3.16",
       "kind": "official-docs"
     },
     {
