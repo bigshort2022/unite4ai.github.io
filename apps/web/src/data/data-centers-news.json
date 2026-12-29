@@ -1,7 +1,7 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-26",
+      "asOf": "2026-12-28",
       "items": [
         {
           "title": "Why Data Center Curtailment Must Be Built into SLAs",
@@ -46,8 +46,13 @@
       ]
     },
     "dcd": {
-      "asOf": "2026-12-26",
+      "asOf": "2026-12-28",
       "items": [
+        {
+          "title": "Google DeepMind launches two ML models to relieve power congestion for grid operators",
+          "url": "https://www.datacenterdynamics.com/en/news/google-deepmind-launches-two-ml-models-to-relieve-power-congestion-for-grid-operators/",
+          "date": "2026-12-28T08:01:07.000Z"
+        },
         {
           "title": "Maroc Telecom to merge Moov Africa and Celtiis in Benin",
           "url": "https://www.datacenterdynamics.com/en/news/maroc-telecom-to-merge-moov-africa-and-celtiis-in-benin/",
@@ -82,16 +87,11 @@
           "title": "Humain signs deals for AI data center power infrastructure",
           "url": "https://www.datacenterdynamics.com/en/news/humain-signs-deals-for-ai-data-center-power-infrastructure/",
           "date": "2026-12-23T15:06:54.000Z"
-        },
-        {
-          "title": "FCC needs more time to review Verizon's copper retirement plans",
-          "url": "https://www.datacenterdynamics.com/en/news/fcc-needs-more-time-to-review-verizons-copper-retirement-plans/",
-          "date": "2026-12-23T14:53:51.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-26",
+      "asOf": "2026-12-28",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
