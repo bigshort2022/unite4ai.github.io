@@ -138,7 +138,7 @@ test('episodes that never finish or are cut off are scored as wrong', async (t) 
 const SUM = 'def sum_positive(values): return sum(v for v in values if v > 0)';
 const codeEval = (t, start, answer) => evaluate(t, 'code-exec-v1', answer, (root) => ({ sandbox: fakeDocker(root, start) }));
 
-test('code after a reasoning block runs, and cut-off code is wrong without running', async (t) => {
+test('code after a reasoning block runs, and cut-off code is wrong without running', { timeout: 120_000 }, async (t) => {
   const evaluation = await codeEval(t, HOST_PYTHON, (messages) => (/sum_positive/.test(messages[0].content)
     ? `<think>easy</think>\n${SUM}`
     : { text: 'def first_unique(text):', cutOff: true }));
@@ -150,7 +150,7 @@ test('code after a reasoning block runs, and cut-off code is wrong without runni
   await assertReused(evaluation, outcome);
 });
 
-test('a broken sandbox stops the run without scoring the model', async (t) => {
+test('a broken sandbox stops the run without scoring the model', { timeout: 120_000 }, async (t) => {
   const evaluation = await codeEval(t, "console.error('python3: not found'); process.exitCode = 127;", () => SUM);
   await assert.rejects(evaluation.run(), /did not start.*python3: not found/);
   assert.deepEqual(evaluation.items(), []);

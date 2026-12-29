@@ -14,16 +14,25 @@ export function connectReplica(command, { startMs = 15_000, replyMs = 2_000 } = 
   const worker = new Worker(new URL('./replica-worker.mjs', import.meta.url), { workerData: { command, shared } });
   worker.unref();
   let expected = 1; // The first confirmation is the follower's "ready".
+  let loss;
 
   function settle(timeoutMs = replyMs) {
-    const deadline = performance.now() + timeoutMs;
+    const start = performance.now();
+    const deadline = start + timeoutMs;
     for (;;) {
       const seen = Atomics.load(shared, CHANGES);
       const status = Atomics.load(shared, STATUS);
       if (status === REFUSED) throw new Error('Follower refused the journal: fenced or inconsistent');
-      if (Atomics.load(shared, CONFIRMED) >= expected) return true;
+      const confirmed = Atomics.load(shared, CONFIRMED);
+      if (confirmed >= expected) return true;
       const left = deadline - performance.now();
       if (status === LOST || left <= 0) {
+        // Exclude the ready handshake. Report the first missing line even
+        // when resume sent an entire prefix before calling settle().
+        loss = { reason: status === LOST ? 'disconnected' : 'timeout',
+          line: confirmed, waitMs: Math.round(performance.now() - start) };
+        // Keep the worker alive until it has terminated a silent follower.
+        worker.ref();
         worker.postMessage(null);
         return false;
       }
@@ -38,5 +47,6 @@ export function connectReplica(command, { startMs = 15_000, replyMs = 2_000 } = 
       worker.postMessage(line);
     },
     settle,
+    loss: () => loss,
   };
 }

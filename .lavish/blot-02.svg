@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="violet" cx="67%" cy="66%" r="75%"><stop stop-color="#5233ac"/><stop offset=".44" stop-color="#9071ed"/><stop offset=".74" stop-color="#ea8ce1"/><stop offset="1" stop-color="#ffc1df" stop-opacity=".7"/></radialGradient>
+    <radialGradient id="blue" cx="18%" cy="38%" r="88%"><stop stop-color="#89d3ff"/><stop offset=".65" stop-color="#2787ff"/><stop offset="1" stop-color="#2e38a2"/></radialGradient>
+    <radialGradient id="rose" cx="65%" cy="15%" r="90%"><stop stop-color="#6239d6"/><stop offset=".52" stop-color="#b580ef"/><stop offset="1" stop-color="#f4abd9"/></radialGradient>
+    <filter id="edge" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".095 .16" numOctaves="4" seed="2" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <g id="wing" filter="url(#edge)">
+      <path fill="url(#violet)" d="M24 12C41 26 55 14 67 29C76 38 90 25 104 24C81 38 100 46 85 49C72 50 68 33 59 41C53 51 74 49 74 65C74 76 109 76 110 102C111 119 86 135 76 110C66 85 51 98 45 75C27 70 18 61 28 47C24 40 34 31 24 12Z"/>
+      <path fill="url(#blue)" fill-opacity=".88" fill-rule="evenodd" d="M119 119C100 116 94 94 87 94C70 94 68 72 49 79C37 83 43 99 27 100C17 96 16 108 8 113C1 129 22 129 21 141C23 156 47 145 47 159C52 180 78 183 93 165C98 157 87 136 104 139C113 141 108 155 117 156L121 151ZM42 105C49 96 58 95 60 106C61 117 43 124 42 105Z"/>
+      <path fill="url(#rose)" fill-opacity=".92" d="M119 135C107 144 106 173 86 176C71 177 69 189 60 183C40 170 28 195 46 210C55 221 70 227 86 212C101 203 100 223 116 225C110 191 128 185 119 135Z"/>
+      <path fill="#5248c2" opacity=".63" d="M120 76C116 107 99 124 113 139L112 166L121 185Z"/>
+      <path fill="#d587ec" d="M81 16Q89 8 93 19L86 23Z"/><circle cx="23" cy="153" r="5" fill="#5f9bff"/><circle cx="32" cy="174" r="3" fill="#c39cef"/>
+    </g>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(240) scale(-1 1)"/>
+</svg>

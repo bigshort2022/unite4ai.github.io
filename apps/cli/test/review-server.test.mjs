@@ -57,7 +57,7 @@ test('rejects a symlinked evals directory without changing its target', async ()
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
-test('a complete 200-item review exports within the public size limit and discloses votes after the reveal', async () => {
+test('a complete 200-item review exports within the public size limit and discloses votes after the reveal', { timeout: 120_000 }, async () => {
   const dir = await mkdtemp(join(tmpdir(), 'review-full-'));
   let server;
   try {

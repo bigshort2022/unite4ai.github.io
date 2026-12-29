@@ -22,7 +22,7 @@ bun run dev          # Astro dev server
 bun run validate     # content gate (CI)
 bun run typecheck    # tsc over packages/ and the CLI (CI)
 bun run build        # static site + Pagefind
-bun test             # all tests
+bun run test         # all tests
 bun run sync:d1      # refresh the bundled Worker registry snapshot
 bun run eval -- --help   # run a benchmark against a local model
 bun run exchange -- --help   # scaffold exchange records (docs/exchange/agent-guide.md)
