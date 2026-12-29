@@ -1,8 +1,18 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "items": [
+        {
+          "title": "Singapore Charges Megaspeed in $162M Nvidia Server Transfer Case",
+          "url": "https://www.datacenterknowledge.com/infrastructure/singapore-charges-megaspeed-in-162m-nvidia-server-transfer-case",
+          "date": "2026-12-29T13:33:54.000Z"
+        },
+        {
+          "title": "Global Data Center Battle Spills into Courts",
+          "url": "https://www.datacenterknowledge.com/business/global-data-center-battle-spills-into-courts",
+          "date": "2026-12-28T16:54:06.000Z"
+        },
         {
           "title": "Why Data Center Curtailment Must Be Built into SLAs",
           "url": "https://www.datacenterknowledge.com/energy-power-supply/why-data-center-curtailment-must-be-built-into-slas",
@@ -32,22 +42,17 @@
           "title": "Data Center Power Planning: 5 Trends for 2027",
           "url": "https://www.datacenterknowledge.com/energy-power-supply/data-center-power-planning-5-trends-for-2027",
           "date": "2026-12-18T10:00:00.000Z"
-        },
-        {
-          "title": "Planned EU Data Centers Could Add Belgium-Sized Emissions",
-          "url": "https://www.datacenterknowledge.com/sustainability/planned-eu-data-centers-could-add-belgium-sized-emissions",
-          "date": "2026-12-17T10:00:00.000Z"
-        },
-        {
-          "title": "Europe’s Six-Year Grid Wait Pushes Data Centers Toward On-Site Power",
-          "url": "https://www.datacenterknowledge.com/energy-power-supply/europe-s-six-year-grid-wait-pushes-data-centers-toward-on-site-power",
-          "date": "2026-12-16T10:00:00.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "items": [
+        {
+          "title": "Cybastion inks MoU with Endeavor Energy on power and data center projects in Africa",
+          "url": "https://www.datacenterdynamics.com/en/news/cybastion-inks-mou-with-endeavor-energy-on-power-and-data-center-projects-in-africa/",
+          "date": "2026-12-29T08:01:00.000Z"
+        },
         {
           "title": "Google DeepMind launches two ML models to relieve power congestion for grid operators",
           "url": "https://www.datacenterdynamics.com/en/news/google-deepmind-launches-two-ml-models-to-relieve-power-congestion-for-grid-operators/",
@@ -82,16 +87,11 @@
           "title": "New sovereign cloud launched by Thales in Germany",
           "url": "https://www.datacenterdynamics.com/en/news/new-sovereign-cloud-launched-by-thales-in-germany/",
           "date": "2026-12-23T15:16:40.000Z"
-        },
-        {
-          "title": "Humain signs deals for AI data center power infrastructure",
-          "url": "https://www.datacenterdynamics.com/en/news/humain-signs-deals-for-ai-data-center-power-infrastructure/",
-          "date": "2026-12-23T15:06:54.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
