@@ -33,7 +33,7 @@ const STEP_SETS = {
     { name: 'hub-validate', cwd: ROOT, cmd: 'bun run validate' },
     { name: 'hub-typecheck', cwd: ROOT, cmd: 'bun run typecheck' },
     { name: 'hub-build', cwd: ROOT, cmd: 'bun run build' },
-    { name: 'hub-test', cwd: ROOT, cmd: 'bun test' },
+    { name: 'hub-test', cwd: ROOT, cmd: 'bun run test' },
   ],
   sustain: [
     { name: 'sustain-test', cwd: SUSTAIN, cmd: 'npm test' },
