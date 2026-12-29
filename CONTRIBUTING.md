@@ -469,7 +469,7 @@ Every pull request runs the same gate:
 5. **Exchange** — strict bounded records, exact finding hashes, compatible evidence, distinct reviewers, valid supersession and grafts; status and state are computed, not authored
 6. **Build** — the site must build cleanly with your change
 7. **Baseline history** — a registered baseline manifest, benchmark version or entry cannot be removed or changed in place. Add a new entry instead, and withdraw an entry with a reason
-8. **Tests** — `bun test` runs across the apps, packages and scripts
+8. **Tests** — `bun run test` runs across the apps, packages and scripts
 
 A red check is information, not judgment. The message names the file and the field.
 
