@@ -1,8 +1,13 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "items": [
+        {
+          "title": "CoreWeave Adds Wireless Security to Protect AI Data Centers",
+          "url": "https://www.datacenterknowledge.com/security-and-risk-management/coreweave-adds-wireless-security-to-protect-ai-data-centers",
+          "date": "2026-12-29T14:30:52.000Z"
+        },
         {
           "title": "Singapore Charges Megaspeed in $162M Nvidia Server Transfer Case",
           "url": "https://www.datacenterknowledge.com/infrastructure/singapore-charges-megaspeed-in-162m-nvidia-server-transfer-case",
@@ -37,17 +42,17 @@
           "title": "Orbital AI Still Depends on Earth Networks",
           "url": "https://www.datacenterknowledge.com/edge-data-centers/orbital-ai-still-depends-on-earth-networks",
           "date": "2026-12-21T16:40:50.000Z"
-        },
-        {
-          "title": "Data Center Power Planning: 5 Trends for 2027",
-          "url": "https://www.datacenterknowledge.com/energy-power-supply/data-center-power-planning-5-trends-for-2027",
-          "date": "2026-12-18T10:00:00.000Z"
         }
       ]
     },
     "dcd": {
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "items": [
+        {
+          "title": "Texas congressman challenges permitting process of SpaceX-linked gas plant",
+          "url": "https://www.datacenterdynamics.com/en/news/texas-congressman-challenges-permitting-process-of-spacex-linked-gas-plant/",
+          "date": "2026-12-30T08:00:49.000Z"
+        },
         {
           "title": "Cybastion inks MoU with Endeavor Energy on power and data center projects in Africa",
           "url": "https://www.datacenterdynamics.com/en/news/cybastion-inks-mou-with-endeavor-energy-on-power-and-data-center-projects-in-africa/",
@@ -82,16 +87,11 @@
           "title": "Out now: The End of Year Supplement 2026",
           "url": "https://www.datacenterdynamics.com/en/news/out-now-the-end-of-year-supplement-2026/",
           "date": "2026-12-24T10:41:00.000Z"
-        },
-        {
-          "title": "New sovereign cloud launched by Thales in Germany",
-          "url": "https://www.datacenterdynamics.com/en/news/new-sovereign-cloud-launched-by-thales-in-germany/",
-          "date": "2026-12-23T15:16:40.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-29",
+      "asOf": "2026-12-30",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
