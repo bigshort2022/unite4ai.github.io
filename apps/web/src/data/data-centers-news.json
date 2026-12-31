@@ -1,7 +1,7 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "items": [
         {
           "title": "CoreWeave Adds Wireless Security to Protect AI Data Centers",
@@ -46,8 +46,13 @@
       ]
     },
     "dcd": {
-      "asOf": "2026-12-30",
+      "asOf": "2026-12-31",
       "items": [
+        {
+          "title": "NeuralSat contracts EnduroSat on Neuron-0 orbital compute relay network",
+          "url": "https://www.datacenterdynamics.com/en/news/neuralsat-contracts-endurosat-on-neuron-0-orbital-compute-relay-network/",
+          "date": "2026-12-31T08:00:48.000Z"
+        },
         {
           "title": "Texas congressman challenges permitting process of SpaceX-linked gas plant",
           "url": "https://www.datacenterdynamics.com/en/news/texas-congressman-challenges-permitting-process-of-spacex-linked-gas-plant/",
@@ -82,11 +87,6 @@
           "title": "Kioxia studying cosmic radiation fault tolerance firmware for SSDs in low Earth orbit",
           "url": "https://www.datacenterdynamics.com/en/news/kioxia-studying-cosmic-radiation-fault-tolerance-firmware-for-ssds-in-low-earth-orbit/",
           "date": "2026-12-24T10:47:00.000Z"
-        },
-        {
-          "title": "Out now: The End of Year Supplement 2026",
-          "url": "https://www.datacenterdynamics.com/en/news/out-now-the-end-of-year-supplement-2026/",
-          "date": "2026-12-24T10:41:00.000Z"
         }
       ]
     },
