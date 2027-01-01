@@ -1,7 +1,7 @@
 {
   "sources": {
     "dck": {
-      "asOf": "2026-12-31",
+      "asOf": "2027-01-01",
       "items": [
         {
           "title": "CoreWeave Adds Wireless Security to Protect AI Data Centers",
@@ -46,8 +46,18 @@
       ]
     },
     "dcd": {
-      "asOf": "2026-12-31",
+      "asOf": "2027-01-01",
       "items": [
+        {
+          "title": "US to set 15% tariff on refined copper imports",
+          "url": "https://www.datacenterdynamics.com/en/news/us-to-set-15-tariff-on-refined-copper-imports/",
+          "date": "2026-12-31T22:30:31.000Z"
+        },
+        {
+          "title": "SpaceX files with FCC for 605 satellite 'Lunarlink' deployment for Moon network",
+          "url": "https://www.datacenterdynamics.com/en/news/spacex-files-with-fcc-for-605-satellite-lunarlink-deployment-for-moon-network/",
+          "date": "2026-12-31T16:46:33.000Z"
+        },
         {
           "title": "NeuralSat contracts EnduroSat on Neuron-0 orbital compute relay network",
           "url": "https://www.datacenterdynamics.com/en/news/neuralsat-contracts-endurosat-on-neuron-0-orbital-compute-relay-network/",
@@ -77,21 +87,11 @@
           "title": "Megaport in talks to supply $140m worth of AI infrastructure through Latitude.sh",
           "url": "https://www.datacenterdynamics.com/en/news/megaport-in-talks-to-supply-140m-worth-of-ai-infrastructure-through-latitudesh/",
           "date": "2026-12-24T10:57:00.000Z"
-        },
-        {
-          "title": "Megaspeed to face criminal charges in Singapore - report",
-          "url": "https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report/",
-          "date": "2026-12-24T10:51:00.000Z"
-        },
-        {
-          "title": "Kioxia studying cosmic radiation fault tolerance firmware for SSDs in low Earth orbit",
-          "url": "https://www.datacenterdynamics.com/en/news/kioxia-studying-cosmic-radiation-fault-tolerance-firmware-for-ssds-in-low-earth-orbit/",
-          "date": "2026-12-24T10:47:00.000Z"
         }
       ]
     },
     "federal-register": {
-      "asOf": "2026-12-30",
+      "asOf": "2027-01-01",
       "items": [
         {
           "title": "Accelerating Federal Permitting of Data Center Infrastructure",
